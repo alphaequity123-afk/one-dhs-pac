@@ -25,6 +25,7 @@ import * as layouts from "./layouts.mjs";
 import { GOALS, KEEP, OPENERS, SLIDES } from "./lessons.mjs";
 import { COVER, PHOTOS, SHEET } from "./photos.mjs";
 
+Draw.paper = true;
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const storyboard = join(root, "docs/slide-courses/toolkit-storyboard");
 const out = join(root, "docs/slide-courses/equity-analysis-toolkit.slides.json");

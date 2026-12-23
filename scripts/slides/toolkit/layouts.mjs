@@ -5,7 +5,7 @@
  * Each function takes a Draw (kit.mjs) and a storyboard slide and puts objects on it. The words are the storyboard's.
  */
 import { photo as placePhoto, RIGHT, strong, W, X } from "./compose.mjs";
-import { across, blockHeight, box, certainWidth, Draw, lead, lineCount, paragraphs, runsOf, textWidth } from "./kit.mjs";
+import { across, blockHeight, box, certainWidth, Draw, lead, setHeight, lineCount, paragraphs, runsOf, textWidth } from "./kit.mjs";
 
 /** The room the player's "Optional practice" label takes at the end of a practice slide's title bar. */
 const TAG_ROOM = 280;
@@ -46,8 +46,28 @@ function pathOnNavy(d, right, y, now) {
   });
 }
 
+/**
+ * A cover as the finished Toolkit course has it: the title, its lime rule, a line and the way in on navy at the left, and
+ * the photograph beside them from top to foot. `photograph` draws it in the place it is given.
+ */
+export function paperCover(d, title, photograph, line, { w = 640 } = {}) {
+  Object.assign(d, { design: "title", background: "navy" });
+  const tall = at => lineCount(runsOf(title), 64, at - X - 64, 700, 700, -0.015) * 70 + 44;
+  // A long title has a wider half, so it keeps to five lines.
+  w = [w, 720, 800].find(at => at >= w && tall(at) <= 394) ?? 800;
+  const words = w - X - 64;
+  photograph(box(w, 0, 1280 - w, 720));
+  // A title of four lines takes the room a shorter one leaves to the words under it.
+  const h = Math.max(200, tall(w)), y = Math.max(72, Math.round((560 - h - 150) / 2));
+  d.title(box(X, y, words, h));
+  // The line is in the slide's own text too, so a title that needs all the room may stand without it.
+  if (line && setHeight(paragraphs(line), 24, words) <= 580 - y - h - 28) d.words("Course line", { x: X, y: y + h + 28, w: words, h: 580 - y - h - 28 }, line, { on: "navy", ladder: [30, 28, 26, 24], role: "subtitle" });
+  d.button("Start", box(X, 600, 300, 68), "Start the course", [{ do: "go-to", slide: "next" }], "primary");
+}
+
 /** The course's cover, and its last slide with the same photograph. */
 export function cover(d, s, picture, closing = false) {
+  if (Draw.paper && !closing) return paperCover(d, s.title, at => d.picture("Cover picture", at, picture.id, { alt: picture.alt, focus: "50% 40%", role: "picture" }), [s.on_screen[0], s.on_screen[1], strong(s.on_screen[2])], { w: 600 });
   Object.assign(d, { design: "title", background: "navy" });
   // The photograph is held at its top: the line on the whiteboard and every face stay in view, and the trim comes
   // off the table.

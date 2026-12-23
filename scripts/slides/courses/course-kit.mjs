@@ -100,12 +100,8 @@ export class SlideCourse {
 
   cover(say, line, label, pictures, voice) {
     this.slide(this.title, say, (d, s, p) => {
-      Object.assign(d, { design: "title", background: "navy" });
       // As the finished Toolkit course opens: the title, its lime rule and the way in on navy, the photograph beside them.
-      c.photo(d, box(640, 0, 640, 720), p, { alt: altFor(p, 640, 720), name: "Cover picture" });
-      d.title(box(X, 72, 496, 344));
-      d.words("Course line", { x: X, y: 448, w: 496, h: 124 }, set(line), { on: "navy", ladder: [30, 28, 26, 24], role: "subtitle" });
-      d.button("Start", box(X, 600, 300, 68), "Start the course", [{ do: "go-to", slide: "next" }], "primary");
+      layouts.paperCover(d, set(this.title), at => c.photo(d, at, p, { alt: altFor(p, at.w, at.h), name: "Cover picture" }), set(line));
       void label;
     }, { pictures: pictures.map(entry => (typeof entry === "string" ? pic(entry)[0] : entry)), voice });
   }
@@ -143,7 +139,7 @@ export class SlideCourse {
     this.slide(title, say, [
       ...(numbered ? [(d, s) => {
         const top = c.open(d, s), h = (STAGE.h - top) / rows.length, fills = d.inTurn(rows.map(() => "white"));
-        const size = [44, 40, 36, 34, 32, 30, 28].find(step => rows.every(row => setHeight(set(row[1]), step, W - 136) <= h - 56)) ?? tooLong(title);
+        const size = [44, 40, 36, 34, 32, 30, 28].find(step => rows.every(row => setHeight([{ style: "body", runs: [{ text: set(row[1]) }] }], step, W - 136) <= h - 56)) ?? tooLong(title);
         rows.forEach(([head, words], i) => {
           const y = Math.round(top + i * h), tall = Math.round(top + (i + 1) * h) - y;
           d.field(`Row ${head}`, box(0, y, STAGE.w, tall), fills[i]);

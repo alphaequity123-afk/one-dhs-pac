@@ -1,0 +1,2885 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "antiracistpr",
+  "slug": "antiracist-practice",
+  "title": "Applying the DHS Equity Analysis Toolkit: A Guide for Antiracist Practice",
+  "summary": "Are you ready to drive lasting antiracist change in your workplace? This course empowers DHS employees and leaders to apply the Equity Analysis Toolkit for real-world evaluation and transformation of policies, programs, and decisions.",
+  "minutes": 5,
+  "language": "en",
+  "cover": {
+   "media": "picphoto03",
+   "alt": "Two people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 26,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Welcome",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Applying the DHS Equity Analysis Toolkit: A Guide for Antiracist Practice",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 720,
+         "y": 0,
+         "w": 560,
+         "h": 720
+        },
+        "media": "picphoto03",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "9% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 72,
+         "w": 576,
+         "h": 394
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 494,
+         "w": 576,
+         "h": 82
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Are you ready to drive lasting antiracist change in your workplace?"
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l01s01b004",
+        "name": "Start",
+        "box": {
+         "x": 80,
+         "y": 600,
+         "w": 300,
+         "h": 68
+        },
+        "label": "Start the course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Applying the DHS Equity Analysis Toolkit: A Guide for Antiracist Practice\n\nAre you ready to drive lasting antiracist change in your workplace? This course empowers DHS employees and leaders to apply the Equity Analysis Toolkit for real-world evaluation and transformation of policies, programs, and decisions. Learn how to identify when and how to use the toolkit, assemble diverse teams, authentically engage communities, analyze impacts, and implement strategies that advance equity. By the end, you’ll be equipped to strengthen accountability and foster sustainable, antiracist outcomes across DHS initiatives."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "Applying the Equity Analysis Toolkit for Antiracist Change",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 2,
+      "title": "Applying the Equity Analysis Toolkit for Antiracist Change",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "text",
+        "id": "l02s01x001",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 24,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Lesson"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l02s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 70,
+         "w": 1120,
+         "h": 138
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x003",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 234,
+         "w": 1280,
+         "h": 486
+        },
+        "media": "picphoto01",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 23%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Applying the Equity Analysis Toolkit for Antiracist Change"
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 3,
+      "title": "The Urgency of Antiracist Practice",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s02x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Now more than ever, advancing equity and antiracist practice is essential in every decision we make at DHS."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "54% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s02p004",
+        "name": "The Urgency of Antiracist Practice",
+        "kind": "panel",
+        "heading": "The Urgency of Antiracist Practice",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Now more than ever, advancing equity and antiracist practice is essential in every decision we make at DHS. Each of us—regardless of our role—has the power and responsibility to challenge inequities and create lasting, positive change for our colleagues and the communities we serve."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "By embedding equity analysis into our daily work, we move from intention to action, ensuring that our policies, programs, and decisions truly reflect our values of fairness, inclusion, and justice."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now more than ever, advancing equity and antiracist practice is essential in every decision we make at DHS. Each of us—regardless of our role—has the power and responsibility to challenge inequities and create lasting, positive change for our colleagues and the communities we serve.\n\nBy embedding equity analysis into our daily work, we move from intention to action, ensuring that our policies, programs, and decisions truly reflect our values of fairness, inclusion, and justice."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 4,
+      "title": "Lesson 1: what you will learn",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 57
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Understand the Toolkit’s Value",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 264,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 288,
+         "w": 1184,
+         "h": 105
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Identify When and How to Use It",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x006",
+        "name": "Band 3",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x007",
+        "name": "Words 3",
+        "box": {
+         "x": 80,
+         "y": 464,
+         "w": 1120,
+         "h": 57
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Assemble and Engage Diverse Teams",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x008",
+        "name": "Band 4",
+        "box": {
+         "x": 0,
+         "y": 568,
+         "w": 1280,
+         "h": 152
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x009",
+        "name": "Words 4",
+        "box": {
+         "x": 48,
+         "y": 592,
+         "w": 1184,
+         "h": 105
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Analyze Impacts and Drive Accountability",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "size": 44
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "This lesson will equip you with practical skills and insights to confidently apply the DHS Equity Analysis Toolkit.\n\nUnderstand the Toolkit’s Value\n\nIdentify When and How to Use It\n\nAssemble and Engage Diverse Teams\n\nAnalyze Impacts and Drive Accountability"
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 5,
+      "title": "Key Terms in Equity Analysis at DHS",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 325
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Review each flashcard to build your understanding of key terms that are foundational to equity analysis at DHS."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Review each flashcard to build your understanding of key terms that are foundational to equity analysis at DHS."
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 6,
+      "title": "Key Terms in Equity Analysis at DHS: cards",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "cards",
+        "id": "l02s05x006",
+        "name": "Cards",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
+        },
+        "role": "question",
+        "prompt": "Turn each card to read it.",
+        "cards": [
+         {
+          "id": "l02s05c002",
+          "front": "Equity Analysis",
+          "back": "A structured process to examine how policies, programs, or decisions may impact different groups, especially those historically marginalized."
+         },
+         {
+          "id": "l02s05c003",
+          "front": "Equity Scan",
+          "back": "A focused review of a process or decision that has already undergone equity analysis, used to reassess or when time is limited."
+         },
+         {
+          "id": "l02s05c004",
+          "front": "Antiracist Practice",
+          "back": "Active efforts to identify, challenge, and change policies, behaviors, and beliefs that perpetuate racial inequities."
+         },
+         {
+          "id": "l02s05c005",
+          "front": "Disparity",
+          "back": "A measurable difference in outcomes or opportunities between groups, often resulting from systemic inequities."
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Equity Analysis: A structured process to examine how policies, programs, or decisions may impact different groups, especially those historically marginalized.\n\nEquity Scan: A focused review of a process or decision that has already undergone equity analysis, used to reassess or when time is limited.\n\nAntiracist Practice: Active efforts to identify, challenge, and change policies, behaviors, and beliefs that perpetuate racial inequities.\n\nDisparity: A measurable difference in outcomes or opportunities between groups, often resulting from systemic inequities."
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 7,
+      "title": "Key Terms in Equity Analysis at DHS: cards, part 2",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "cards",
+        "id": "l02s06x004",
+        "name": "Cards",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
+        },
+        "role": "question",
+        "prompt": "Turn each card to read it.",
+        "cards": [
+         {
+          "id": "l02s06c002",
+          "front": "Community Engagement",
+          "back": "Meaningful involvement of those most affected by decisions, ensuring their voices shape outcomes and solutions."
+         },
+         {
+          "id": "l02s06c003",
+          "front": "Accountability",
+          "back": "Clear responsibility for results, ensuring both organizational outcomes and community well-being are measured and addressed."
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Community Engagement: Meaningful involvement of those most affected by decisions, ensuring their voices shape outcomes and solutions.\n\nAccountability: Clear responsibility for results, ensuring both organizational outcomes and community well-being are measured and addressed."
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 8,
+      "title": "Two Tracks, Distinct Purposes",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s07x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s07x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The DHS Equity Analysis Toolkit offers two main tracks: Equity Analysis and Equity Scan."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s07b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s07p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s07x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "6% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s07p004",
+        "name": "Two Tracks, Distinct Purposes",
+        "kind": "panel",
+        "heading": "Two Tracks, Distinct Purposes",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s07x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The DHS Equity Analysis Toolkit offers two main tracks: Equity Analysis and Equity Scan. Use Equity Analysis for a thorough, systemic review of new or major initiatives, focusing on potential impacts for marginalized groups. Use Equity Scan to revisit or quickly assess existing policies or decisions, especially when time or resources are limited. Both tracks help ensure equity is embedded in every stage of your work."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The DHS Equity Analysis Toolkit offers two main tracks: Equity Analysis and Equity Scan. Use Equity Analysis for a thorough, systemic review of new or major initiatives, focusing on potential impacts for marginalized groups. Use Equity Scan to revisit or quickly assess existing policies or decisions, especially when time or resources are limited. Both tracks help ensure equity is embedded in every stage of your work."
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 9,
+      "title": "Introduction to the Process",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s08x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The Equity Analysis process is a structured approach to embedding equity in decision-making.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 480,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Follow these steps to ensure your work advances fairness and inclusion.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "The Equity Analysis process is a structured approach to embedding equity in decision-making. Follow these steps to ensure your work advances fairness and inclusion."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 10,
+      "title": "Step 1: Understand the Two Tracks",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s09x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto14b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s09x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s09x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Begin by determining whether your initiative requires a full Equity Analysis or an Equity Scan."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s09p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s09p005",
+        "name": "Step 1: Understand the Two Tracks",
+        "kind": "panel",
+        "heading": "Step 1: Understand the Two Tracks",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s09x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Begin by determining whether your initiative requires a full Equity Analysis or an Equity Scan. This decision shapes the depth and scope of your review."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Begin by determining whether your initiative requires a full Equity Analysis or an Equity Scan. This decision shapes the depth and scope of your review."
+      }
+     },
+     {
+      "id": "l02s10sl",
+      "number": 11,
+      "title": "Step 2: Complete the Equity Needs Assessment",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 243,
+         "w": 1120,
+         "h": 247
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Assess the potential impacts of your proposal and identify which groups may be affected."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s10p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s10p003",
+        "name": "Step 2: Complete the Equity Needs Assessment",
+        "kind": "panel",
+        "heading": "Step 2: Complete the Equity Needs Assessment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s10x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Assess the potential impacts of your proposal and identify which groups may be affected. This helps clarify the scope and focus of your analysis."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Assess the potential impacts of your proposal and identify which groups may be affected. This helps clarify the scope and focus of your analysis."
+      }
+     },
+     {
+      "id": "l02s11sl",
+      "number": 12,
+      "title": "Step 3: Assemble a Representative Team",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s11x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s11x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Gather a diverse team that reflects the identities and perspectives of those impacted."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Representation ensures a richer, more effective analysis."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s11x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "40% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Gather a diverse team that reflects the identities and perspectives of those impacted. Representation ensures a richer, more effective analysis."
+      }
+     },
+     {
+      "id": "l02s12sl",
+      "number": 13,
+      "title": "Step 4: Use the Toolkit and User Guide",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s12x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Leverage the DHS Equity Analysis Toolkit and its user guide to navigate each step, ensuring consistency and thoroughness in your process."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Leverage the DHS Equity Analysis Toolkit and its user guide to navigate each step, ensuring consistency and thoroughness in your process."
+      }
+     },
+     {
+      "id": "l02s13sl",
+      "number": 14,
+      "title": "Step 5: Complete the Equity Analysis or Scan",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s13x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s13x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s13x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through the identified tool, documenting findings, engaging stakeholders, and integrating feedback to inform your final decisions."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s13x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople20",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "20% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Work through the identified tool, documenting findings, engaging stakeholders, and integrating feedback to inform your final decisions."
+      }
+     },
+     {
+      "id": "l02s14sl",
+      "number": 15,
+      "title": "Summary Step",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s14x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s14x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "By following these steps, you embed equity into your work, helping to prevent unintended consequences and advance antiracist outcomes."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "By following these steps, you embed equity into your work, helping to prevent unintended consequences and advance antiracist outcomes."
+      }
+     },
+     {
+      "id": "l02s15sl",
+      "number": 16,
+      "title": "Best Practices and Pitfalls",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s15x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s15x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "35% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s15x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s15x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Explore these key areas to strengthen your equity analysis and avoid common missteps."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Expand each section for practical tips and cautions."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Explore these key areas to strengthen your equity analysis and avoid common missteps. Expand each section for practical tips and cautions."
+      }
+     },
+     {
+      "id": "l02s16sl",
+      "number": 17,
+      "title": "Building Representative Teams",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s16x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s16x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s16x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 171,
+         "w": 1120,
+         "h": 120
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Prioritize diversity across race, gender, ability, and role.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l02s16x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s16x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 385,
+         "w": 1184,
+         "h": 168
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Avoid tokenism by including multiple voices from marginalized groups, not just one.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l02s16x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s16b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s16p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s16p007",
+        "name": "Building Representative Teams",
+        "kind": "panel",
+        "heading": "Building Representative Teams",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s16x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Prioritize diversity across race, gender, ability, and role. Avoid tokenism by including multiple voices from marginalized groups, not just one."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ensure your team is manageable in size and includes both emerging and experienced leaders. Gaps in representation can weaken your analysis and outcomes."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Prioritize diversity across race, gender, ability, and role. Avoid tokenism by including multiple voices from marginalized groups, not just one.\n\nEnsure your team is manageable in size and includes both emerging and experienced leaders. Gaps in representation can weaken your analysis and outcomes."
+      }
+     },
+     {
+      "id": "l02s17sl",
+      "number": 18,
+      "title": "Authentic Community Engagement",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s17x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s17x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s17x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Engage communities early and often, using culturally relevant and accessible methods."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Avoid assuming you know what communities need—listen and adapt."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s17b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s17p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s17x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto09",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "42% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s17p004",
+        "name": "Authentic Community Engagement",
+        "kind": "panel",
+        "heading": "Authentic Community Engagement",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s17x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Engage communities early and often, using culturally relevant and accessible methods. Avoid assuming you know what communities need—listen and adapt."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Token engagement or relying solely on data without lived experience can perpetuate inequities rather than address them."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Engage communities early and often, using culturally relevant and accessible methods. Avoid assuming you know what communities need—listen and adapt.\n\nToken engagement or relying solely on data without lived experience can perpetuate inequities rather than address them."
+      }
+     },
+     {
+      "id": "l02s18sl",
+      "number": 19,
+      "title": "Using Data Effectively",
+      "design": "two-halves",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s18x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s18x002",
+        "name": "Field 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s18x003",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s18x004",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 161,
+         "w": 504,
+         "h": 379
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Combine quantitative data (numbers, trends) with qualitative insights (stories, experiences).",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s18x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 199,
+         "w": 568,
+         "h": 302
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Disaggregate data by race and other identities to reveal hidden disparities.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s18x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s18b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s18p007"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l02s18x010",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s18p007",
+        "name": "Using Data Effectively",
+        "kind": "panel",
+        "heading": "Using Data Effectively",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s18x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Combine quantitative data (numbers, trends) with qualitative insights (stories, experiences). Disaggregate data by race and other identities to reveal hidden disparities."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Be cautious of overgeneralizing—no group is a monolith. Data without context can mislead or obscure real issues."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Combine quantitative data (numbers, trends) with qualitative insights (stories, experiences). Disaggregate data by race and other identities to reveal hidden disparities.\n\nBe cautious of overgeneralizing—no group is a monolith. Data without context can mislead or obscure real issues."
+      }
+     },
+     {
+      "id": "l02s19sl",
+      "number": 20,
+      "title": "Ensuring Accountability",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s19x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s19x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s19x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Share your analysis and results with stakeholders and leadership."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Set clear plans for follow-up, evaluation, and course correction as needed."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s19b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s19p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s19x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "5% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s19p004",
+        "name": "Ensuring Accountability",
+        "kind": "panel",
+        "heading": "Ensuring Accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s19x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Share your analysis and results with stakeholders and leadership. Set clear plans for follow-up, evaluation, and course correction as needed."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Avoid treating equity analysis as a one-time checklist—ongoing reflection and action are essential for real change."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Share your analysis and results with stakeholders and leadership. Set clear plans for follow-up, evaluation, and course correction as needed.\n\nAvoid treating equity analysis as a one-time checklist—ongoing reflection and action are essential for real change."
+      }
+     },
+     {
+      "id": "l02s20sl",
+      "number": 21,
+      "title": "Equity Analysis is a Continuous Cycle",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s20x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s20x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 1120,
+         "h": 169
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity analysis is not a one-and-done task."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l02s20b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s20p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s20p003",
+        "name": "Equity Analysis is a Continuous Cycle",
+        "kind": "panel",
+        "heading": "Equity Analysis is a Continuous Cycle",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s20x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Equity analysis is not a one-and-done task. It’s a continuous process that cycles through gathering data, engaging communities, implementing changes, evaluating results, and making improvements. This ongoing commitment ensures that equity remains at the heart of all DHS work."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Equity analysis is not a one-and-done task. It’s a continuous process that cycles through gathering data, engaging communities, implementing changes, evaluating results, and making improvements. This ongoing commitment ensures that equity remains at the heart of all DHS work."
+      }
+     },
+     {
+      "id": "l02s21sl",
+      "number": 22,
+      "title": "Equity Analysis is a Continuous Cycle: key idea",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s21x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s21x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s21x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 260,
+         "w": 1120,
+         "h": 312
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "You have the tools to create antiracist change—start by applying the Equity Analysis Toolkit in every decision.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 64
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You have the tools to create antiracist change—start by applying the Equity Analysis Toolkit in every decision."
+      }
+     },
+     {
+      "id": "l02s22sl",
+      "number": 23,
+      "title": "Lesson 1: closing",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s22x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s22x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople03",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "18% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s22x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s22x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity analysis is a powerful way to ensure our work at DHS is fair, inclusive, and antiracist."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s22b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s22p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s22p005",
+        "name": "Lesson 1: closing",
+        "kind": "panel",
+        "heading": "Lesson 1: closing",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s22x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Equity analysis is a powerful way to ensure our work at DHS is fair, inclusive, and antiracist. By knowing when and how to use the toolkit, assembling diverse teams, engaging communities authentically, and holding ourselves accountable, we can drive meaningful change."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Remember, support is always available—reach out to your Equity Director or Specialist whenever you need guidance. Keep learning, keep questioning, and keep equity at the center of everything you do."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Equity analysis is a powerful way to ensure our work at DHS is fair, inclusive, and antiracist. By knowing when and how to use the toolkit, assembling diverse teams, engaging communities authentically, and holding ourselves accountable, we can drive meaningful change.\n\nRemember, support is always available—reach out to your Equity Director or Specialist whenever you need guidance. Keep learning, keep questioning, and keep equity at the center of everything you do."
+      }
+     },
+     {
+      "id": "l02s23sl",
+      "number": 24,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s23x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s23b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s24sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s23b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or go back."
+      }
+     },
+     {
+      "id": "l02s24sl",
+      "number": 25,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s24x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s24x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s24x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l02s24x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 360,
+         "w": 640,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity Analysis Planning Sheet",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fill it in as you plan."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l02s24b005",
+        "name": "Equity Analysis Planning Sheet: Word",
+        "box": {
+         "x": 740,
+         "y": 381,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "planningword"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s24b006",
+        "name": "Equity Analysis Planning Sheet: PDF",
+        "box": {
+         "x": 980,
+         "y": 381,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "planningpdf1"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nEquity Analysis Planning Sheet. Fill it in as you plan."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "planningword",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "planningworddoc"
+   },
+   {
+    "id": "planningpdf1",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "planningpdf1doc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-03-trimmed.webp",
+    "type": "image/webp",
+    "bytes": 252106,
+    "width": 2504,
+    "height": 1707,
+    "alt": "Three colleagues plan an analysis around a laptop."
+   },
+   {
+    "id": "picphoto01",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-01-2560.webp",
+    "type": "image/webp",
+    "bytes": 146540,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk through a proposal at a table with a laptop."
+   },
+   {
+    "id": "picphoto06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
+    "type": "image/webp",
+    "bytes": 176934,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two people smile and talk in a community kitchen."
+   },
+   {
+    "id": "picphoto06b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
+    "type": "image/webp",
+    "bytes": 179800,
+    "width": 2560,
+    "height": 1440,
+    "alt": "An older woman talks with two people in a community room in the evening."
+   },
+   {
+    "id": "picphoto14b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "type": "image/webp",
+    "bytes": 198474,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "picpeople10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "type": "image/webp",
+    "bytes": 660284,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picpeople20",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/latino.webp",
+    "type": "image/webp",
+    "bytes": 724540,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three people read a leaflet together."
+   },
+   {
+    "id": "picphoto13",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
+    "type": "image/webp",
+    "bytes": 176948,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues plan next steps together at a table."
+   },
+   {
+    "id": "picphoto09",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
+    "type": "image/webp",
+    "bytes": 139230,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues work together at a laptop."
+   },
+   {
+    "id": "picphoto08b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
+    "type": "image/webp",
+    "bytes": 153050,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues go over a one-page draft at a desk."
+   },
+   {
+    "id": "picpeople03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/american.webp",
+    "type": "image/webp",
+    "bytes": 633870,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with notebooks."
+   },
+   {
+    "id": "planningworddoc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 164383,
+    "title": "Equity Analysis Planning Sheet"
+   },
+   {
+    "id": "planningpdf1doc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.pdf",
+    "type": "application/pdf",
+    "bytes": 73062,
+    "title": "Equity Analysis Planning Sheet"
+   }
+  ]
+ }
+}

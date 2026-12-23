@@ -128,12 +128,44 @@
    "minutes": 105
   },
   {
-   "slug": "leadership-servant",
-   "title": "Servant leadership",
-   "summary": "The leader’s first job is to remove barriers and help people grow.",
+   "slug": "race-and-racism-in-minnesota",
+   "title": "Race and Racism in Minnesota: History, Evidence, and Place",
+   "summary": "This course examines how race and racism have shaped Minnesota’s history, institutions, and communities.",
+   "lessons": 7,
+   "slides": 210,
+   "minutes": 65
+  },
+  {
+   "slug": "racism-in-america",
+   "title": "Racism in America: History, Structures, and Evidence-Based Perspectives",
+   "summary": "What does it mean to say racism is ‘structural,’ and how do its effects persist across generations in the United States?",
+   "lessons": 7,
+   "slides": 177,
+   "minutes": 45
+  },
+  {
+   "slug": "toolkit-in-adsa-programs",
+   "title": "Implementing the DHS Equity Analysis Toolkit: Advancing Equity in ADSA Programs",
+   "summary": "Are you ready to drive meaningful change and advance equity in your work? This course equips ADSA staff with the knowledge and practical skills to apply the DHS Equity Analysis Toolkit in planning, implementing, and evaluating programs and policies.",
+   "lessons": 6,
+   "slides": 201,
+   "minutes": 40
+  },
+  {
+   "slug": "antiracist-practice",
+   "title": "Applying the DHS Equity Analysis Toolkit: A Guide for Antiracist Practice",
+   "summary": "Are you ready to drive lasting antiracist change in your workplace? This course empowers DHS employees and leaders to apply the Equity Analysis Toolkit for real-world evaluation and transformation of policies, programs, and decisions.",
    "lessons": 2,
-   "slides": 21,
-   "minutes": 15
+   "slides": 25,
+   "minutes": 5
+  },
+  {
+   "slug": "equity-cascade",
+   "title": "Understanding the DHS Equity Cascade: From Policy to Practice",
+   "summary": "How do broad equity commitments become meaningful actions in your daily work? This course unpacks the DHS Equity Cascade, showing how statewide strategies are translated into actionable steps within the Disability Services Division (DSD).",
+   "lessons": 2,
+   "slides": 32,
+   "minutes": 5
   },
   {
    "slug": "leadership-authoritarian",
@@ -227,6 +259,14 @@
    "slug": "leadership-shared",
    "title": "Shared or distributed leadership",
    "summary": "Leadership spread across many people, each leading where they know the most.",
+   "lessons": 2,
+   "slides": 21,
+   "minutes": 15
+  },
+  {
+   "slug": "leadership-servant",
+   "title": "Servant leadership",
+   "summary": "The leader’s first job is to remove barriers and help people grow.",
    "lessons": 2,
    "slides": 21,
    "minutes": 15

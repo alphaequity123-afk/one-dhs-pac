@@ -10,7 +10,7 @@
   "language": "en",
   "cover": {
    "media": "picpeople06",
-   "alt": "Two people at work together."
+   "alt": "A person at work."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -33,16 +33,16 @@
         "id": "l01s01x001",
         "name": "Cover picture",
         "box": {
-         "x": 0,
+         "x": 640,
          "y": 0,
-         "w": 1280,
-         "h": 440
+         "w": 640,
+         "h": 720
         },
         "media": "picpeople06",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 1%",
-        "alt": "Two people at work together."
+        "focus": "26% 50%",
+        "alt": "A person at work."
        },
        {
         "kind": "title",
@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 460,
-         "w": 1120,
-         "h": 146
+         "y": 105,
+         "w": 496,
+         "h": 200
         },
         "role": "title"
        },
@@ -62,9 +62,9 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 616,
-         "w": 1120,
-         "h": 46
+         "y": 333,
+         "w": 496,
+         "h": 82
         },
         "paragraphs": [
          {
@@ -77,7 +77,30 @@
          }
         ],
         "role": "subtitle",
-        "size": "large"
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l01s01b004",
+        "name": "Start",
+        "box": {
+         "x": 80,
+         "y": 600,
+         "w": 300,
+         "h": 68
+        },
+        "label": "Start the course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
@@ -92,7 +115,7 @@
       "number": 2,
       "title": "Meet Mai",
       "design": "words-on-navy",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -117,21 +140,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "light",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 504,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 440,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -246,7 +267,7 @@
        {
         "kind": "shape",
         "id": "l01s04x002",
-        "name": "Band 1",
+        "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
@@ -254,21 +275,20 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
         "kind": "shape",
         "id": "l01s04x003",
-        "name": "Heading 1",
+        "name": "Number 1",
         "box": {
-         "x": 48,
-         "y": 212,
-         "w": 464,
-         "h": 105
+         "x": 80,
+         "y": 224,
+         "w": 80,
+         "h": 80
         },
-        "shape": "rectangle",
-        "fill": "navy",
+        "shape": "circle",
         "paragraphs": [
          {
           "style": "body",
@@ -280,20 +300,20 @@
           ]
          }
         ],
-        "size": 44
+        "align": "center",
+        "fill": "navy",
+        "size": 36
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s04x004",
         "name": "Words 1",
         "box": {
-         "x": 504,
-         "y": 190,
-         "w": 728,
-         "h": 148
+         "x": 216,
+         "y": 209,
+         "w": 984,
+         "h": 110
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -305,12 +325,12 @@
          }
         ],
         "role": "body",
-        "size": 40
+        "size": 44
        },
        {
         "kind": "shape",
         "id": "l01s04x005",
-        "name": "Band 2",
+        "name": "Row 2",
         "box": {
          "x": 0,
          "y": 416,
@@ -318,21 +338,20 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
         "kind": "shape",
         "id": "l01s04x006",
-        "name": "Heading 2",
+        "name": "Number 2",
         "box": {
-         "x": 48,
-         "y": 516,
-         "w": 464,
-         "h": 105
+         "x": 80,
+         "y": 528,
+         "w": 80,
+         "h": 80
         },
-        "shape": "rectangle",
-        "fill": "blue",
+        "shape": "circle",
         "paragraphs": [
          {
           "style": "body",
@@ -344,20 +363,22 @@
           ]
          }
         ],
-        "size": 44
+        "align": "center",
+        "fill": "navy",
+        "size": 36
        },
        {
         "kind": "shape",
         "id": "l01s04x007",
         "name": "Words 2",
         "box": {
-         "x": 504,
-         "y": 470,
-         "w": 728,
-         "h": 196
+         "x": 184,
+         "y": 489,
+         "w": 1048,
+         "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -369,7 +390,7 @@
          }
         ],
         "role": "second",
-        "size": 40
+        "size": 44
        }
       ],
       "panels": [],
@@ -409,36 +430,36 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 256,
+         "y": 321,
          "w": 1120,
-         "h": 224
+         "h": 91
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Hmong is pronounced mung.",
-            "strong": true
+            "text": "Hmong is pronounced mung."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
         "id": "l01s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -606,21 +627,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s06x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 143,
-         "w": 1160,
-         "h": 177
+         "x": 80,
+         "y": 167,
+         "w": 1096,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -646,7 +665,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -660,7 +679,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -901,7 +920,7 @@
       "number": 7,
       "title": "Choose where to start",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -1073,28 +1092,12 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l02s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto08b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 4%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "text",
-        "id": "l02s01x002",
+        "id": "l02s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 498,
+         "y": 30,
          "w": 320,
          "h": 36
         },
@@ -1112,11 +1115,11 @@
        },
        {
         "kind": "title",
-        "id": "l02s01x003",
+        "id": "l02s01x002",
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 548,
+         "y": 80,
          "w": 1120,
          "h": 84
         },
@@ -1124,11 +1127,11 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x004",
+        "id": "l02s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 646,
+         "y": 178,
          "w": 686,
          "h": 38
         },
@@ -1144,6 +1147,22 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto08b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 4%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -1176,36 +1195,36 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 282,
          "w": 1120,
-         "h": 328
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Older than Laos, the CIA file, and the refugee camp",
-            "strong": true
+            "text": "Older than Laos, the CIA file, and the refugee camp"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
         "id": "l02s02b011",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -1432,21 +1451,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s03x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1472,7 +1489,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -1486,7 +1503,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -1681,36 +1698,36 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 282,
          "w": 1120,
-         "h": 328
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Most people were not on the planes; they walked",
-            "strong": true
+            "text": "Most people were not on the planes; they walked"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
         "id": "l02s04b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -1887,7 +1904,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -1905,17 +1922,15 @@
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s05x004",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 262,
-         "w": 568,
-         "h": 177
+         "x": 80,
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1992,6 +2007,20 @@
           ]
          }
         ]
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x016",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
@@ -2224,21 +2253,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2264,7 +2291,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -2624,28 +2651,12 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l03s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "text",
-        "id": "l03s01x002",
+        "id": "l03s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 498,
+         "y": 30,
          "w": 320,
          "h": 36
         },
@@ -2663,11 +2674,11 @@
        },
        {
         "kind": "title",
-        "id": "l03s01x003",
+        "id": "l03s01x002",
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 548,
+         "y": 80,
          "w": 1120,
          "h": 84
         },
@@ -2675,11 +2686,11 @@
        },
        {
         "kind": "text",
-        "id": "l03s01x004",
+        "id": "l03s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 646,
+         "y": 178,
          "w": 697,
          "h": 38
         },
@@ -2695,6 +2706,22 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l03s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto05c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 0%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -2732,21 +2759,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 143,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2772,7 +2797,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -2786,7 +2811,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -3002,7 +3027,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -3020,17 +3045,15 @@
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s03x004",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 262,
-         "w": 568,
-         "h": 177
+         "x": 80,
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -3107,6 +3130,20 @@
           ]
          }
         ]
+       },
+       {
+        "kind": "shape",
+        "id": "l03s03x013",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
@@ -3256,21 +3293,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -3396,7 +3431,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -3414,17 +3449,15 @@
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s06x004",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 293,
-         "w": 568,
-         "h": 115
+         "x": 80,
+         "y": 317,
+         "w": 504,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -3501,6 +3534,20 @@
           ]
          }
         ]
+       },
+       {
+        "kind": "shape",
+        "id": "l03s06x013",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
@@ -3641,7 +3688,7 @@
       "number": 20,
       "title": "Memory in cloth, voice and reed",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -3689,7 +3736,7 @@
          "h": 95
         },
         "label": "Literature",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -3712,7 +3759,7 @@
          "h": 95
         },
         "label": "Story cloth",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -3735,7 +3782,7 @@
          "h": 95
         },
         "label": "Music",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -3758,7 +3805,7 @@
          "h": 95
         },
         "label": "Sports",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -4039,28 +4086,12 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l04s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 3%",
-        "alt": "Three colleagues lay a row of folders along a meeting table."
-       },
-       {
         "kind": "text",
-        "id": "l04s01x002",
+        "id": "l04s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 498,
+         "y": 30,
          "w": 320,
          "h": 36
         },
@@ -4078,11 +4109,11 @@
        },
        {
         "kind": "title",
-        "id": "l04s01x003",
+        "id": "l04s01x002",
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 548,
+         "y": 80,
          "w": 1120,
          "h": 84
         },
@@ -4090,11 +4121,11 @@
        },
        {
         "kind": "text",
-        "id": "l04s01x004",
+        "id": "l04s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 646,
+         "y": 178,
          "w": 538,
          "h": 38
         },
@@ -4110,6 +4141,22 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picphoto14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 3%",
+        "alt": "Three colleagues lay a row of folders along a meeting table."
        }
       ],
       "panels": [],
@@ -4147,21 +4194,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 143,
-         "w": 1160,
-         "h": 177
+         "x": 80,
+         "y": 167,
+         "w": 1096,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -4187,7 +4232,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -4201,7 +4246,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -4476,21 +4521,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -4516,7 +4559,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -4692,7 +4735,7 @@
       "number": 24,
       "title": "Ideas people carry",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -4740,7 +4783,7 @@
          "h": 96
         },
         "label": "Clan",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -4763,7 +4806,7 @@
          "h": 96
         },
         "label": "Ancestors",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -4786,7 +4829,7 @@
          "h": 96
         },
         "label": "Txiv neeb: the healer",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -4809,7 +4852,7 @@
          "h": 96
         },
         "label": "Christianity",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -4832,7 +4875,7 @@
          "h": 96
         },
         "label": "Soul-calling and soul-loss",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -4855,7 +4898,7 @@
          "h": 96
         },
         "label": "Farming and market",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -5162,21 +5205,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s05x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -5202,7 +5243,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -5308,36 +5349,36 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 256,
+         "y": 282,
          "w": 1120,
-         "h": 224
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Name the conflict instead of punishing it",
-            "strong": true
+            "text": "Name the conflict instead of punishing it"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
         "id": "l04s06b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -5430,21 +5471,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s07x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -5470,7 +5509,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -5484,7 +5523,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -5859,7 +5898,7 @@
       "number": 28,
       "title": "Plan around the year",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -5907,7 +5946,7 @@
          "h": 96
         },
         "label": "Hmong New Year",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -5930,7 +5969,7 @@
          "h": 96
         },
         "label": "May 14 and public life",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -6100,28 +6139,12 @@
       "background": "navy",
       "objects": [
        {
-        "kind": "picture",
-        "id": "l05s01x001",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 16%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "text",
-        "id": "l05s01x002",
+        "id": "l05s01x001",
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 498,
+         "y": 30,
          "w": 320,
          "h": 36
         },
@@ -6139,11 +6162,11 @@
        },
        {
         "kind": "title",
-        "id": "l05s01x003",
+        "id": "l05s01x002",
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 548,
+         "y": 80,
          "w": 1120,
          "h": 84
         },
@@ -6151,11 +6174,11 @@
        },
        {
         "kind": "text",
-        "id": "l05s01x004",
+        "id": "l05s01x003",
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 646,
+         "y": 178,
          "w": 668,
          "h": 38
         },
@@ -6171,6 +6194,22 @@
         ],
         "role": "subtitle",
         "size": 26
+       },
+       {
+        "kind": "picture",
+        "id": "l05s01x004",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 252,
+         "w": 1280,
+         "h": 468
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 16%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -6203,36 +6242,36 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1096,
-         "h": 328
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Identification is not a community personality",
-            "strong": true
+            "text": "Identification is not a community personality"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
         "id": "l05s02b011",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -6466,21 +6505,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -6606,21 +6643,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -6646,7 +6681,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -6789,21 +6824,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s06x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -6829,7 +6862,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -6992,36 +7025,36 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
+         "y": 282,
          "w": 1120,
-         "h": 328
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Collect the status the work requires, and not more",
-            "strong": true
+            "text": "Collect the status the work requires, and not more"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
         "id": "l05s07b014",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -7330,21 +7363,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s08x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7370,7 +7401,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -7503,21 +7534,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s01x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 143,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7543,7 +7572,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -7557,7 +7586,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -7938,21 +7967,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7978,7 +8005,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -8162,21 +8189,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -8202,7 +8227,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -8312,7 +8337,7 @@
       "number": 40,
       "title": "Read further",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -8360,7 +8385,7 @@
          "h": 96
         },
         "label": "Sources and partners",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -8383,7 +8408,7 @@
          "h": 96
         },
         "label": "Where to learn more",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -8479,7 +8504,7 @@
       "number": 41,
       "title": "You’ve reached the end",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",

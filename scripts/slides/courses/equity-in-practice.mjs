@@ -37,6 +37,7 @@ let lesson;
 const startLesson = title => { lesson = { title, slides: [] }; lessons.push(lesson); };
 const slide = (title, say, draw, pictures) => lesson.slides.push({ title: set(title), say: set(say).join("\n\n"), draw, pictures });
 const idOf = (l, s) => `l${String(l).padStart(2, "0")}s${String(s).padStart(2, "0")}sl`;
+Draw.paper = true;
 const FILLS = ["navy", "blue", "light", "white"];
 
 const beside = (title, say, items, pictures, options = {}) => slide(title, say, (d, s, p) => c.besidePhoto(d, s, p, set(items), { ladder: [48, 44, 40, 36, 32], alt: altFor(p, 1280 - (options.w ?? 576), 608), ...options }), pictures);
@@ -62,10 +63,7 @@ const OUTLINE = idOf(1, 5);
 startLesson(foundation.label);
 const minutes = course.modules.reduce((n, m) => n + m.minutes, 0);
 slide(course.title, [course.title, course.eyebrow, `About ${minutes} minutes across ${course.modules.length} lessons · Start with the foundation module · Voluntary learning`, course.summary], (d, s, p) => {
-  Object.assign(d, { design: "title", background: "navy" });
-  c.photo(d, box(0, 0, 1280, 456), p, { alt: p.opens ?? p.alt, name: "Cover picture" });
-  d.title(box(X, 496, W, 100));
-  d.text("Who it is for", box(X, 624, W, 44), "For all DSD staff · Voluntary learning", { size: 32, role: "subtitle" });
+  layouts.paperCover(d, s.title, at => c.photo(d, at, p, { alt: ["A meeting room.", "A person at work.", "Two people at work together.", "Three people at work together."][viewOf(p, at.w, at.h).people] ?? "People at work together.", name: "Cover picture" }), "For all DSD staff · Voluntary learning");
 }, pic("08", "12", "03", "07"));
 beside("What this course covers", [course.summary], ["The DHS Equity Policy", "How our work connects", "The Equity Analysis Toolkit", "Six ADSA equity goals"], pic("map", "three talk", "01"), { style: "list" });
 beside("Put this learning to use", [course.putToUse], ["Complete the foundation module", "Then choose three goal modules with your supervisor"], pic("calendar", "planner", "notebook"), { side: "right" });

@@ -1,0 +1,4222 @@
+{
+ "format": "slide-course",
+ "version": 1,
+ "course": {
+  "id": "equitycascade",
+  "slug": "equity-cascade",
+  "title": "Understanding the DHS Equity Cascade: From Policy to Practice",
+  "summary": "How do broad equity commitments become meaningful actions in your daily work? This course unpacks the DHS Equity Cascade, showing how statewide strategies are translated into actionable steps within the Disability Services Division (DSD).",
+  "minutes": 5,
+  "language": "en",
+  "cover": {
+   "media": "picphoto12",
+   "alt": "Two people at work together."
+  },
+  "look": "dhs-1",
+  "resume": "offer",
+  "nextNumber": 33,
+  "values": [],
+  "sections": [
+   {
+    "id": "lesson01sec",
+    "title": "Welcome",
+    "slides": [
+     {
+      "id": "l01s01sl",
+      "number": 1,
+      "title": "Understanding the DHS Equity Cascade: From Policy to Practice",
+      "design": "title",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "picture",
+        "id": "l01s01x001",
+        "name": "Cover picture",
+        "box": {
+         "x": 640,
+         "y": 0,
+         "w": 640,
+         "h": 720
+        },
+        "media": "picphoto12",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "76% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "title",
+        "id": "l01s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 72,
+         "w": 496,
+         "h": 394
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l01s01x003",
+        "name": "Course line",
+        "box": {
+         "x": 80,
+         "y": 494,
+         "w": 496,
+         "h": 67
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "How do broad equity commitments become meaningful actions in your daily work?"
+           }
+          ]
+         }
+        ],
+        "role": "subtitle",
+        "size": 24
+       },
+       {
+        "kind": "button",
+        "id": "l01s01b004",
+        "name": "Start",
+        "box": {
+         "x": 80,
+         "y": 600,
+         "w": 300,
+         "h": 68
+        },
+        "label": "Start the course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Understanding the DHS Equity Cascade: From Policy to Practice\n\nHow do broad equity commitments become meaningful actions in your daily work? This course unpacks the DHS Equity Cascade, showing how statewide strategies are translated into actionable steps within the Disability Services Division (DSD). You’ll discover how your role connects to larger equity goals, learn to trace your work back to enterprise commitments, and gain practical tools for ensuring every action aligns with our shared vision for equitable services and workplaces."
+      }
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The DHS Equity Cascade: Structure, Alignment, and Accountability",
+    "slides": [
+     {
+      "id": "l02s01sl",
+      "number": 2,
+      "title": "The DHS Equity Cascade: Structure, Alignment, and Accountability",
+      "design": "opener",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "text",
+        "id": "l02s01x001",
+        "name": "Lesson label",
+        "box": {
+         "x": 80,
+         "y": 24,
+         "w": 320,
+         "h": 36
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Lesson"
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "title",
+        "id": "l02s01x002",
+        "name": "Title",
+        "box": {
+         "x": 80,
+         "y": 70,
+         "w": 1120,
+         "h": 138
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s01x003",
+        "name": "Lesson picture",
+        "box": {
+         "x": 0,
+         "y": 234,
+         "w": 1280,
+         "h": 486
+        },
+        "media": "picphoto01",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 23%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "The DHS Equity Cascade: Structure, Alignment, and Accountability"
+      }
+     },
+     {
+      "id": "l02s02sl",
+      "number": 3,
+      "title": "From Vision to Action: Why Equity Alignment Matters",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 600,
+         "h": 568
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s02x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 416
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity isn’t just a policy statement—it’s a commitment that must be woven into every level of our work."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s02b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s02p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s02x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 152,
+         "w": 680,
+         "h": 568
+        },
+        "media": "picphoto06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "55% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s02p004",
+        "name": "From Vision to Action: Why Equity Alignment Matters",
+        "kind": "panel",
+        "heading": "From Vision to Action: Why Equity Alignment Matters",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s02x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Equity isn’t just a policy statement—it’s a commitment that must be woven into every level of our work. The DHS Equity Cascade ensures that broad, enterprise-wide equity goals are translated into clear strategies and daily actions within the Disability Services Division (DSD). This alignment matters because it leads to real improvements in services for Minnesotans and creates a more inclusive, supportive environment for all staff."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Equity isn’t just a policy statement—it’s a commitment that must be woven into every level of our work. The DHS Equity Cascade ensures that broad, enterprise-wide equity goals are translated into clear strategies and daily actions within the Disability Services Division (DSD). This alignment matters because it leads to real improvements in services for Minnesotans and creates a more inclusive, supportive environment for all staff."
+      }
+     },
+     {
+      "id": "l02s03sl",
+      "number": 4,
+      "title": "Lesson 1: what you will learn (1 of 3)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s03x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The three tiers of the DHS Equity Cascade and their distinct roles",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Operational responsibilities and commitments for DSD staff and leaders",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s03b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s03p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s03p007",
+        "name": "Lesson 1: what you will learn (1 of 3)",
+        "kind": "panel",
+        "heading": "Lesson 1: what you will learn (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s03x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In this lesson, you will learn how your daily work connects to broader equity goals."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The three tiers of the DHS Equity Cascade and their distinct roles"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Operational responsibilities and commitments for DSD staff and leaders"
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "In this lesson, you will learn how your daily work connects to broader equity goals.\n\nThe three tiers of the DHS Equity Cascade and their distinct roles\n\nOperational responsibilities and commitments for DSD staff and leaders"
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 5,
+      "title": "Lesson 1: what you will learn (2 of 3)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 200,
+         "w": 1120,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "How to trace DSD equity actions to ADSA requirements and DHS outcomes",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 416,
+         "w": 1280,
+         "h": 304
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 511,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "How to apply equity tools in daily practice",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "How to trace DSD equity actions to ADSA requirements and DHS outcomes\n\nHow to apply equity tools in daily practice"
+      }
+     },
+     {
+      "id": "l02s05sl",
+      "number": 6,
+      "title": "Lesson 1: what you will learn (3 of 3)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s05x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 352,
+         "w": 1120,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Key accountability mechanisms, including the roles of Equity Champions",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Key accountability mechanisms, including the roles of Equity Champions"
+      }
+     },
+     {
+      "id": "l02s06sl",
+      "number": 7,
+      "title": "The Three Tiers of the DHS Equity Cascade",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s06x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s06x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto14b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s06x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s06x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The Equity Cascade is structured in three tiers, each with a specific role in advancing equity."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s06b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s06p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s06p005",
+        "name": "The Three Tiers of the DHS Equity Cascade",
+        "kind": "panel",
+        "heading": "The Three Tiers of the DHS Equity Cascade",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s06x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The Equity Cascade is structured in three tiers, each with a specific role in advancing equity. Understanding these tiers helps clarify how your work fits into the bigger picture and why each level is essential for lasting change."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The Equity Cascade is structured in three tiers, each with a specific role in advancing equity. Understanding these tiers helps clarify how your work fits into the bigger picture and why each level is essential for lasting change."
+      }
+     },
+     {
+      "id": "l02s07sl",
+      "number": 8,
+      "title": "DHS (Enterprise Framework)",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s07x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s07x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 325
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS sets the vision and high-level commitments for equity across the entire organization."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l02s07b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s07p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s07p003",
+        "name": "DHS (Enterprise Framework)",
+        "kind": "panel",
+        "heading": "DHS (Enterprise Framework)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s07x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "DHS sets the vision and high-level commitments for equity across the entire organization. This includes the theory of change, core principles, and key activity areas like policy, workforce development, and community engagement. The goal is to ensure that equity is centered in all operations and that outcomes improve for all Minnesotans."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "DHS sets the vision and high-level commitments for equity across the entire organization. This includes the theory of change, core principles, and key activity areas like policy, workforce development, and community engagement. The goal is to ensure that equity is centered in all operations and that outcomes improve for all Minnesotans."
+      }
+     },
+     {
+      "id": "l02s08sl",
+      "number": 9,
+      "title": "ADSA (Administration Strategy)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s08x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s08x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "ADSA translates DHS’s commitments into actionable strategies at the administration level."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "ADSA ensures that each division has a clear path for implementing equity goals."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s08b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s08p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s08x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "40% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s08p004",
+        "name": "ADSA (Administration Strategy)",
+        "kind": "panel",
+        "heading": "ADSA (Administration Strategy)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s08x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "ADSA translates DHS’s commitments into actionable strategies at the administration level. This involves developing plans based on five strategic themes, such as eliminating disparities and fostering authentic community engagement. ADSA ensures that each division has a clear path for implementing equity goals."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "ADSA translates DHS’s commitments into actionable strategies at the administration level. This involves developing plans based on five strategic themes, such as eliminating disparities and fostering authentic community engagement. ADSA ensures that each division has a clear path for implementing equity goals."
+      }
+     },
+     {
+      "id": "l02s09sl",
+      "number": 10,
+      "title": "DSD (Division Execution)",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s09x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s09x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 243,
+         "w": 1120,
+         "h": 247
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DSD puts these strategies into practice through measurable actions and daily responsibilities."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l02s09b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s09p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s09p003",
+        "name": "DSD (Division Execution)",
+        "kind": "panel",
+        "heading": "DSD (Division Execution)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s09x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "DSD puts these strategies into practice through measurable actions and daily responsibilities. This includes setting specific goals, using equity tools, and holding staff and leaders accountable for progress. DSD’s work ensures that equity commitments are not just plans, but real actions that make a difference."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "DSD puts these strategies into practice through measurable actions and daily responsibilities. This includes setting specific goals, using equity tools, and holding staff and leaders accountable for progress. DSD’s work ensures that equity commitments are not just plans, but real actions that make a difference."
+      }
+     },
+     {
+      "id": "l02s10sl",
+      "number": 11,
+      "title": "Visualizing the Equity Cascade",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s10x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s10x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s10x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "By maintaining this clear line of connection, accountability is strengthened and equity becomes an actionable, measurable part of daily work, rather than just a conceptual goal."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s10b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s10p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s10x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople20",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "20% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s10p004",
+        "name": "Visualizing the Equity Cascade",
+        "kind": "panel",
+        "heading": "Visualizing the Equity Cascade",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s10x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The Equity Cascade illustrates how equity-focused initiatives flow from the Department of Human Services (DHS) through the Aging and Disability Services Administration (ADSA) and down to the Division of Specialized Services (DSD). This structured progression ensures that every action at the operational level is directly linked to the organization’s overarching goals. By maintaining this clear line of connection, accountability is strengthened and equity becomes an actionable, measurable part of daily work, rather than just a conceptual goal."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The Equity Cascade illustrates how equity-focused initiatives flow from the Department of Human Services (DHS) through the Aging and Disability Services Administration (ADSA) and down to the Division of Specialized Services (DSD). This structured progression ensures that every action at the operational level is directly linked to the organization’s overarching goals. By maintaining this clear line of connection, accountability is strengthened and equity becomes an actionable, measurable part of daily work, rather than just a conceptual goal."
+      }
+     },
+     {
+      "id": "l02s11sl",
+      "number": 12,
+      "title": "Three Tiers and Their Roles: Flashcard Review",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s11x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s11x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Test your understanding of the three tiers within the organization and the specific roles each plays in advancing equity and strategic goals."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Test your understanding of the three tiers within the organization and the specific roles each plays in advancing equity and strategic goals."
+      }
+     },
+     {
+      "id": "l02s12sl",
+      "number": 13,
+      "title": "Three Tiers and Their Roles: Flashcard Review: cards",
+      "design": "practice",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s12x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "cards",
+        "id": "l02s12x005",
+        "name": "Cards",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 568
+        },
+        "role": "question",
+        "prompt": "Turn each card to read it.",
+        "cards": [
+         {
+          "id": "l02s12c002",
+          "front": "DHS (Enterprise Framework)",
+          "back": "Sets the overall vision and equity commitments for the entire organization, guiding all subsequent strategies and actions."
+         },
+         {
+          "id": "l02s12c003",
+          "front": "ADSA (Administration Strategy)",
+          "back": "Translates DHS commitments into actionable strategies and themes for administration-level planning and oversight."
+         },
+         {
+          "id": "l02s12c004",
+          "front": "DSD (Division Execution)",
+          "back": "Implements measurable actions and daily practices to fulfill equity goals, ensuring real impact for staff and Minnesotans."
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS (Enterprise Framework): Sets the overall vision and equity commitments for the entire organization, guiding all subsequent strategies and actions.\n\nADSA (Administration Strategy): Translates DHS commitments into actionable strategies and themes for administration-level planning and oversight.\n\nDSD (Division Execution): Implements measurable actions and daily practices to fulfill equity goals, ensuring real impact for staff and Minnesotans."
+      }
+     },
+     {
+      "id": "l02s13sl",
+      "number": 14,
+      "title": "Your Role: Core Responsibilities and Commitments",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s13x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s13x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 680,
+         "h": 568
+        },
+        "media": "picphoto13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "31% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s13x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 152,
+         "w": 600,
+         "h": 568
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s13x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 416
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Now that you understand the structure of the Equity Cascade, let’s focus on what this means for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s13b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s13p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s13p005",
+        "name": "Your Role: Core Responsibilities and Commitments",
+        "kind": "panel",
+        "heading": "Your Role: Core Responsibilities and Commitments",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s13x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Now that you understand the structure of the Equity Cascade, let’s focus on what this means for you. Every DSD staff member and leader plays a vital part in making equity real through daily actions and decisions. Your commitment is essential to ensuring that our division’s work aligns with the broader goals and delivers meaningful results for everyone we serve."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now that you understand the structure of the Equity Cascade, let’s focus on what this means for you. Every DSD staff member and leader plays a vital part in making equity real through daily actions and decisions. Your commitment is essential to ensuring that our division’s work aligns with the broader goals and delivers meaningful results for everyone we serve."
+      }
+     },
+     {
+      "id": "l02s14sl",
+      "number": 15,
+      "title": "Your Role: Core Responsibilities and Commitments: the points (1 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s14x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s14x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s14x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 206,
+         "w": 1120,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Participate honestly: Engage sincerely in surveys, training sessions, and feedback opportunities.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s14x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 370,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s14x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 374,
+         "w": 1184,
+         "h": 211
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Report barriers: Use internal channels to communicate any obstacles that hinder progress toward equity.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s14x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s14b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s14p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s14p007",
+        "name": "Your Role",
+        "kind": "panel",
+        "heading": "Your Role",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s14x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Every DSD staff member and leader is responsible for upholding four core commitments that support our equity objectives. These commitments ensure active participation, transparency, and the use of essential tools to foster an inclusive environment."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Participate honestly: Engage sincerely in surveys, training sessions, and feedback opportunities."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Report barriers: Use internal channels to communicate any obstacles that hinder progress toward equity."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Every DSD staff member and leader is responsible for upholding four core commitments that support our equity objectives. These commitments ensure active participation, transparency, and the use of essential tools to foster an inclusive environment.\n\nParticipate honestly: Engage sincerely in surveys, training sessions, and feedback opportunities.\n\nReport barriers: Use internal channels to communicate any obstacles that hinder progress toward equity."
+      }
+     },
+     {
+      "id": "l02s15sl",
+      "number": 16,
+      "title": "Your Role: Core Responsibilities and Commitments: the points (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s15x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s15x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 284
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s15x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 177,
+         "w": 1096,
+         "h": 235
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Use the tools: Apply resources such as the Equity Analysis Toolkit, accessibility checklists, and community guides in your work.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l02s15x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 436,
+         "w": 1280,
+         "h": 284
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s15x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 466,
+         "w": 1160,
+         "h": 225
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Speak up: Challenge and question decisions or actions that contradict our equity objectives.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Use the tools: Apply resources such as the Equity Analysis Toolkit, accessibility checklists, and community guides in your work.\n\nSpeak up: Challenge and question decisions or actions that contradict our equity objectives."
+      }
+     },
+     {
+      "id": "l02s16sl",
+      "number": 17,
+      "title": "How DSD Actions Align with ADSA Requirements and DHS Outcomes",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s16x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s16x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 226,
+         "w": 1120,
+         "h": 312
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The Five-Point Alignment Crosswalk shows how DSD’s daily actions are directly linked to higher-level strategies and outcomes."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 64,
+        "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l02s16b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s16p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s16p003",
+        "name": "How DSD Actions Align with ADSA Requirements and DHS Outcomes",
+        "kind": "panel",
+        "heading": "How DSD Actions Align with ADSA Requirements and DHS Outcomes",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s16x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The Five-Point Alignment Crosswalk shows how DSD’s daily actions are directly linked to higher-level strategies and outcomes. Explore these examples to see how your work fits into the bigger picture."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The Five-Point Alignment Crosswalk shows how DSD’s daily actions are directly linked to higher-level strategies and outcomes. Explore these examples to see how your work fits into the bigger picture."
+      }
+     },
+     {
+      "id": "l02s17sl",
+      "number": 18,
+      "title": "Eliminating Disparities",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s17x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s17x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s17x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Goal 1: Data-Driven Targets + Mandated Equity Analysis."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The Equity Analysis Toolkit is used to assess all proposed policy, program, and funding changes before implementation."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s17b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s17p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s17x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "5% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s17p004",
+        "name": "Eliminating Disparities",
+        "kind": "panel",
+        "heading": "Eliminating Disparities",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s17x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Goal 1: Data-Driven Targets + Mandated Equity Analysis. Each unit’s Equity Champion confirms 1–2 priority disparities and reduction targets. The Equity Analysis Toolkit is used to assess all proposed policy, program, and funding changes before implementation. This fulfills ADSA’s strategy to eliminate disparities and advances DHS’s outcome of reducing disparities in health and access."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Goal 1: Data-Driven Targets + Mandated Equity Analysis. Each unit’s Equity Champion confirms 1–2 priority disparities and reduction targets. The Equity Analysis Toolkit is used to assess all proposed policy, program, and funding changes before implementation. This fulfills ADSA’s strategy to eliminate disparities and advances DHS’s outcome of reducing disparities in health and access."
+      }
+     },
+     {
+      "id": "l02s18sl",
+      "number": 19,
+      "title": "Governance & Structure",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s18x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s18x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 1120,
+         "h": 169
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Quarterly reporting to leadership keeps the work visible."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l02s18b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s18p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s18p003",
+        "name": "Governance & Structure",
+        "kind": "panel",
+        "heading": "Governance & Structure",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s18x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "One DSD Equity Team + Unit Equity Champions. A single division-wide team coordinates the work; each unit designates an Equity Champion who serves on or reports into the One DSD Equity Team. Quarterly reporting to leadership keeps the work visible. This structure satisfies ADSA’s governance requirement and supports DHS’s goal of centering equity in operations."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "One DSD Equity Team + Unit Equity Champions. A single division-wide team coordinates the work; each unit designates an Equity Champion who serves on or reports into the One DSD Equity Team. Quarterly reporting to leadership keeps the work visible. This structure satisfies ADSA’s governance requirement and supports DHS’s goal of centering equity in operations."
+      }
+     },
+     {
+      "id": "l02s19sl",
+      "number": 20,
+      "title": "Community Engagement",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s19x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l02s19x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople03",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "18% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s19x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s19x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Goal 2: Authentic Community Engagement."
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Project plans include early consultation with advisory bodies."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s19b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s19p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s19p005",
+        "name": "Community Engagement",
+        "kind": "panel",
+        "heading": "Community Engagement",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s19x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Goal 2: Authentic Community Engagement. Project plans include early consultation with advisory bodies. Public-facing summaries show what feedback was received and how it was used. DSD collaborates with and provides input to ADSA’s Tribal Consultation process for division-relevant matters. This ensures community input shapes decisions, aligning with both ADSA and DHS commitments."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Goal 2: Authentic Community Engagement. Project plans include early consultation with advisory bodies. Public-facing summaries show what feedback was received and how it was used. DSD collaborates with and provides input to ADSA’s Tribal Consultation process for division-relevant matters. This ensures community input shapes decisions, aligning with both ADSA and DHS commitments."
+      }
+     },
+     {
+      "id": "l02s20sl",
+      "number": 21,
+      "title": "Tools to Guide Your Equity Work",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s20x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s20x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The Equity Analysis Toolkit and accessibility checklists are practical resources designed to help you apply equity principles in your daily work."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l02s20b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s20p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s20p003",
+        "name": "Tools to Guide Your Equity Work",
+        "kind": "panel",
+        "heading": "Tools to Guide Your Equity Work",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s20x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The Equity Analysis Toolkit and accessibility checklists are practical resources designed to help you apply equity principles in your daily work. Use these tools to assess decisions, ensure accessibility, and support our shared commitment to equitable outcomes. Make it a habit to consult these resources regularly as part of your workflow."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The Equity Analysis Toolkit and accessibility checklists are practical resources designed to help you apply equity principles in your daily work. Use these tools to assess decisions, ensure accessibility, and support our shared commitment to equitable outcomes. Make it a habit to consult these resources regularly as part of your workflow."
+      }
+     },
+     {
+      "id": "l02s21sl",
+      "number": 22,
+      "title": "Accountability: Ensuring Equity is More Than a Plan",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s21x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s21x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 600,
+         "h": 568
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s21x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 416
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Accountability is what turns our equity commitments into real, lasting change."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s21b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s21p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s21x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 152,
+         "w": 680,
+         "h": 568
+        },
+        "media": "picpeople13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "65% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s21p004",
+        "name": "Accountability: Ensuring Equity is More Than a Plan",
+        "kind": "panel",
+        "heading": "Accountability: Ensuring Equity is More Than a Plan",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s21x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Accountability is what turns our equity commitments into real, lasting change. The DSD has built-in mechanisms—like Equity Champions, regular reporting, and correction plans—to make sure progress is tracked, gaps are addressed, and everyone stays focused on our shared goals. These structures help ensure that equity is not just a plan, but a standard we live by every day."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Accountability is what turns our equity commitments into real, lasting change. The DSD has built-in mechanisms—like Equity Champions, regular reporting, and correction plans—to make sure progress is tracked, gaps are addressed, and everyone stays focused on our shared goals. These structures help ensure that equity is not just a plan, but a standard we live by every day."
+      }
+     },
+     {
+      "id": "l02s22sl",
+      "number": 23,
+      "title": "Accountability: Ensuring Equity is More Than a Plan: the points (1 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s22x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s22x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s22x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 187,
+         "w": 1120,
+         "h": 148
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity Champions: Each unit designates one Equity Champion who serves as the point of contact and is responsible for accountability within their unit.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 40
+       },
+       {
+        "kind": "shape",
+        "id": "l02s22x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 370,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s22x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 196
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Quarterly Reporting: Regular reports are submitted to leadership through the One DSD Equity Team to keep leaders informed of progress and challenges.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 40
+       },
+       {
+        "kind": "shape",
+        "id": "l02s22x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s22b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s22p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s22p007",
+        "name": "Accountability",
+        "kind": "panel",
+        "heading": "Accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s22x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Key accountability mechanisms are essential for ensuring progress and transparency in equity initiatives. The following mechanisms help maintain focus and drive improvement:"
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Equity Champions: Each unit designates one Equity Champion who serves as the point of contact and is responsible for accountability within their unit."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Quarterly Reporting: Regular reports are submitted to leadership through the One DSD Equity Team to keep leaders informed of progress and challenges."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Key accountability mechanisms are essential for ensuring progress and transparency in equity initiatives. The following mechanisms help maintain focus and drive improvement:\n\nEquity Champions: Each unit designates one Equity Champion who serves as the point of contact and is responsible for accountability within their unit.\n\nQuarterly Reporting: Regular reports are submitted to leadership through the One DSD Equity Team to keep leaders informed of progress and challenges."
+      }
+     },
+     {
+      "id": "l02s23sl",
+      "number": 24,
+      "title": "Accountability: Ensuring Equity is More Than a Plan: the points (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s23x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s23x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 284
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s23x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 206,
+         "w": 1120,
+         "h": 177
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Correction Plans: Programs that reveal equity gaps are required to develop and implement correction plans to address those issues.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l02s23x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 436,
+         "w": 1280,
+         "h": 284
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s23x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 437,
+         "w": 1184,
+         "h": 283
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Transparent Progress Tracking: Ongoing tracking of progress is conducted openly, allowing for adjustments and improvements as needed.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Correction Plans: Programs that reveal equity gaps are required to develop and implement correction plans to address those issues.\n\nTransparent Progress Tracking: Ongoing tracking of progress is conducted openly, allowing for adjustments and improvements as needed."
+      }
+     },
+     {
+      "id": "l02s24sl",
+      "number": 25,
+      "title": "Lesson 1: closing",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s24x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l02s24x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Alignment across the Equity Cascade ensures that every action you take supports our shared vision for equitable services and workplaces."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l02s24b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s24p003"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s24p003",
+        "name": "Lesson 1: closing",
+        "kind": "panel",
+        "heading": "Lesson 1: closing",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s24x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Alignment across the Equity Cascade ensures that every action you take supports our shared vision for equitable services and workplaces. By understanding your role, using the available tools, and staying accountable, you help turn policy into practice. Keep these resources handy and continue to engage in learning and improvement—your commitment makes a difference for Minnesotans and for our team."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Alignment across the Equity Cascade ensures that every action you take supports our shared vision for equitable services and workplaces. By understanding your role, using the available tools, and staying accountable, you help turn policy into practice. Keep these resources handy and continue to engage in learning and improvement—your commitment makes a difference for Minnesotans and for our team."
+      }
+     },
+     {
+      "id": "l02s25sl",
+      "number": 26,
+      "title": "Accountability: Ensuring Equity is More Than a Plan: in short (1 of 4)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s25x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s25x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s25x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 201,
+         "w": 1120,
+         "h": 120
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Center equity in all DHS operations to ensure inclusive service delivery and employment.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l02s25x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 370,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s25x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 395,
+         "w": 1184,
+         "h": 168
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Implement actionable strategies through the ADSA and DSD to eliminate disparities.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 48
+       },
+       {
+        "kind": "shape",
+        "id": "l02s25x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s25b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s25p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s25p007",
+        "name": "Accountability",
+        "kind": "panel",
+        "heading": "Accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s25x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "1. Center equity in all DHS operations to ensure inclusive service delivery and employment."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "2. Implement actionable strategies through the ADSA and DSD to eliminate disparities."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "1. Center equity in all DHS operations to ensure inclusive service delivery and employment.\n\n2. Implement actionable strategies through the ADSA and DSD to eliminate disparities."
+      }
+     },
+     {
+      "id": "l02s26sl",
+      "number": 27,
+      "title": "Accountability: Ensuring Equity is More Than a Plan: in short (2 of 4)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s26x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s26x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s26x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 206,
+         "w": 1120,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Foster community engagement and transparency in planning and solutions.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s26x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 370,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s26x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 400,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Establish a division-wide Equity Team and unit-specific Equity Champions for accountability.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s26x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s26b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s26p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s26p007",
+        "name": "Accountability",
+        "kind": "panel",
+        "heading": "Accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s26x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "3. Foster community engagement and transparency in planning and solutions."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "4. Establish a division-wide Equity Team and unit-specific Equity Champions for accountability."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "3. Foster community engagement and transparency in planning and solutions.\n\n4. Establish a division-wide Equity Team and unit-specific Equity Champions for accountability."
+      }
+     },
+     {
+      "id": "l02s27sl",
+      "number": 28,
+      "title": "Accountability: Ensuring Equity is More Than a Plan: in short (3 of 4)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s27x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s27x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s27x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 180,
+         "w": 1120,
+         "h": 163
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Focus on equitable hiring, retention, and communication practices to support marginalized communities.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s27x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 370,
+         "w": 1280,
+         "h": 218
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s27x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 400,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Utilize tools like the Equity Analysis Toolkit for continuous learning and improvement.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 44
+       },
+       {
+        "kind": "shape",
+        "id": "l02s27x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s27b009",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s27p007"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s27p007",
+        "name": "Accountability",
+        "kind": "panel",
+        "heading": "Accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s27x008",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "5. Focus on equitable hiring, retention, and communication practices to support marginalized communities."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "6. Utilize tools like the Equity Analysis Toolkit for continuous learning and improvement."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "5. Focus on equitable hiring, retention, and communication practices to support marginalized communities.\n\n6. Utilize tools like the Equity Analysis Toolkit for continuous learning and improvement."
+      }
+     },
+     {
+      "id": "l02s28sl",
+      "number": 29,
+      "title": "Accountability: Ensuring Equity is More Than a Plan: in short (4 of 4)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s28x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s28x002",
+        "name": "Band 1",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 1280,
+         "h": 436
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s28x003",
+        "name": "Words 1",
+        "box": {
+         "x": 80,
+         "y": 306,
+         "w": 1120,
+         "h": 129
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ensure traceability in aligning operational practices with equity commitments.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s28x004",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "button",
+        "id": "l02s28b007",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 620,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s28p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s28p005",
+        "name": "Accountability",
+        "kind": "panel",
+        "heading": "Accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s28x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "7. Ensure traceability in aligning operational practices with equity commitments."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "7. Ensure traceability in aligning operational practices with equity commitments."
+      }
+     },
+     {
+      "id": "l02s29sl",
+      "number": 30,
+      "title": "Accountability: Ensuring Equity is More Than a Plan: introduction",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s29x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 152
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s29x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 152,
+         "w": 600,
+         "h": 568
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s29x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 416
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The Aging and Disability Services Administration (ADSA) is committed to embedding equity into its operations."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l02s29b006",
+        "name": "Learn more",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l02s29p004"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s29x007",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 152,
+         "w": 680,
+         "h": 568
+        },
+        "media": "picphoto10c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l02s29p004",
+        "name": "Accountability",
+        "kind": "panel",
+        "heading": "Accountability",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l02s29x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The Aging and Disability Services Administration (ADSA) is committed to embedding equity into its operations. This introduction outlines the framework for translating equity commitments from the Department of Human Services (DHS) into actionable strategies. By centering equity, ADSA aims to ensure inclusive service delivery and engage communities effectively."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "The Aging and Disability Services Administration (ADSA) is committed to embedding equity into its operations. This introduction outlines the framework for translating equity commitments from the Department of Human Services (DHS) into actionable strategies. By centering equity, ADSA aims to ensure inclusive service delivery and engage communities effectively."
+      }
+     },
+     {
+      "id": "l02s30sl",
+      "number": 31,
+      "title": "You’ve reached the end",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s30x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "button",
+        "id": "l02s30b002",
+        "name": "Open Resources",
+        "box": {
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Resources",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l02s31sl"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s30b003",
+        "name": "Open Return to the first slide",
+        "box": {
+         "x": 80,
+         "y": 428,
+         "w": 1120,
+         "h": 244
+        },
+        "label": "Return to the first slide",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "l01s01sl"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "You’ve reached the end. Open the Resources, or go back."
+      }
+     },
+     {
+      "id": "l02s31sl",
+      "number": 32,
+      "title": "Resources",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s31x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s31x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s31x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "DHS Equity Analysis Toolkit",
+            "href": "/learn/equity-toolkit",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Work through who a decision affects and how."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 34
+       },
+       {
+        "kind": "text",
+        "id": "l02s31x004",
+        "name": "Resource 2",
+        "box": {
+         "x": 80,
+         "y": 360,
+         "w": 640,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Equity Analysis Planning Sheet",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fill it in as you plan."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "button",
+        "id": "l02s31b005",
+        "name": "Equity Analysis Planning Sheet: Word",
+        "box": {
+         "x": 740,
+         "y": 381,
+         "w": 220,
+         "h": 68
+        },
+        "label": "Word",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "planningword"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l02s31b006",
+        "name": "Equity Analysis Planning Sheet: PDF",
+        "box": {
+         "x": 980,
+         "y": 381,
+         "w": 220,
+         "h": 68
+        },
+        "label": "PDF",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "download",
+            "file": "planningpdf1"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nEquity Analysis Planning Sheet. Fill it in as you plan."
+      }
+     }
+    ]
+   }
+  ],
+  "downloads": [
+   {
+    "id": "planningword",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "planningworddoc"
+   },
+   {
+    "id": "planningpdf1",
+    "title": "Equity Analysis Planning Sheet",
+    "media": "planningpdf1doc"
+   }
+  ],
+  "media": [
+   {
+    "id": "picphoto12",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "type": "image/webp",
+    "bytes": 224768,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk around a table with a laptop."
+   },
+   {
+    "id": "picphoto01",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-01-2560.webp",
+    "type": "image/webp",
+    "bytes": 146540,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk through a proposal at a table with a laptop."
+   },
+   {
+    "id": "picphoto06",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
+    "type": "image/webp",
+    "bytes": 176934,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two people smile and talk in a community kitchen."
+   },
+   {
+    "id": "picphoto14b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "type": "image/webp",
+    "bytes": 198474,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "picpeople10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "type": "image/webp",
+    "bytes": 660284,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picpeople20",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/latino.webp",
+    "type": "image/webp",
+    "bytes": 724540,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three people read a leaflet together."
+   },
+   {
+    "id": "picphoto13",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
+    "type": "image/webp",
+    "bytes": 176948,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues plan next steps together at a table."
+   },
+   {
+    "id": "picphoto08b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
+    "type": "image/webp",
+    "bytes": 153050,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues go over a one-page draft at a desk."
+   },
+   {
+    "id": "picpeople03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/american.webp",
+    "type": "image/webp",
+    "bytes": 633870,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with notebooks."
+   },
+   {
+    "id": "picpeople13",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/liberian.webp",
+    "type": "image/webp",
+    "bytes": 560354,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues talk by an elevator, one with a folder."
+   },
+   {
+    "id": "picphoto10c",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
+    "type": "image/webp",
+    "bytes": 135194,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man in headphones and a colleague talk while he works at a laptop."
+   },
+   {
+    "id": "planningworddoc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.docx",
+    "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 164383,
+    "title": "Equity Analysis Planning Sheet"
+   },
+   {
+    "id": "planningpdf1doc",
+    "kind": "document",
+    "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.pdf",
+    "type": "application/pdf",
+    "bytes": 73062,
+    "title": "Equity Analysis Planning Sheet"
+   }
+  ]
+ }
+}

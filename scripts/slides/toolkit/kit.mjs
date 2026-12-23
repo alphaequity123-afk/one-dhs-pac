@@ -183,6 +183,12 @@ export class Draw {
     if (!Draw.paper || (this.background ?? "white") === "navy") return fill;
     return { navy: this.background === "light" ? "light" : "white", blue: "light" }[fill] ?? fill;
   }
+  /** The colour a small shape stands on, on such a page: a field that was turned white or light blue. */
+  groundAt(at) {
+    if (!Draw.paper || (this.background ?? "white") === "navy") return undefined;
+    const cx = at.x + at.w / 2, cy = at.y + at.h / 2;
+    return (this.fields ?? []).findLast(({ at: f, target, turned }) => turned && target === this.target && f.x <= cx && f.x + f.w >= cx && f.y <= cy && f.y + f.h >= cy)?.fill;
+  }
   /** The fields of a set, white and light blue in turn, on such a page. */
   inTurn(fills, cols = 1) { return Draw.paper && (this.background ?? "white") === "white" ? fills.map((_, i) => ((i % cols) + Math.floor(i / cols)) % 2 ? "light" : "white") : fills; }
 
@@ -237,6 +243,13 @@ export class Draw {
    */
   deco(name, at, { shape = "rectangle", fill, outline, stroke, dashed, direction } = {}) {
     const least = shape === "line" || shape === "arrow" ? 1 : 2 * (stroke ?? 4);
+    // What stood out in white on a navy field stands out in navy, or light blue, on the page's white one.
+    const under = this.groundAt(at);
+    if (under && under !== "navy") {
+      if (outline === "white" && fill !== "navy" && fill !== "blue") outline = "navy";
+      if (outline === "line" && shape === "line") outline = "blue";
+      if (fill === under) fill = under === "white" ? "light" : "white";
+    }
     if (at.w < least || at.h < least) throw new Error(`${this.id}: the ${shape} "${name}" is ${at.w} by ${at.h}; its outline alone needs ${least} by ${least}.`);
     const object = { kind: "shape", id: this.newId(), name, box: at, shape };
     if (fill) object.fill = fill;
@@ -264,9 +277,11 @@ export class Draw {
 
   /** A field of colour, or any plain filled block (or, with `shape`, a rounded one): it holds no words of its own. */
   field(name, at, fill, { shape = "rectangle" } = {}) {
+    const asked = fill;
     fill = this.on(fill);
-    (this.fields ??= []).push({ name, at: box(at.x, at.y, at.w, at.h), fill, target: this.target });
-    return this.deco(name, at, { shape, fill, stroke: 1 });
+    const made = this.put({ kind: "shape", id: this.newId(), name, box: at, shape, fill, stroke: 1 }, false);
+    (this.fields ??= []).push({ name, at: box(at.x, at.y, at.w, at.h), fill, turned: fill !== asked, target: this.target });
+    return made;
   }
 
   /**

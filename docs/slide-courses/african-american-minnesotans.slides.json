@@ -52,7 +52,7 @@
          "x": 80,
          "y": 72,
          "w": 496,
-         "h": 344
+         "h": 324
         },
         "role": "title"
        },
@@ -62,7 +62,7 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 448,
+         "y": 424,
          "w": 496,
          "h": 121
         },
@@ -267,7 +267,7 @@
        {
         "kind": "shape",
         "id": "l01s04x002",
-        "name": "Band 1",
+        "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
@@ -279,15 +279,16 @@
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s04x003",
-        "name": "Heading 1",
+        "name": "Number 1",
         "box": {
          "x": 80,
-         "y": 236,
-         "w": 400,
-         "h": 57
+         "y": 224,
+         "w": 80,
+         "h": 80
         },
+        "shape": "circle",
         "paragraphs": [
          {
           "style": "body",
@@ -299,17 +300,19 @@
           ]
          }
         ],
-        "size": 44
+        "align": "center",
+        "fill": "navy",
+        "size": 36
        },
        {
         "kind": "text",
         "id": "l01s04x004",
         "name": "Words 1",
         "box": {
-         "x": 536,
-         "y": 214,
-         "w": 664,
-         "h": 100
+         "x": 216,
+         "y": 209,
+         "w": 984,
+         "h": 110
         },
         "paragraphs": [
          {
@@ -322,12 +325,12 @@
          }
         ],
         "role": "body",
-        "size": 40
+        "size": 44
        },
        {
         "kind": "shape",
         "id": "l01s04x005",
-        "name": "Band 2",
+        "name": "Row 2",
         "box": {
          "x": 0,
          "y": 416,
@@ -341,15 +344,14 @@
        {
         "kind": "shape",
         "id": "l01s04x006",
-        "name": "Heading 2",
+        "name": "Number 2",
         "box": {
-         "x": 48,
-         "y": 516,
-         "w": 464,
-         "h": 105
+         "x": 80,
+         "y": 528,
+         "w": 80,
+         "h": 80
         },
-        "shape": "rectangle",
-        "fill": "light",
+        "shape": "circle",
         "paragraphs": [
          {
           "style": "body",
@@ -361,17 +363,19 @@
           ]
          }
         ],
-        "size": 44
+        "align": "center",
+        "fill": "navy",
+        "size": 36
        },
        {
         "kind": "shape",
         "id": "l01s04x007",
         "name": "Words 2",
         "box": {
-         "x": 504,
-         "y": 470,
-         "w": 704,
-         "h": 196
+         "x": 184,
+         "y": 489,
+         "w": 1048,
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -386,7 +390,7 @@
          }
         ],
         "role": "second",
-        "size": 40
+        "size": 44
        }
       ],
       "panels": [],

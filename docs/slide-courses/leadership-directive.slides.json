@@ -33,15 +33,15 @@
         "id": "l01s01x001",
         "name": "Cover picture",
         "box": {
-         "x": 0,
+         "x": 640,
          "y": 0,
-         "w": 1280,
-         "h": 440
+         "w": 640,
+         "h": 720
         },
         "media": "picphoto05c",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 0%",
+        "focus": "96% 50%",
         "alt": "Two people at work together."
        },
        {
@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 460,
-         "w": 1120,
-         "h": 146
+         "y": 78,
+         "w": 496,
+         "h": 254
         },
         "role": "title"
        },
@@ -62,9 +62,9 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 616,
-         "w": 1120,
-         "h": 88
+         "y": 360,
+         "w": 496,
+         "h": 121
         },
         "paragraphs": [
          {
@@ -77,7 +77,30 @@
          }
         ],
         "role": "subtitle",
-        "size": "large"
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l01s01b004",
+        "name": "Start",
+        "box": {
+         "x": 80,
+         "y": 600,
+         "w": 300,
+         "h": 68
+        },
+        "label": "Start the course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
@@ -115,21 +138,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -155,7 +176,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -277,23 +298,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 256,
+         "y": 282,
          "w": 1120,
-         "h": 224
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Today, by phone, and never at this scale",
-            "strong": true
+            "text": "Today, by phone, and never at this scale"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -333,21 +354,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -373,7 +392,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -591,21 +610,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s05x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 207,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 231,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -631,7 +648,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -645,7 +662,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -714,21 +731,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s06x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -756,7 +771,7 @@
       "number": 7,
       "title": "Five things to look for",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -804,7 +819,7 @@
          "h": 96
         },
         "label": "Explicit task specification",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -827,7 +842,7 @@
          "h": 96
         },
         "label": "Tight feedback loops and close monitoring",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -850,7 +865,7 @@
          "h": 96
         },
         "label": "Decisive ownership of outcomes",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -873,7 +888,7 @@
          "h": 96
         },
         "label": "Clear, impersonal communication",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -896,7 +911,7 @@
          "h": 96
         },
         "label": "Low tolerance for drift",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1125,7 +1140,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -1143,17 +1158,15 @@
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s08x004",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 230,
-         "w": 544,
-         "h": 240
+         "x": 80,
+         "y": 254,
+         "w": 480,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1230,6 +1243,20 @@
           ]
          }
         ]
+       },
+       {
+        "kind": "shape",
+        "id": "l01s08x013",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
@@ -1381,21 +1408,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1421,7 +1446,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -1594,23 +1619,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1103,
-         "h": 328
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "“Once we clear it, we will look back together.”",
-            "strong": true
+            "text": "“Once we clear it, we will look back together.”"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -1650,21 +1675,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s11x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1736,23 +1759,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 256,
+         "y": 321,
          "w": 1120,
-         "h": 224
+         "h": 91
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It makes the hidden rules visible",
-            "strong": true
+            "text": "It makes the hidden rules visible"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -1808,21 +1831,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s13x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1850,7 +1871,7 @@
       "number": 14,
       "title": "How it affects staff and fair service",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -1898,7 +1919,7 @@
          "h": 96
         },
         "label": "Enforcing non-negotiable equity and accessibility standards",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1921,7 +1942,7 @@
          "h": 96
         },
         "label": "Reducing “hidden curriculum” bias for new staff",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1944,7 +1965,7 @@
          "h": 96
         },
         "label": "Excluding lived experience from design and policy",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1967,7 +1988,7 @@
          "h": 96
         },
         "label": "Stifling career advancement and leadership representation",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1990,7 +2011,7 @@
          "h": 96
         },
         "label": "Triggering resistance to inclusion initiatives",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -2225,21 +2246,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2340,7 +2359,7 @@
       "number": 17,
       "title": "How each choice lands",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -2388,7 +2407,7 @@
          "h": 96
         },
         "label": "The first choice",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -2411,7 +2430,7 @@
          "h": 96
         },
         "label": "The second choice",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -2434,7 +2453,7 @@
          "h": 96
         },
         "label": "The third choice",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -2639,21 +2658,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2679,7 +2696,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -2850,23 +2867,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 153,
+         "y": 243,
          "w": 1120,
-         "h": 431
+         "h": 247
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Which of your directions this month were truly needed, and which were habit?",
-            "strong": true
+            "text": "Which of your directions this month were truly needed, and which were habit?"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -2906,21 +2923,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2962,7 +2977,7 @@
       "number": 21,
       "title": "You’ve reached the end",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",

@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 72,
+         "y": 78,
          "w": 496,
-         "h": 344
+         "h": 254
         },
         "role": "title"
        },
@@ -62,7 +62,7 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 448,
+         "y": 360,
          "w": 488,
          "h": 121
         },
@@ -298,23 +298,22 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 274,
+         "y": 321,
          "w": 1120,
-         "h": 187
+         "h": 91
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The rule says: back of the line",
-            "strong": true
+            "text": "The rule says: back of the line"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 80,
+        "size": 72,
         "align": "center"
        }
       ],
@@ -606,23 +605,22 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 274,
+         "y": 282,
          "w": 1120,
-         "h": 187
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The leader is bound by the rules like everyone else",
-            "strong": true
+            "text": "The leader is bound by the rules like everyone else"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 80,
+        "size": 72,
         "align": "center"
        }
       ],
@@ -1091,23 +1089,22 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 274,
+         "y": 282,
          "w": 1120,
-         "h": 187
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Public dollars, civil rights, high stakes",
-            "strong": true
+            "text": "Public dollars, civil rights, high stakes"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 80,
+        "size": 72,
         "align": "center"
        },
        {
@@ -1494,23 +1491,22 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 274,
+         "y": 282,
          "w": 1120,
-         "h": 187
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Structured questions, open pay ranges, clear timelines",
-            "strong": true
+            "text": "Structured questions, open pay ranges, clear timelines"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 80,
+        "size": 72,
         "align": "center"
        }
       ],
@@ -1835,9 +1831,9 @@
        },
        {
         "id": "l01s12p009",
-        "name": "Codifying historical and structural bias (“neutral” rules, unequal impact)",
+        "name": "Codifying historical and structural bias (“neutral” rules, une",
         "kind": "panel",
-        "heading": "Codifying historical and structural bias (“neutral” rules, unequal impact)",
+        "heading": "Codifying historical and structural bias (“neutral” rules, une",
         "area": {
          "x": 16,
          "y": 120,
@@ -2468,23 +2464,22 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 230,
+         "y": 282,
          "w": 1120,
-         "h": 274
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Use the exception. Document why. Fix the cause.",
-            "strong": true
+            "text": "Use the exception. Document why. Fix the cause."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 80,
+        "size": 72,
         "align": "center"
        }
       ],
@@ -2742,23 +2737,22 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 187,
+         "y": 243,
          "w": 1120,
-         "h": 360
+         "h": 247
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Which of your procedures has a hidden cost for people whose lives don’t fit the form?",
-            "strong": true
+            "text": "Which of your procedures has a hidden cost for people whose lives don’t fit the form?"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 80,
+        "size": 72,
         "align": "center"
        }
       ],

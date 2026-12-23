@@ -10,7 +10,7 @@
   "language": "en",
   "cover": {
    "media": "picpeople03",
-   "alt": "Three people at work together."
+   "alt": "A person at work."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -33,16 +33,16 @@
         "id": "l01s01x001",
         "name": "Cover picture",
         "box": {
-         "x": 0,
+         "x": 640,
          "y": 0,
-         "w": 1280,
-         "h": 384
+         "w": 640,
+         "h": 720
         },
         "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 28%",
-        "alt": "Three people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        },
        {
         "kind": "title",
@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 404,
-         "w": 1120,
-         "h": 202
+         "y": 78,
+         "w": 496,
+         "h": 254
         },
         "role": "title"
        },
@@ -62,9 +62,9 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 616,
-         "w": 1096,
-         "h": 88
+         "y": 360,
+         "w": 496,
+         "h": 121
         },
         "paragraphs": [
          {
@@ -77,7 +77,30 @@
          }
         ],
         "role": "subtitle",
-        "size": "large"
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l01s01b004",
+        "name": "Start",
+        "box": {
+         "x": 80,
+         "y": 600,
+         "w": 300,
+         "h": 68
+        },
+        "label": "Start the course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
@@ -115,21 +138,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -155,7 +176,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -277,23 +298,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 256,
+         "y": 282,
          "w": 1120,
-         "h": 224
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Everyone else nods along or stays quiet",
-            "strong": true
+            "text": "Everyone else nods along or stays quiet"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -333,21 +354,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -373,7 +392,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -591,21 +610,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s05x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 207,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 231,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -631,7 +648,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -645,7 +662,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -714,21 +731,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s06x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -756,7 +771,7 @@
       "number": 7,
       "title": "Five things to look for",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -804,7 +819,7 @@
          "h": 96
         },
         "label": "Transparent framing of constraints",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -827,7 +842,7 @@
          "h": 96
         },
         "label": "Structured inquiry before advocacy",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -850,7 +865,7 @@
          "h": 96
         },
         "label": "Visible integration of feedback",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -873,7 +888,7 @@
          "h": 96
         },
         "label": "Distributed airtime and facilitation",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -896,7 +911,7 @@
          "h": 96
         },
         "label": "Collaborative problem-solving rituals",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1120,36 +1135,36 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 204,
-         "w": 1103,
-         "h": 328
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "When quality and buy-in matter more than speed",
-            "strong": true
+            "text": "When quality and buy-in matter more than speed"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
         "id": "l01s08b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -1311,21 +1326,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1351,7 +1364,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -1524,23 +1537,23 @@
         "name": "Statement",
         "box": {
          "x": 80,
-         "y": 256,
+         "y": 282,
          "w": 1120,
-         "h": 224
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "How the process is run decides who is heard",
-            "strong": true
+            "text": "How the process is run decides who is heard"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 96
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -1580,21 +1593,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s11x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1638,7 +1649,7 @@
       "number": 12,
       "title": "How it affects staff and fair service",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -1686,7 +1697,7 @@
          "h": 96
         },
         "label": "Legitimacy and shared ownership of equity initiatives",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1709,7 +1720,7 @@
          "h": 96
         },
         "label": "Surfacing lived experience before policy lock-in",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1732,7 +1743,7 @@
          "h": 96
         },
         "label": "When the majority outvotes the people most affected",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1755,7 +1766,7 @@
          "h": 96
         },
         "label": "Unequal participation and voice bias",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -1778,7 +1789,7 @@
          "h": 96
         },
         "label": "Uncompensated emotional and advisory labor (“equity tax”)",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -2013,21 +2024,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2128,7 +2137,7 @@
       "number": 15,
       "title": "How each choice lands",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -2176,7 +2185,7 @@
          "h": 96
         },
         "label": "The first choice",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -2199,7 +2208,7 @@
          "h": 96
         },
         "label": "The second choice",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -2222,7 +2231,7 @@
          "h": 96
         },
         "label": "The third choice",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -2443,21 +2452,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s04x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2518,21 +2525,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s05x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2558,7 +2563,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -2572,7 +2577,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -2772,21 +2777,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2871,21 +2874,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s07x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2911,7 +2912,7 @@
       "number": 20,
       "title": "You’ve reached the end",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",

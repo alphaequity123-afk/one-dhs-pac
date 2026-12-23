@@ -15,7 +15,8 @@ const SIZE = 28, PANEL = box(16, 120, 1248, 584), INSIDE = 1184, NEXT = 68;
 const altFor = (p, w, h) => (viewOf(p, w, h).shown >= 0.9 ? undefined : ["A meeting room.", "A person at work.", "Two people at work together.", "Three people at work together."][viewOf(p, w, h).people] ?? "People at work together.");
 const wide = (label, size = 28) => Math.max(220, Math.ceil(textWidth(set(label), size, 700)) + 96);
 const head = text => ({ style: "body", runs: [{ text: set(text), strong: true }] });
-const plain = text => ({ style: "body", runs: [{ text: set(text) }] });
+/** A paragraph of a panel. A source is { label, href }: its name, as a link. */
+const plain = text => (text.href ? link(set(text.label), text.href) : { style: "body", runs: [{ text: set(text) }] });
 
 /** Texts on as many pages as they need at a size that reads well. A page breaks between paragraphs, or between sentences in a long one. */
 function pagesOf(parts) {
@@ -33,6 +34,7 @@ function pagesOf(parts) {
       if (i === 0 && n) flush();
       if (page.length && fits(add, true)) { flush(); page.push(...add); return; }
       if (i === 0) page.push(...lead);
+      if (text.href) throw new Error(`A source has too long a name: ${text.label}`);
       let run = "";
       for (const sentence of sentences(text)) {
         const next = run ? `${run} ${sentence}` : sentence;
@@ -51,6 +53,8 @@ function pagesOf(parts) {
 export class LessonCourse extends SlideCourse {
   /** Panels with `parts` on them, one after the other. Returns the first one's id. */
   layers(d, heading, parts) {
+    // A panel's name holds 80 letters: a longer title is called by its words before the colon.
+    if (heading.length > 62) heading = heading.split(":")[0].slice(0, 62).trim();
     const pages = pagesOf(parts), made = [];
     let then;
     for (let i = pages.length - 1; i >= 0; i--) {

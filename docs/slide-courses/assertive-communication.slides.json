@@ -10,7 +10,7 @@
   "language": "en",
   "cover": {
    "media": "pichero01",
-   "alt": "Two people at work together."
+   "alt": "A person at work."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -33,16 +33,16 @@
         "id": "l01s01x001",
         "name": "Cover picture",
         "box": {
-         "x": 0,
+         "x": 640,
          "y": 0,
-         "w": 1280,
-         "h": 440
+         "w": 640,
+         "h": 720
         },
         "media": "pichero01",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 1%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        },
        {
         "kind": "title",
@@ -50,9 +50,9 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 460,
-         "w": 1120,
-         "h": 146
+         "y": 105,
+         "w": 496,
+         "h": 200
         },
         "role": "title"
        },
@@ -62,9 +62,9 @@
         "name": "Course line",
         "box": {
          "x": 80,
-         "y": 616,
-         "w": 1096,
-         "h": 88
+         "y": 333,
+         "w": 496,
+         "h": 121
         },
         "paragraphs": [
          {
@@ -77,7 +77,30 @@
          }
         ],
         "role": "subtitle",
-        "size": "large"
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l01s01b004",
+        "name": "Start",
+        "box": {
+         "x": 80,
+         "y": 600,
+         "w": 300,
+         "h": 68
+        },
+        "label": "Start the course",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
@@ -115,21 +138,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 132,
-         "w": 1184,
-         "h": 264
+         "x": 80,
+         "y": 156,
+         "w": 1120,
+         "h": 216
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -155,7 +176,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -169,7 +190,7 @@
          "h": 264
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -220,21 +241,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s03x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 113,
-         "w": 1160,
-         "h": 302
+         "x": 80,
+         "y": 137,
+         "w": 1096,
+         "h": 254
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -260,7 +279,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -274,7 +293,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -325,21 +344,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l01s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -381,7 +398,7 @@
       "number": 5,
       "title": "Course menu",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -406,7 +423,7 @@
          "h": 84
         },
         "label": "1. A skill, not a personality trait",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -429,7 +446,7 @@
          "h": 84
         },
         "label": "2. Four styles, side by side",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -452,7 +469,7 @@
          "h": 84
         },
         "label": "3. The lens you bring",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -475,7 +492,7 @@
          "h": 84
         },
         "label": "4. Saying it clearly",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -498,7 +515,7 @@
          "h": 84
         },
         "label": "5. Checking what a message means",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -521,7 +538,7 @@
          "h": 84
         },
         "label": "6. Disagreement, power and repair",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -544,7 +561,7 @@
          "h": 84
         },
         "label": "Practice for your role",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -567,7 +584,7 @@
          "h": 84
         },
         "label": "Your action plan",
-        "style": "primary",
+        "style": "secondary",
         "when": [
          {
           "then": [
@@ -621,21 +638,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s01x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 143,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -661,7 +676,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -675,7 +690,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -816,21 +831,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s02x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -864,7 +877,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -949,7 +962,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -967,17 +980,15 @@
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s03x004",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 262,
-         "w": 568,
-         "h": 177
+         "x": 80,
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1054,6 +1065,20 @@
           ]
          }
         ]
+       },
+       {
+        "kind": "shape",
+        "id": "l02s03x010",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
@@ -1128,21 +1153,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1176,7 +1199,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -1277,21 +1300,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s05x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 134,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 158,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -1317,7 +1338,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -1331,7 +1352,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -1357,21 +1378,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s05x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 451,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 475,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -2056,21 +2075,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s07x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2096,7 +2113,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -2110,7 +2127,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -2161,21 +2178,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l02s08x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2264,21 +2279,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s01x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2320,7 +2333,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -2405,21 +2418,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2445,7 +2456,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -2459,7 +2470,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -2584,21 +2595,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2632,7 +2641,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -2733,7 +2742,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -2751,17 +2760,15 @@
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s04x004",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 199,
-         "w": 544,
-         "h": 302
+         "x": 80,
+         "y": 223,
+         "w": 480,
+         "h": 254
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2838,6 +2845,20 @@
           ]
          }
         ]
+       },
+       {
+        "kind": "shape",
+        "id": "l03s04x010",
+        "name": "Second half, foot",
+        "box": {
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
@@ -2912,21 +2933,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -2976,7 +2995,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -3077,21 +3096,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s06x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 134,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 158,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -3117,7 +3134,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -3131,7 +3148,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -3157,21 +3174,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s06x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 451,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 475,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -3725,21 +3740,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s08x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1160,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1096,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -3765,7 +3778,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -3779,7 +3792,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -3830,21 +3843,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l03s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -3917,21 +3928,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -3965,7 +3974,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -4066,21 +4075,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 143,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -4106,7 +4113,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -4120,7 +4127,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -4245,21 +4252,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -4293,7 +4298,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -4394,7 +4399,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -4422,21 +4427,19 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s04x005",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 218,
-         "w": 354,
-         "h": 264
+         "x": 80,
+         "y": 242,
+         "w": 290,
+         "h": 216
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -4478,17 +4481,15 @@
         "size": 44
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s04x007",
         "name": "Words 3",
         "box": {
-         "x": 876,
-         "y": 245,
-         "w": 356,
-         "h": 211
+         "x": 908,
+         "y": 269,
+         "w": 292,
+         "h": 163
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -4628,21 +4629,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s05x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -4684,7 +4683,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -4769,21 +4768,19 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s06x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -4809,7 +4806,7 @@
          "h": 238
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -4823,7 +4820,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -5378,21 +5375,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s08x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -5418,7 +5413,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -5432,7 +5427,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -5499,21 +5494,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l04s09x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -5570,21 +5563,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -5626,7 +5617,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -5727,21 +5718,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 134,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 158,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -5767,7 +5756,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -5781,7 +5770,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -5807,21 +5796,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s02x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 451,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 475,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -5961,21 +5948,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s03x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -6009,7 +5994,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -6151,7 +6136,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -6179,21 +6164,19 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s04x005",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 230,
-         "w": 354,
-         "h": 240
+         "x": 80,
+         "y": 254,
+         "w": 290,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -6235,17 +6218,15 @@
         "size": 52
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s04x007",
         "name": "Words 3",
         "box": {
-         "x": 876,
-         "y": 230,
-         "w": 356,
-         "h": 240
+         "x": 908,
+         "y": 254,
+         "w": 292,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -6369,21 +6350,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -6425,7 +6404,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -6526,21 +6505,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s06x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 134,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 158,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -6566,7 +6543,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -6580,7 +6557,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -6606,21 +6583,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s06x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 451,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 475,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -7174,21 +7149,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s08x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7214,7 +7187,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -7228,7 +7201,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -7279,21 +7252,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l05s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7382,21 +7353,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s01x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7438,7 +7407,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -7523,21 +7492,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 136,
-         "w": 1184,
-         "h": 110
+         "x": 80,
+         "y": 160,
+         "w": 1120,
+         "h": 62
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7563,7 +7530,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -7577,7 +7544,7 @@
          "h": 110
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -7603,21 +7570,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s02x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 453,
-         "w": 1184,
-         "h": 110
+         "x": 80,
+         "y": 477,
+         "w": 1120,
+         "h": 62
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -7741,21 +7706,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7789,7 +7752,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -7890,7 +7853,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -7918,21 +7881,19 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s04x005",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 266,
-         "w": 354,
-         "h": 168
+         "x": 80,
+         "y": 290,
+         "w": 290,
+         "h": 120
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -7974,17 +7935,15 @@
         "size": 48
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s04x007",
         "name": "Words 3",
         "box": {
-         "x": 876,
-         "y": 238,
-         "w": 356,
-         "h": 225
+         "x": 908,
+         "y": 262,
+         "w": 292,
+         "h": 177
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -8108,21 +8067,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -8164,7 +8121,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -8322,21 +8279,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s06x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 134,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 158,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -8362,7 +8317,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -8376,7 +8331,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -8402,21 +8357,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s06x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 451,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 475,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -8970,21 +8923,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s08x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 176,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 200,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -9010,7 +8961,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -9024,7 +8975,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -9075,21 +9026,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l06s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -9162,21 +9111,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -9210,7 +9157,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -9311,21 +9258,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 134,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 158,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -9351,7 +9296,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -9365,7 +9310,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -9391,21 +9336,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s02x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 451,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 475,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -9529,21 +9472,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -9585,7 +9526,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -9686,7 +9627,7 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
@@ -9714,21 +9655,19 @@
          "h": 476
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s04x005",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 245,
-         "w": 354,
-         "h": 211
+         "x": 80,
+         "y": 269,
+         "w": 290,
+         "h": 163
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -9770,17 +9709,15 @@
         "size": 44
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s04x007",
         "name": "Words 3",
         "box": {
-         "x": 876,
-         "y": 245,
-         "w": 356,
-         "h": 211
+         "x": 908,
+         "y": 269,
+         "w": 292,
+         "h": 163
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -9977,21 +9914,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s05x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -10033,7 +9968,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -10118,21 +10053,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s06x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 139,
-         "w": 1184,
-         "h": 105
+         "x": 80,
+         "y": 163,
+         "w": 1120,
+         "h": 57
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -10158,7 +10091,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -10172,7 +10105,7 @@
          "h": 105
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -10198,21 +10131,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s06x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 429,
-         "w": 1160,
-         "h": 158
+         "x": 80,
+         "y": 453,
+         "w": 1096,
+         "h": 110
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -10766,21 +10697,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s08x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -10806,7 +10735,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -10820,7 +10749,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -10887,21 +10816,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l07s09x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -11264,21 +11191,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -11304,7 +11229,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -11498,21 +11423,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -11596,21 +11519,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s03x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -12536,21 +12457,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -12626,21 +12545,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -13174,21 +13091,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s08x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -13698,21 +13613,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s10x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -13780,21 +13693,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s11x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -13878,21 +13789,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s12x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -14822,21 +14731,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s14x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -14912,21 +14819,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s15x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -15448,21 +15353,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s17x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -15514,21 +15417,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s18x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -16470,21 +16371,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s20x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 176,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 200,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -16510,7 +16409,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -16524,7 +16423,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -16576,21 +16475,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s21x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -16616,7 +16513,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -16630,7 +16527,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -16682,21 +16579,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s22x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -16764,21 +16659,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s23x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -16804,7 +16697,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -16818,7 +16711,7 @@
          "h": 302
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -16870,21 +16763,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l09s24x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -16910,7 +16801,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -16924,7 +16815,7 @@
          "h": 302
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -16950,7 +16841,7 @@
       "number": 84,
       "title": "All staff practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -17076,21 +16967,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l10s01x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -17116,7 +17005,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -17130,7 +17019,7 @@
          "h": 302
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -17181,21 +17070,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l10s02x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -17221,7 +17108,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -17235,7 +17122,7 @@
          "h": 302
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -17286,21 +17173,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l10s03x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -17326,7 +17211,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -17340,7 +17225,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -17391,21 +17276,19 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l10s04x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 134,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 158,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -17431,7 +17314,7 @@
          "h": 158
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -17445,7 +17328,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -17471,21 +17354,19 @@
          "h": 160
         },
         "shape": "rectangle",
-        "fill": "light",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l10s04x007",
         "name": "Words 3",
         "box": {
-         "x": 48,
-         "y": 451,
-         "w": 1184,
-         "h": 115
+         "x": 80,
+         "y": 475,
+         "w": 1120,
+         "h": 67
         },
-        "shape": "rectangle",
-        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -17641,7 +17522,7 @@
       "number": 89,
       "title": "You’ve reached the end",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -18951,21 +18832,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 464
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 416
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -18991,7 +18870,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -19201,21 +19080,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s02x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -19267,21 +19144,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -20215,21 +20090,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -20321,21 +20194,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s06x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -20825,21 +20696,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s08x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -20907,21 +20776,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -21005,21 +20872,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s10x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -21937,21 +21802,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s12x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -22027,21 +21890,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -22563,21 +22424,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s15x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -22629,21 +22488,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s16x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -22711,21 +22568,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s17x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -23667,21 +23522,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s19x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -23707,7 +23560,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -23721,7 +23574,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -23773,21 +23626,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s20x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 206,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 230,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -23813,7 +23664,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -23827,7 +23678,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -23879,21 +23730,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s21x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 153,
-         "w": 1184,
-         "h": 283
+         "x": 80,
+         "y": 177,
+         "w": 1120,
+         "h": 235
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -23919,7 +23768,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -23933,7 +23782,7 @@
          "h": 225
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -24001,21 +23850,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l12s22x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -24041,7 +23888,7 @@
       "number": 119,
       "title": "Administrative support practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -24168,21 +24015,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 464
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 416
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -24208,7 +24053,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -24452,21 +24297,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -24550,21 +24393,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s03x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -25494,21 +25335,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -25584,21 +25423,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -26314,21 +26151,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s08x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -26380,21 +26215,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -26462,21 +26295,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s10x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -27426,21 +27257,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s12x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -27500,21 +27329,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -28020,21 +27847,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s15x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -28118,21 +27943,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s16x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -28184,21 +28007,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s17x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -29140,21 +28961,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s19x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1160,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1096,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -29180,7 +28999,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -29194,7 +29013,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -29246,21 +29065,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s20x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -29286,7 +29103,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -29300,7 +29117,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -29352,21 +29169,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s21x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 182,
-         "w": 1184,
-         "h": 225
+         "x": 80,
+         "y": 206,
+         "w": 1120,
+         "h": 177
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -29392,7 +29207,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -29406,7 +29221,7 @@
          "h": 283
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -29458,21 +29273,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l13s22x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -29514,7 +29327,7 @@
       "number": 142,
       "title": "Data and research practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -29657,21 +29470,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s01x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 464
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 416
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -29697,7 +29508,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -29875,21 +29686,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -29957,21 +29766,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -30933,21 +30740,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s05x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -31445,21 +31250,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s07x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -31527,21 +31330,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s08x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -32503,21 +32304,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s10x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -33015,21 +32814,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s12x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -33097,21 +32894,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -34045,21 +33840,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s15x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1167,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1103,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -34085,7 +33878,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -34099,7 +33892,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -34151,21 +33944,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s16x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -34191,7 +33982,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -34205,7 +33996,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -34257,21 +34048,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s17x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 206,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 230,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -34297,7 +34086,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -34311,7 +34100,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -34363,21 +34152,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s18x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 153,
-         "w": 1184,
-         "h": 283
+         "x": 80,
+         "y": 177,
+         "w": 1120,
+         "h": 235
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -34403,7 +34190,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -34417,7 +34204,7 @@
          "h": 225
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -34469,21 +34256,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l14s19x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -34525,7 +34310,7 @@
       "number": 162,
       "title": "Eligibility and public service practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -34652,21 +34437,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -34692,7 +34475,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -34902,21 +34685,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s02x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -34968,21 +34749,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -35928,21 +35707,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -36472,21 +36249,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s07x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -36538,21 +36313,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s08x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -37486,21 +37259,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s10x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -37592,21 +37363,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s11x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -38096,21 +37865,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -38178,21 +37945,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s14x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -39138,21 +38903,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s16x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 206,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 230,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -39178,7 +38941,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -39192,7 +38955,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -39244,21 +39007,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s17x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 206,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 230,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -39284,7 +39045,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -39298,7 +39059,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -39350,21 +39111,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s18x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 153,
-         "w": 1184,
-         "h": 283
+         "x": 80,
+         "y": 177,
+         "w": 1120,
+         "h": 235
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -39390,7 +39149,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -39404,7 +39163,7 @@
          "h": 225
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -39472,21 +39231,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l15s19x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -39512,7 +39269,7 @@
       "number": 182,
       "title": "Enterprise services practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -39639,21 +39396,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -39679,7 +39434,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -39873,21 +39628,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -39971,21 +39724,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s03x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -40915,21 +40666,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -41005,21 +40754,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -41541,21 +41288,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s08x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -41607,21 +41352,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -41689,21 +41432,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s10x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -42665,21 +42406,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s12x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -42739,21 +42478,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -43259,21 +42996,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s15x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -43357,21 +43092,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s16x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -43423,21 +43156,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s17x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -44383,21 +44114,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s19x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -44423,7 +44152,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -44437,7 +44166,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -44489,21 +44218,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s20x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1167,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1103,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -44529,7 +44256,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -44543,7 +44270,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -44595,21 +44322,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s21x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -44677,21 +44402,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s22x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -44717,7 +44440,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -44731,7 +44454,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -44783,21 +44506,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l16s23x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 182,
-         "w": 1184,
-         "h": 225
+         "x": 80,
+         "y": 206,
+         "w": 1120,
+         "h": 177
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -44823,7 +44544,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -44837,7 +44558,7 @@
          "h": 225
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -44863,7 +44584,7 @@
       "number": 206,
       "title": "Executive leadership practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -44990,21 +44711,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 464
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 416
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -45030,7 +44749,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -45224,21 +44943,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -45322,21 +45039,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s03x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -45388,21 +45103,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -46348,21 +46061,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -46454,21 +46165,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s07x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -46958,21 +46667,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -47040,21 +46747,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s10x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -48004,21 +47709,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s12x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -48078,21 +47781,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -48598,21 +48299,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s15x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -48696,21 +48395,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s16x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -48762,21 +48459,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s17x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -49710,21 +49405,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s19x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 206,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 230,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -49750,7 +49443,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -49764,7 +49457,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -49816,21 +49509,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s20x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 206,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 230,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -49856,7 +49547,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -49870,7 +49561,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -49922,21 +49613,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s21x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -49962,7 +49651,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -49976,7 +49665,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -50028,21 +49717,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l17s22x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -50084,7 +49771,7 @@
       "number": 229,
       "title": "Finance and contracts practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -50227,21 +49914,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s01x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 464
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 416
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -50267,7 +49952,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -50495,21 +50180,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -50577,21 +50260,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -51553,21 +51234,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s05x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -52065,21 +51744,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s07x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -52147,21 +51824,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s08x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -53123,21 +52798,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s10x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -53197,21 +52870,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s11x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -53717,21 +53388,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -53815,21 +53484,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s14x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -53881,21 +53548,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s15x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -54829,21 +54494,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s17x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 182,
-         "w": 1184,
-         "h": 225
+         "x": 80,
+         "y": 206,
+         "w": 1120,
+         "h": 177
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -54869,7 +54532,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -54883,7 +54546,7 @@
          "h": 225
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -54935,21 +54598,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s18x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 206,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 230,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -54975,7 +54636,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -54989,7 +54650,7 @@
          "h": 115
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -55041,21 +54702,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s19x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -55123,21 +54782,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s20x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 162,
-         "w": 1184,
-         "h": 264
+         "x": 80,
+         "y": 186,
+         "w": 1120,
+         "h": 216
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -55163,7 +54820,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -55177,7 +54834,7 @@
          "h": 211
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -55245,21 +54902,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l18s21x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -55285,7 +54940,7 @@
       "number": 251,
       "title": "Licensing and integrity practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -55412,21 +55067,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -55452,7 +55105,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -55696,21 +55349,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -55794,21 +55445,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s03x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -55860,21 +55509,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -56820,21 +56467,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -56926,21 +56571,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s07x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -57430,21 +57073,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s09x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -57512,21 +57153,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s10x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -57610,21 +57249,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s11x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -58554,21 +58191,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -58644,21 +58279,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s14x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -59180,21 +58813,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s16x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -59246,21 +58877,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s17x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -59328,21 +58957,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s18x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -60304,21 +59931,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s20x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -60378,21 +60003,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s21x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -60898,21 +60521,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s23x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1160,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1096,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -60938,7 +60559,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -60952,7 +60573,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -61004,21 +60625,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s24x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -61044,7 +60663,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -61058,7 +60677,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -61110,21 +60729,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s25x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -61150,7 +60767,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -61164,7 +60781,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -61216,21 +60833,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s26x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 153,
-         "w": 1160,
-         "h": 283
+         "x": 80,
+         "y": 177,
+         "w": 1096,
+         "h": 235
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -61256,7 +60871,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -61270,7 +60885,7 @@
          "h": 283
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -61322,21 +60937,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l19s27x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -61362,7 +60975,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -61376,7 +60989,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -61402,7 +61015,7 @@
       "number": 279,
       "title": "Managers practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -61529,21 +61142,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s01x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 464
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 416
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -61569,7 +61180,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -61813,21 +61424,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -61911,21 +61520,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s03x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -61977,21 +61584,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s04x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -62059,21 +61664,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s05x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -63035,21 +62638,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s07x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -63109,21 +62710,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s08x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -63641,21 +63240,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s10x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -63739,21 +63336,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s11x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -63805,21 +63400,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s12x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -64765,21 +64358,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s14x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -64871,21 +64462,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s15x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -65375,21 +64964,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s17x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -65457,21 +65044,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s18x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -65555,21 +65140,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s19x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -66487,21 +66070,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s21x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1160,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1096,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -66527,7 +66108,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -66541,7 +66122,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -66593,21 +66174,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s22x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -66633,7 +66212,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -66647,7 +66226,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -66699,21 +66278,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s23x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1160,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1096,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -66739,7 +66316,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -66753,7 +66330,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -66805,21 +66382,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s24x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 182,
-         "w": 1184,
-         "h": 225
+         "x": 80,
+         "y": 206,
+         "w": 1120,
+         "h": 177
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -66845,7 +66420,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -66859,7 +66434,7 @@
          "h": 225
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -66911,21 +66486,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l20s25x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -66967,7 +66540,7 @@
       "number": 305,
       "title": "Policy and program practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
@@ -67110,21 +66683,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s01x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 504
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -67150,7 +66721,7 @@
          "h": 68
         },
         "label": "Learn more",
-        "style": "secondary",
+        "style": "primary",
         "when": [
          {
           "then": [
@@ -67328,21 +66899,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s02x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -67410,21 +66979,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s03x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -68386,21 +67953,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s05x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -68460,21 +68025,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s06x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -68980,21 +68543,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s08x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -69078,21 +68639,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s09x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -70022,21 +69581,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s11x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -70550,21 +70107,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s13x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -70648,21 +70203,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s14x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -70714,21 +70267,19 @@
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s15x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 112,
-         "w": 528,
-         "h": 608
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -71674,21 +71225,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s17x003",
         "name": "Words",
         "box": {
-         "x": 48,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 80,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -71780,21 +71329,19 @@
          "h": 568
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s18x004",
         "name": "Words",
         "box": {
-         "x": 704,
-         "y": 152,
-         "w": 528,
-         "h": 568
+         "x": 736,
+         "y": 176,
+         "w": 464,
+         "h": 520
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -72284,21 +71831,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s20x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 176,
-         "w": 1184,
-         "h": 177
+         "x": 80,
+         "y": 200,
+         "w": 1120,
+         "h": 129
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -72324,7 +71869,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -72338,7 +71883,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -72390,21 +71935,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s21x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -72430,7 +71973,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -72444,7 +71987,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -72496,21 +72039,19 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s22x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 144,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 168,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -72536,7 +72077,7 @@
          "h": 304
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -72550,7 +72091,7 @@
          "h": 177
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -72602,21 +72143,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s23x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -72642,7 +72181,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -72656,7 +72195,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -72708,21 +72247,19 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "navy",
+        "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "shape",
+        "kind": "text",
         "id": "l21s24x003",
         "name": "Words 1",
         "box": {
-         "x": 48,
-         "y": 174,
-         "w": 1184,
-         "h": 240
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 192
         },
-        "shape": "rectangle",
-        "fill": "navy",
         "paragraphs": [
          {
           "style": "body",
@@ -72748,7 +72285,7 @@
          "h": 284
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "stroke": 1
        },
        {
@@ -72762,7 +72299,7 @@
          "h": 240
         },
         "shape": "rectangle",
-        "fill": "blue",
+        "fill": "light",
         "paragraphs": [
          {
           "style": "body",
@@ -72788,7 +72325,7 @@
       "number": 330,
       "title": "Supervisors practice: what next",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "extra": true,
       "objects": [
        {
