@@ -127,6 +127,10 @@ run from the title bar to the slide's edges, so such a slide is never a bare pag
 a slide takes one of these designs its words move onto the field, and when it leaves they come off again as a text. A
 size or ruled rows that came with the design go with it; ones the author chose stay.
 
+The other designs have their words on the plain background, so the words start large (32 to 40 units) and share the
+height of their place, with a thin line between them. A slide made from a script starts the same way, at a smaller size
+when it has many lines.
+
 ## Objects
 
 Every object has:

@@ -64,7 +64,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     id: "title", name: "Title", background: "navy", title: "large",
     placeholders: [
       { role: "title", kind: "title", box: { x: 96, y: 176, w: 1088, h: 208 }, name: "Title" },
-      { role: "subtitle", kind: "text", box: { x: 96, y: 432, w: 1088, h: 160 }, name: "Subtitle", starter: "A sentence on what this course offers." },
+      { role: "subtitle", kind: "text", size: "large", box: { x: 96, y: 432, w: 1088, h: 160 }, name: "Subtitle", starter: "A sentence on what this course offers." },
     ],
   },
   // A section opens on its photograph across the stage. The title and a line or two sit under it, on the slide's navy.
@@ -80,14 +80,14 @@ export const DESIGNS: Record<DesignId, Design> = {
     id: "title-and-text", name: "Title and text", background: "white", title: "green-bar",
     placeholders: [
       TITLE_BAR,
-      { role: "body", kind: "text", box: { x: 80, y: 160, w: 1120, h: 520 }, name: "Words", starter: WORDS_STARTER },
+      { role: "body", kind: "text", size: 40, ruled: true, box: { x: 80, y: 144, w: 1120, h: 544 }, name: "Words", starter: WORDS_STARTER },
     ],
   },
   "text-and-picture": {
     id: "text-and-picture", name: "Text and picture", background: "white", title: "green-bar",
     placeholders: [
       TITLE_BAR,
-      { role: "body", kind: "text", box: { x: 80, y: 160, w: 544, h: 520 }, name: "Words", starter: WORDS_STARTER },
+      { role: "body", kind: "text", size: 36, ruled: true, box: { x: 80, y: 160, w: 544, h: 520 }, name: "Words", starter: WORDS_STARTER },
       { role: "picture", kind: "picture", box: { x: 672, y: 160, w: 528, h: 520 }, name: "Picture" },
     ],
   },
@@ -96,7 +96,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     id: "text-and-photo", name: "Words beside a photograph", background: "white", title: "green-bar",
     placeholders: [
       { role: "title", kind: "title", box: { x: 0, y: 0, w: 640, h: 136 }, name: "Title" },
-      { role: "body", kind: "text", box: { x: 80, y: 184, w: 480, h: 480 }, name: "Words", starter: WORDS_STARTER },
+      { role: "body", kind: "text", size: 36, ruled: true, box: { x: 80, y: 168, w: 480, h: 520 }, name: "Words", starter: WORDS_STARTER },
       { role: "picture", kind: "picture", box: { x: 640, y: 0, w: 640, h: 720 }, name: "Photograph" },
     ],
   },
@@ -153,15 +153,15 @@ export const DESIGNS: Record<DesignId, Design> = {
     placeholders: [
       TITLE_BAR,
       { role: "picture", kind: "picture", box: { x: 80, y: 152, w: 1120, h: 400 }, name: "Picture" },
-      { role: "caption", kind: "text", box: { x: 80, y: 576, w: 1120, h: 112 }, name: "Caption", starter: "A caption for the picture." },
+      { role: "caption", kind: "text", size: "large", box: { x: 80, y: 576, w: 1120, h: 112 }, name: "Caption", starter: "A caption for the picture." },
     ],
   },
   "two-columns": {
     id: "two-columns", name: "Two columns", background: "white", title: "green-bar",
     placeholders: [
       TITLE_BAR,
-      { role: "body", kind: "text", box: { x: 80, y: 160, w: 536, h: 520 }, name: "First column", starter: "The first column." },
-      { role: "second", kind: "text", box: { x: 664, y: 160, w: 536, h: 520 }, name: "Second column", starter: "The second column." },
+      { role: "body", kind: "text", size: 36, ruled: true, box: { x: 80, y: 144, w: 536, h: 544 }, name: "First column", starter: "The first column." },
+      { role: "second", kind: "text", size: 36, ruled: true, box: { x: 664, y: 144, w: 536, h: 544 }, name: "Second column", starter: "The second column." },
     ],
   },
   // Practice has all of the slide under its title bar. The player sets the question on navy and the answers on light
@@ -177,7 +177,7 @@ export const DESIGNS: Record<DesignId, Design> = {
     id: "summary", name: "Summary", background: "light", title: "navy-bar",
     placeholders: [
       TITLE_BAR,
-      { role: "body", kind: "text", box: { x: 80, y: 160, w: 1120, h: 520 }, name: "Points to keep", starter: "A point to keep in mind." },
+      { role: "body", kind: "text", size: 40, ruled: true, box: { x: 80, y: 144, w: 1120, h: 544 }, name: "Points to keep", starter: "A point to keep in mind." },
     ],
   },
   blank: { id: "blank", name: "Blank", background: "white", title: "hidden", placeholders: [] },

@@ -14,9 +14,9 @@
  * Imports here are relative, so Node can run this file as it is.
  */
 import { captionsFromScript } from "./captions.ts";
-import { DESIGNS, placeholderFor, type DesignId, type PlaceholderRole } from "./designs.ts";
+import { DESIGNS, placeholderFor, type DesignId, type Placeholder, type PlaceholderRole } from "./designs.ts";
 import { ID_PATTERN } from "./ids.ts";
-import { LOOK_ID } from "./look.ts";
+import { LOOK_ID, TEXT_UNITS } from "./look.ts";
 import { checkSlideFile, FORMAT, VERSION, type MediaItem, type Paragraph, type Question, type Section, type Slide, type SlideCourseFile, type SlideObject } from "./schema.ts";
 
 export type ScriptPractice = { type: string; prompt?: string; items?: string[]; feedback?: string[]; [field: string]: unknown };
@@ -115,6 +115,21 @@ function linesToParagraphs(lines: string[], list = true): Paragraph[] {
   return lines.map(line => ({ style: numbered ? "numbered" : "list", runs: [{ text: numbered ? line.replace(NUMBERED, "") : line }] }));
 }
 
+/**
+ * How a slide's lines start: at the size and in the rows its design gives them, or smaller when there are more of them
+ * than that leaves room for. Room is only reckoned here (a letter is about half as wide as it is high); the Check
+ * measures the words as they are drawn.
+ */
+function startingLook(place: Placeholder, paragraphs: Paragraph[]): { size?: Placeholder["size"]; ruled?: true } {
+  const start = place.size === "large" ? TEXT_UNITS.large : place.size ?? TEXT_UNITS.body;
+  const height = (size: number) => paragraphs.reduce((total, { style, runs }) => {
+    const wide = runs.reduce((length, run) => length + run.text.length, 0) * size / 2, room = place.box.w - (style === "body" ? 0 : size * 1.5);
+    return total + Math.ceil(wide / room) * size * 1.3 + size / 2;
+  }, 0);
+  const size = [start, 40, 36, TEXT_UNITS.large].filter(entry => entry <= start).find(entry => height(entry) <= place.box.h);
+  return size ? { size: size === TEXT_UNITS.large ? "large" : size, ...(place.ruled ? { ruled: true } : {}) } : {};
+}
+
 export function importScript(lessons: ScriptLesson[], options: ImportOptions = {}): { file: SlideCourseFile; report: ImportReport } {
   const makeId = idMaker();
   const media: MediaItem[] = [];
@@ -155,8 +170,8 @@ export function importScript(lessons: ScriptLesson[], options: ImportOptions = {
         objects.push({ ...practice, box: box("practice", "question"), role: "question", name: nameOf("practice", "question") });
         if (lines.length) keep("on_screen", `${lines.join(" / ")} (the practice shows its own instructions)`);
       } else if (lines.length) {
-        const role: PlaceholderRole = design === "title" ? "subtitle" : "body";
-        objects.push({ kind: "text", id: makeId(key, "txt"), name: nameOf(design, role), role, box: box(design, role), paragraphs: linesToParagraphs(lines, design !== "title"), ...(design === "title" ? { size: "large" as const } : {}) });
+        const role: PlaceholderRole = design === "title" ? "subtitle" : "body", paragraphs = linesToParagraphs(lines, design !== "title");
+        objects.push({ kind: "text", id: makeId(key, "txt"), name: nameOf(design, role), role, box: box(design, role), paragraphs, ...startingLook(placeholderFor(design, role)!, paragraphs) });
       } else if (script.practice) {
         objects.push({ kind: "text", id: makeId(key, "txt"), name: "Words", role: "body", box: box(design, "body"), paragraphs: [{ style: "body", runs: [{ text: script.practice.prompt?.trim() || script.title }] }] });
       }

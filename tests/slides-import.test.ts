@@ -59,6 +59,23 @@ describe("importing a slide-by-slide script", () => {
     for (const slide of slides) expect(JSON.stringify(slide.objects)).not.toMatch(/Optional practice/);
   });
 
+  it("starts the lines the way their design does, and smaller when a slide has many", () => {
+    const made = (kind: string, count: number, line = "A line of a few words for this slide") => {
+      const slide = { id: "L1-S01", kind, title: "One", on_screen: Array.from({ length: count }, () => line), narration: "Hello." };
+      return objectOf(importScript([{ lesson: 1, title: "A lesson", slides: [slide] }]).file.course.sections[0].slides[0], "text")!;
+    };
+    expect(made("content", 3)).toMatchObject({ size: 40, ruled: true });
+    expect(made("summary", 5)).toMatchObject({ size: 40, ruled: true });
+    expect(made("photo", 3)).toMatchObject({ size: 36, ruled: true });
+    expect(made("title", 1)).toMatchObject({ size: "large" });
+    expect(made("content", 8)).toMatchObject({ size: 36, ruled: true });
+    expect(made("content", 9)).toMatchObject({ size: "large", ruled: true });
+    // More than even small rows hold: plain paragraphs of body text, as before.
+    expect(made("content", 16)).not.toHaveProperty("size");
+    expect(made("content", 16)).not.toHaveProperty("ruled");
+    expect(made("content", 3, "A line of many words. ".repeat(8).trim())).toMatchObject({ size: 36, ruled: true });
+  });
+
   it("turns multiple choice into a question, with the answer that fits", () => {
     const first = objectOf(byScript.get("L1-S04")!, "question")!.question;
     expect(first.type).toBe("choose-one");

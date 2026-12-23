@@ -99,9 +99,9 @@
                 "name": "Words",
                 "box": {
                   "x": 80,
-                  "y": 160,
+                  "y": 144,
                   "w": 1120,
-                  "h": 520
+                  "h": 544
                 },
                 "role": "body",
                 "paragraphs": [
@@ -113,7 +113,9 @@
                       }
                     ]
                   }
-                ]
+                ],
+                "size": 40,
+                "ruled": true
               },
               {
                 "kind": "button",

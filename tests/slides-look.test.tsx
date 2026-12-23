@@ -180,9 +180,19 @@ describe("the designs built on fields of colour", () => {
     expect(sentence).toMatchObject({ kind: "text", size: place("statement", "body").size });
     const change = (from: SlideCourse, design: DesignId) => ok(apply(from, { do: "change-design", slides: [slide], design }, options())).course;
     const body = (from: SlideCourse) => findSlide(from, slide)!.slide.objects.find(object => object.id === sentence.id)!;
-    expect(body(change(course, "title-and-text"))).not.toHaveProperty("size");
+    expect(body(change(course, "title-and-text"))).toHaveProperty("size", place("title-and-text", "body").size);
     const chosen = ok(apply(course, { do: "edit-object", slide, object: sentence.id, patch: { size: 64 } }, options())).course;
     expect(body(change(chosen, "title-and-text"))).toHaveProperty("size", 64);
+  });
+
+  it("start their words large enough to hold a slide, and share its height among the lines where a design is for several", () => {
+    for (const id of DESIGN_IDS) for (const entry of DESIGNS[id].placeholders) {
+      // An opening photograph runs across the slide, with its title and one short line under it.
+      if ((entry.kind !== "text" && entry.kind !== "shape") || id === "opener") continue;
+      const size = entry.size === "large" ? TEXT_UNITS.large : entry.size ?? TEXT_UNITS.body;
+      expect(size, `${id}: ${entry.name}`).toBeGreaterThanOrEqual(TEXT_UNITS.large);
+      if (entry.kind === "text" && (entry.role === "body" || entry.role === "second") && id !== "statement") expect(entry.ruled, `${id}: ${entry.name}`).toBe(true);
+    }
   });
 
   it("start a new slide with its fields in place, and list their starter words until they are replaced", () => {

@@ -428,7 +428,7 @@ function placeholderObject(design: DesignId, role: PlaceholderRole, fresh: () =>
   if (placeholder.kind === "text" || placeholder.kind === "shape") {
     const words = {
       ...base, paragraphs: [{ style: "body" as const, runs: [{ text: placeholder.starter ?? WORDS.starter.text }] }],
-      ...(placeholder.size ? { size: placeholder.size } : design === "title" ? { size: "large" as const } : {}), ...(placeholder.ruled ? { ruled: true as const } : {}),
+      ...(placeholder.size ? { size: placeholder.size } : {}), ...(placeholder.ruled ? { ruled: true as const } : {}),
     };
     return placeholder.kind === "text" ? { kind: "text", ...words } : { kind: "shape", ...words, shape: "rectangle", ...(placeholder.fill ? { fill: placeholder.fill } : {}) };
   }
