@@ -25,13 +25,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # A push walks the courses whose files it changed, or every course when the player or its style changed.
+      # A push walks the courses whose files it changed, or every course when the player, its style or this test changed.
       - id: list
         env:
           BEFORE: ${{ github.event.before }}
         run: |
           list=$(jq -c . docs/slide-courses/order.json)
-          if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- browser/slide-player public/slide-player lib/slides app/learn/slides; then
+          if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --quiet "$BEFORE" HEAD -- browser/slide-player public/slide-player lib/slides app/learn/slides scripts/slides/walk.mjs .github/workflows/slide-courses.yml; then
             changed=$(git diff --name-only "$BEFORE" HEAD -- docs/slide-courses | sed -n 's|.*/\(.*\)\.slides\.json$|\1|p' | jq -R . | jq -sc .)
             list=$(jq -c --argjson changed "$changed" 'map(select(. as $c | $changed | index($c)))' docs/slide-courses/order.json)
           fi
