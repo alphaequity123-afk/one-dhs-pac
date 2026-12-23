@@ -73,7 +73,11 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 :is(.o-text,.o-shape).size-large{font-size:calc(var(--u-large) * var(--unit))}
 :is(.o-text,.o-shape)[style*="--size"]{font-size:calc(var(--size) * var(--unit))}
 :is(.o-text,.o-shape).align-center{text-align:center}
-/* Words as large as a heading take its colour. */
+/* No word is left alone on a last line. Words as large as a heading take its colour, and share their lines evenly. */
+.stage:not(.is-reading) :is(.o-text,.o-shape){text-wrap:pretty}
+.whole{white-space:nowrap}
+.stage:not(.is-reading) .is-display{line-height:1.2;text-wrap:balance}
+.stage:not(.is-reading) .is-poster{line-height:1.08;letter-spacing:-.015em}
 .o-text.is-display{color:var(--heading)}
 .o-shape.is-display{color:var(--on-fill,var(--heading))}
 .o-shape.is-display:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){color:var(--sw-navy)}
@@ -85,22 +89,25 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 .o .p-subheading{font-size:calc(var(--u-subheading) * var(--unit))}
 .o blockquote{margin-left:0;padding-left:.8em;border-left:calc(6 * var(--unit)) solid var(--bar-rule);font-size:calc(var(--u-large) * var(--unit));font-style:italic}
 .o > :last-child{margin-bottom:0}
-/* A ruled list, in a text or in a shape: the rows share the box's height evenly, each on a hairline, with a square mark, a
-   number or an open box at its start. --rule, --mark and --number take their colours from the slide or the field. */
+/* A ruled list, in a text or in a shape: its rows fill the box's height with the same room around the words of each, every
+   row on a hairline, with a square mark, a number or an open box at its start. Lists side by side have rows of one height,
+   and words that start at one height. --rule, --mark and --number take their colours from the slide or the field. */
 .stage{--rule:var(--p-line);--mark:var(--bar-green);--number:var(--heading)}
 .stage.bg-light{--rule:rgb(0 56 101 / 24%)}
 .stage.bg-navy{--rule:rgb(255 255 255 / 32%);--mark:var(--bar-rule)}
 .o-shape:is([data-fill="navy"],[data-fill="blue"],[data-fill="green"],[data-fill="ink"]){--rule:rgb(255 255 255 / 32%);--mark:white;--number:white}
 .o-shape:is([data-fill="light"],[data-fill="pale"],[data-fill="white"],[data-fill="line"]){--rule:rgb(0 56 101 / 24%);--mark:var(--bar-green);--number:var(--sw-navy)}
 .stage:not(.is-reading) .is-ruled{display:flex;flex-direction:column}
-.stage:not(.is-reading) .is-ruled > *{flex:1 1 0;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
+.stage:not(.is-reading) .is-ruled > *{flex:1 1 auto;display:flex;align-items:center;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule)}
 .stage:not(.is-reading) .is-ruled > :first-child{border-top:0}
 .stage:not(.is-reading) .is-ruled > :is(ul,ol){flex-grow:var(--rows,1);flex-direction:column;align-items:stretch;padding:0;list-style:none;counter-reset:row calc(var(--start,1) - 1)}
-.stage:not(.is-reading) .is-ruled li{flex:1 1 0;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule);counter-increment:row}
+.stage:not(.is-reading) .is-ruled li{flex:1 1 auto;display:flex;align-items:center;gap:.7em;margin:0;border-top:calc(2 * var(--unit)) solid var(--rule);counter-increment:row}
 .stage:not(.is-reading) .is-ruled li:first-child{border-top:0}
+.stage:not(.is-reading) .is-level > *,.stage:not(.is-reading) .is-level li{flex-basis:0;align-items:baseline;padding-top:.6em}
+.stage:not(.is-reading) .is-level > :is(ul,ol){align-items:stretch;padding-top:0}
 .is-ruled .row-words{flex:1;min-width:0}
 .stage:not(.is-reading) .is-ruled ul > li::before{content:'';flex:none;width:.36em;height:.36em;background:var(--mark)}
-.stage:not(.is-reading) .is-ruled ol > li::before{content:counter(row);flex:none;min-width:1.1em;color:var(--number);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.stage:not(.is-reading) .is-ruled ol > li::before{content:counter(row);flex:none;min-width:1.1em;margin-block:-.2em;color:var(--number);font-size:1.5em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .stage:not(.is-reading) .marks-box.is-ruled ul > li::before{width:.95em;height:.95em;background:none;border:calc(3 * var(--unit)) solid var(--number)}
 
 /* Shapes and pictures. */
@@ -145,6 +152,8 @@ h1,h2,h3,h4,h5{color:var(--p-heading);line-height:1.2;margin:0 0 .5em}
 
 /* Buttons on a slide. */
 .o-button{font-size:calc(var(--u-body) * var(--unit));min-height:calc(var(--button-min) * var(--unit));border-width:calc(3 * var(--unit));border-radius:calc(8 * var(--unit));padding:0 calc(24 * var(--unit))}
+/* A tall button is a place to press: its label is as large as a heading, at the left. */
+.stage:not(.is-reading) .o-button.is-tall{justify-content:flex-start;padding:0 calc(40 * var(--unit));font-size:calc(40 * var(--unit));text-align:left;line-height:1.15}
 /* A "Viewed" mark takes its own line inside the button, so a selected button keeps its size. */
 .stage:not(.is-reading) .o-button,.stage:not(.is-reading) .card-front{flex-wrap:wrap;row-gap:0;line-height:1.05}
 .stage:not(.is-reading) .viewed-mark{margin-left:.4em;font-size:calc(var(--u-minimum) * var(--unit));line-height:1.1;border-width:max(1px,calc(2 * var(--unit)))}

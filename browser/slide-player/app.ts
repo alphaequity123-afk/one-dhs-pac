@@ -16,8 +16,12 @@ const STAGE_MAX = 1920;
 const READING_BELOW = 854;
 /** A shape under this many units across or high is a mark: its words sit in its middle, with no room kept around them. */
 const SMALL_SHAPE = 96;
-/** Words this large are read as a heading is, and take its colour. */
-const DISPLAY_SIZE = 40;
+/** A button this tall is a place to press, not a line of words: its label is set large, at the left. */
+const TALL_BUTTON = 110;
+/** Words this large are read as a heading is: they take its colour and its closer lines. The largest are set closer still. */
+const DISPLAY_SIZE = 36, POSTER_SIZE = 72;
+/** A word with a hyphen in it, such as "pre-decision", stays on one line unless it is longer than this. */
+const WHOLE_WORD = 18;
 const SETTINGS_KEY = 'slide-player:settings';
 const DEFAULT_SETTINGS: PlayerSettings = { textSize: 100, reading: 'auto', narrateEach: true, captions: true, captionSize: 'normal', reduceMotion: false };
 
@@ -63,9 +67,18 @@ function linkAddress(href: string, site: string): string {
   return href.startsWith('/') && site ? site.replace(/\/$/, '') + href : href;
 }
 
+/** Text in which a short word with a hyphen in it is never parted at the end of a line. */
+function drawWords(text: string): Node {
+  const pieces = text.split(/(\S*\p{L}-\p{L}\S*)/u);
+  if (pieces.length === 1) return document.createTextNode(text);
+  const node = document.createDocumentFragment();
+  pieces.forEach((piece, i) => { if (piece) node.append(i % 2 && piece.length <= WHOLE_WORD ? make('span', { class: 'whole' }, piece) : piece); });
+  return node;
+}
+
 function drawRuns(runs: readonly Run[], context: DrawContext): Node[] {
   return runs.map(run => {
-    let node: Node = document.createTextNode(run.text);
+    let node: Node = drawWords(run.text);
     if (run.value) {
       // A value with no data yet (a built-in value off the slides) shows its name; an empty text shows nothing.
       const data = valueOf(context.visit, run.value, context.place);
@@ -133,6 +146,10 @@ function mediaAlt(object: { alt?: string; decorative?: true }, item: LearnerMedi
   return look?.alt ?? object.alt ?? item?.alt ?? '';
 }
 
+/** The objects an object is drawn among: the slide's own, or those of its panel. */
+const objectsAround = (object: SlideObject, slide: LearnerSlide): readonly SlideObject[] =>
+  slide.objects.includes(object) ? slide.objects : slide.panels.find(panel => panel.objects.includes(object))?.objects ?? [];
+
 /** Fills an object with its words or picture for the look it has now. Run again when its look changes. */
 function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext, level: number): void {
   const look = currentLook(object, context.visit);
@@ -148,9 +165,7 @@ function fillObject(node: HTMLElement, object: SlideObject, context: DrawContext
         node.replaceChildren(...(object.kind === 'shape' && object.description ? [make('span', { class: 'shape-words' }, object.description)] : []));
         return;
       }
-      const { slide } = context;
-      const around = slide.objects.includes(object) ? slide.objects : slide.panels.find(panel => panel.objects.includes(object))?.objects ?? [];
-      node.replaceChildren(...drawParagraphs(paragraphs, context, level, subheadingLevel(around, level)));
+      node.replaceChildren(...drawParagraphs(paragraphs, context, level, subheadingLevel(objectsAround(object, context.slide), level)));
       // A numbered list that goes on from the slide before starts at its own number, in both views.
       if (object.start && object.start > 1) {
         const first = node.querySelector('ol');
@@ -258,9 +273,18 @@ function drawVideo(object: Extract<SlideObject, { kind: 'video' }>, context: Dra
   return node;
 }
 
+/** Whether another ruled list stands beside this one, from the same height down to the same height: their rows then line up. */
+const besideRows = (object: SlideObject, around: readonly SlideObject[]): boolean =>
+  around.some(other => other !== object && (other.kind === 'text' || other.kind === 'shape') && other.ruled && other.box.y === object.box.y && other.box.h === object.box.h);
+
 /** How the words of a text or a shape are drawn: large enough for the colour of headings, ruled into rows, with open boxes before them. */
-const wordClasses = (object: { size?: string | number; ruled?: true; marks?: 'box' }): string =>
-  `${typeof object.size === 'number' && object.size >= DISPLAY_SIZE ? ' is-display' : ''}${object.ruled ? ' is-ruled' : ''}${object.marks === 'box' ? ' marks-box' : ''}`;
+const wordClasses = (object: Extract<SlideObject, { kind: 'text' | 'shape' }>, slide: LearnerSlide): string => [
+  typeof object.size === 'number' && object.size >= DISPLAY_SIZE ? ' is-display' : '',
+  typeof object.size === 'number' && object.size >= POSTER_SIZE ? ' is-poster' : '',
+  object.ruled ? ' is-ruled' : '',
+  object.ruled && besideRows(object, objectsAround(object, slide)) ? ' is-level' : '',
+  object.marks === 'box' ? ' marks-box' : '',
+].join('');
 
 /** One object. `level` is the heading level its own headings start at. */
 function drawObject(object: SlideObject, context: DrawContext, level: number, origin?: { x: number; y: number }): HTMLElement {
@@ -270,7 +294,7 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
       node = make('h1', { class: 'o o-title', tabindex: '-1', id: 'slide-title' });
       break;
     case 'text':
-      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}${wordClasses(object)}` });
+      node = make('div', { class: `o o-text${typeof object.size === 'string' ? ` size-${object.size}` : ''}${object.align === 'center' ? ' align-center' : ''}${wordClasses(object, context.slide)}` });
       if (typeof object.size === 'number') node.style.setProperty('--size', String(object.size));
       break;
     case 'shape': {
@@ -289,7 +313,7 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
         // Words on a field that runs to the slide's edge keep to the title's margin.
         object.paragraphs && !origin && object.shape === 'rectangle' && object.box.x <= 0 ? 'at-left' : '',
         object.paragraphs && !origin && object.shape === 'rectangle' && object.box.x + object.box.w >= STAGE_UNITS.width ? 'at-right' : '',
-      ].filter(Boolean).join(' ') + wordClasses(object);
+      ].filter(Boolean).join(' ') + wordClasses(object, context.slide);
       node = make('div', { class: classes, role: described ? 'img' : undefined, 'aria-label': described ? object.description : undefined });
       if (object.fill) { node.dataset.fill = object.fill; node.style.setProperty('--fill', `var(--sw-${object.fill})`); node.style.setProperty('--on-fill', `var(--sw-${object.fill}-text)`); }
       if (object.outline) node.style.setProperty('--shape-outline', `var(--sw-${object.outline})`);
@@ -305,7 +329,7 @@ function drawObject(object: SlideObject, context: DrawContext, level: number, or
       const opens = object.when.flatMap(rule => [...rule.then, ...(rule.otherwise ?? [])]).find(action => action.do === 'show-panel');
       const panel = opens && opens.do === 'show-panel' ? context.slide.panels.find(entry => entry.id === opens.panel) : undefined;
       node = make('button', {
-        type: 'button', class: `o o-button button ${object.style}`, 'data-button': object.id,
+        type: 'button', class: `o o-button button ${object.style}${object.box.h >= TALL_BUTTON ? ' is-tall' : ''}`, 'data-button': object.id,
         'aria-controls': panel ? `panel-${panel.id}` : undefined,
         'aria-expanded': panel?.kind === 'panel' ? 'false' : undefined,
         'aria-haspopup': panel?.kind === 'dialog' ? 'dialog' : undefined,

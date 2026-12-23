@@ -398,6 +398,8 @@ async function drawingChecks(address) {
       return { x: (box.x - at.x) / unit, y: (box.y - at.y) / unit, w: box.width / unit, h: box.height / unit };
     }));
   }, selectors);
+  /** How far apart a text's lines are, as a share of its size. */
+  const leading = selector => page.locator(selector).first().evaluate(node => { const { lineHeight, fontSize } = getComputedStyle(node); return parseFloat(lineHeight) / parseFloat(fontSize); });
   const style = (selector, name, part) => page.locator(selector).first().evaluate((node, [name, part]) => getComputedStyle(node, part).getPropertyValue(name), [name, part]);
   const NAVY = "rgb(0, 56, 101)", LIME = "rgb(120, 190, 32)", GREEN = "rgb(59, 104, 18)";
 
@@ -432,7 +434,7 @@ async function drawingChecks(address) {
   ok(near(arrow.w, 48), "an arrow keeps its box");
   same(await page.locator("[data-object=d13rows001] ol").getAttribute("start"), "2", "a numbered list says the number it starts at");
   ok(numbered.length === 2 && near(numbered[0].y, list.y) && near(numbered[1].y + numbered[1].h, list.y + list.h), "numbered rows fill the height of their box");
-  same([await style("[data-object=d13figure1]", "color"), await style("[data-object=d13rows001]", "color")], [NAVY, "rgb(36, 63, 82)"], "words of 40 units or more take the colour of headings");
+  same([await style("[data-object=d13figure1]", "color"), await style("[data-object=d13rows001]", "color")], [NAVY, "rgb(36, 63, 82)"], "a large figure takes the colour of headings, and body text does not");
   ok(await page.locator("[data-object=d13path001] .shape-words").evaluate(node => getComputedStyle(node).display) === "none", "on the slide a drawing's description is not shown beside it");
   same(await page.locator("[data-object=d13path001]").evaluate(node => [node.getAttribute("role"), node.getAttribute("aria-label").startsWith("Three steps in a row.")]), ["img", true], "a drawing says what it shows to a screen reader");
   await noViolations(page, "slide view: drawing");
@@ -448,7 +450,6 @@ async function drawingChecks(address) {
   const margins = [await wordsAt(".o-title"), await wordsAt(".o-shape > p")];
   ok(margins.every(at => Math.abs(at - 80) < 2), `words on a field that starts at the slide's edge line up with the title (${margins.map(Math.round)})`);
   ok(fieldRows.length === 3 && fieldRows.every((row, i) => !i || near(row.y, fieldRows[i - 1].y + fieldRows[i - 1].h)) && fieldRows[0].y - field.y < 40 && field.y + field.h - fieldRows[2].y - fieldRows[2].h < 40, "ruled rows fill the height of their field");
-  ok(near(fieldRows[0].h, fieldRows[1].h) && near(fieldRows[1].h, fieldRows[2].h), `ruled rows are the same height, whatever their words take, so rows side by side line up (${fieldRows.map(row => Math.round(row.h))})`);
   same([await style(".o-shape.is-ruled li", "background-color", "::before"), await style(".o-shape.is-ruled li + li", "border-top-color")], [WHITE, "rgba(255, 255, 255, 0.32)"], "on navy the marks and the lines between rows are white");
   await noViolations(page, "slide view: words on navy");
   await snap(page, "field-words-on-navy");
@@ -459,18 +460,48 @@ async function drawingChecks(address) {
   await goTo(page, "slidelist1");
   same([await style(".is-ruled li", "background-color", "::before"), await style(".is-ruled li", "border-top-style", "::before")], ["rgba(0, 0, 0, 0)", "solid"], "a list of things to do has an open box before each row");
   ok((await page.locator(".is-ruled li").first().evaluate(node => parseFloat(getComputedStyle(node, "::before").width) / (node.closest(".stage").getBoundingClientRect().width / 1280))) >= 28, "the box is large enough to read as one to tick");
+  same(await style("[data-object=t15words01]", "color"), NAVY, "words of 36 units or more take the colour of headings");
+  const parted = await page.locator("[data-object=t15words01]").evaluate(node => {
+    const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode() && !walk.currentNode.data.includes("co-worker")) { /* the next piece of text */ }
+    const word = document.createRange(), from = walk.currentNode.data.indexOf("co-worker");
+    word.setStart(walk.currentNode, from);
+    word.setEnd(walk.currentNode, from + "co-worker".length);
+    const at = [], width = node.style.getPropertyValue("--w");
+    for (let w = 704; w >= 300; w -= 6) {
+      node.style.setProperty("--w", String(w));
+      if (new Set([...word.getClientRects()].map(line => Math.round(line.top))).size > 1) at.push(w);
+    }
+    node.style.setProperty("--w", width);
+    return at;
+  });
+  same(parted, [], "a short word with a hyphen in it is never parted at the end of a line");
   await noViolations(page, "slide view: photograph beside a list");
   await snap(page, "field-photo-and-list");
 
   for (const [slide, name] of [["slideacro1", "photo-across"], ["slidehalf1", "two-halves"], ["slidekeyp1", "key-point"], ["slidestat1", "statement"]]) {
     await goTo(page, slide);
+    if (name === "key-point") ok(Math.abs(await leading("[data-object=k18point01]") - 1.2) < 0.01, "words as large as a heading are set with their lines as close as a heading's");
+    if (name === "statement") ok(Math.abs(await leading("[data-object=s19figur01]") - 1.08) < 0.01, "words of 72 units or more are set closer still");
     if (name === "two-halves") ok((await places([".o-shape"]))[0].every((half, i) => near(half.x, 640 * i) && near(half.w, 640) && near(half.h, 608)), "two halves fill the slide");
+    if (name === "two-halves") {
+      const [[...halves], [...rows], [...words]] = await places([".o-shape.is-ruled", ".o-shape.is-ruled > *", ".o-shape.is-ruled .row-words"]);
+      ok(halves.length === 2 && words[3].h > words[1].h + 10 && near(rows[0].h, rows[2].h) && near(rows[1].y, rows[3].y) && near(words[0].y, words[2].y) && near(words[1].y, words[3].y), `ruled rows side by side line up: their lines and the first line of their words are at one height, whatever the words take (${words.map(row => `${Math.round(row.y)} and ${Math.round(row.h)} high`)})`);
+    }
+    if (name === "key-point") {
+      const [rows, words] = await places([".o-shape.is-ruled li", ".o-shape.is-ruled .row-words"]);
+      ok(words[1].h > words[0].h + 10 && near(rows[0].h - words[0].h, rows[1].h - words[1].h), `each ruled row keeps the same room around its words, however many lines they take (${rows.map((row, i) => Math.round(row.h - words[i].h))})`);
+    }
     if (name === "two-halves") same(await page.locator(".p-subheading").evaluateAll(nodes => nodes.map(node => node.tagName)), ["H2", "H2"], "where a slide has no headings, its subheadings are the first level, so no level is skipped");
     if (name === "key-point") same([await style(".o-shape.is-ruled ol > li", "color", "::before"), await page.locator(".o-shape.is-ruled ol").getAttribute("start")], [NAVY, "2"], "numbers on a light field are navy, and go on from a chosen number");
     if (name === "statement") ok((await style("[data-object=s19figur01]", "font-size").then(parseFloat)) / (await page.locator(".stage").evaluate(node => node.getBoundingClientRect().width / 1280)) > 239, "a figure can be a third of the slide tall");
     await noViolations(page, `slide view: ${name}`);
     await snap(page, `field-${name}`);
   }
+
+  await goTo(page, "slideclip1");
+  const labels = await page.locator(".o-button").evaluateAll(nodes => nodes.map(node => { const look = getComputedStyle(node); return [node.dataset.object, Math.round(parseFloat(look.fontSize) / (node.closest(".stage").getBoundingClientRect().width / 1280)), look.textAlign]; }));
+  same(labels.filter(([id]) => id !== "v9nextbtn1"), [["v9hearbtn1", 28, "center"], ["v9triedbt1", 40, "left"]], "a button of 110 units or more is a place to press, with its label set large at the left");
 
   // A practice slide says so in its title bar, for the eye; the question says the same words for everyone.
   await goTo(page, "slidechoo1");

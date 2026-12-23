@@ -148,21 +148,27 @@ The kinds:
 - **`title`**: draws `slide.title` as the slide's `h1`. At most one on a slide, never in a panel. A slide with no
   title object still has its heading: it is visually hidden in slide view and shown in reading view.
 - **`text`**: `paragraphs`, with `size` (`body`, `large`, or a number from 24 to 240) and `align` (`start` or `center`).
-  `"ruled": true` makes a ruled list of it: its paragraphs and rows fill the height of the box, with a thin line
-  between them; a bulleted row has a square mark and a numbered row a large number. `start` (1 to 999) is the number
-  the first numbered row carries, for a list that goes on from the slide before. `"marks": "box"` puts an open box
-  before each bulleted row in place of the square, for a list of things to do.
+  From 36 units words take the colour of a heading and its closer lines, and from 72 units the lines are closer still.
+  The player leaves no word alone on a last line where it can, and never parts a short word at its hyphen.
+  `"ruled": true` makes a ruled list of it: its paragraphs and rows fill the height of the box, with the same room
+  around the words of each and a thin line between them; a bulleted row has a square mark and a numbered row a large
+  number. Where two ruled lists stand side by side (the same `y` and `h`), their rows are of one height and their words
+  start at one height, so both read across. `start` (1 to 999) is the number the first numbered row carries, for a list
+  that goes on from the slide before. `"marks": "box"` puts an open box before each bulleted row in place of the
+  square, for a list of things to do.
 - **`shape`**: `shape` (`rectangle`, `rounded`, `circle`, `line`, `arrow`), `fill` and `outline` from the swatches,
   `description`, and optional `paragraphs` with a `size`, `align`, `ruled`, `start` and `marks` like a text's. The
   words, lines and marks take the colours that suit the fill. A rectangle that runs to the slide's left or right edge
-  keeps its words in line with the title, 80 units in. A shape with no words and no description is decorative. `stroke` (1 to 16 units) is how thick the outline is drawn, or a line, or an arrow's
-  shaft; without it an outline is 4 units and a line or an arrow fills its box. `"dashed": true` dashes the outline or
-  the line: something missing, or still to come. `direction` (`right`, `left`, `up`, `down`) turns an arrow. A shape
-  less than 96 units across or high is a mark: its words sit in its middle. In reading view a drawing is not drawn:
-  its description takes its place, in words.
+  keeps its words in line with the title, 80 units in. A shape with no words and no description is decorative.
+  `stroke` (1 to 16 units) is how thick the outline is drawn, or a line, or an arrow's shaft; without it an outline is
+  4 units and a line or an arrow fills its box. `"dashed": true` dashes the outline or the line: something missing, or
+  still to come. `direction` (`right`, `left`, `up`, `down`) turns an arrow. A shape less than 96 units across or high
+  is a mark: its words sit in its middle. In reading view a drawing is not drawn: its description takes its place, in
+  words.
 - **`picture`**: `media`, `fit` (`fill` or `fit`), `focus` (the part kept in view when trimmed, such as `"50% 20%"`),
   `alt`, or `decorative`. Without its own `alt`, a picture uses its media item's description.
-- **`button`**: `label`, `style` (`primary` or `secondary`), and `when`, its action rules.
+- **`button`**: `label`, `style` (`primary` or `secondary`), and `when`, its action rules. A button 110 units or more
+  high is a place to press: its label is set large, at its left.
 - **`cards`**: reveal cards. `prompt` and two to eight `cards`, each with a `front` and a `back`. Each card is a button
   that shows its back in place and can be turned back.
 - **`question`**: a practice question (see "Practice").

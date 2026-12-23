@@ -329,7 +329,7 @@
               { "id": "t15words01", "name": "List", "role": "body", "kind": "text", "size": 36, "ruled": true, "marks": "box", "box": { "x": 496, "y": 144, "w": 704, "h": 544 },
                 "paragraphs": [
                   { "style": "list", "runs": [{ "text": "Choose one plan." }] },
-                  { "style": "list", "runs": [{ "text": "Read it with someone it affects." }] },
+                  { "style": "list", "runs": [{ "text": "Read it with a co-worker it affects." }] },
                   { "style": "list", "runs": [{ "text": "Write down what you change." }] }
                 ] }
             ],
@@ -349,10 +349,10 @@
             "id": "slidehalf1", "number": 17, "title": "Two halves", "design": "two-halves", "background": "white", "extra": true,
             "objects": [
               { "id": "h17title01", "name": "Title", "role": "title", "kind": "title", "box": { "x": 0, "y": 0, "w": 1280, "h": 112 } },
-              { "id": "h17first01", "name": "First half", "role": "body", "kind": "shape", "shape": "rectangle", "fill": "navy", "size": "large", "box": { "x": 0, "y": 112, "w": 640, "h": 608 },
+              { "id": "h17first01", "name": "First half", "role": "body", "kind": "shape", "shape": "rectangle", "fill": "navy", "size": "large", "ruled": true, "box": { "x": 0, "y": 112, "w": 640, "h": 608 },
                 "paragraphs": [{ "style": "subheading", "runs": [{ "text": "Before" }] }, { "style": "body", "runs": [{ "text": "We wrote the plan, then asked for comments." }] }] },
-              { "id": "h17secon01", "name": "Second half", "role": "second", "kind": "shape", "shape": "rectangle", "fill": "light", "size": "large", "box": { "x": 640, "y": 112, "w": 640, "h": 608 },
-                "paragraphs": [{ "style": "subheading", "runs": [{ "text": "After" }] }, { "style": "body", "runs": [{ "text": "We asked first, then wrote the plan together." }] }] }
+              { "id": "h17secon01", "name": "Second half", "role": "second", "kind": "shape", "shape": "rectangle", "fill": "light", "size": "large", "ruled": true, "box": { "x": 640, "y": 112, "w": 640, "h": 608 },
+                "paragraphs": [{ "style": "subheading", "runs": [{ "text": "After" }] }, { "style": "body", "runs": [{ "text": "We asked first, then wrote the plan together with the people who live with it every day." }] }] }
             ],
             "panels": []
           },
@@ -396,7 +396,7 @@
                 "paragraphs": [{ "style": "body", "runs": [{ "text": "The clip asks who had a chance to speak before a decision was set." }] }] },
               { "id": "v9hearbtn1", "name": "Hear this slide", "kind": "button", "label": "Hear this slide", "style": "primary", "box": { "x": 760, "y": 168, "w": 440, "h": 80 },
                 "when": [{ "then": [{ "do": "play-narration" }] }] },
-              { "id": "v9triedbt1", "name": "What have you tried", "kind": "button", "label": "What have you tried?", "style": "secondary", "box": { "x": 760, "y": 272, "w": 440, "h": 80 },
+              { "id": "v9triedbt1", "name": "What have you tried", "kind": "button", "label": "What have you tried?", "style": "secondary", "box": { "x": 760, "y": 272, "w": 440, "h": 120 },
                 "when": [{ "onlyIf": { "any": [{ "slide": "slidedeep1", "was": "viewed" }, { "value": "vopened001", "is": "at-least", "to": 1 }] },
                   "then": [{ "do": "change-look", "object": "v9triedtx1", "look": "v9looktry1" }],
                   "otherwise": [{ "do": "change-look", "object": "v9triedtx1", "look": "normal" }] }] },
