@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -10,7 +10,7 @@ const files = (dir: string): string[] => readdirSync(dir).flatMap(name => {
   const path = join(dir, name);
   return statSync(path).isDirectory() ? files(path) : /\.(tsx?|js|html|css)$/.test(name) ? [path] : [];
 });
-const shown = ["app", "components", "browser", "public/essentials", "public/equity-analysis", "public/equity-toolkit-player"].flatMap(files);
+const shown = ["app", "components", "browser", "public/essentials", "public/equity-analysis", "public/equity-toolkit-player"].filter(dir => existsSync(dir)).flatMap(files);
 /** The shared players keep a video branch that no page asks for. */
 const PLAYERS = new Set(["components/course-player.tsx", "components/clas-curriculum/media-player.tsx", "components/reference/reference-page.tsx", "components/hero-motion.tsx"]);
 
