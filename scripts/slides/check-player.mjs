@@ -690,6 +690,12 @@ async function columnChecks(address) {
       { kind: "shape", shape: "rectangle", id: "made5boxes", name: "Two boxes", box: box(80, 200, 1120, 80), description: "Two weeks, and then the approval." },
       field("made5weeks", box(80, 200, 900, 80), "light", { paragraphs: says("Two weeks"), size: 24 }), field("made5final", box(1018, 200, 182, 80), "navy", { paragraphs: says("Approval", true), size: 24 }),
     ], ["made5boxes"]);
+    // Three lines of one kind. The first two begin with a strong word, and the third does not.
+    const line = (id, y, name, rest) => ({ ...field(id, box(80, y, 1120, 64), "navy"), size: 32, paragraphs: [{ style: "body", runs: [...(name ? [{ text: name, strong: true }] : []), { text: rest }] }] });
+    make("slidelist1", "white", [
+      field("made6field", box(0, 112, 1280, 608), "navy"),
+      line("made6line1", 160, "Results: ", "changes in the community"), line("made6line2", 240, "Outcomes: ", "changes for the department"), line("made6line3", 320, "", "Name the groups a change touches first"),
+    ], ["made6line1", "made6line2", "made6line3"]);
     // A quiet label that announces louder words, twice; and a web address that is longer than a line.
     make("slidestat1", "white", [
       field("made3half1", box(0, 112, 640, 608), "navy"), field("made3who01", box(48, 136, 568, 64), "navy", { paragraphs: says("Program manager"), size: 32 }), field("made3line1", box(48, 208, 568, 120), "navy", { paragraphs: says("“Access for all”", true), size: 52 }),
@@ -750,8 +756,11 @@ async function columnChecks(address) {
     ok(!(await boxes.isVisible()) || await roomBeside() >= 3, `at ${size} the words in a drawing never touch the sides of their boxes`);
   }
   await textSize("100%");
+  const lined = () => page.locator(".stage > .o-shape").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").map(node => [node.dataset.object, getComputedStyle(node, "::before").content !== "none"]));
+  await goTo(page, "slidelist1");
+  same(await lined(), [["made6line1", false], ["made6line2", true], ["made6line3", true]], "lines of one kind all have a line between them, whether or not they begin with a strong word");
   await goTo(page, "slidestat1");
-  const before = await page.locator(".stage > .o-shape").evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).display !== "none").map(node => [node.dataset.object, getComputedStyle(node, "::before").content !== "none"]));
+  const before = await lined();
   same(before, [["made3who01", false], ["made3line1", false], ["made3who02", true], ["made3line2", false]], "a line stands between one label with its words and the next, never between a label and its words");
   const address1 = await page.locator("[data-object=made3link1] a").evaluate(link => {
     const texts = document.createTreeWalker(link, NodeFilter.SHOW_TEXT), range = document.createRange(), lines = [];

@@ -968,8 +968,9 @@ function loudness(part: HTMLElement): number {
 /**
  * Lays the column out. Each drawing is drawn as wide as there is room for, or else its description stands there in
  * words. Then every part on show says how it joins the one before it: "start" opens another field, "next" follows in
- * the same one, "near" belongs to the words just before it, and "rule" is another of the same kind. The first words in
- * a field tell which belong together: a loud line with quieter ones under it, or a quiet line that announces a loud one.
+ * the same one, "near" belongs to the words just before it, and "rule" is another of the same kind. The first two in a
+ * field tell which belong together: a loud line with quieter ones under it, a quiet line that announces a loud one, or,
+ * where they are as loud as each other, none.
  */
 function layColumn(stage: HTMLElement, slide: LearnerSlide): void {
   if (!stage.classList.contains('is-reading')) {
@@ -986,16 +987,16 @@ function layColumn(stage: HTMLElement, slide: LearnerSlide): void {
     if (!fitDrawing(node, body * DRAWN_WORDS - .05)) node.classList.remove('is-drawn');
     for (const other of stage.querySelectorAll(`[data-drawn-in="${drawing.id}"]`)) other.classList.toggle('is-heard', node.classList.contains('is-drawn'));
   }
-  let before: HTMLElement | null = null, quietFirst = false;
+  let before: HTMLElement | null = null, firstPair = 1;
   for (const part of [...stage.children] as HTMLElement[]) {
     if (part.matches('.decor,.is-heard,dialog:not([open])') || part.hidden) continue;
     if (part.matches('.panel')) part.dataset.on = before?.dataset.on ?? slide.background;
     const plain = [before, part].every(entry => entry?.matches('.o-text,.o-shape:not(.is-boxed,[role="img"])'));
     const louder = plain && before ? loudness(part) / loudness(before) : 1;
-    if (before?.dataset.join === 'start' || before?.dataset.join === 'next') quietFirst = louder > 1.05;
+    if (before?.dataset.join === 'start' || before?.dataset.join === 'next') firstPair = louder;
     part.dataset.join = !before || before.dataset.on !== part.dataset.on || before.matches('.is-wide,.is-across.is-drawn,.o-question') || part.matches('.is-across.is-drawn') ? 'start'
       : !plain ? 'next'
-      : (quietFirst ? louder > 1.05 : louder < .95) ? 'near' : 'rule';
+      : (firstPair > 1.05 && louder > 1.05) || (firstPair < .95 && louder < .95) ? 'near' : 'rule';
     before = part;
   }
 }
