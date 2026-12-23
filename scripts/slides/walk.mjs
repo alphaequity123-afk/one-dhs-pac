@@ -7,7 +7,7 @@
  * Usage: node scripts/slides/walk.mjs http://127.0.0.1:8080 <slug> <folder for the sheets>
  * Playwright is not part of the application: PLAYWRIGHT=/path/to/node_modules/playwright
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
@@ -46,7 +46,16 @@ async function walk(name, viewport, each) {
       const stage = document.querySelector(".stage");
       if (stage) for (const box of stage.querySelectorAll("[data-object]")) {
         if (box.closest("[hidden]") || !box.textContent.trim()) continue;
-        if (box.scrollHeight > box.clientHeight + 4 && box.clientHeight) out.push(`words run past their box by ${box.scrollHeight - box.clientHeight}: ${box.textContent.trim().slice(0, 60)}`);
+        // Where the words themselves stand, not the box's own scroll height, which also counts its painted edges.
+        const place = box.getBoundingClientRect(), walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), range = document.createRange();
+        let past = 0;
+        while (walker.nextNode()) {
+          const parent = walker.currentNode.parentElement;
+          if (!walker.currentNode.data.trim() || !parent.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || parent.closest(".visually-hidden,.sr-only,.vh")) continue;
+          range.selectNodeContents(walker.currentNode);
+          for (const line of range.getClientRects()) if (line.width > 1) past = Math.max(past, line.bottom - place.bottom, line.right - place.right, place.left - line.left);
+        }
+        if (past > 4) out.push(`words run past their box by ${Math.round(past)}: ${box.textContent.trim().slice(0, 60)}`);
       }
       return out;
     })) found.push(`${name}: slide ${n + 1} "${slide.title}": ${problem}`);
@@ -71,4 +80,9 @@ await browser.close();
 const all = [...new Set(found)];
 writeFileSync(join(folder, `${slug}.txt`), `${course.title}: ${slides.length} slides, by keyboard, wide and on a phone: ${all.length} things found\n${all.join("\n")}\n`);
 console.log(readFileSync(join(folder, `${slug}.txt`), "utf8"));
+// The pictures in the log too, for a reader who can open the log and not the artifact.
+if (process.env.SHEETS_IN_LOG) for (const name of readdirSync(folder).filter(file => file.endsWith(".jpg"))) {
+  console.log(`SHEET ${name}`);
+  for (const line of readFileSync(join(folder, name)).toString("base64").match(/.{1,4000}/g)) console.log(`B64 ${line}`);
+}
 if (all.length) process.exitCode = 1;

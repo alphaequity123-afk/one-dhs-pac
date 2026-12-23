@@ -64,6 +64,7 @@ jobs:
       PAC_UNIT: ${{ matrix.unit }}
       HOSTNAME: 127.0.0.1
       PORT: "8080"
+      SHEETS_IN_LOG: ${{ matrix.unit == 'dsd' && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
