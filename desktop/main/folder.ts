@@ -55,6 +55,7 @@ export type FolderDeps = {
   fs?: Files;
 };
 
+const NOT_UNDERSTOOD = new Refused().message;
 const ONLINE = new Set(["UNKNOWN", "EIO", "ETIMEDOUT", "ENETDOWN", "ENETUNREACH", "EHOSTUNREACH", "ECONNRESET", "ENOTCONN", "EREMOTEIO"]);
 const onlineHelp = (name: string) => `If your courses folder is in OneDrive, the file may be kept online only. Connect to the internet, or in File Explorer right-click the ${name} folder and choose “Always keep on this device”. Then try again.`;
 
@@ -63,7 +64,8 @@ const onlineHelp = (name: string) => `If your courses folder is in OneDrive, the
  * words are already plain; anything else is worded by its cause.
  */
 export const refusalFor = (name: string) => (error: unknown): Refused => {
-  if (error instanceof Refused) return error;
+  // The checks shared with Course Builder refuse in its name: another program says the same in its own.
+  if (error instanceof Refused) return error.message === NOT_UNDERSTOOD && !NOT_UNDERSTOOD.startsWith(`${name} `) ? new Refused(`${name} did not understand that request.`) : error;
   const code = codeOf(error);
   if (code === "ENOSPC" || code === "EDQUOT") return new Refused(FULL);
   if (code === "EBUSY" || code === "EPERM" || code === "EACCES") return new Refused("Another program is holding one of the course's files, or the folder cannot be written in. Wait a moment, then try again.");
