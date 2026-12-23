@@ -10,8 +10,9 @@ import { dirname, join } from "node:path";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { sampleFile } from "../../../tests/course-sample.ts";
 import {
-  answer, axe, axePath, axeResults, controls, desktop, electronPath, fitsItsWindow, focus, heading, keys, makePhotograph, menu, netLogEntries, notFound, ok, quit, readNetLog, refusingProxy, repo, report, run, same, start,
-  stateOf, status, step, stepCount, system, until, within, type Places, type Running,
+  answer, axe, axePath, axeResults, controls, desktop, electronPath, fitsItsWindow, focus, heading, inZip, keys,
+  makePhotograph, menu, netLogEntries, notFound, ok, quit, readNetLog, realKeys, refusingProxy, repo, report, run,
+  same, start, stateOf, status, step, stepCount, system, until, unzipTo, within, zipNames, type Places, type Running,
 } from "./harness.ts";
 
 const work = mkdtempSync(join(tmpdir(), "course-builder-e2e-"));
@@ -539,8 +540,6 @@ try {
   });
 
   // ---- Publishing ------------------------------------------------------------------------------------------------------
-  const unzipped = async (zip: string, name: string) => { const got = await run("unzip", ["-p", zip, name]); ok(got.code === 0, `${name} is not in ${zip}`); return got.out; };
-  const listed = async (zip: string) => (await run("unzip", ["-Z1", zip])).out.trim().split("\n");
   const publishedDsd = join(places.courses, "Published", TITLE);
   await step("keyboard: Publish writes the web copy, the TrainLink file and the course file into Published, and says what each is for", async () => {
     await kb2.push("Publish", { back: true });
@@ -572,9 +571,9 @@ try {
   await step("both packages carry the One DSD header and address, and the author's own files", async () => {
     for (const kind of ["web", "scorm12"]) {
       const zip = join(publishedDsd, `meeting-a-new-colleague-${kind}.zip`);
-      const html = await unzipped(zip, "index.html");
+      const html = await inZip(zip, "index.html");
       ok(html.includes("<strong>One DSD</strong> Disability Services Division") && html.includes('data-site="https://dsd.peopleaccessculture.com"'), `${kind}: the One DSD header and address`);
-      const names = await listed(zip);
+      const names = await zipNames(zip);
       same(names.filter(name => name.startsWith("course-media/in-file/")).length, 2, `${kind}: the photograph and the recording`);
       same(names.includes("imsmanifest.xml"), kind === "scorm12", `${kind}: the manifest`);
     }
@@ -604,7 +603,7 @@ try {
       ok(exported.code === 0, `The command line could not make the packages:\n${exported.out.slice(-2000)}`);
       for (const [n, kind] of ["web", "scorm12"].entries()) {
         const a = join(work, `compare-app-${kind}`), b = join(work, `compare-cli-${kind}`);
-        for (const [zip, into] of [[join(folder, `${name}-${kind}.zip`), a], [mine[n], b]]) { rmSync(into, { recursive: true, force: true }); mkdirSync(into, { recursive: true }); ok((await run("unzip", ["-q", zip, "-d", into])).code === 0, `${zip} did not unzip`); }
+        for (const [zip, into] of [[join(folder, `${name}-${kind}.zip`), a], [mine[n], b]]) { rmSync(into, { recursive: true, force: true }); mkdirSync(into, { recursive: true }); await unzipTo(zip, into); }
         const names = everyFile(b).sort();
         same(everyFile(a).sort(), names, `${kind}: the same files`);
         for (const file of names) { ok(readFileSync(join(a, file)).equals(readFileSync(join(b, file))), `${kind}: ${file} differs from the command line's`); files++; }
@@ -649,7 +648,7 @@ try {
     ok((await system(app!)).asked.some(asked => asked.startsWith("open: ") && asked.endsWith("openDirectory,createDirectory")), `the system's folder window was shown: ${(await system(app!)).asked.join(" | ")}`);
     ok((await page().locator("dialog[open]").innerText()).includes("The course file. Keep it: it opens in Course Builder again at any time, with everything in the course. One DHS cannot show a course from this file as a page yet."), "it says what the course file is for, and that One DHS cannot show it yet");
     for (const kind of ["web", "scorm12"]) {
-      const html = await unzipped(join(publishedDhs, `meeting-a-new-colleague-${kind}.zip`), "index.html");
+      const html = await inZip(join(publishedDhs, `meeting-a-new-colleague-${kind}.zip`), "index.html");
       ok(html.includes("<strong>One DHS</strong> People, Access and Culture") && html.includes('data-site="https://dhs.peopleaccessculture.com"') && !html.includes("One DSD"), `${kind}: the One DHS header and address, and no other`);
     }
     same((JSON.parse(readFileSync(join(publishedDhs, "meeting-a-new-colleague.course.json"), "utf8")) as { course: { application?: string } }).course.application, "dhs", "the course file says the course is for One DHS");
@@ -711,27 +710,21 @@ try {
     same(shown[2].items.map(item => item.replace(/^(&?)Toggle Full Screen.*$|^&Full screen.*$/, "&Full screen")), ["&Larger text [CmdOrCtrl+Plus]", "&Smaller text [CmdOrCtrl+-]", "&Actual size [CmdOrCtrl+0]", "&Full screen"], "View");
     same(shown[3].items, ["&About Course Builder"], "Help");
   });
-  /** A real key press on the application's window, as from a keyboard (x-keys.py): the way the menu's own keys are reached. */
-  const realKeys = async (chord: string) => {
-    const at = await app!.app.evaluate(({ BrowserWindow }) => { const window = BrowserWindow.getAllWindows()[0]; window.focus(); const box = window.getBounds(); return [box.x + Math.round(box.width / 2), box.y + Math.round(box.height / 2)]; });
-    const pressed = await run("python3", [join(desktop, "tests/e2e/x-keys.py"), String(at[0]), String(at[1]), chord]);
-    ok(pressed.code === 0, `The key press could not be made: ${pressed.out}`);
-  };
   await step("real keys: Ctrl+N starts a new course; Ctrl with plus, minus and zero change the text size; Ctrl+O shows the Open window", async () => {
-    await realKeys("ctrl+n");
+    await realKeys(app!, "ctrl+n");
     await until(() => focus(page()), now => now.name === "Course title", "Ctrl+N puts the keyboard in the new course's title");
     const zoom = () => app!.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].webContents.getZoomFactor());
-    await realKeys("ctrl+equal");
+    await realKeys(app!, "ctrl+equal");
     await until(zoom, factor => Math.abs(factor - 1.1) < 0.001, "Ctrl and = makes the text larger");
-    await realKeys("ctrl+shift+plus");
+    await realKeys(app!, "ctrl+shift+plus");
     await until(zoom, factor => Math.abs(factor - 1.25) < 0.001, "Ctrl and + makes it larger again");
-    await realKeys("ctrl+minus");
+    await realKeys(app!, "ctrl+minus");
     await until(zoom, factor => Math.abs(factor - 1.1) < 0.001, "Ctrl and - makes it smaller");
-    await realKeys("ctrl+0");
+    await realKeys(app!, "ctrl+0");
     await until(zoom, factor => factor === 1, "Ctrl and 0 is the actual size");
     const asked = (await system(app!)).asked.length;
     await answer(app!, { open: undefined });
-    await realKeys("ctrl+o");
+    await realKeys(app!, "ctrl+o");
     await until(async () => (await system(app!)).asked, list => list.length === asked + 1 && list.at(-1)!.startsWith("open: ") && list.at(-1)!.endsWith("openFile"), "Ctrl+O shows the system's Open window");
   });
   await step("menu: File, Open the courses folder hands the folder to the system's own file window", async () => {
@@ -1444,7 +1437,7 @@ try {
     ok(folder && existsSync(folder), `the sample course was published: ${said.slice(-600)}`);
     const name = readdirSync(folder).find(file => file.endsWith("-web.zip"))!.replace(/-web\.zip$/, "");
     samplePublished = { folder, name };
-    for (const kind of ["web", "scorm12"]) ok((await listed(join(folder, `${name}-${kind}.zip`))).some(inZip => inZip.endsWith("meeting-notes-5a1e0c2d.txt")), `the ${kind} package carries the document the Downloads block links to`);
+    for (const kind of ["web", "scorm12"]) ok((await zipNames(join(folder, `${name}-${kind}.zip`))).some(inZip => inZip.endsWith("meeting-notes-5a1e0c2d.txt")), `the ${kind} package carries the document the Downloads block links to`);
     console.log(`      ${await check(folder, "sample", name)}`);
     await kbs.press("Escape");
   }, 12 * 60 * 1000);

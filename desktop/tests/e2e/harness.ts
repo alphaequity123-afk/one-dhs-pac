@@ -307,4 +307,22 @@ export function run(command: string, args: string[], options: { cwd?: string; en
   });
 }
 
+/**
+ * What another program finds in a zip, so that what this one writes is not read by its own code alone: unzip, and on
+ * Windows the tar that comes with it. `inZip` gives the words of one file, `zipNames` every name, `unzipTo` all of it.
+ */
+const windowsTar = process.platform === "win32" ? join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe") : undefined;
+export const inZip = async (zip: string, name: string) => { const got = await (windowsTar ? run(windowsTar, ["-xOf", zip, name]) : run("unzip", ["-p", zip, name])); ok(got.code === 0, `${name} is not in ${zip}`); return got.out; };
+export const zipNames = async (zip: string) => (await (windowsTar ? run(windowsTar, ["-tf", zip]) : run("unzip", ["-Z1", zip]))).out.trim().split(/\r?\n/);
+export const unzipTo = async (zip: string, folder: string) => { const done = await (windowsTar ? run(windowsTar, ["-xf", zip, "-C", folder]) : run("unzip", ["-q", zip, "-d", folder])); ok(done.code === 0, `${zip} did not unzip: ${done.out.slice(-500)}`); };
+
+/** A real key press on the program's window, as from a keyboard (x-keys.py, windows-keys.ps1): the way the menu's own keys are reached. */
+export async function realKeys(running: Running, chord: string): Promise<void> {
+  const at = await running.app.evaluate(({ BrowserWindow }) => { const window = BrowserWindow.getAllWindows()[0]; window.focus(); const box = window.getBounds(); return [box.x + Math.round(box.width / 2), box.y + Math.round(box.height / 2)]; });
+  const pressed = await (process.platform === "win32"
+    ? run("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", join(desktop, "tests/e2e/windows-keys.ps1"), "-Program", String(running.pid), "-Chord", chord])
+    : run("python3", [join(desktop, "tests/e2e/x-keys.py"), String(at[0]), String(at[1]), chord]));
+  ok(pressed.code === 0, `The key press could not be made: ${pressed.out}`);
+}
+
 export const report = () => ({ steps, failures });

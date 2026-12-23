@@ -7,10 +7,12 @@
  *   slide-preview.html, slide-preview.js  the player, taking its course from the builder page that frames it
  *
  * The player's own files, the typeface and the example course's pictures and recording are not copied: `servePlain`
- * answers for them from public/, at the addresses they have in the website.
+ * answers for them from public/, at the addresses they have in the website. The player is compiled into public/ first,
+ * so that it is always the one its source says.
  *
  * Usage, to look at the page yourself: node scripts/slides/plain/build.mjs   (it prints the address; Ctrl+C stops it)
  */
+import { execFileSync } from "node:child_process";
 import { createReadStream, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -103,6 +105,7 @@ const PREVIEW_SCRIPT = `(function () {
 /** Builds the plain page into `out`. */
 export async function buildPlain(out) {
   mkdirSync(out, { recursive: true });
+  execFileSync(process.execPath, [join(root, "scripts/browser/build.mjs")], { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
   await build({
     configFile: false, root, publicDir: false, logLevel: "error",
     resolve: { alias: { "@": root } },

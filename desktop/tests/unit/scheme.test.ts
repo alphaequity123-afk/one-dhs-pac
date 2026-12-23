@@ -1,4 +1,4 @@
-import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { FILE_POLICY, fileResponse, keptType, locate, mayShow, ORIGIN, PAGE_POLICY, PREVIEW_POLICY, respond, typeOf, within, type Places } from "../../main/scheme";
@@ -8,7 +8,8 @@ import { scratch } from "./help";
 // It answers for the application's own files and for the files kept with a course, and for nothing else on the disk.
 const folder = scratch();
 const site = () => {
-  const root = folder(), app = join(root, "app"), courses = join(root, "courses");
+  // Where the folder really is: Windows may give the one for passing files by a short name.
+  const root = realpathSync.native(folder()), app = join(root, "app"), courses = join(root, "courses");
   mkdirSync(join(app, "equity-toolkit-player", "audio"), { recursive: true });
   mkdirSync(join(courses, "course-a", "files"), { recursive: true });
   writeFileSync(join(app, "index.html"), "<!doctype html><title>Course Builder</title>");

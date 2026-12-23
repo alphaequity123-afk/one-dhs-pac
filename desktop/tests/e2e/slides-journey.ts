@@ -13,11 +13,8 @@ import { join } from "node:path";
 import type { SlideCourse } from "../../../lib/slides/schema.ts";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { CALLS, GLOBAL } from "../../slides/shared/bridge.ts";
-import {
-  answer, axe, axePath, axeResults, controls, desktop, focus, keys, makePhotograph, menu, ok, quit, refusingProxy, repo, report, run, same,
-  stateOf, step as numbered, stepCount, system, until, within, type Places, type Running,
-} from "./harness.ts";
-import { allAtOnce, choose, drag, edges, fillDisk, fits, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, realKeys, recordOf, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
+import { answer, axe, axePath, axeResults, controls, desktop, focus, keys, makePhotograph, menu, ok, quit, realKeys, refusingProxy, repo, report, run, same, stateOf, step as numbered, stepCount, system, until, within, type Places, type Running } from "./harness.ts";
+import { allAtOnce, choose, drag, edges, fillDisk, fits, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, recordOf, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
 import { mainSide } from "./slides-main.ts";
 
 const work = mkdtempSync(join(tmpdir(), "slides-e2e-"));

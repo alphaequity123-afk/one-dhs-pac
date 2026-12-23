@@ -247,6 +247,30 @@ console.log("What the marks and the narrow columns leave to be read");
   await page.frameLocator(".sb-preview-area iframe").locator("main h1, main h2").first().waitFor({ timeout: 30000 });
   const top = await page.evaluate(() => Math.round(document.querySelector("[data-preview-frame]").getBoundingClientRect().top + window.scrollY));
   ok(top <= 440, `the course in the preview starts in the upper half of the window (${top} pixels down)`);
+  // The keyboard stays where the person is: the slide the frame shows has loaded, and has not taken it. So the arrow keys
+  // go on along the list of slides, and between the two views, one press after another, however slowly they come.
+  const framed = () => page.evaluate(() => document.querySelector("[data-preview-frame]").contentDocument?.querySelector("#slide-title, main h1")?.textContent?.trim());
+  const keyboard = () => page.evaluate(() => { const at = document.activeElement; return at.tagName === "SELECT" ? at.selectedIndex : at.value ?? at.tagName; });
+  ok(await keyboard() !== "IFRAME", "opening the preview leaves the keyboard on the builder's own page");
+  const firstSlide = await framed(), list = page.locator("[data-start]");
+  await list.selectOption({ index: 0 });
+  await list.focus();
+  const went = [];
+  for (const n of [1, 2]) {
+    await page.keyboard.press("ArrowDown");
+    const wanted = (await list.locator("option").nth(n).innerText()).replace(/^\d+\. /, "");
+    await page.waitForFunction(title => document.querySelector("[data-preview-frame]").contentDocument?.querySelector("#slide-title, main h1")?.textContent?.trim() === title, wanted, { timeout: 15000 });
+    await page.waitForTimeout(250);
+    went.push(await keyboard());
+  }
+  same(went, [1, 2], "each press of the down arrow goes one slide on, and the list keeps the keyboard");
+  await page.locator('[data-view="slide"]').focus();
+  await page.keyboard.press("ArrowDown");
+  await page.frameLocator(".sb-preview-area iframe").locator(".is-reading").first().waitFor({ timeout: 15000 });
+  await page.waitForTimeout(250);
+  same(await keyboard(), "reading", "and the choice of a view keeps it when the course has changed to it");
+  await page.locator('[data-view="slide"]').check();
+  await list.selectOption({ label: await list.locator("option").evaluateAll((all, title) => all.map(one => one.label).find(label => label.replace(/^\d+\. /, "") === title), firstSlide) });
   // Going back does not lose the place: the editor opens at the slide the preview was at.
   const slide = await page.locator("[data-start] option").nth(2).evaluate(option => ({ id: option.value, title: option.textContent.replace(/^\d+\. /, "") }));
   await page.locator("[data-start]").selectOption(slide.id);

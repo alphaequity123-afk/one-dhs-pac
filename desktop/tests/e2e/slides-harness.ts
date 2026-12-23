@@ -204,13 +204,6 @@ export async function toTab(page: Page, kb: Keys, name: string, options: { back?
   ok((await focus(page)).name === name, `the keyboard is on the ${name} tab`);
 }
 
-/** A real key press on the program's window, as from a keyboard (x-keys.py): the way the menu's own keys are reached. */
-export async function realKeys(running: Running, chord: string): Promise<void> {
-  const at = await running.app.evaluate(({ BrowserWindow }) => { const window = BrowserWindow.getAllWindows()[0]; window.focus(); const box = window.getBounds(); return [box.x + Math.round(box.width / 2), box.y + Math.round(box.height / 2)]; });
-  const pressed = await run("python3", [join(desktop, "tests/e2e/x-keys.py"), String(at[0]), String(at[1]), chord]);
-  ok(pressed.code === 0, `The key press could not be made: ${pressed.out}`);
-}
-
 /**
  * Keys that come faster than the page can draw what they do: one key held down on a slow computer, or words put in by
  * dictation. All of them are sent at once, so each is waiting for the page when it is done with the one before.

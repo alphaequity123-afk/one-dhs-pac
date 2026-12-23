@@ -34,8 +34,9 @@ describe("what the application remembers", () => {
     writeFileSync(join(root, "settings.json"), JSON.stringify({ zoom: 1.25 }));
     // What a run leaves when it ends in the middle of writing its settings: names only this application's writer makes.
     for (const left of ["settings.json.414e8ea1807d.tmp", "settings.json.0123456789ab.tmp"]) writeFileSync(join(root, left), '{ "zoom": 2');
-    // Everything else in the folder is the browser engine's or somebody else's, whatever it is called.
-    const others = ["Preferences", "other.json.414e8ea1807d.tmp", "settings.json.414E8EA1807D.tmp", "settings.json.414e8ea1807.tmp", "settings.json.414e8ea1807d.tmp.bak", "settings.json.tmp", "x-settings.json.414e8ea1807d.tmp"];
+    // Everything else in the folder is the browser engine's or somebody else's, whatever it is called. (The one in
+    // capitals has digits of its own: to Windows a name in capitals is the same name.)
+    const others = ["Preferences", "other.json.414e8ea1807d.tmp", "settings.json.ABCDEF012345.tmp", "settings.json.414e8ea1807.tmp", "settings.json.414e8ea1807d.tmp.bak", "settings.json.tmp", "x-settings.json.414e8ea1807d.tmp"];
     for (const other of others) writeFileSync(join(root, other), `kept: ${other}`);
     mkdirSync(join(root, "settings.json.aaaaaaaaaaaa.tmp"));
     writeFileSync(join(root, "settings.json.aaaaaaaaaaaa.tmp", "inside.txt"), "kept");

@@ -1172,7 +1172,8 @@ function startPlayer(): void {
 
   applySettings();
   const startAt = preview && root.dataset.start ? entries.findIndex(entry => entry.slide.id === root.dataset.start) : -1;
-  if (startAt >= 0) showSlide(startAt);
+  // The preview is part of the builder's page, which has the keyboard: a slide that has loaded there does not take it.
+  if (startAt >= 0) showSlide(startAt, { focus: false });
   else showStart();
 }
 
