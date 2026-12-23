@@ -10,7 +10,7 @@
  */
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
-import type { ListedCourse, SlideHost, Start } from "@/lib/slides/host";
+import type { ListedCourse, Place, SlideHost, Start } from "@/lib/slides/host";
 import { firstUsable, useFocusKeeper } from "./focus";
 import { PlaceLink } from "./nav";
 
@@ -20,8 +20,10 @@ const when = (iso: string) => new Date(iso).toLocaleString("en-US", { dateStyle:
 /** A click that acts once: the second click of a double click could land on the row that has moved into this one's place. */
 const once = (act: () => Promise<void>) => (event: MouseEvent) => { if (event.detail < 2) void act(); };
 
-export function CourseList({ host, initial, notes }: {
+export function CourseList({ host, initial, place, notes }: {
   host: SlideHost; initial?: { courses: ListedCourse[]; deleted: ListedCourse[] };
+  /** The place shown now, where one page shows every screen: going to the list again asks for the courses again. */
+  place?: Place;
   /** What the page around the builder has to say about the courses, shown under the heading. */
   notes?: ReactNode;
 }) {
@@ -64,7 +66,7 @@ export function CourseList({ host, initial, notes }: {
     setListed("yes");
   }, [host]);
   const ask = useCallback(async () => { setListed("asking"); await refresh(); }, [refresh]);
-  useEffect(() => { if (!initial) void ask(); }, [initial, ask]);
+  useEffect(() => { if (!initial) void ask(); }, [initial, ask, place]);
 
   /** One course is started at a time, however often its button is pressed. */
   const begin = async (work: () => Promise<void>) => {

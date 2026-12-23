@@ -41,7 +41,7 @@ export function SidePanel({ api, tab, setTab, order }: { api: EditorApi; tab: Ta
     </div>
     <div className="sb-tabpanel" role="tabpanel" id={`sb-panel-${tab}`} aria-labelledby={`sb-tab-${tab}`}>
       {tab === "properties" ? <Properties api={api} /> : null}
-      {tab === "objects" ? <Objects api={api} /> : null}
+      {tab === "objects" ? <Objects api={api} toMedia={() => { setTab("media"); document.getElementById("sb-tab-media")?.focus(); }} /> : null}
       {tab === "panels" ? <Panels api={api} /> : null}
       {tab === "reading" ? <Reading api={api} order={order} /> : null}
       {tab === "narration" ? <NarrationTab api={api} /> : null}
@@ -55,7 +55,7 @@ export function SidePanel({ api, tab, setTab, order }: { api: EditorApi; tab: Ta
 // ---------------------------------------------------------------------------------------------------------------
 // Objects
 
-function Objects({ api }: { api: EditorApi }) {
+function Objects({ api, toMedia }: { api: EditorApi; toMedia: () => void }) {
   const { course, slide, editingPanel, change } = api;
   const [kind, setKind] = useState<AddKind>("text");
   const pictures = course.media.filter(item => item.kind === "picture");
@@ -79,7 +79,10 @@ function Objects({ api }: { api: EditorApi }) {
         <select id={pictureId} value={picture || pictures[0].id} onChange={event => setPicture(event.target.value)}>
           {pictures.map(item => <option key={item.id} value={item.id}>{mediaName(item)}</option>)}
         </select>
-      </div> : <p className="sb-help">{WORDS.media.none} {WORDS.media.lead}</p> : null}
+      </div> : <>
+        <p className="sb-help">{WORDS.objects.noPicture}</p>
+        <div className="sb-row"><button type="button" className="sb-button" data-to-media="" onClick={toMedia}>{WORDS.objects.toMedia}</button></div>
+      </> : null}
       <button type="button" className="sb-button is-primary" onClick={add} disabled={kind === "picture" && !pictures.length}>
         {WORDS.objects.addButton}{panel ? ` (${WORDS.objects.inPanel(panel.name)})` : ""}
       </button>

@@ -175,6 +175,87 @@ console.log("The builder's own look, with no other style sheet");
   log("typeface, text, buttons, fields, links and measures");
 }
 
+console.log("What the marks and the narrow columns leave to be read");
+{
+  const { context, page } = await open();
+  // The words in a row of the list stand on one line, whatever else is in the row.
+  const middles = await page.evaluate(() => [...document.querySelectorAll("[data-course-table] tbody tr:first-child > :is(th, td)")].map(cell => {
+    const words = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT), range = document.createRange();
+    range.selectNodeContents(words.nextNode());
+    const box = range.getBoundingClientRect();
+    return Math.round((box.top + box.bottom) / 2);
+  }));
+  same(Math.max(...middles) - Math.min(...middles) <= 1, true, `the words in a row of the list line up (${middles.join(", ")})`);
+  await openEditor(page);
+  // The course map is a narrow column: a title has room for a few words on a line, and no word is broken in two.
+  const map = await page.evaluate(() => {
+    const broken = [], widths = [];
+    for (const title of document.querySelectorAll(".sb-slide-title")) {
+      widths.push(Math.round(title.parentElement.getBoundingClientRect().width));
+      for (const node of title.childNodes) for (const word of node.textContent.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        if (new Set([...range.getClientRects()].map(box => Math.round(box.top))).size > 1) broken.push(word[0]);
+      }
+    }
+    return { broken, narrowest: Math.min(...widths) };
+  });
+  same(map.broken, [], "no word of a slide's title is broken in the course map");
+  ok(map.narrowest >= 135, `a slide's title has room beside its buttons in the course map (${map.narrowest} pixels)`);
+
+  // What marks an object on the canvas stands around it: it never covers the letters an author is working on.
+  const under = marks => page.evaluate(selector => {
+    const frame = document.querySelector(".sb-canvas-stage iframe"), at = frame.getBoundingClientRect(), covered = [];
+    const boxes = [...document.querySelectorAll(selector)].map(mark => mark.getBoundingClientRect());
+    const walk = frame.contentDocument.createTreeWalker(frame.contentDocument.getElementById("frame"), NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      if (!node.textContent.trim()) continue;
+      const range = frame.contentDocument.createRange();
+      range.selectNodeContents(node);
+      for (const line of range.getClientRects()) {
+        if (!line.width) continue;
+        const left = at.left + line.left, top = at.top + line.top;
+        // A line is a little taller than its letters: a mark may touch that room, and nothing more.
+        if (boxes.some(box => Math.min(box.right, left + line.width) - Math.max(box.left, left) > 1 && Math.min(box.bottom, top + line.height) - Math.max(box.top, top) > 3)) covered.push(node.textContent.trim().slice(0, 30));
+      }
+    }
+    return { marks: boxes.length, covered };
+  }, marks);
+  await page.locator("#sb-tab-objects").click();
+  for (const object of await page.locator("[data-object-button]").all()) {
+    await object.click();
+    await page.mouse.move(0, 0);
+    same(await under(".sb-handle"), { marks: 8, covered: [] }, `the handles leave the words of "${(await object.innerText()).replace(/\s+/g, " ")}" to be read`);
+  }
+  await shot(page, "marks-selected");
+  await page.locator("#sb-tab-reading").click();
+  await page.locator(".sb-number-badge").first().waitFor();
+  const numbered = await under(".sb-number-badge");
+  same([numbered.marks >= 2, numbered.covered], [true, []], "the numbers of the reading order leave the words beside them to be read");
+  same(await page.evaluate(() => { const stage = document.querySelector(".sb-canvas-stage").getBoundingClientRect(); return [...document.querySelectorAll(".sb-number-badge")].every(badge => badge.getBoundingClientRect().left >= stage.left); }), true, "and stay inside the slide");
+  await shot(page, "marks-numbers");
+
+  // The preview is there to show the course: at this size its controls leave more than half of the window to it.
+  await page.locator("[data-preview-link]").click();
+  await page.frameLocator(".sb-preview-area iframe").locator("main h1, main h2").first().waitFor({ timeout: 30000 });
+  const top = await page.evaluate(() => Math.round(document.querySelector("[data-preview-frame]").getBoundingClientRect().top + window.scrollY));
+  ok(top <= 440, `the course in the preview starts in the upper half of the window (${top} pixels down)`);
+  await context.close();
+
+  // A course with no picture yet says where one is added, and the way there is a button.
+  const none = await open("?courses=none");
+  await none.page.getByRole("button", { name: "Create course" }).click();
+  await none.page.locator(".sb-editor").waitFor();
+  await none.page.locator("#sb-tab-objects").click();
+  await none.page.locator('[data-field="add-object"]').selectOption("picture");
+  same(await none.page.locator(".sb-add .sb-help").innerText(), "This course has no picture yet. Add one in Course media, then come back here to put it on the slide.", "a course with no picture says where one is added");
+  await none.page.locator("[data-to-media]").click();
+  same(await none.page.evaluate(() => [document.querySelector('[role="tab"][aria-selected="true"]').id, document.activeElement.id]), ["sb-tab-media", "sb-tab-media"], "and its button goes there, with the keyboard");
+  await none.context.close();
+  log("titles in the course map, handles, numbers, rows, the preview, and where a picture is added");
+}
+
 console.log("Every screen, at the usual size");
 {
   const { context, page, problems } = await open();

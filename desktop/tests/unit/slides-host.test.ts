@@ -791,13 +791,13 @@ describe("Closing the window with a course open", () => {
   it("the person can have it tried again: kept this time, the window closes as was asked; if not, they are asked again", async () => {
     const { page, say, closed, held } = program();
     const about: NotKept[] = [], choices: ("again" | "stay")[] = ["again", "again", "stay"];
-    let keeps = false;
-    const host = slideDesktopHost(page, { ask: async one => { about.push(one); if (about.length === 2) keeps = true; return choices.shift()!; } });
+    let keeps = false, told = 0;
+    const host = slideDesktopHost(page, { ask: async one => { about.push(one); if (about.length === 2) keeps = true; return choices.shift()!; }, kept: () => { told++; expect(about.length).toBe(2); } });
     const open = work(true, async () => keeps);
     host.leaving(open);
     say({ type: "closing" });
     await settled();
-    expect([about.length, open.asked, closed()]).toEqual([2, 3, 1]);
+    expect([about.length, open.asked, closed(), told]).toEqual([2, 3, 1, 1]);
     // The window was held open each time the person was asked.
     expect(held()).toBe(2);
     expect(about.map(one => one.going)).toEqual(["close", "close"]);

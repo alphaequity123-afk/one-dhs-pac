@@ -273,6 +273,8 @@ export const WORDS = {
     add: "Add",
     addWhat: "Object to add",
     addButton: "Add object",
+    noPicture: "This course has no picture yet. Add one in Course media, then come back here to put it on the slide.",
+    toMedia: "Go to Course media",
     select: (name: string) => `Select ${name}`,
     forward: "Bring forward",
     back: "Send back",

@@ -65,6 +65,8 @@ export type DesktopOptions = {
    * without them, or to have them tried once more. With nobody to ask, the course stays open.
    */
   ask?: (about: NotKept) => Promise<"stay" | "go" | "again">;
+  /** Told when the changes the person was asked about were kept after all, once tried again. */
+  kept?: () => void;
 };
 
 /** What the person is told before changes that could not be kept are left behind. */
@@ -439,7 +441,7 @@ export function slideDesktopHost(bridge: DesktopBridge, options: DesktopOptions 
       now.asking = false;
       if (choice === "go") return true;
       if (choice !== "again") return false;
-      if (await keep(open)) return true;
+      if (await keep(open)) { options.kept?.(); return true; }
     }
   };
   const leave = async (going: NotKept["going"], tryFirst: boolean): Promise<boolean> => {

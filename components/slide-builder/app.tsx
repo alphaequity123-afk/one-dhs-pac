@@ -102,7 +102,7 @@ export function SlideBuilderApp({ host, notes }: { host: PageHost;
 
   let screen;
   if (place.screen === "list") {
-    screen = <div className="sb-shell"><CourseList host={host} notes={notes} /></div>;
+    screen = <div className="sb-shell"><CourseList host={host} place={place} notes={notes} /></div>;
   } else if (!here) {
     screen = <div className="sb-root sb-shell" data-opening="">
       <h1>{product}</h1>

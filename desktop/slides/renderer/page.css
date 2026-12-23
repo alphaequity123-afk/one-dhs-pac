@@ -1,0 +1,34 @@
+/* What the page around the slide builder gives it in Slide Builder: the program's own typeface, and a plain page. The
+   builder's own rules are in components/slide-builder/slide-builder.css; the rules for what Slide Builder adds beside
+   the builder's screens (program.tsx) are the ones named "sd-". */
+@font-face { font-family: "Google Sans Flex"; src: url(/equity-toolkit-player/sans.woff2) format("woff2"); font-weight: 100 1000; font-display: swap; }
+/* Whatever the keyboard lands on is brought into sight with room around it, never flush against the window's edge. */
+html { background: #f1f4f8; scroll-padding-block: 24px; }
+body { margin: 0; }
+.opening { margin: 0; padding: 28px 24px; color: #12283a; font: 1rem/1.55 "Google Sans Flex", "Segoe UI", system-ui, sans-serif; }
+
+.sd-notes { display: grid; gap: 12px; }
+.sd-notes:not(:empty) { margin-bottom: 24px; }
+.sb-root .sd-note { max-width: none; margin: 0; padding: 14px 18px; border: 1px solid var(--sb-line); border-left: 6px solid var(--sb-navy); border-radius: 6px; background: #fff; overflow-wrap: anywhere; }
+.sb-root .sd-note.is-warning { border-left-color: var(--sb-warn); }
+.sb-root .sd-note h2 { font-size: 1.3rem; }
+.sb-root .sd-note ul { margin: 0 0 14px; padding-left: 1.2rem; list-style: disc; }
+/* A place on the person's computer: long, with few places to break. */
+.sd-path { font-weight: 600; overflow-wrap: anywhere; }
+
+.sb-root .sd-opening { position: fixed; inset: auto max(24px, calc(50vw - 32rem)) 16px; z-index: 20; margin: 0; }
+
+.sd-trouble p { overflow-wrap: anywhere; }
+.sd-trouble h1 + p { padding-bottom: 0; }
+.sd-ways { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 24px; }
+.sd-ways .sb-button { max-width: 100%; text-align: start; }
+.sb-root .sd-said { font-weight: 600; }
+.sb-root .sd-said:empty { margin: 0; }
+
+.sb-dialog:has(.sd-where) { max-width: min(46rem, calc(100vw - 32px)); }
+.sd-where dl { margin: 0 0 12px; }
+.sd-where dt { font-weight: 600; }
+.sd-where dd { margin: 4px 0 12px; }
+.sd-plan { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--sb-line); }
+.sb-root .sd-lines { margin: 0 0 14px; padding-left: 1.2rem; list-style: disc; }
+.sb-dialog:has([data-told], [data-leave]) :is(p, li) { overflow-wrap: anywhere; }
