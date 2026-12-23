@@ -109,6 +109,9 @@ async function walk(name, viewport, each) {
 
 const shots = [], panels = [];
 await walk("wide", { width: 1366, height: 900 }, async (page, n) => { shots[n] = await page.locator(".stage").screenshot({ type: "jpeg", quality: 60 }); });
+// SLIDES names slides to keep at full size, by course: "slug:1,8,9".
+const [keep, list] = (process.env.SLIDES ?? "").split(":");
+if (keep === slug) for (const n of list.split(",")) writeFileSync(join(folder, `${slug}-slide-${n}.jpg`), shots[n - 1]);
 const sheet = await browser.newPage({ viewport: { width: 1600, height: 1200 } });
 for (const [kind, shown] of [["", shots], ["-panels", panels]]) for (let from = 0; from < shown.length; from += 20) {
   await sheet.setContent(`<style>body{margin:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font:14px Arial}img{width:100%;display:block}</style>${shown.slice(from, from + 20).map((shot, i) => `<div>${from + i + 1}<img src="data:image/jpeg;base64,${shot.toString("base64")}"></div>`).join("")}`);
