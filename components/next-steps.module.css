@@ -14,10 +14,12 @@
 .step li { margin-bottom: .6rem; }
 .step li p { margin: .1rem 0 0; }
 .step a { overflow-wrap: anywhere; }
+/* Clear of the table's rounded corner, which cut into the first letter. */
+.step caption { padding: .3rem .5rem 0; }
 @media (max-width: 600px) {
   /* The comparison fits a phone without scrolling sideways. */
   .step table { width: 100% !important; min-width: 0 !important; table-layout: fixed; font-size: .875rem; }
-  .step table :is(th, td) { min-width: 0 !important; padding: .45rem .4rem !important; overflow-wrap: break-word; }
-  .step thead td { width: 36%; }
-  .step tbody th { overflow-wrap: normal; }
+  .step table :is(th, td) { min-width: 0 !important; padding: .45rem .4rem !important; overflow-wrap: break-word; hyphens: auto; }
+  .step thead td { width: 30%; }
+  .step tbody th { overflow-wrap: normal; hyphens: manual; }
 }
