@@ -68,12 +68,12 @@ export async function respond(options: { model: string; instructions: string; in
  * Write a reply and hand over the words as they arrive, so the page can show the answer while it is written.
  * `onStart` fires once, before the first words, each time an attempt begins producing text.
  */
-export async function respondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; onDelta: (text: string) => void }): Promise<string> {
+export async function respondStream(options: { model: string; instructions: string; input: string; maxOutputTokens?: number; timeoutMs?: number; effort?: "none" | "low"; onDelta: (text: string) => void }): Promise<string> {
   if (vertexSelected()) return vertexRespondStream(options);
   const response = await fetch(`${BASE}/responses`, {
     method: "POST",
     headers: { authorization: `Bearer ${key()}`, "content-type": "application/json" },
-    body: JSON.stringify({ model: options.model, instructions: options.instructions, input: options.input, stream: true, store: false, ...(options.maxOutputTokens ? { max_output_tokens: options.maxOutputTokens } : {}) }),
+    body: JSON.stringify({ model: options.model, instructions: options.instructions, input: options.input, stream: true, store: false, ...(options.effort ? { reasoning: { effort: options.effort } } : {}), ...(options.maxOutputTokens ? { max_output_tokens: options.maxOutputTokens } : {}) }),
     signal: AbortSignal.timeout(options.timeoutMs ?? 60_000),
   });
   if (!response.ok || !response.body) throw new Error(`OpenAI /responses failed with ${response.status}: ${(await response.text()).slice(0, 300)}`);
