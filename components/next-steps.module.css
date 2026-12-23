@@ -19,7 +19,7 @@
 @media (max-width: 600px) {
   /* The comparison fits a phone without scrolling sideways. */
   .step table { width: 100% !important; min-width: 0 !important; table-layout: fixed; font-size: .875rem; }
-  .step table :is(th, td) { min-width: 0 !important; padding: .45rem .4rem !important; overflow-wrap: break-word; }
+  .step table :is(th, td) { min-width: 0 !important; padding: .45rem .4rem !important; font-size: .875rem !important; overflow-wrap: break-word; hyphens: auto; }
   .step thead td { width: 36%; }
-  .step tbody th { overflow-wrap: normal; }
+  .step tbody th { overflow-wrap: normal; hyphens: manual; }
 }
