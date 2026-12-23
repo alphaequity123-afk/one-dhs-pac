@@ -8,42 +8,57 @@
  * - it has no course.slides.json, or holds anything that is not the course or a media/<sha256>.<ending> file of a
  *   kind a course can hold;
  * - one of its media files is packed rather than kept as it is, so no small file can swell when it is written out;
- * - the course is larger than a course can be (checked before it is unpacked), is not text, or does not fit the
- *   format; the problems are listed in the format's own words, with anything they quote from the file cut short and
- *   cleared of control and direction characters;
+ * - the course is larger than a course can be (checked before it is unpacked) or is not text;
+ * - the course holds more than a course does: one piece of text, one list, the number of values in all or the depth
+ *   of lists inside lists past COURSE_ROOM. This is looked at before the format is checked, so a small file made to
+ *   keep the check busy for minutes, or to fill the memory with its problems, is turned away at once;
+ * - the course does not fit the format; the first few problems are listed in the format's own words, with anything
+ *   they quote from the file cut short and cleared of what cannot be seen (`tidy`);
+ * - the course names a "/path" that is not plain, or is not in the list of the application's own files the caller
+ *   gives. A course from someone else can name any path at all; only the application knows which are its files;
  * - the course names an added file that is not in it, or it holds a file the course does not name;
  * - a media file's SHA-256 is not the one in its name, its first bytes are not the kind its name's ending says, it is
- *   larger than its kind may be, or the course uses it as another kind or type than it is.
+ *   empty, it is larger than its kind may be, or the course uses it as another kind or type than it is.
  *
- * Nothing here writes a file or uses a name from the zip as a path. Whoever calls it writes each media file under the
- * name given back, which is always "<sha256>.<ending>": 64 small hexadecimal characters, a dot and a known ending.
+ * Nothing here writes a file, reads a file from a disk, or uses a name from the zip or the course as a path. Whoever
+ * calls it writes each media file under the name given back, which is always "<sha256>.<ending>": 64 small
+ * hexadecimal characters, a dot and a known ending.
  *
  * The bytes come through a ByteSource, so a large course file is read from disk a piece at a time: one media file is
  * held at once. Each media file is read once to be checked when the file is opened, and checked again every time it is
- * read after that, in case the file on disk has changed since.
+ * read after that, in case the file on disk has changed since. A ByteSource that fails gives a refusal; one that never
+ * answers is the caller's to stop.
  *
- * Imports here are relative, so scripts can load this file with Node as it is.
+ * The sentences given back quote the file. Show them as text, never as markup.
+ *
+ * Nothing here needs Node (tests/slides-desktop-publish.test.ts follows every import). Imports here are relative, so
+ * scripts can load this file with Node as it is.
  */
-import { COURSE_ENTRY, MEDIA_ENTRY, ownFiles, sha256, type Ending } from "./course-file.ts";
-import { KIND_WORDS, LIMITS, sniff, type MediaKind } from "./file-types.ts";
+import { COURSE_ENTRY, COURSE_ROOM, MEDIA_ENTRY, ownFileProblem, ownFiles, sha256, shapeProblem, shownEntry, strangePaths, tidy, tooLarge, type CourseRoom, type Ending } from "./course-file.ts";
+import { fileText } from "./draft.ts";
+import type { MediaKind } from "./file-types.ts";
 import { upgradeSlideFile } from "./migrate.ts";
-import { checkSlideFile, VERSION, type MediaItem, type SlideCourseFile } from "./schema.ts";
-import { openZip, sizeWords, UNZIP_LIMITS, ZipRefused, type ByteSource, type RefusedReason, type UnzipLimits, type UnzipTools, type ZipFile } from "../../scripts/courses/package/unzip.ts";
+import { checkSlideFile, VERSION, type SlideCourseFile } from "./schema.ts";
+import { openZip, sizesApart, UNZIP_LIMITS, ZipRefused, type ByteSource, type RefusedReason, type UnzipLimits, type UnzipTools, type ZipFile } from "../../scripts/courses/package/unzip.ts";
 
-export type CourseFileLimits = UnzipLimits & {
-  /** The most the course itself (course.slides.json) may hold once unpacked, in bytes. */
-  courseBytes: number;
-  /** The most a media file of each kind may hold, in bytes: what the Slide builder takes when a file is added. */
-  kindBytes: Record<MediaKind, number>;
-};
+/** The zip reader's limits, and what a course file may hold beside them. */
+export type CourseFileLimits = UnzipLimits & CourseRoom;
 
-const MB = 1024 * 1024;
-
-/** The limits when none are given: the zip reader's own, 64 MB for the course, and the Slide builder's limit for each kind of file. */
-export const COURSE_FILE_LIMITS: CourseFileLimits = { ...UNZIP_LIMITS, courseBytes: 64 * MB, kindBytes: { ...LIMITS } };
+/** The limits when none are given: the zip reader's own, and the room a course file has (COURSE_ROOM). */
+export const COURSE_FILE_LIMITS: CourseFileLimits = { ...UNZIP_LIMITS, ...COURSE_ROOM };
 
 export type CourseFileReason = RefusedReason
-  | "no-course" | "stray" | "packed" | "course-size" | "course-text" | "course-format" | "missing" | "unused" | "changed" | "kind" | "file-size";
+  | "no-course" | "stray" | "packed" | "course-size" | "course-text" | "course-shape" | "course-format" | "path" | "missing" | "unused" | "changed" | "kind" | "file-size";
+
+export type OpenOptions = {
+  /** Limits to use in place of COURSE_FILE_LIMITS, each one that is given. */
+  limits?: Partial<CourseFileLimits>;
+  /**
+   * The application's own files a course may name, each as the course names it ("/folder/name.ext"). A course that
+   * names any other path is refused. With no list, a course may name only the files the course file holds.
+   */
+  applicationFiles?: Iterable<string>;
+};
 
 /** One of the course's added files, checked. `name` is "<sha256>.<ending>"; `src` is how the course names it. */
 export type OpenedMedia = {
@@ -61,7 +76,7 @@ export type OpenedCourseFile =
   | {
     ok: true;
     file: SlideCourseFile;
-    /** The course's text, as the file holds it. */
+    /** The course's text as a course file is written (`fileText`), made from the course that was checked. */
     text: string;
     /** The format version the file was saved in, when it was brought up to the current one. */
     upgradedFrom?: number;
@@ -71,45 +86,34 @@ export type OpenedCourseFile =
   | {
     ok: false;
     reason: CourseFileReason;
-    /** A sentence for a person. It ends with a colon when `details` lists what it speaks of. */
+    /** A sentence for a person. It ends with a colon when `details` lists what it speaks of. Show it as text. */
     problem: string;
     details: string[];
   };
 
 const CANNOT = "This course file cannot be opened.";
-const KIND_OF: Record<Ending, MediaKind> = { webp: "picture", jpg: "picture", png: "picture", avif: "picture", mp3: "audio", m4a: "audio", vtt: "captions", pdf: "document", docx: "document", xlsx: "document", pptx: "document" };
-/** "a picture", "a recording": a kind of file, in a sentence. */
-const a = (kind: MediaItem["kind"]) => kind === "video" ? "a video" : `a ${KIND_WORDS[kind].toLowerCase()}`;
-/** The most problems with the course that are listed, and the most characters of each. */
-const MOST_LISTED = 8, MOST_SHOWN = 240;
+/** The most problems with the course, or paths it may not name, that are listed. */
+const MOST_LISTED = 8;
+/** What is said of a file whose format has a name that is not a short plain word. */
+const NOT_A_COURSE = "This file does not hold a slide course.";
 
-/**
- * Words that came out of the file, made safe to show: no control characters, no characters that turn the direction of
- * the text or cannot be seen, and never at length. The format's own messages quote a course's titles and names.
- */
-function tidy(words: string): string {
-  const seen = [...words.replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]+/g, " ").replace(/ {2,}/g, " ").trim()];
-  return seen.length > MOST_SHOWN ? `${seen.slice(0, MOST_SHOWN).join("")}…` : seen.join("");
-}
-
-/** A name from the zip as it is shown: a media file's long name is cut short. The zip reader has made sure it is plain. */
-function shown(name: string): string {
-  const media = MEDIA_ENTRY.exec(name);
-  if (media) return `"media/${media[1].slice(0, 12)}….${media[2]}"`;
-  return `"${name.length > 60 ? `${name.slice(0, 60)}…` : name}"`;
+/** The first few of a list, each made safe to show, and how many more there are. */
+function listed(all: readonly string[]): string[] {
+  const more = all.length - MOST_LISTED;
+  return [...all.slice(0, MOST_LISTED).map(line => tidy(line)), ...(more > 0 ? [`And ${more.toLocaleString("en-US")} more.`] : [])];
 }
 
 /**
  * Opens a slide course file, or says in a sentence why it was not opened. Reads and checks every file in it before
- * giving anything back. The limits are COURSE_FILE_LIMITS unless others are given.
- *
- * Throws only when the bytes cannot be read at all (the disk, not the file's contents).
+ * giving anything back. The limits are COURSE_FILE_LIMITS unless others are given. Never throws for what the file
+ * holds or for a failure to read it.
  */
-export async function openCourseFile(source: ByteSource, tools: UnzipTools, given: Partial<CourseFileLimits> = {}): Promise<OpenedCourseFile> {
-  const limits: CourseFileLimits = { ...COURSE_FILE_LIMITS, ...given };
+export async function openCourseFile(source: ByteSource, tools: UnzipTools, options: OpenOptions = {}): Promise<OpenedCourseFile> {
+  const limits: CourseFileLimits = { ...COURSE_FILE_LIMITS, ...options.limits };
   const refused = (reason: CourseFileReason, words: string, details: string[] = []): OpenedCourseFile => ({ ok: false, reason, problem: `${CANNOT} ${words}`, details });
+  /** What a failed read is: a refusal the zip reader gave, or bytes that could not be had at all. */
   const fromZip = (error: unknown): OpenedCourseFile => {
-    if (!(error instanceof ZipRefused)) throw error;
+    if (!(error instanceof ZipRefused) || error.reason === "read") return refused("read", "It could not be read from where it is kept. Try again, or copy the file to this computer first.");
     return refused(error.reason, error.reason === "not-zip" ? "It is not a zip file." : error.message);
   };
 
@@ -127,66 +131,82 @@ export async function openCourseFile(source: ByteSource, tools: UnzipTools, give
   for (const file of zip.files) {
     if (file === course) continue;
     const media = MEDIA_ENTRY.exec(file.name);
-    if (!media) return refused("stray", `${shown(file.name)} does not belong in a course file. A course file holds the course and the files the course names, and nothing else.`);
-    if (!file.stored) return refused("packed", `${shown(file.name)} is packed. A course file keeps each picture, recording, captions file and document as it is.`);
+    if (!media) return refused("stray", `${shownEntry(file.name)} does not belong in a course file. A course file holds the course and the files the course names, and nothing else.`);
+    if (!file.stored) return refused("packed", `${shownEntry(file.name)} is packed. A course file keeps each picture, recording, captions file and document as it is.`);
     held.set(`${media[1]}.${media[2]}`, { file, ending: media[2] as Ending, sha: media[1] });
   }
-  if (course.size > limits.courseBytes) return refused("course-size", `Its course is ${sizeWords(course.size)}. The most a course can be is ${sizeWords(limits.courseBytes)}.`);
+  if (course.size > limits.courseBytes) {
+    const [size, most] = sizesApart(course.size, limits.courseBytes);
+    return refused("course-size", `Its course is ${size}. The most a course can be is ${most}.`);
+  }
   for (const { file, ending } of held.values()) {
-    const kind = KIND_OF[ending];
-    if (file.size > limits.kindBytes[kind]) return refused("file-size", `${shown(file.name)} is ${sizeWords(file.size)}. The most ${a(kind)} may be is ${sizeWords(limits.kindBytes[kind])}.`);
+    const large = tooLarge(shownEntry(file.name), ending, file.size, limits.kindBytes);
+    if (large) return refused("file-size", large);
   }
 
   // The course: text, in the slide course format.
-  let text: string, value: unknown;
+  let bytes: Uint8Array, value: unknown;
   try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(await zip.read(course));
-    value = JSON.parse(text);
+    bytes = await zip.read(course);
   } catch (error) {
-    if (error instanceof ZipRefused) return fromZip(error);
+    return fromZip(error);
+  }
+  try {
+    value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  } catch {
     return refused("course-text", "Its course is not kept as text that can be read.");
   }
-  const upgraded = upgradeSlideFile(value);
-  // A sentence that quotes the file is used only when what it quotes is short and plain.
-  if (!upgraded.ok) return refused("course-format", tidy(upgraded.problem) === upgraded.problem ? upgraded.problem : "This file does not hold a slide course.");
-  const checked = checkSlideFile(upgraded.value);
-  if (!checked.ok) {
-    const more = checked.problems.length - MOST_LISTED;
-    return refused("course-format", "Its course does not fit the slide course format:", [...checked.problems.slice(0, MOST_LISTED).map(tidy), ...(more > 0 ? [`And ${more} more.`] : [])]);
+  // How much it holds, before anything walks all of it: the check's work and its list of problems grow with the course.
+  const shape = shapeProblem(value, limits);
+  if (shape) return refused("course-shape", shape);
+  let file: SlideCourseFile, from: number;
+  try {
+    const upgraded = upgradeSlideFile(value);
+    // The one sentence that quotes the file names its format. It is used only when that name is a short plain word.
+    const format = (value as { format?: unknown } | null)?.format;
+    if (!upgraded.ok) return refused("course-format", typeof format === "string" && !/^[a-z0-9-]{1,40}$/.test(format) ? NOT_A_COURSE : tidy(upgraded.problem));
+    const checked = checkSlideFile(upgraded.value);
+    if (!checked.ok) return refused("course-format", "Its course does not fit the slide course format:", listed(checked.problems));
+    file = checked.file;
+    from = upgraded.from;
+  } catch {
+    // The check is not expected to fail on anything in the room above. If it ever does, that is a refusal too.
+    return refused("course-format", "Its course could not be checked against the slide course format.");
   }
-  const file = checked.file;
+
+  // A path in the course is only ever a name. It must be one of the application's own files, said by the caller.
+  const strange = strangePaths(file.course, options.applicationFiles);
+  if (strange.length) {
+    return refused("path", strange.length === 1
+      ? "Its course names a file that is not one of this application's own files and is not in the course file:"
+      : `Its course names ${strange.length.toLocaleString("en-US")} files that are not this application's own files and are not in the course file:`, listed(strange));
+  }
 
   // The course and the media folder must name the same files.
   const own = ownFiles(file.course);
-  if (own.unfit.length) return refused("kind", own.unfit.length === 1 ? "Its course names a file of a kind a course file cannot hold:" : "Its course names files of a kind a course file cannot hold:", own.unfit);
+  if (own.unfit.length) return refused("kind", own.unfit.length === 1 ? "Its course names a file of a kind a course file cannot hold:" : "Its course names files of a kind a course file cannot hold:", listed(own.unfit));
   const missing = own.files.filter(wanted => !held.has(wanted.name)).map(wanted => wanted.name);
-  if (missing.length) return refused("missing", missing.length === 1 ? "Its course names a file that is not in it:" : `Its course names ${missing.length} files that are not in it:`, missing);
+  if (missing.length) return refused("missing", missing.length === 1 ? "Its course names a file that is not in it:" : `Its course names ${missing.length.toLocaleString("en-US")} files that are not in it:`, listed(missing));
   const named = new Set(own.files.map(wanted => wanted.name));
-  for (const [name, { file: entry }] of held) if (!named.has(name)) return refused("unused", `It holds a file its course does not use: ${shown(entry.name)}.`);
+  for (const [name, { file: entry }] of held) if (!named.has(name)) return refused("unused", `It holds a file its course does not use: ${shownEntry(entry.name)}.`);
 
   // Each file: the bytes its name says, of the kind its name says, used by the course as what it is.
-  const users = new Map<string, MediaItem[]>();
-  for (const item of file.course.media) if (item.src) users.set(item.src, [...(users.get(item.src) ?? []), item]);
   const media: OpenedMedia[] = [];
   for (const wanted of own.files) {
     const { file: entry, sha, ending } = held.get(wanted.name)!;
-    const show = shown(entry.name);
+    const show = shownEntry(entry.name);
     const changed = `${show} was changed or damaged after the course file was made: it is not the file the course names.`;
-    let data: Uint8Array;
+    let data: Uint8Array, hash: string;
     try {
       data = await zip.read(entry);
+      hash = data.length ? await sha256(data) : sha;
     } catch (error) {
       return fromZip(error);
     }
-    if (!data.length) return refused("kind", `${show} is empty.`);
-    if (await sha256(data) !== sha) return refused("changed", changed);
-    const found = sniff(data);
-    if (!found) return refused("kind", `${show} is not a picture, recording, captions file or document a course can hold.`);
-    if (found.ext !== ending) return refused("kind", `${show} has a name that ends in .${ending}, but it holds ${a(found.kind)} (${found.ext.toUpperCase()}).`);
-    for (const item of users.get(wanted.src) ?? []) {
-      if (item.kind !== found.kind) return refused("kind", `Its course uses ${show} as ${a(item.kind)}, but it is ${a(found.kind)}.`);
-      if (item.type !== found.type) return refused("kind", `Its course gives ${show} the type ${tidy(item.type)}, but it is ${found.type}.`);
-    }
+    if (data.length && hash !== sha) return refused("changed", changed);
+    const problem = ownFileProblem(show, ending, data, wanted.users, limits.kindBytes);
+    if (problem) return refused(problem.reason, problem.words);
+    const found = { kind: wanted.users[0].kind as MediaKind, type: wanted.users[0].type };
     media.push({
       src: wanted.src, name: wanted.name, kind: found.kind, type: found.type, bytes: data.length,
       async read() {
@@ -197,5 +217,6 @@ export async function openCourseFile(source: ByteSource, tools: UnzipTools, give
     });
   }
 
-  return upgraded.from < VERSION ? { ok: true, file, text, upgradedFrom: upgraded.from, media } : { ok: true, file, text, media };
+  const text = fileText(file.course);
+  return from < VERSION ? { ok: true, file, text, upgradedFrom: from, media } : { ok: true, file, text, media };
 }

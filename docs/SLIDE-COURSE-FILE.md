@@ -12,7 +12,15 @@ so can a page or a script. The website's own packaging is unchanged and still ma
 | The zip writer (`zip`, `zipAsync`, `zipStream`, `inPieces`) | `scripts/courses/package/zip.ts` |
 | The strict zip reader (`openZip`) | `scripts/courses/package/unzip.ts`; Node's inflate for it in `node-tools.ts` |
 | The two packages as lists of files | `scripts/courses/package/slides.ts` (`slidePackages`, `slidePackageSources`) |
-| Tests | `tests/slides-desktop-publish.test.ts`, `tests/slides-course-file.test.ts`, `tests/slides-zip-stream.test.ts`, `tests/course-unzip.test.ts`; hostile zips are made by `tests/zip-raw.ts` |
+| Tests | `tests/slides-desktop-publish.test.ts`, `tests/slides-course-file.test.ts`, `tests/slides-course-file-never-throws.test.ts`, `tests/slides-package-limits.test.ts`, `tests/slides-zip-stream.test.ts`, `tests/course-unzip.test.ts`; hostile zips are made by `tests/zip-raw.ts`, and the tests read files through `tests/slides-course-reader.ts` |
+
+All three modules under `lib/slides/` here load with nothing from Node, so they run in a page as well as in a
+process: `tests/slides-desktop-publish.test.ts` follows every file each one loads.
+
+**Show every sentence as text.** The sentences these functions give back for a person (a refusal, a problem, a note)
+quote the course and its files, which can come from someone else. They are cleared of control characters, marks that
+turn the direction of text, characters that cannot be seen and piles of accents, and cut short (`tidy` in
+`lib/slides/course-file.ts`), but they can still hold `<` and `&`. Put them on a page as text, never as markup.
 
 ## Publishing
 
@@ -25,8 +33,22 @@ one call with nothing of the website in it:
    the web copy, the TrainLink file (SCORM 1.2) and the course file.
 
 Whoever calls it hands over the course, the earlier versions, the version number, `read` (the bytes of one of the
-course's files), `fixed` (the bytes of one of the player's own files, by its address in `SLIDE_KIT`), and the
-compression to use. Nothing is fetched and nothing needs Node.
+course's files), `applicationFiles` (the list of the application's own files a course may name), `fixed` (the bytes
+of one of the player's own files, by its address in `SLIDE_KIT`), and the compression to use. Nothing is fetched and
+nothing needs Node.
+
+- **A course's paths are only names.** A course can come from someone else and can name any path at all, such as
+  `/../../Documents/letter.pdf`. `read` is asked only for the course's own files (`bucket:<sha256>.<ending>`) and for
+  paths in `applicationFiles`. A course that names any other path is not published: the result is
+  `{ stage: "files", outside: [...] }` and nothing is read. A path must also be plain (`plainPath`): `/folder/name.ext`
+  in letters, numbers, dots, hyphens, underscores, `@`, `+` and `~`, with no `..`, backslash, drive letter, `%`, `//`,
+  part that starts or ends with a dot, or name Windows keeps for a device. With no list, a course may name only files
+  that were added to it. The reader an application gives should still keep to its own folders, as `readMediaFile` in
+  `lib/slides/media-files.ts` does; that is the one reader in the repository, and the tests use it.
+- **Earlier versions.** Each is handed over as it was kept, or as the text it was kept as. When one cannot be read,
+  publishing stops with `{ stage: "earlier" }`: without every earlier version a slide could be given a number another
+  slide had. The version number is a whole number from 1 to 100,000 (`MOST_VERSIONS`) above the count of earlier
+  versions; anything else throws a `RangeError`.
 
 - **The same bytes.** With Node's compression, the web copy and the TrainLink file are byte for byte what the website's
   download and `npm run course:export` give for the same course and version. `tests/slides-desktop-publish.test.ts`
@@ -61,30 +83,62 @@ is what the command line takes, and gives the same packages:
 npm run course:export -- course.slides.json --media media
 ```
 
-A course file that is written must open again. So the course file is left out of a publish, with notes that say why,
-when the course names an added file of a kind it cannot hold (video, for now), a file over 64 MB, more than 2,048 MB
-of added files together, or more than 4,095 of them. The two packages are still made.
+A course file that is written must open again. The writer applies the opener's rules, from the same functions in
+`lib/slides/course-file.ts`, to the course and to each of its files before it says a course file was made. So the
+course file is left out of a publish, with notes that say why, when:
+
+- the course names an added file of a kind a course file cannot hold (video, for now);
+- an added file is empty, is not the kind of file its name's ending says, is larger than its kind may be (picture
+  15 MB, recording 60 MB, captions 1 MB, document 25 MB), or is used by the course as another kind or type than it is;
+- there are more than 4,095 added files, or more than 2,048 MB of them together;
+- the course's text is over 8 MB, or the course holds more than a course file's room (`COURSE_ROOM`, below).
+
+The two packages are still made. The course's text is packed, unless it is so even that it would pack to less than a
+two-hundredth of itself; the reader refuses a file that grows back by more than 200 times, so such a text is kept as
+it is. A course whose short name is one Windows keeps for a device (`nul`, `con`) is named
+`course-<short name>.slide-course.zip`.
 
 ### Opening one from someone else
 
-`openCourseFile` refuses by default. It reads and checks every file before it hands anything back, and it never uses
-a name from the zip as a path: each media file comes back under `<sha256>.<ending>`, and the SHA-256 is worked out
-from the bytes. Every refusal is one sentence that starts "This course file cannot be opened."
+`openCourseFile(source, tools, { applicationFiles, limits })` refuses by default. It reads and checks every file
+before it hands anything back, and it never uses a name from the zip or the course as a path: each media file comes
+back under `<sha256>.<ending>`, and the SHA-256 is worked out from the bytes. Every refusal is one sentence that
+starts "This course file cannot be opened." It does not throw for anything a file holds, or when the bytes cannot be
+read.
 
 It refuses everything the zip reader refuses (below), and also:
 
 - a zip with no `course.slides.json`, or with anything that is not the course or a `media/<sha256>.<ending>` file
   with a listed ending;
 - a media file that is packed rather than kept as it is, so no small file can swell when it is written out;
-- a course over 64 MB (before it is unpacked), a course that is not text, or one that does not fit the slide course
-  format; up to eight problems are listed in the format's own words. Those words quote the course's titles and names,
-  so each line is cleared of control characters and direction marks and cut to 240 characters before it is shown;
+- a course over 8 MB (before it is unpacked) or a course that is not text;
+- a course that holds more than a course does. This is looked at before the format is checked, one value at a time,
+  so a small file made to keep the check busy for minutes or to fill the memory is turned away in milliseconds;
+- a course that does not fit the slide course format; up to eight problems are listed in the format's own words, and
+  then how many more there are;
+- a course that names a path that is not plain or is not in `applicationFiles`, the list of the application's own
+  files. With no list, a course may name only the files the course file holds;
 - a course that names an added file that is not in the zip, or a zip that holds a file the course does not name;
 - a media file whose SHA-256 is not the one in its name, whose first bytes are not the kind its ending says, that is
   empty, that is over its kind's limit (picture 15 MB, recording 60 MB, captions 1 MB, document 25 MB), or that the
   course uses as another kind or type than it is.
 
-Each file is checked again every time it is read after opening, in case the file on disk has changed.
+| A course's room (`COURSE_ROOM`) | Value |
+| --- | --- |
+| The course's text | 8 MB |
+| One piece of text | 100,000 characters |
+| One list, or the fields of one part | 10,000 |
+| Values in all (words, numbers, lists, settings) | 300,000 |
+| Lists inside lists | 40 deep |
+
+A course of 1,000 full slides is about 3 MB of text and 150,000 values. The heaviest courses tried inside this room
+(lists of 10,000 wrong items, 100,000-character scripts made of list numbers and short forms, 10,000 objects on a
+slide) took the check under one second and about 230 MB.
+
+The text given back (`text`) is the course's text as a course file is written, made from the course that was checked,
+not the text the file held. Each file is checked again every time it is read after opening, in case the file on disk
+has changed. A `ByteSource` that fails gives a refusal; one that never answers is not timed out here, so whoever gives
+the source decides how long to wait.
 
 ## The zip reader's limits
 
@@ -104,9 +158,11 @@ Refused whatever the limits: bytes before the first file, between files, or afte
 a split zip; a list of files that disagrees with a file's own header in any field, or that lists one file's bytes
 twice; a name with a backslash, a leading slash, a drive letter, `..`, a trailing dot or space, a Windows device name,
 or anything but letters, numbers, dots, hyphens and underscores; a folder entry; two files with one name, or names that
-differ only by capital letters; a name that is both a file and a folder; a locked file; any method but stored and
-deflate; a file written without its sizes in front; extra fields and notes; links and anything but an ordinary file. A
-file's unpacked size and checksum are checked when it is read, and the inflate stops at the listed size.
+differ only by capital letters, or folders that do; a name that is both a file and a folder; a locked file; any method
+but stored and deflate; a file written without its sizes in front; extra fields and notes; links, devices, files
+marked to run as another user and anything but an ordinary file; a packed file said to be larger packed than a file of
+its size can be (more than an eighth larger). A file's unpacked size and checksum are checked when it is read, and the
+inflate stops at the listed size. No more of the list of files is read than names of the length allowed could fill.
 
 The bytes come through a `ByteSource` (a length, and any run of bytes), so a large zip is read from disk a piece at a
 time. In Node, hand it `NODE_UNZIP` from `scripts/courses/package/node-tools.ts`.
@@ -122,6 +178,14 @@ A package is still at most 4 GB.
 A file may say whether it is stored or deflated (`stored`). Without it the name decides, as before, so every package
 that was made before keeps its bytes.
 
+A file that is not handed over as bytes (text, a list of numbers, nothing) is refused in a sentence, as is one file of
+4 GB or more. When a writer stops part way, what was written is not a whole zip and must be discarded: some zip
+programs will open such a piece without a warning.
+
+The writer takes a few names its own reader refuses: a name Windows keeps for a device, a part that ends in a dot,
+a name over 240 bytes, and a name used as both a file and a folder. The packager never makes such names. The writer's
+rule is left as it is because the website's packages are checked by it too.
+
 ## Memory: what was measured
 
 Measured in Node 22 on a machine with 16 GB, with stand-in recordings (bytes that do not pack, as a recording's do
@@ -130,7 +194,7 @@ moment (its resident set). The process held about 100 MB before publishing began
 
 | Course | How | Peak |
 | --- | --- | --- |
-| 400 MB of recordings, on disk, every zip written to disk | one file at a time | 390 to 452 MB over five runs |
+| 400 MB of recordings, on disk, every zip written to disk | one file at a time | 390 to 462 MB over nine runs |
 | The same course | every file held, each zip held whole (today's way) | 1,303 MB |
 | 200 MB, largest file 60 MB | one file at a time | 340 to 384 MB |
 | 400 MB, largest file 20 MB | one file at a time | 271 to 297 MB |
