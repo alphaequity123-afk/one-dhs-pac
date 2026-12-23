@@ -2,7 +2,7 @@
    crosswalk, practice plans, action plans, decision records and reflections. */
 .tool { min-width: 0; max-width: 52rem; }
 .tool h2 { margin-top: 2rem; }
-.controls { padding: 1rem 1.1rem; background: #eef1f5; border: 1px solid #aab7c3; border-radius: 9px; margin: 1rem 0 1.5rem; }
+.controls { padding: 1rem 1.1rem; background: #fff; border: 1px solid #aab7c3; border-radius: 9px; margin: 1rem 0 1.5rem; }
 .consent { display: flex; align-items: flex-start; gap: .6rem; font-weight: 600; margin: .2rem 0 .5rem; }
 .consent input { width: 1.15rem; height: 1.15rem; flex-shrink: 0; margin: .25rem 0 0; accent-color: #17395d; }
 .help { color: #49586a; font-size: .95rem; margin: .2rem 0 .5rem; max-width: 72ch; }
@@ -24,7 +24,7 @@
 .resources li { border: 1px solid #c5ced6; border-radius: 8px; padding: 1rem; }
 .resources h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 .layout { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-.list { background: #f4f5f7; border: 1px solid #aab7c3; border-radius: 8px; padding: 1rem; min-width: 0; }
+.list { background: #fff; border: 1px solid #aab7c3; border-radius: 8px; padding: 1rem; min-width: 0; }
 .list h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
 .list ul { list-style: none; padding: 0; margin: .8rem 0 0; }
 .list li { margin: .35rem 0; }
@@ -32,8 +32,8 @@
 .list li button[aria-current="true"] { background: #dfe7f0; border-color: #637c95; font-weight: 700; }
 .editor { min-width: 0; }
 .editor h2 { margin-top: 0; }
-.confirm { border-left: 4px solid #a33; background: #fbf1f1; padding: .8rem 1rem; margin: 1rem 0; }
-.due { background: #eef4ea; border-left: 4px solid #3f6b35; padding: .8rem 1rem; margin: 1rem 0; }
+.confirm { border-left: 4px solid #a33; background: #fff; padding: .8rem 1rem; margin: 1rem 0; }
+.due { background: #fff; border-left: 4px solid #3f6b35; padding: .8rem 1rem; margin: 1rem 0; }
 .saved dt { font-weight: 600; margin-top: .8rem; }
 .saved dd { margin: .2rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .draft { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: #fff; border: 1px solid #c5ced6; border-radius: 8px; padding: 1rem; }

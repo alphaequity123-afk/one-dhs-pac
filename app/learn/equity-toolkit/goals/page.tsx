@@ -28,7 +28,7 @@ export default async function ToolkitGoalsPage() {
       : <p className="reading">The Aging and Disability Services Administration (ADSA) set six equity goals in its Equity and Inclusion Implementation Plan. They are one administration’s goals, not department-wide DHS goals or an agency-wide requirement to choose three. Staff elsewhere in DHS can use them as an example while confirming their own priorities, requirements and decision authority.</p>}
     {dsd ? <p className="reading">These are ADSA goals, not an agency-wide requirement to choose three goals. This resource does not replace applicable policy, assigned responsibilities or decision authority.</p> : null}
     <ResourceDownloads slug="equity-toolkit-goals" title={dsd ? "Six equity goals and work plan" : "ADSA’s six equity goals"} noun="page" download="/api/downloads/page?path=%2Flearn%2Fequity-toolkit%2Fgoals" share="/learn/equity-toolkit/goals" />
-    <p><Link href="/learn/equity-in-practice#put-it-into-practice">See the goals in a Disability Services Division video example</Link></p>
+    <p><Link href="/learn/equity-in-practice#put-it-into-practice">See the goals in a Disability Services Division example</Link></p>
     <WhereGoalsSit dsd={dsd} />
     <EquityGoalExperience unit={unit.id} siteName={unit.name} resourceLinks={resourceLinks} connections={adsaGoalConnectionLines()} />
     <nav aria-label="Continue the toolkit" className="toolkit-section">

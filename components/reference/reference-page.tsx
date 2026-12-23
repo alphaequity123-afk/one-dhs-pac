@@ -13,11 +13,25 @@ import "./reference-page.css";
  */
 export function ReferencePage({ doc, path, widgets = {}, className }: { doc: ReferenceDoc; path: string; widgets?: Record<string, ReactNode>; className?: string }) {
   return <div className={`shell reference-page${className ? ` ${className}` : ""}`}>
-    <Blocks blocks={doc.blocks} ctx={{ doc, path, widgets }} />
+    <Blocks blocks={doc.blocks} ctx={{ doc, path, widgets, fold: countSections(doc.blocks) >= FOLD_FROM }} />
   </div>;
 }
 
-type Ctx = { doc: ReferenceDoc; path: string; widgets: Record<string, ReactNode> };
+type Ctx = { doc: ReferenceDoc; path: string; widgets: Record<string, ReactNode>; fold?: boolean };
+
+/** A page with this many titled sections shows them as plus-sign sections, the first one open (owner, 2026-12-23). */
+const FOLD_FROM = 4;
+const isSection = (block: Block) => block.t === "g" && block.tag === "section" && block.b[0]?.t === "h" && block.b[0].l === 2 && block.b.length > 1;
+function countSections(blocks: Block[]): number {
+  return blocks.reduce((sum, block) => sum + (isSection(block) ? 1 : block.t === "g" ? countSections(block.b) : 0), 0);
+}
+function firstSection(blocks: Block[]): Block | undefined {
+  for (const block of blocks) {
+    if (isSection(block)) return block;
+    const inner = block.t === "g" ? firstSection(block.b) : undefined;
+    if (inner) return inner;
+  }
+}
 
 function A({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   const target = referenceHref(href);
@@ -76,6 +90,12 @@ function BlockView({ block, ctx }: { block: Block; ctx: Ctx }): ReactNode {
     case "quote": return <blockquote><Blocks blocks={block.b} ctx={ctx} /></blockquote>;
     case "g": {
       const Tag = block.tag;
+      if (ctx.fold && isSection(block)) {
+        const [title, ...rest] = block.b;
+        return <Tag id={block.id} aria-label={block.label} aria-labelledby={block.label ? undefined : block.labelledby} className={`reference-${block.tag}`}>
+          <details open={firstSection(ctx.doc.blocks) === block}><summary><BlockView block={title} ctx={ctx} /></summary><Blocks blocks={rest} ctx={{ ...ctx, fold: false }} /></details>
+        </Tag>;
+      }
       return <Tag id={block.id} aria-label={block.label} aria-labelledby={block.label ? undefined : block.labelledby} className={`reference-${block.tag}`}><Blocks blocks={block.b} ctx={ctx} /></Tag>;
     }
     case "media": return <MediaFailure>{block.kind === "video"

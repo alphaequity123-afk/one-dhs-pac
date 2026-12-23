@@ -145,7 +145,7 @@ describe("Rise course cover", () => {
 
   it("lists the lessons with completion in words and one way to start", () => {
     expect(html).toMatch(/<nav aria-label="Lessons in this course"><ol class="rise-lessons">/);
-    expect((html.match(/<li>/g) ?? []).length).toBe(6);
+    expect((html.match(/<li class="link-detail"/g) ?? []).length).toBe(6);
     expect((html.match(/>Not started<\/span>/g) ?? []).length).toBe(6);
     expect(html).toMatch(/<a class="rise-pill" href="\/r\/[^"]+">Start course<\/a>/);
     expect(html).toContain("6 lessons, about 55 minutes");

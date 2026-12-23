@@ -80,17 +80,13 @@ describe("One DHS Essentials", () => {
     expect(active).toContain("anonymity cannot be guaranteed");
     expect(active).toContain('id="feedback-form"');
   });
-  it("keeps video and audio reachable from every compact page", () => {
+  it("keeps audio reachable from every compact page", () => {
     for (const page of pages) {
       expect(page).toContain('data-open="recordings"');
       expect(page).toContain('<dialog id="recordings"');
       for (const path of [
         "/audio-library",
-        "/trainings/psychological-safety",
-        "/trainings/cultural-humility",
-        "/trainings/assertive-communication",
-        "/learn/equity-in-practice",
-        "/learn/leadership?full=1#style-courses",
+        "/audio-library#leadership-audio",
         "/user-guide#demonstrations-title",
       ])
         expect(page).toContain(`href="${path}"`);
@@ -208,7 +204,7 @@ it("labels every control on the compact pages in words, with no icons (owner, 20
     expect(page).not.toMatch(/[\u00d7\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf]/);
     // Dialogs close with a button that says Close.
     expect(page).toContain('<form method="dialog"><button class="text-button">Close</button></form>');
-    expect(page).toContain('aria-haspopup="dialog">Watch and listen</a>');
+    expect(page).toContain('aria-haspopup="dialog">Listen</a>');
     expect(page).toMatch(/<a class="primary" href="[^"]+">Review in Ask<\/a>/);
     // Each call to action is its words alone.
     expect(page).toMatch(/<a class="primary" href="[^"]+"(?: data-open="idea" aria-haspopup="dialog")?>[A-Z][^<]+<\/a>/);

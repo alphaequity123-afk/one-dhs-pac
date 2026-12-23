@@ -1,6 +1,6 @@
 /* Additions to the Equity Analysis Toolkit player that belong to this application: the spoken introduction and the
    short fictional story on each cultural brief, and the layout for the worded labels that replaced the player's icons. */
-.introduction{margin:28px 0 8px;padding:22px 26px;border:1px solid #c9dcea;border-left:5px solid var(--green,#78be21);border-radius:10px;background:#f4f9fd;max-width:860px}
+.introduction{margin:28px 0 8px;padding:22px 26px;border:1px solid #c9dcea;border-left:5px solid var(--green,#78be21);border-radius:10px;background:#fff;max-width:860px}
 .introduction h2{margin:0 0 6px;font-size:clamp(20px,1.6vw,24px)}
 .introduction p{margin:0 0 12px}
 .introduction audio{display:block;width:100%;margin:0 0 10px}

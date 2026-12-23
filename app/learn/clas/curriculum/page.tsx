@@ -42,7 +42,6 @@ export default function ClasCurriculumPage() {
     <ol className="clas-study-path">{CLAS.modules.map(module => <li key={module.id}>
       <a href={`${BASE}/${module.id}`}><span>Part {Number(module.id)}</span><h2>{module.title}</h2></a>
       <p>{module.deliverable}</p>
-      {module.durationSeconds > 0 && <p>Video: about {minutes(module.durationSeconds)} minutes, plus time for your own practice.</p>}
       <p>CLAS standards: {module.standards.join(", ")}<CompletedMark id={module.id} ids={ids} /></p>
       {aids.includes(module.id) && <p><a href={`${BASE}/${module.id}/job-aid`}>One-page job aid for Part {Number(module.id)}</a></p>}
     </li>)}</ol>

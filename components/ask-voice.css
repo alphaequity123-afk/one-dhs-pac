@@ -12,9 +12,9 @@
 .ask-voice .ask-voice-primary { background: var(--r-navy); color: #fff; }
 .ask-voice .ask-voice-primary:hover { background: #0b4a80; }
 .ask-voice-status { color: #2f5d12; font-weight: 600; }
-.ask-voice-notice { margin-top: 10px; color: var(--r-ink); background: #f3f6f9; border-left: 3px solid #78BE21; padding: 8px 12px; }
+.ask-voice-notice { margin-top: 10px; color: var(--r-ink); background: #fff; border-left: 3px solid #78BE21; padding: 8px 12px; }
 .ask-voice-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 16px; }
-.ask-voice-transcript { list-style: none; margin: 0; padding: 14px 16px; max-height: 46vh; overflow-y: auto; border: 1px solid #dce3ea; border-radius: 10px; background: #f8fafc; }
+.ask-voice-transcript { list-style: none; margin: 0; padding: 14px 16px; max-height: 46vh; overflow-y: auto; border: 1px solid #dce3ea; border-radius: 10px; background: #fff; }
 .ask-voice-line { margin: 0 0 10px; max-width: 75ch; }
 .ask-voice-line strong { display: block; color: var(--r-navy); }
 .ask-voice-you strong { color: #2f5d12; }

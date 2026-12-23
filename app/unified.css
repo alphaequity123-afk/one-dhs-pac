@@ -5,7 +5,7 @@
  * Applies to every page, the 16 leadership style pages included (owner, 2026-11-22).
  */
 :root {
-  --u-page: #f4f6f9;
+  --u-page: #fff;
   --u-line: #dfe6ee;
   --u-row-line: #edf1f5;
   --u-radius: 20px;
@@ -16,7 +16,7 @@
   --u-shadow-sm: 0 1px 2px rgba(11,42,74,.05);
   --u-navy: #0b2a4a;
   --u-muted: #5a6b7d;
-  --u-tint: #f3f7fb;
+  --u-tint: #fff;
   --u-accent: #5f9a1a;
 }
 
@@ -124,14 +124,14 @@ main .answer-actions .button.secondary { padding: .5rem 1.1rem; font-size: .95re
  * Satin everywhere, the Ask page included (owner, 2026-11-22).
  */
 :root {
-  --s3-face: linear-gradient(180deg, #ffffff 0%, #fbfcfe 55%, #f5f8fb 100%);
+  --s3-face: #fff;
   --s3-line: rgba(205, 217, 229, .9);
   --s3-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(11,42,74,.04) inset, 0 1px 2px rgba(11,42,74,.06), 0 4px 8px -2px rgba(11,42,74,.07), 0 18px 36px -18px rgba(11,42,74,.28);
   --s3-shadow-hover: 0 1px 0 rgba(255,255,255,.95) inset, 0 -1px 0 rgba(11,42,74,.04) inset, 0 2px 4px rgba(11,42,74,.07), 0 10px 18px -6px rgba(11,42,74,.12), 0 28px 48px -22px rgba(11,42,74,.34);
   --s3-shadow-sm: 0 1px 0 rgba(255,255,255,.95) inset, 0 1px 2px rgba(11,42,74,.08), 0 3px 6px -3px rgba(11,42,74,.12);
-  --satin: radial-gradient(1200px 600px at 15% -10%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%), radial-gradient(900px 500px at 100% 20%, rgba(214,226,238,.55), rgba(214,226,238,0) 65%), linear-gradient(165deg, #f7f9fc 0%, #eef2f7 38%, #f6f8fb 62%, #ebeff5 100%);
+  --satin: #fff;
 }
-body, main, .dsd-home, body:has(.ask-page), main:has(.ask-page) { background-color: #f1f4f8; background-image: var(--satin); background-attachment: fixed; }
+body, main, .dsd-home, body:has(.ask-page), main:has(.ask-page) { background-color: #fff; background-image: var(--satin); background-attachment: fixed; }
 .leadership-shell { background: transparent !important; }
 
 /* Cards */
@@ -157,12 +157,12 @@ main .button.secondary, .dsd-home .pilot-secondary { box-shadow: var(--s3-shadow
 .ask-page { --ask-deep: 0 1px 0 rgba(255,255,255,.95) inset, 0 2px 4px rgba(11,42,74,.08), 0 12px 24px -8px rgba(11,42,74,.16), 0 34px 64px -30px rgba(11,42,74,.42); }
 .ask-page form { background: var(--s3-face); border: 1px solid #cdd9e5; border-top: 3px solid var(--r-navy); border-radius: 20px; box-shadow: var(--ask-deep); padding: 22px 26px 18px; margin-top: 1.5rem; }
 .ask-page form > label { display: block; margin-bottom: 10px; font-size: 1.15rem; font-weight: 600; color: #0b2a4a; }
-.ask-page .ask-box textarea { background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 30%); border: 1px solid #b6c6d6; box-shadow: inset 0 2px 5px rgba(11,42,74,.07); }
+.ask-page .ask-box textarea { background: #fff; border: 1px solid #b6c6d6; box-shadow: inset 0 2px 5px rgba(11,42,74,.07); }
 .ask-page .ask-box textarea:focus { outline: none; border-color: var(--r-navy); box-shadow: inset 0 2px 5px rgba(11,42,74,.07), 0 0 0 4px rgba(0,56,101,.14); }
 .ask-page .ask-box .button { padding: .8rem 1.6rem; font-size: 1.02rem; box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 6px 14px -6px rgba(0,56,101,.55); }
 .ask-page form .meta { color: #4a5a6b; }
 .ask-page .answer { border: 1px solid #cdd9e5; border-top: 3px solid var(--r-navy); box-shadow: var(--ask-deep); }
-.ask-page .answer > h2 { margin: -28px -32px 20px; padding: 18px 32px; background: linear-gradient(180deg, #eef3f9, #e7eef7); border-bottom: 1px solid #d6e0eb; border-radius: 17px 17px 0 0; font-size: 1.25rem; color:var(--r-navy); }
+.ask-page .answer > h2 { margin: -28px -32px 20px; padding: 18px 32px; background: #fff; border-bottom: 1px solid #d6e0eb; border-radius: 17px 17px 0 0; font-size: 1.25rem; color:var(--r-navy); }
 .ask-page .sources h3, .ask-page .related h3 { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #5a6b7d; }
 .ask-page .ask-followups ul { box-shadow: var(--ask-deep); }
 @media (max-width: 640px) { .ask-page .answer > h2 { margin: -20px -18px 16px; padding: 14px 18px; } .ask-page form { padding: 16px 16px 14px; } }
@@ -176,7 +176,7 @@ main .button.secondary, .dsd-home .pilot-secondary { box-shadow: var(--s3-shadow
   --s3-shadow: 0 1px 0 rgba(255,255,255,.95) inset, 0 2px 4px rgba(11,42,74,.08), 0 12px 24px -8px rgba(11,42,74,.16), 0 34px 64px -30px rgba(11,42,74,.42);
   --s3-shadow-hover: 0 1px 0 rgba(255,255,255,.95) inset, 0 3px 6px rgba(11,42,74,.09), 0 16px 30px -8px rgba(11,42,74,.2), 0 40px 72px -30px rgba(11,42,74,.48);
   --s3-line: #cdd9e5;
-  --s3-band: linear-gradient(180deg, #eef3f9, #e7eef7);
+  --s3-band: #fff;
 }
 .dsd-home .pilot-list, .home-feature-lead,
 main :is(.list, .learning-search, .learn-practice-row, .learn-find, .practice-groups section, .practice-sources, .ask-followups ul),
@@ -199,7 +199,7 @@ main .style-page :is(#helps, #do) > h2::before { display: none; }
 main .moment { margin-top: 2.4rem; padding: 26px 28px 22px; background: var(--s3-face); border: 1px solid var(--s3-line); border-top: 3px solid var(--r-navy); border-radius: 20px; box-shadow: var(--s3-shadow); }
 main .moment > h2 { margin: 0 0 12px; }
 main .moment .eyebrow { margin-bottom: 4px; }
-main .moment-situation { margin: 0 0 16px; padding: 16px 18px; background: var(--s3-band, #eef3f9); border-left: 4px solid #5f9a1a; border-radius: 12px; }
+main .moment-situation { margin: 0 0 16px; padding: 16px 18px; background: var(--s3-band, #fff); border-left: 4px solid #5f9a1a; border-radius: 12px; }
 main .moment-situation p { margin: 0; color: #1f2d3a; font-size: 1.05rem; line-height: 1.65; }
 main .moment-choices { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
 main .moment-choices legend { margin-bottom: 10px; font-weight: 600; color: #0b2a4a; font-size: 1.08rem; }
@@ -321,7 +321,7 @@ main .rewrite-step.is-current { background: var(--r-navy); color: #fff; border-c
 main .rewrite-step.is-done:not(.is-current) { border-color: #3f7a0e; color: #2f5e0b; }
 main .rewrite-card { padding: 20px 24px; background: var(--s3-face); border: 1px solid var(--s3-line); border-top: 3px solid var(--r-navy); border-radius: 16px; box-shadow: var(--s3-shadow); }
 main .rewrite-card h2 { margin: 0 0 10px; font-size: 1.2rem; }
-main .rewrite-card blockquote { margin: 0; padding: 14px 16px; background: var(--s3-band, #eef3f9); border-left: 4px solid #5f9a1a; border-radius: 10px; font-size: 1.05rem; line-height: 1.65; color: #1f2d3a; }
+main .rewrite-card blockquote { margin: 0; padding: 14px 16px; background: var(--s3-band, #fff); border-left: 4px solid #5f9a1a; border-radius: 10px; font-size: 1.05rem; line-height: 1.65; color: #1f2d3a; }
 main .rewrite-compare { border-top-color: #3f7a0e; }
 main .rewrite-help { display: block; margin-bottom: 8px; color: #3b4048; }
 main .rewrite-card textarea { width: 100%; padding: 12px 14px; border: 1px solid #b9c7d5; border-radius: 10px; font: inherit; line-height: 1.6; }
@@ -330,7 +330,7 @@ main .rewrite-measures { display: grid; gap: 8px; margin: 12px 0 0; }
 main .rewrite-measures div { padding: 8px 12px; background: #fff; border: 1px solid #e3e9ef; border-radius: 10px; }
 main .rewrite-measures dt { font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5a6b7c; }
 main .rewrite-measures dd { margin: 2px 0 0; color: #0b2a4a; }
-main .rewrite-hard { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 8px; background: #fff4e0; border-radius: 999px; font-size: .9rem; }
+main .rewrite-hard { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 8px; background: #fff; border-radius: 999px; font-size: .9rem; }
 main .rewrite-hard small { color: #5a6b7c; }
 main .rewrite-actions { margin: 14px 0 0; }
 main .rewrite .button[disabled] { opacity: .5; cursor: not-allowed; }

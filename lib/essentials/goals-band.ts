@@ -33,7 +33,7 @@ export function goalsBand(unit: Unit, href: (url: string) => string, esc: (value
   const rows = sixGoals()
     .map(
       (goal) =>
-        `<li><a href="${href(`${GOALS_PAGE}#${goal.id}`)}">${esc(goal.title)}</a><p>${esc(goal.inYourWork)}</p></li>`,
+        `<li class="link-detail"><a href="${href(`${GOALS_PAGE}#${goal.id}`)}">${esc(goal.title)}</a><details><summary><span class="visually-hidden">More about ${esc(goal.title)}</span></summary><p>${esc(goal.inYourWork)}</p></details></li>`,
     )
     .join("");
   return `<section class="section goals-band" id="working-toward" aria-labelledby="working-toward-title">
