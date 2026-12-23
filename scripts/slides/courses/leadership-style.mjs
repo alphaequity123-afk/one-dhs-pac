@@ -61,20 +61,20 @@ class LeadershipCourse extends LessonCourse {
     });
   }
   /** One example for each job family. The button opens the one for the role chosen at the start. */
-  forMyRole(title, line, examples, pictures) {
+  forMyRole(title, line, examples, thing = "example") {
     this.slide(title, "", [600, 680].map(w => (d, s, p) => {
       const top = c.open(d, s, { design: "words-on-navy" }), h = STAGE.h - top;
       d.field("Field", box(0, top, w, h), "navy");
       d.words("Words", { x: X, y: top + 28, w: w - X - 56, h: h - 260 }, [line], { on: "navy", ladder: [44, 40, 38, 36, 34, 32], role: "body" });
       const all = this.layers(d, "All 11 roles", ROLES.map(([, name], i) => ({ texts: [`${name}. ${examples[i]}`] })));
       const own = ROLES.map(([, name], i) => this.layers(d, name, [{ texts: [examples[i]] }]));
-      d.button("Open the example for my role", box(X, 720 - 200, 440, 72), "Open the example for my role", [], "primary");
+      d.button(`Open the ${thing} for my role`, box(X, 720 - 200, 440, 72), `Open the ${thing} for my role`, [], "primary");
       const is = to => ({ value: "myrolechosen", is: "equal", to });
       const button = d.objects.at(-1);
       button.when = [...ROLES.map(([id], i) => ({ onlyIf: { all: [is(id)] }, then: [{ do: "show-panel", panel: own[i] }] })), { onlyIf: { any: [is(""), is("other")] }, then: [{ do: "show-panel", panel: all }] }];
       d.button("See all 11 roles", box(X, 720 - 108, 440, 72), "See all 11 roles", [{ do: "show-panel", panel: all }], "secondary");
       c.photo(d, box(w, top, STAGE.w - w, h), p, { alt: altFor(p, STAGE.w - w, h) });
-    }), { pictures: this.photos(pictures) });
+    }), { pictures: this.photos() });
   }
   /** One decision to try. Every choice has its feedback; none is marked right or wrong, because nobody is being judged. */
   tryOne(title, prompt, options) {
@@ -176,7 +176,7 @@ export function start() {
   const names = slugs => slugs.map(slug => styleOf(slug).name.replace(/ leadership$/, "")).join("; ");
   finder.forEach(([id, title], i) => {
     const q = FINDER_QUESTIONS.find(entry => entry.id === id);
-    course.open(title, q.prompt, q.options.map(o => [o.text, [{ texts: [o.text, `Styles worth exploring: ${names(o.styles)}.`, ...o.styles.map(slug => styleOf(slug).staff)] }]]));
+    course.open(title, q.prompt.replace(/ You…$/, " What do you usually do?"), q.options.map(o => [o.text, [{ texts: [o.text, `Styles worth exploring: ${names(o.styles)}.`, ...o.styles.map(slug => styleOf(slug).staff)] }]]));
     if (i) course.speak(`finder-${i + 1}`, `${["", "Here's another one.", "And one more."][i]} ${q.prompt.replace(/ You…$/, " What do you usually do?")}`); else course.speak("finder-1", t.finderSay);
   });
   course.lesson("Your effect on others");
@@ -184,7 +184,7 @@ export function start() {
   const felt = group => Object.keys(group).map(slug => [SAID[slug].replace(/ leadership$/, ""), [{ texts: [styleOf(slug).summary, styleOf(slug).staff] }]]);
   course.open("What it can feel like: Lead for equity", "Open a style.", felt(EQUITY).slice(0, 9)); course.speak("felt-1", t.effectOpen);
   course.open("What it can feel like: Use with care", "Open a style.", felt(CARE)); course.speak("felt-2", "And here is the second group. Read these with the same open mind. Most of us will find ourselves in both.");
-  course.forMyRole("A question for your role", "Where your style reaches other people", START_ROLES.map(curl)); course.speak("your-work", "Now bring it into your own work. Open the question for your role, and give it a minute before you move on.");
+  course.forMyRole("A question for your role", "Where your style reaches other people", START_ROLES.map(curl), "question"); course.speak("your-work", "Now bring it into your own work. Open the question for your role, and give it a minute before you move on.");
   course.lesson("The collection");
   course.idea("Two groups of styles", { lines: t.groups, as: "pair", parts: [{ title: "Lead for equity", texts: Object.keys(EQUITY).map(slug => `${styleOf(slug).name}. ${styleOf(slug).summary}`) }, { title: "Use with care", texts: Object.keys(CARE).map(slug => `${styleOf(slug).name}. ${styleOf(slug).summary}`) }] }); course.speak("groups", t.groupsSay);
   course.idea("Styles, not people", { lines: t.person, as: "big" }); course.speak("person", t.personSay);

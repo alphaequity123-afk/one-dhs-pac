@@ -1212,7 +1212,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Someone on your team makes a mistake that reaches a member of the public. You…"
+            "text": "Someone on your team makes a mistake that reaches a member of the public. What do you usually do?"
            }
           ]
          }
@@ -1585,7 +1585,7 @@
         "box": {
          "x": 80,
          "y": 144,
-         "w": 1096,
+         "w": 1120,
          "h": 88
         },
         "paragraphs": [
@@ -1593,7 +1593,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "You notice a result that looks unfair to one group of people you serve. You…"
+            "text": "You notice a result that looks unfair to one group of people you serve. What do you usually do?"
            }
           ]
          }
@@ -3275,14 +3275,14 @@
        {
         "kind": "button",
         "id": "l03s04b034",
-        "name": "Open the example for my role",
+        "name": "Open the question for my role",
         "box": {
          "x": 80,
          "y": 520,
          "w": 440,
          "h": 72
         },
-        "label": "Open the example for my role",
+        "label": "Open the question for my role",
         "style": "primary",
         "when": [
          {
