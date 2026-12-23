@@ -35,6 +35,8 @@ async function inMemory(options: MemoryOptions = {}): Promise<{ host: SlideHost;
   if (!opened.ok) throw new Error(opened.problems.join(" "));
   return { host, store: opened.store };
 }
+/** A program on the person's own computer: it has a name of its own, and opens a course file through the system's own window. */
+const program = (host: SlideHost): SlideHost => ({ ...host, words: { ...host.words, product: "Slide Builder" }, courses: { ...host.courses, openFile: async () => ({ ok: false, canceled: true }) } });
 const tag = (html: string, pattern: RegExp) => pattern.exec(html)?.[0] ?? "";
 const words = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ").trim();
 
@@ -75,6 +77,32 @@ describe("The list of courses", () => {
     expect(html).not.toContain("data-restore");
   });
 
+  it("reads the course file from a field in the page where the host does not open one itself", () => {
+    const html = renderToStaticMarkup(<CourseList host={web()} initial={{ courses: [], deleted: [] }} />);
+    expect(html.match(/<input [^>]*type="file"/g)).toHaveLength(2);
+    expect(words(html)).toContain(WORDS.list.openFileHelp);
+    expect(html).not.toContain("data-open-file");
+  });
+
+  it("is one button, described by what it opens, where the host shows the system's own window for a course file", () => {
+    const html = renderToStaticMarkup(<CourseList host={program(memoryHost())} initial={{ courses: [], deleted: [] }} />);
+    // The field for a slide script's lessons stays. The one for a course file is gone, and its label with it.
+    expect(html.match(/<input [^>]*type="file"[^>]*>/g)).toHaveLength(1);
+    expect(tag(html, /<input [^>]*type="file"[^>]*>/)).toContain("multiple");
+    const button = tag(html, /<button [^>]*data-open-file[^>]*>[^<]*<\/button>/);
+    expect(button).toContain(`>${WORDS.list.openFile}</button>`);
+    const described = /aria-describedby="([^"]+)"/.exec(button)?.[1] ?? "";
+    expect(html).toContain(`<p class="sb-help" id="${described}">${WORDS.list.openFileHelpWindow}</p>`);
+    expect(words(html)).not.toContain(WORDS.list.openFileHelp);
+  });
+
+  it("shows what the page has to say after the heading, before the ways to start a course", () => {
+    const html = renderToStaticMarkup(<CourseList host={memoryHost()} initial={{ courses: listed, deleted: [] }} notes={<p id="a-note">A note from the page.</p>} />);
+    const at = (part: string) => { const found = html.indexOf(part); expect(found, part).toBeGreaterThan(-1); return found; };
+    expect(at("<h1>")).toBeLessThan(at(`id="a-note"`));
+    expect(at(`id="a-note"`)).toBeLessThan(at(`class="sb-starts"`));
+  });
+
   it("says there are none once the list is here and empty", () => {
     expect(words(renderToStaticMarkup(<CourseList host={memoryHost()} initial={{ courses: [], deleted: [] }} />))).toContain(WORDS.list.empty);
   });
@@ -98,6 +126,17 @@ describe("The editor", () => {
     expect(html).toContain(`<iframe src="canvas.html"`);
     expect(html).not.toMatch(SITE);
     expect(html).not.toMatch(/<a [^>]*href="\//);
+  });
+
+  it("opens a course file's contents in place of the open course on the website, and not where the host adds it as a new course", async () => {
+    const site = web();
+    expect(words(renderToStaticMarkup(<SlideEditor host={site} store={site.opened(course.id, text, 7)} />))).toContain(WORDS.editor.openFile);
+    const { host, store } = await inMemory();
+    const html = renderToStaticMarkup(<SlideEditor host={program(host)} store={store} />);
+    expect(words(html)).not.toContain(WORDS.editor.openFile);
+    expect(tag(html, /<div class="sb-topbar">.*?<\/div><\/div>/)).not.toMatch(/type="file"/);
+    // The course can still be saved as a file.
+    expect(words(html)).toContain(WORDS.editor.download);
   });
 
   it("opens reading Saved, the state of a course just opened", async () => {
@@ -212,6 +251,16 @@ describe("Every screen in one page", () => {
     expect(html).toContain(`data-screen="list"`);
     expect(words(html)).toContain(WORDS.list.title);
     expect(html).not.toMatch(SITE);
+  });
+
+  it("is called by the host's own word for it, where the host has one", async () => {
+    const { host: memory, store } = await inMemory();
+    const host = { ...program(memory), nav: memoryHost().nav };
+    host.nav.go({ screen: "editor", course: course.id });
+    expect(tag(renderToStaticMarkup(<SlideBuilderApp host={host} />), /<h1>.*?<\/h1>/)).toBe("<h1>Slide Builder</h1>");
+    expect(renderToStaticMarkup(<SlideEditor host={host} store={store} />)).toContain(`class="sb-tools" role="group" aria-label="Slide Builder"`);
+    const site = web();
+    expect(renderToStaticMarkup(<SlideEditor host={site} store={site.opened(course.id, text, 7)} />)).toContain(`class="sb-tools" role="group" aria-label="${WORDS.product}"`);
   });
 
   it("says a course is opening until the host has opened it", () => {

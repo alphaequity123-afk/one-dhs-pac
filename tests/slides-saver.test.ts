@@ -41,13 +41,13 @@ function fakeStore(course: SlideCourse, answers: Answer[], options: { aside?: "f
 }
 
 /** A saver over a fake store, with the course it reads, every view it showed and everything it announced. */
-function saverFor(answers: Answer[], options: { aside?: "fails"; newer?: SlideCourse } = {}) {
+function saverFor(answers: Answer[], options: { aside?: "fails"; newer?: SlideCourse; newerBody?: string } = {}) {
   const opened = exampleCourse();
   const fake = fakeStore(opened, answers, options);
   const now = { course: opened };
   const views: SaveView[] = [];
   const said: string[] = [];
-  const saver = createSaver({ store: fake.store, course: () => now.course, show: view => views.push(view), announce: text => said.push(text) });
+  const saver = createSaver({ store: fake.store, course: () => now.course, show: view => views.push(view), announce: text => said.push(text), newerBody: options.newerBody });
   saver.start(opened);
   /** Changes the course as a person does: a new course, which the saver is told about. */
   const change = (title: string) => { now.course = { ...now.course, title }; saver.changed(now.course); return now.course; };
@@ -273,13 +273,24 @@ describe("Newer work kept from somewhere else", () => {
     expect(t.puts.at(-1)?.file.course.title).toBe("Theirs, then mine");
   });
 
-  it("stays as it is when the newer copy cannot be read", async () => {
+  it("stays as it is when the newer copy cannot be read, and says why in the store's own words", async () => {
     const t = saverFor([{ kept: false, why: "newer" }]);
     t.change("Mine");
     await vi.advanceTimersByTimeAsync(700);
     expect(await t.saver.openNewer()).toBeNull();
     expect(t.shown().state).toBe("conflict");
+    expect(t.said.at(-1)).toBe("Gone.");
+    // A store with no words for it: the builder's own.
+    t.store.newer = async () => { throw new Error("nothing answered"); };
+    expect(await t.saver.openNewer()).toBeNull();
     expect(t.said.at(-1)).toBe(WORDS.list.failed);
+  });
+
+  it("is told in the host's own words, where the other copy did not come from another window", async () => {
+    const t = saverFor([{ kept: false, why: "newer" }], { newerBody: "Newer work came from another computer." });
+    t.change("Mine");
+    await vi.advanceTimersByTimeAsync(700);
+    expect(await t.saver.saveFirst()).toEqual({ problem: "Newer work came from another computer." });
   });
 });
 

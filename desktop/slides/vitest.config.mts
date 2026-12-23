@@ -8,5 +8,5 @@ import { fileURLToPath } from "node:url";
 export default defineConfig({
   root: fileURLToPath(new URL("../", import.meta.url)),
   resolve: { alias: { "@": fileURLToPath(new URL("../../", import.meta.url)) } },
-  test: { include: ["tests/unit/slides-*.test.ts"], testTimeout: 30000, fileParallelism: false },
+  test: { include: ["tests/unit/slides-*.test.{ts,tsx}"], testTimeout: 30000, fileParallelism: false },
 });

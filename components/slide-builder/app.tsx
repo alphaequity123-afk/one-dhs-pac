@@ -9,7 +9,7 @@
  * preview is shown, so each starts from the course as it is kept. When the screen changes, the page's title changes
  * with it and focus moves to the new screen's heading.
  */
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { WORDS } from "@/lib/slides/builder-words";
 import { readVtt } from "@/lib/slides/captions";
 import { allSlides, openCourse } from "@/lib/slides/draft";
@@ -46,7 +46,11 @@ export async function learnerFor(course: SlideCourse, media: SlideMedia): Promis
   return learnerCourse(course, { src: item => media.address(item.src ?? ""), cues: item => cues.get(item.id) });
 }
 
-export function SlideBuilderApp({ host }: { host: PageHost }) {
+export function SlideBuilderApp({ host, notes }: { host: PageHost;
+  /** What the page around the builder has to say about the courses, shown with the list of them. */
+  notes?: ReactNode;
+}) {
+  const product = host.words?.product ?? WORDS.product;
   const place = useSyncExternalStore(host.nav.watch, host.nav.place, host.nav.place);
   const [open, setOpen] = useState<Open | null>(null);
   // Counts the tries at opening this place, so "Try again" opens it once more.
@@ -79,8 +83,8 @@ export function SlideBuilderApp({ host }: { host: PageHost }) {
   // What is on the screen for this place: nothing yet while its course opens.
   const here = open?.place === place ? open : null;
   const shown = place.screen === "list" ? "list" : here?.state ?? null;
-  const title = place.screen === "list" || here?.state !== "open" ? WORDS.product
-    : `${place.screen === "preview" ? WORDS.preview.title(here.course.title) : here.course.title} - ${WORDS.product}`;
+  const title = place.screen === "list" || here?.state !== "open" ? product
+    : `${place.screen === "preview" ? WORDS.preview.title(here.course.title) : here.course.title} - ${product}`;
 
   // A new screen: the page's title names it, and focus moves to its heading. Not for the screen the page opens on.
   const last = useRef<Place | null>(null);
@@ -98,16 +102,16 @@ export function SlideBuilderApp({ host }: { host: PageHost }) {
 
   let screen;
   if (place.screen === "list") {
-    screen = <div className="sb-shell"><CourseList host={host} /></div>;
+    screen = <div className="sb-shell"><CourseList host={host} place={place} notes={notes} /></div>;
   } else if (!here) {
     screen = <div className="sb-root sb-shell" data-opening="">
-      <h1>{WORDS.product}</h1>
+      <h1>{product}</h1>
       <p role="status">{WORDS.shell.opening}</p>
     </div>;
   } else if (here.state === "failed") {
     screen = <div className="sb-root sb-shell" data-not-opened="">
       <p className="sb-back"><PlaceLink host={host} place={{ screen: "list" }}>{WORDS.editor.backToList}</PlaceLink></p>
-      <h1>{WORDS.product}</h1>
+      <h1>{product}</h1>
       <div className="sb-problems">
         <p>{WORDS.shell.notOpened}</p>
         {here.problems.length ? <ul>{here.problems.map((problem, index) => <li key={index}>{problem}</li>)}</ul> : null}

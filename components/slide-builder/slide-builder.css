@@ -115,9 +115,19 @@
   .sb-root input[type="radio"]::before { width: .75rem; height: .75rem; }
 }
 .sb-root input[type="file"] { font: inherit; max-width: 100%; }
+/* The browser's own part of a file field is drawn as the builder's other buttons are. */
+.sb-root input[type="file"]::file-selector-button {
+  min-height: 44px; margin: 3px 12px 6px 3px; padding: 8px 20px; border: 1px solid var(--sb-edge); border-radius: 999px; box-shadow: 0 1px 3px rgb(11 42 74 / 24%);
+  background: #fff; color: var(--sb-navy); font: inherit; font-weight: 600; cursor: pointer;
+}
+.sb-root input[type="file"]::file-selector-button:hover { background: var(--sb-blue); }
 .sb-root [aria-invalid="true"] { border-color: var(--sb-warn); border-width: 2px; }
 .sb-help { color: var(--sb-muted); }
 .sb-problem { color: var(--sb-warn); font-weight: 600; }
+/* One line that says what was just done, or what went wrong with it. */
+.sb-notice { margin: 12px 0 0; padding: 12px 16px; border: 1px solid var(--sb-line); border-left: 6px solid var(--sb-navy); border-radius: 6px; background: #fff; box-shadow: 0 4px 16px rgb(0 25 50 / 16%); font-weight: 600; overflow-wrap: anywhere; }
+/* A place on the person's computer: long, with few places to break. */
+.sb-where { padding: 8px 12px; border: 1px solid var(--sb-line); border-radius: 6px; background: var(--sb-soft); overflow-wrap: anywhere; }
 .sb-check { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; margin: 0 0 10px; }
 .sb-check input { margin: 0; accent-color: var(--sb-navy); }
 .sb-check :is(.sb-help, .sb-problem) { grid-column: 2; }
@@ -154,8 +164,11 @@
 .sb-dialog .sb-button.is-primary { background: #003865; color: #fff; }
 .sb-dialog .sb-problem { color: #8b1c1c; font-weight: 600; }
 
-/* The course list. */
+/* The course list. What was just done is said at the foot of the window, in sight whichever list the keyboard is in;
+   what the keyboard lands on keeps clear of it. */
 .sb-list { padding: 24px 0 48px; }
+.sb-list .sb-notice { position: sticky; bottom: 12px; z-index: 5; }
+.sb-list :is(button, input, a) { scroll-margin-block-end: 6rem; }
 .sb-starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 16px; margin: 20px 0; }
 .sb-card { border: 1px solid var(--sb-line); border-top: 4px solid var(--sb-navy); border-radius: 6px; padding: 14px 16px; background: #fff; }
 /* A card that is not a form has the websites' card look: a soft face, a green-gray edge and a little shadow. */
@@ -166,6 +179,8 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-table caption { text-align: left; color: var(--sb-muted); padding: 0 0 6px; }
 .sb-table :is(th, td) { padding: 10px 8px; border-bottom: 1px solid var(--sb-line); text-align: left; vertical-align: top; }
 .sb-table thead th { color: var(--sb-navy); }
+/* The link and the buttons in a row are taller than its words: all of them stand on one line. */
+.sb-table tbody :is(th, td) { vertical-align: middle; }
 .sb-deleted { padding-left: 1.2em; }
 .sb-deleted li { margin: 0 0 8px; }
 @media (max-width: 43.75em) {
@@ -207,10 +222,11 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-slide-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 4px; border-radius: 6px; }
 .sb-slide-row input[type="checkbox"] { margin: 0; accent-color: var(--sb-navy); }
 .sb-slide-row.is-open { background: var(--sb-blue); }
-.sb-slide-button { display: flex; gap: 8px; align-items: center; min-height: 44px; width: 100%; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--sb-ink); font: inherit; text-align: left; cursor: pointer; }
+/* In a narrow map the slide's words go below its drawing, where a title has the whole width; in a wide one, beside it. */
+.sb-slide-button { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; min-height: 44px; width: 100%; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--sb-ink); font: inherit; text-align: left; cursor: pointer; }
 .sb-slide-button:hover { border-color: var(--sb-navy); }
 .sb-slide-button[aria-current="true"] { border-color: var(--sb-navy); background: #fff; }
-.sb-slide-words { display: flex; flex-direction: column; min-width: 0; }
+.sb-slide-words { display: flex; flex: 1 1 9rem; flex-direction: column; min-width: 0; }
 .sb-slide-title { font-weight: 600; overflow-wrap: break-word; }
 .sb-slide-design { color: var(--sb-muted); }
 .sb-thumb { position: relative; flex: 0 0 auto; width: 64px; aspect-ratio: 16 / 9; border: 1px solid #5d6b78; border-radius: 2px; overflow: hidden; background: #fff; }
@@ -222,21 +238,28 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-thumb-box.is-button { background: #003865; outline: 1px solid #fff; }
 
 /* Slide canvas. */
-.sb-canvas-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #5d6b78; background: #fff; }
+.sb-canvas-stage { position: relative; isolation: isolate; width: 100%; aspect-ratio: 16 / 9; background: #fff; }
+/* Where the slide ends, drawn over the frame: at most widths the slide ends part of the way through a pixel, and the
+   frame would cover a border of the stage's own there. The marks on the slide are drawn over it. */
+.sb-canvas-stage::after { content: ""; position: absolute; inset: 0; border: 1px solid #5d6b78; pointer-events: none; }
 .sb-canvas-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-.sb-canvas-layer { position: absolute; inset: 0; cursor: default; touch-action: none; }
+.sb-canvas-layer { position: absolute; inset: 0; z-index: 1; cursor: default; touch-action: none; }
 .sb-canvas-layer:focus-visible { outline: 3px solid var(--sb-navy); outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
-.sb-selected { position: absolute; border: 2px solid #005b90; box-shadow: 0 0 0 1px #fff; pointer-events: none; }
-.sb-selected.is-locked { border-style: dashed; }
-.sb-handle { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: #fff; border: 2px solid #005b90; pointer-events: auto; }
-.sb-handle-nw { left: 0; top: 0; cursor: nwse-resize; } .sb-handle-n { left: 50%; top: 0; cursor: ns-resize; } .sb-handle-ne { left: 100%; top: 0; cursor: nesw-resize; }
-.sb-handle-e { left: 100%; top: 50%; cursor: ew-resize; } .sb-handle-se { left: 100%; top: 100%; cursor: nwse-resize; } .sb-handle-s { left: 50%; top: 100%; cursor: ns-resize; }
-.sb-handle-sw { left: 0; top: 100%; cursor: nesw-resize; } .sb-handle-w { left: 0; top: 50%; cursor: ew-resize; }
+/* The outline and the handles stand around the object, on its outer side: an object's words start at its very edge. */
+.sb-selected { position: absolute; outline: 2px solid #005b90; box-shadow: 0 0 0 3px #fff; pointer-events: none; }
+.sb-selected.is-locked { outline-style: dashed; }
+.sb-handle { position: absolute; width: 14px; height: 14px; background: #fff; border: 2px solid #005b90; pointer-events: auto; }
+.sb-handle:is(.sb-handle-nw, .sb-handle-n, .sb-handle-ne) { bottom: 100%; } .sb-handle:is(.sb-handle-sw, .sb-handle-s, .sb-handle-se) { top: 100%; }
+.sb-handle:is(.sb-handle-nw, .sb-handle-w, .sb-handle-sw) { right: 100%; } .sb-handle:is(.sb-handle-ne, .sb-handle-e, .sb-handle-se) { left: 100%; }
+.sb-handle:is(.sb-handle-n, .sb-handle-s) { left: calc(50% - 7px); } .sb-handle:is(.sb-handle-e, .sb-handle-w) { top: calc(50% - 7px); }
+.sb-handle:is(.sb-handle-nw, .sb-handle-se) { cursor: nwse-resize; } .sb-handle:is(.sb-handle-ne, .sb-handle-sw) { cursor: nesw-resize; }
+.sb-handle:is(.sb-handle-n, .sb-handle-s) { cursor: ns-resize; } .sb-handle:is(.sb-handle-e, .sb-handle-w) { cursor: ew-resize; }
 .sb-guide { position: absolute; pointer-events: none; background: #c0007a; }
 .sb-guide-x { top: 0; bottom: 0; width: 1px; }
 .sb-guide-y { left: 0; right: 0; height: 1px; }
 .sb-panel-area { position: absolute; border: 2px dashed #003865; pointer-events: none; }
-.sb-number-badge { position: absolute; transform: translate(-4px, -4px); min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; background: #003865; color: #fff; font-weight: 700; text-align: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+/* A number stands before its object, not on it; at the slide's own edge, where there is no room before, just inside. */
+.sb-number-badge { position: absolute; transform: translateX(calc(-100% - 4px)); min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; background: #003865; color: #fff; font-weight: 700; text-align: center; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
 
 /* Slide details. */
 .sb-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--sb-navy); margin: 0 0 12px; }
@@ -272,7 +295,6 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 
 /* In the course map the slide's own button gets the room; its "More" button stays compact. */
 #slide-builder .sb-slide-row .sb-menu-button { padding-inline: 12px !important; }
-#slide-builder .sb-slide-button { gap: 8px; }
 #slide-builder .sb-slide-row .sb-thumb { width: 56px; }
 
 /* Actions, values and narration (package c). Rules read as sentences; each action and test is its own group. */
@@ -320,11 +342,15 @@ div.sb-card { border: 1px solid #b5c9a6; border-radius: 8px; background: linear-
 .sb-publish a.sb-button { text-decoration: none; }
 .sb-topbar a.sb-button { text-decoration: none; }
 .sb-preview-controls { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-start; margin: 0 0 12px; }
-.sb-preview-controls fieldset { border: 1px solid var(--sb-line); border-radius: 6px; padding: 8px 12px; margin: 0; min-width: 0; }
+.sb-preview-controls fieldset { display: flex; flex-wrap: wrap; gap: 0 20px; border: 1px solid var(--sb-line); border-radius: 6px; padding: 8px 12px; margin: 0; min-width: 0; }
+.sb-preview-controls .sb-field { flex-flow: row wrap; align-items: center; gap: 4px 12px; margin: 0; }
+.sb-preview-controls .sb-field label { margin: 0; }
+.sb-preview-controls .sb-field select { width: auto; max-width: 100%; }
 .sb-preview-controls .sb-radio { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .sb-preview-controls .sb-radio input { margin: 0; accent-color: var(--sb-navy); }
 .sb-preview-area { overflow: auto; max-width: 100%; padding: 12px; border: 1px solid var(--sb-line); border-radius: 6px; background: #e9eef2; }
-.sb-preview-area iframe { display: block; border: 1px solid #5d6b78; background: #fff; }
+/* The size a preview is given is the size of the screen inside its frame, so the frame's line comes on top of it. */
+.sb-preview-area iframe { display: block; box-sizing: content-box; border: 1px solid #5d6b78; background: #fff; }
 
 /* For a person who asked for less motion: nothing slides or lifts. Marked important so it holds over the rules above
    and over a website's own. */

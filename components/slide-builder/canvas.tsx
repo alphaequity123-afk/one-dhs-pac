@@ -256,7 +256,7 @@ export function Canvas(props: CanvasProps) {
           style={guide.axis === "x" ? { left: percent(guide.at, STAGE.width) } : { top: percent(guide.at, STAGE.height) }} />)}
         {numbers ? numbers.map((id, index) => {
           const box = boxOf(id);
-          return box ? <span key={id} className="sb-number-badge" aria-hidden="true" style={{ left: percent(box.x, STAGE.width), top: percent(box.y, STAGE.height) }}>{index + 1}</span> : null;
+          return box ? <span key={id} className="sb-number-badge" aria-hidden="true" style={{ left: `max(34px, ${percent(box.x, STAGE.width)})`, top: percent(box.y, STAGE.height) }}>{index + 1}</span> : null;
         }) : null}
       </div>
     </div>

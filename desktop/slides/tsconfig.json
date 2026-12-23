@@ -3,6 +3,6 @@
   "compilerOptions": {
     "paths": { "@/*": ["../../*"] }
   },
-  "include": ["main/**/*.ts", "preload/**/*.ts", "renderer/**/*.ts", "renderer/**/*.tsx", "shared/**/*.ts", "../tests/unit/slides-*.ts", "../tests/e2e/slides-*.ts", "../types.d.ts"],
+  "include": ["main/**/*.ts", "preload/**/*.ts", "renderer/**/*.ts", "renderer/**/*.tsx", "shared/**/*.ts", "../tests/unit/slides-*.ts", "../tests/unit/slides-*.tsx", "../tests/e2e/slides-*.ts", "../types.d.ts"],
   "exclude": ["dist", "out"]
 }

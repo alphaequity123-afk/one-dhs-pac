@@ -120,6 +120,10 @@ export const WORDS = {
     // Where work is kept on the computer in front of the person, and not on a server.
     keptAgain: "Saved. Your changes are kept again.",
     asideBody: "Changes to this course from your last visit were not saved. Use them, or keep the saved course.",
+    newer: {
+      title: "This course was changed somewhere else",
+      body: "Newer work on this course came from somewhere else, such as another computer that shares your courses folder, after you opened it here. Choose which copy to keep.",
+    },
   },
 
   list: {
@@ -134,6 +138,9 @@ export const WORDS = {
     courseFile: "Course file",
     openFile: "Open a course file",
     openFileHelp: "Choose a .slides.json file saved from the Slide builder.",
+    // Where the host shows its own window for choosing the file.
+    openFileHelpWindow: "Choose a course file you saved, or one sent to you. It is added as a new course.",
+    openFileNotes: (title: string) => `${quoted(title)} was added. About its files:`,
     empty: "There are no slide courses yet. Start a new course, or start from a slide script.",
     columns: { title: "Course", changed: "Last changed", version: "Published version", actions: "Actions" },
     caption: "Your slide courses, most recently changed first",
@@ -170,6 +177,7 @@ export const WORDS = {
     /** A save that failed for a reason the host can name. It is tried again by itself. */
     notSavedBecause: (problem: string) => `Not saved yet. ${problem} Trying again.`,
     notDownloaded: (problem: string) => `The course file was not saved. ${problem}`,
+    downloaded: "The course file is saved.",
     /** A save the server refused for a reason the owner can fix. The next change saves again. */
     refusedSave: (problem: string) => `Not saved: ${problem}`,
     signedOut: "You are signed out, so nothing can be saved. Sign in again in another tab, then make any change here to save.",
@@ -265,6 +273,8 @@ export const WORDS = {
     add: "Add",
     addWhat: "Object to add",
     addButton: "Add object",
+    noPicture: "This course has no picture yet. Add one in Course media, then come back here to put it on the slide.",
+    toMedia: "Go to Course media",
     select: (name: string) => `Select ${name}`,
     forward: "Bring forward",
     back: "Send back",
@@ -620,6 +630,12 @@ export const WORDS = {
     // Where the host writes a package through its own Save window.
     fileSaved: (name: string) => `Saved ${name}.`,
     fileNotSaved: (problem: string) => `The file was not saved. ${problem}`,
+    // Where publishing also writes the files into a folder on the person's computer.
+    folder: (n: number) => `The files of version ${n} are in this folder:`,
+    openFolder: "Open the folder",
+    folderNotOpened: "The folder could not be opened.",
+    notWritten: (n: number) => `Version ${n} is kept, but its files could not all be written.`,
+    versionsFailed: "The published versions could not be read.",
     show: (n: number) => `Show version ${n} in One DSD`,
     showing: (n: number) => `Version ${n} shows in One DSD.`,
     notShowing: "Not shown in One DSD.",

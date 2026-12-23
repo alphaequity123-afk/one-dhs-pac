@@ -175,6 +175,87 @@ console.log("The builder's own look, with no other style sheet");
   log("typeface, text, buttons, fields, links and measures");
 }
 
+console.log("What the marks and the narrow columns leave to be read");
+{
+  const { context, page } = await open();
+  // The words in a row of the list stand on one line, whatever else is in the row.
+  const middles = await page.evaluate(() => [...document.querySelectorAll("[data-course-table] tbody tr:first-child > :is(th, td)")].map(cell => {
+    const words = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT), range = document.createRange();
+    range.selectNodeContents(words.nextNode());
+    const box = range.getBoundingClientRect();
+    return Math.round((box.top + box.bottom) / 2);
+  }));
+  same(Math.max(...middles) - Math.min(...middles) <= 1, true, `the words in a row of the list line up (${middles.join(", ")})`);
+  await openEditor(page);
+  // The course map is a narrow column: a title has room for a few words on a line, and no word is broken in two.
+  const map = await page.evaluate(() => {
+    const broken = [], widths = [];
+    for (const title of document.querySelectorAll(".sb-slide-title")) {
+      widths.push(Math.round(title.parentElement.getBoundingClientRect().width));
+      for (const node of title.childNodes) for (const word of node.textContent.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(node, word.index);
+        range.setEnd(node, word.index + word[0].length);
+        if (new Set([...range.getClientRects()].map(box => Math.round(box.top))).size > 1) broken.push(word[0]);
+      }
+    }
+    return { broken, narrowest: Math.min(...widths) };
+  });
+  same(map.broken, [], "no word of a slide's title is broken in the course map");
+  ok(map.narrowest >= 135, `a slide's title has room beside its buttons in the course map (${map.narrowest} pixels)`);
+
+  // What marks an object on the canvas stands around it: it never covers the letters an author is working on.
+  const under = marks => page.evaluate(selector => {
+    const frame = document.querySelector(".sb-canvas-stage iframe"), at = frame.getBoundingClientRect(), covered = [];
+    const boxes = [...document.querySelectorAll(selector)].map(mark => mark.getBoundingClientRect());
+    const walk = frame.contentDocument.createTreeWalker(frame.contentDocument.getElementById("frame"), NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      if (!node.textContent.trim()) continue;
+      const range = frame.contentDocument.createRange();
+      range.selectNodeContents(node);
+      for (const line of range.getClientRects()) {
+        if (!line.width) continue;
+        const left = at.left + line.left, top = at.top + line.top;
+        // A line is a little taller than its letters: a mark may touch that room, and nothing more.
+        if (boxes.some(box => Math.min(box.right, left + line.width) - Math.max(box.left, left) > 1 && Math.min(box.bottom, top + line.height) - Math.max(box.top, top) > 3)) covered.push(node.textContent.trim().slice(0, 30));
+      }
+    }
+    return { marks: boxes.length, covered };
+  }, marks);
+  await page.locator("#sb-tab-objects").click();
+  for (const object of await page.locator("[data-object-button]").all()) {
+    await object.click();
+    await page.mouse.move(0, 0);
+    same(await under(".sb-handle"), { marks: 8, covered: [] }, `the handles leave the words of "${(await object.innerText()).replace(/\s+/g, " ")}" to be read`);
+  }
+  await shot(page, "marks-selected");
+  await page.locator("#sb-tab-reading").click();
+  await page.locator(".sb-number-badge").first().waitFor();
+  const numbered = await under(".sb-number-badge");
+  same([numbered.marks >= 2, numbered.covered], [true, []], "the numbers of the reading order leave the words beside them to be read");
+  same(await page.evaluate(() => { const stage = document.querySelector(".sb-canvas-stage").getBoundingClientRect(); return [...document.querySelectorAll(".sb-number-badge")].every(badge => badge.getBoundingClientRect().left >= stage.left); }), true, "and stay inside the slide");
+  await shot(page, "marks-numbers");
+
+  // The preview is there to show the course: at this size its controls leave more than half of the window to it.
+  await page.locator("[data-preview-link]").click();
+  await page.frameLocator(".sb-preview-area iframe").locator("main h1, main h2").first().waitFor({ timeout: 30000 });
+  const top = await page.evaluate(() => Math.round(document.querySelector("[data-preview-frame]").getBoundingClientRect().top + window.scrollY));
+  ok(top <= 440, `the course in the preview starts in the upper half of the window (${top} pixels down)`);
+  await context.close();
+
+  // A course with no picture yet says where one is added, and the way there is a button.
+  const none = await open("?courses=none");
+  await none.page.getByRole("button", { name: "Create course" }).click();
+  await none.page.locator(".sb-editor").waitFor();
+  await none.page.locator("#sb-tab-objects").click();
+  await none.page.locator('[data-field="add-object"]').selectOption("picture");
+  same(await none.page.locator(".sb-add .sb-help").innerText(), "This course has no picture yet. Add one in Course media, then come back here to put it on the slide.", "a course with no picture says where one is added");
+  await none.page.locator("[data-to-media]").click();
+  same(await none.page.evaluate(() => [document.querySelector('[role="tab"][aria-selected="true"]').id, document.activeElement.id]), ["sb-tab-media", "sb-tab-media"], "and its button goes there, with the keyboard");
+  await none.context.close();
+  log("titles in the course map, handles, numbers, rows, the preview, and where a picture is added");
+}
+
 console.log("Every screen, at the usual size");
 {
   const { context, page, problems } = await open();
@@ -268,7 +349,28 @@ console.log("Saving: kept, not kept, refused");
   same([await saveState(refusing.page), await refusing.page.evaluate(() => getComputedStyle(document.querySelector("[data-save]")).color)], ["refused", "rgb(139, 28, 28)"], "and is shown as a problem, not as Saved");
   await shot(refusing.page, "save-refused");
   await refusing.context.close();
-  log("kept, failed and refused");
+
+  // Leaving with changes that could not be kept: the host asks, and the course stays open until the person says to go.
+  const leaving = await open("?put=refused&leaving=asked");
+  await openEditor(leaving.page);
+  const leavingField = leaving.page.locator('.sb-side input[type="text"]').first();
+  await leavingField.fill("Not to be lost");
+  await leavingField.press("Tab");
+  await leaving.page.waitForFunction(() => document.querySelector("[data-save]")?.getAttribute("data-save") === "refused");
+  const questions = [], answers = [false, true];
+  leaving.page.on("dialog", dialog => { questions.push(dialog.message()); void (answers.shift() ? dialog.accept() : dialog.dismiss()); });
+  await leaving.page.getByRole("button", { name: "Your slide courses" }).click();
+  await leaving.page.waitForTimeout(400);
+  same([questions, await leaving.page.locator(".sb-editor").count(), await leavingField.inputValue()], [["Leave without the changes?"], 1, "Not to be lost"], "the person is asked before changes that were not kept are left, and staying keeps them on the screen");
+  await leaving.page.locator("[data-preview-link]").click();
+  await leaving.page.locator("[data-editor-notice]").waitFor();
+  same([await leaving.page.locator("[data-editor-notice]").innerText(), await leaving.page.locator(".sb-editor").count()], ["Not saved: This page keeps nothing.", 1], "a preview of changes that were not kept is not opened, and why is shown");
+  await shot(leaving.page, "preview-not-kept");
+  await leaving.page.getByRole("button", { name: "Your slide courses" }).click();
+  await leaving.page.locator("[data-course-link]").first().waitFor();
+  same(questions.length, 2, "and leaves them when the person says so");
+  await leaving.context.close();
+  log("kept, failed and refused, and leaving with changes that were not kept");
 }
 
 console.log("What a host can do differently");
@@ -327,10 +429,110 @@ console.log("What a host can do differently");
   await lost.page.locator("[data-course-link]").first().waitFor();
   await lost.context.close();
 
+  const unread = await open("?list=failed");
+  await unread.page.locator('[data-list-status="failed"]').waitFor();
+  same(await unread.page.locator('[data-list-status="failed"] p').innerText(), "Your slide courses could not be listed. The folder <b>Courses</b> & its files could not be read.", "a list that cannot be read says so, with what the host said as text");
+  same(await unread.page.getByText("There are no slide courses yet.").count(), 0, "and never says that there are no courses");
+  await shot(unread.page, "list-unread");
+  await runAxe(unread.page, "the list that could not be read");
+  await unread.page.getByRole("button", { name: "Try again" }).click();
+  await unread.page.locator("[data-course-link]").first().waitFor();
+  await unread.context.close();
+  log("no courses, the host's own window for files, no files, deleting for good, a course that cannot be opened, a list that cannot be read");
+}
+
+console.log("What was done is said in sight");
+{
+  const { context, page, problems } = await open();
+  const notice = page.locator(".sb-list .sb-notice");
+  const inSight = async () => page.evaluate(() => {
+    const line = document.querySelector(".sb-list .sb-notice")?.getBoundingClientRect(), now = document.activeElement?.getBoundingClientRect();
+    return { line: Boolean(line && line.top >= 0 && line.bottom <= window.innerHeight), clear: Boolean(line && now && (now.bottom <= line.top || now.top >= line.bottom)) };
+  });
+  same(await notice.count(), 0, "before anything is done, no line is shown");
+  await page.getByRole("button", { name: new RegExp(`^Duplicate\\s*: ${TITLE}$`) }).dblclick();
+  await notice.waitFor();
+  await page.waitForFunction(() => document.querySelectorAll("[data-course-link]").length > 1);
+  await page.waitForTimeout(400);
+  same(await page.locator("[data-course-link]").allInnerTexts(), [`${TITLE} (copy)`, TITLE], "a double click on Duplicate makes one copy");
+  same([await notice.innerText(), await inSight()], [`Made a copy: “${TITLE} (copy)”.`, { line: true, clear: true }], "and says so where it is seen, clear of the button");
+  await runAxe(page, "the list with what was just done");
+  await shot(page, "list-duplicated");
+  // The second click of a double click lands where the next course's button has moved to.
+  await page.getByRole("button", { name: new RegExp(`^Delete\\s*: ${TITLE.replace(/[()]/g, "\\$&")} \\(copy\\)$`) }).dblclick();
+  await page.locator("[data-restore]").waitFor();
+  await page.waitForTimeout(400);
+  same(await page.locator("[data-course-link]").allInnerTexts(), [TITLE], "a double click on Delete deletes one course");
+  same([await notice.innerText(), await inSight()], [`Deleted “${TITLE} (copy)”. You can restore it from Deleted courses.`, { line: true, clear: true }], "and says so where it is seen, clear of the Restore button the keyboard is on");
+  same(await page.evaluate(() => document.activeElement?.hasAttribute("data-restore")), true, "the keyboard is on Restore");
+  await shot(page, "list-deleted");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.querySelectorAll("[data-course-link]").length === 2);
+  await page.waitForTimeout(200);
+  same([await notice.innerText(), await inSight()], [`Restored “${TITLE} (copy)”.`, { line: true, clear: true }], "a restored course is said the same way");
+  await shot(page, "list-restored");
+  const live = await page.locator(".sb-list [data-live]").evaluateAll(nodes => nodes.map(node => [node.getAttribute("aria-live"), node.textContent]));
+  same(live, [["polite", `Restored “${TITLE} (copy)”.`]], "the line that is seen is the one that is announced: there is no second copy of the words");
+  await page.getByLabel("Title of the new course").fill("Made once");
+  await page.getByRole("button", { name: "Create course" }).dblclick();
+  await page.locator(".sb-editor").waitFor();
+  await page.getByRole("button", { name: "Your slide courses" }).click();
+  await page.locator("[data-course-link]").first().waitFor();
+  same((await page.locator("[data-course-link]").allInnerTexts()).filter(title => title === "Made once").length, 1, "a double click on Create course makes one course");
+  same(problems, [], "the page reports nothing wrong");
+  await context.close();
+
+  const windowed = await open("?opening=window");
+  const button = windowed.page.locator("[data-open-file]");
+  await button.click();
+  await windowed.page.waitForFunction(() => document.querySelector("[data-open-file]")?.getAttribute("aria-disabled") === null);
+  await windowed.page.waitForTimeout(100);
+  same([await windowed.page.locator(".sb-notice").count(), await windowed.page.locator(".sb-problems").count()], [0, 0], "a window for choosing a course file that is closed again leaves nothing said");
+  await button.click();
+  await windowed.page.locator(".sb-problems li").waitFor();
+  same(await windowed.page.locator(".sb-problems li").allInnerTexts(), ["This course file cannot be opened. It names the file <img src=x onerror=alert(1)> & holds no such file."], "a course file that is refused says why, as text");
+  same(await windowed.page.locator(".sb-problems img").count(), 0, "and nothing in the words becomes a part of the page");
+  await shot(windowed.page, "course-file-refused");
+  await runAxe(windowed.page, "the list with a course file that was refused");
+  await button.click();
+  await windowed.page.locator("[data-added-notes]").waitFor();
+  same(await windowed.page.locator("[data-added-notes] :is(p, li)").allInnerTexts(), [`“${TITLE} (copy)” was added. About its files:`, "The picture <b>harbor.png</b> did not come with this file."], "a course file with something to know about it says so, as text, before the course is opened");
+  same(await windowed.page.locator("[data-course-link]").count(), 2, "with the course in the list");
+  await runAxe(windowed.page, "the list with notes about a course file");
+  await button.click();
+  await windowed.page.locator(".sb-editor").waitFor();
+  same(await windowed.page.locator(".sb-topbar").getByRole("button", { name: "Open a course file" }).count(), 0, "a course file that opens is shown in the editor, which offers no way to put another in its place");
+  same(windowed.problems, [], "the page reports nothing wrong");
+  await windowed.context.close();
+
+  const folder = await open("?publish=folder&courses=none");
+  await folder.page.getByLabel("Title of the new course").fill("A course to publish");
+  await folder.page.getByRole("button", { name: "Create course" }).click();
+  await folder.page.locator(".sb-editor").waitFor();
+  await folder.page.locator("[data-publish-open]").click();
+  await folder.page.locator("[data-publish]:not([aria-disabled])").waitFor();
+  await folder.page.locator("[data-publish]").click();
+  await folder.page.locator("[data-published-folder]").waitFor();
+  same(await folder.page.locator("[data-published-folder] :is(p, li)").allInnerTexts(), [
+    "The files of version 1 are in this folder:", "C:\\Users\\Someone\\Documents\\Slide Builder\\Published\\An example slide course",
+    "a-course-to-publish-web.zip The web copy <b>opens</b> in a browser.", "No course file was made: a file named <i>film.mp4</i> cannot go in one.",
+  ], "publishing says where the files are, what each is for and what to know about them, as text");
+  await shot(folder.page, "published-folder");
+  await runAxe(folder.page, "the Publish dialog with the folder of files");
+  await folder.page.locator("[data-open-folder]").click();
+  await folder.page.waitForFunction(() => document.querySelector("[data-publish-status]")?.textContent === "The folder <b>is gone</b>.");
+  await folder.page.locator("[data-publish]").click();
+  await folder.page.locator(".sb-publish ul.sb-problem li").waitFor();
+  same([await folder.page.locator("[data-publish-status]").innerText(), await folder.page.locator(".sb-publish ul.sb-problem li").allInnerTexts(), await folder.page.locator("[data-version]").count(), await folder.page.locator("[data-published-folder]").count()],
+    ["Version 2 is kept, but its files could not all be written.", ["The disk is full. <b>Free some room</b> & publish again."], 2, 0], "a version whose files could not all be written is listed, and says what to do");
+  await runAxe(folder.page, "the Publish dialog when the files could not all be written");
+  same(folder.problems, [], "the page reports nothing wrong");
+  await folder.context.close();
+
   const still = await open("", { motion: "reduce" });
   same(await still.page.evaluate(() => getComputedStyle(document.querySelector("#slide-builder .sb-button")).transitionProperty), "none", "for a person who asked for less motion, a button does not slide");
   await still.context.close();
-  log("no courses, the host's own window for files, no files, deleting for good, a course that cannot be opened, less motion");
+  log("duplicate, delete, restore, one of each for a double click, a course file, the published folder, less motion");
 }
 
 console.log(`${checks} checks passed`);

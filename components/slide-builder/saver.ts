@@ -47,11 +47,13 @@ export type SaverOptions = {
   announce(text: string): void;
   /** What is announced when keeping works again after it failed. */
   keptAgain?: string;
+  /** Why nothing is kept until the person chooses between this copy and newer work kept from somewhere else. */
+  newerBody?: string;
 };
 
 export type Saver = ReturnType<typeof createSaver>;
 
-export function createSaver({ store, course, show, announce, keptAgain = WORDS.editor.savedAgain }: SaverOptions) {
+export function createSaver({ store, course, show, announce, keptAgain = WORDS.editor.savedAgain, newerBody = WORDS.editor.conflict.body }: SaverOptions) {
   // The course as the store has it.
   let kept: SlideCourse | null = null;
   let saving = false;
@@ -142,7 +144,7 @@ export function createSaver({ store, course, show, announce, keptAgain = WORDS.e
     /** Keeps any changes now, trying for a few seconds. Answers that the course is kept, or why it is not. */
     async saveFirst(): Promise<Saving> {
       for (let tries = 0; tries < 50; tries++) {
-        if (holding) return { problem: WORDS.editor.conflict.body };
+        if (holding) return { problem: newerBody };
         if (course() === kept && !saving) return { kept: true };
         if (course() === refused && !saving) return { problem: failure ?? WORDS.publish.notSaved };
         clearTimeout(timer);
@@ -172,7 +174,7 @@ export function createSaver({ store, course, show, announce, keptAgain = WORDS.e
       let result: Awaited<ReturnType<NonNullable<SlideStore["newer"]>>> | null = null;
       try { result = await store.newer?.() ?? null; } catch { /* could not be read */ }
       const opened = result?.ok ? openCourse(result.file) : null;
-      if (!opened?.ok) { announce(WORDS.list.failed); return null; }
+      if (!opened?.ok) { announce(result && !result.ok ? result.problem : WORDS.list.failed); return null; }
       kept = opened.course;
       holding = false;
       show({ state: "saved", said: null });
