@@ -750,6 +750,8 @@ export const WORDS = {
     slug: "Short name for addresses",
     slugHelp: "3 to 60 small letters, numbers and hyphens.",
     summary: "Summary for the start slide",
+    application: "Application this course is for",
+    applicationHelp: (site: { name: string; organization: string; address: string }) => `The published course says ${site.name}, ${site.organization} at the top, and its links to the application open ${site.address.replace("https://", "")}.`,
     coverDescription: "Description of the cover picture",
     coverDescriptionHelp: "What the cover picture shows, for anyone who cannot see it. Leave it empty to use the description kept in Course media.",
   },
@@ -767,6 +769,7 @@ export const WORDS = {
   // What each change is called: in Undo and Redo, and in the announcements.
   done: {
     courseDetails: "Course details changed",
+    courseApplication: (name: string) => `This course is for ${name}`,
     addSection: (title: string) => `Added section ${quoted(title)}`,
     renameSection: (title: string) => `Renamed the section to ${quoted(title)}`,
     moveSection: (title: string, up: boolean) => `Moved section ${quoted(title)} ${up ? "up" : "down"}`,

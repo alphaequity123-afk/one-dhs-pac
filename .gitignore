@@ -14,6 +14,8 @@ output/
 dist/
 # The Windows delivery of Course Builder, written by npm run desktop:package.
 desktop/out/
+# The Windows delivery of Slide Builder, written by npm run slide-builder:package.
+desktop/slides/out/
 # Compiled from browser/ by scripts/browser/build.mjs (npm prebuild, predev and the tests). Edit the TypeScript there.
 public/ask-voice/capture-worklet.js
 public/ask-voice/playback-worklet.js

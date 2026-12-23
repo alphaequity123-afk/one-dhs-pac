@@ -224,7 +224,7 @@ the course still fits the format; otherwise nothing changes and the owner is tol
     values the player keeps itself (slide number, slides in course, slides viewed). Values last for one visit: the
     player never saves or sends them.
   - Course media: each item's description, decorative, document title; uploads; files the site already serves.
-  - Course: title, short name for addresses, summary.
+  - Course: title, short name for addresses, summary, and the application the course is for (One DSD or One DHS).
 - **Narrow screens and 200% zoom.** Below 1100 px the three columns stack: canvas, course map, tabs.
 - **Focus stays in place** (`components/slide-builder/focus.ts`). When a change removes the control that had focus
   (a slide deleted from its menu, an object deleted from the Objects list, the last Move up on a list), the focus moves

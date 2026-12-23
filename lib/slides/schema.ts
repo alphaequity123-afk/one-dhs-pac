@@ -253,6 +253,11 @@ const courseFields = z.strictObject({
   slug: z.string().regex(/^[a-z0-9-]{3,60}$/, "Use 3 to 60 small letters, numbers and hyphens."),
   title: words(120),
   shortTitle: words(60).optional(),
+  /**
+   * Which application the course is for: `dsd` (One DSD, the default, when this is left out) or `dhs` (One DHS). The
+   * header of every package, and the address its links to the application open, follow it (lib/slides/applications.ts).
+   */
+  application: z.enum(["dsd", "dhs"], 'Write "dsd" for One DSD or "dhs" for One DHS, or leave this out for One DSD.').optional(),
   /** On the start slide. */
   summary: words(300),
   minutes: z.int().min(1).max(600).optional(),

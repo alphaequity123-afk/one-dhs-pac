@@ -228,8 +228,9 @@ async function start() {
   });
   own.webContents.on("render-process-gone", () => { mayClose = true; });
   own.on("closed", () => { window = null; });
-  // The application ends only when every call still at work has finished, so a file being written is whole.
-  app.on("window-all-closed", () => { void Promise.race([link.idle(), new Promise(done => setTimeout(done, QUIT_WAIT))]).then(() => link.stop()).finally(() => app.quit()); });
+  // The application ends only when every call still at work has finished and the settings are written (the window's
+  // place is kept as it closes), so a file being written is whole and no unfinished file is left behind.
+  app.on("window-all-closed", () => { void Promise.race([Promise.all([link.idle(), settings.settled()]), new Promise(done => setTimeout(done, QUIT_WAIT))]).then(() => link.stop()).finally(() => app.quit()); });
 
   const openCourseFile = async () => {
     const result = await dialog.showOpenDialog(own, { title: "Open a course file", buttonLabel: "Open", properties: ["openFile"], filters: [{ name: "Course files", extensions: ["json"] }] });
