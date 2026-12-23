@@ -6,6 +6,8 @@ import { sql } from "@/lib/db";
 import { validDecision } from "@/lib/quality/model";
 import { runQualityChecks } from "@/lib/quality/service";
 import { parseEvaluation } from "@/lib/quality/evaluation-import";
+import { itemPage, stepDate } from "@/lib/quality/editorial-steps";
+import { chicagoToday } from "@/lib/communities/calendar-grid";
 
 async function owner() {const actor=await currentOwner();if(!actor)redirect('/manage/login');return actor;}
 function refresh(message:string):never {revalidatePath('/manage/quality');redirect(`/manage/quality?message=${encodeURIComponent(message)}`);}
@@ -60,4 +62,43 @@ export async function importEvaluation(form:FormData) {
     message='Synthetic evaluation imported. Review the actual answers before deciding whether the evidence supports a release.';
   }catch(error){message=error instanceof Error&&error.message.length<200?error.message:'The report did not match the complete synthetic benchmark. No evaluation was imported.';}
   refresh(message);
+}
+
+// Review and approval are two separate steps, each with its own date (lib/quality/editorial-steps.ts). Neither one changes
+// or blocks publication, and neither stores who did it.
+const RECORD_ID=/^[a-f0-9-]{36}$/;
+async function saveStep(write:()=>Promise<ArrayLike<unknown>>,saved:string,unchanged:string):Promise<string> {
+  try {return (await write()).length?saved:unchanged;}
+  catch(error){console.error('editorial step not saved:',error instanceof Error?error.message:error);return 'The date was not saved because the record could not be reached. If this section says it is not set up yet, it needs the next database update first.';}
+}
+export async function askForReview(form:FormData) {
+  await owner();const title=String(form.get('title')??'').trim().replace(/\s+/g,' ');const address=String(form.get('page')??'').trim();
+  const page=address?itemPage(address):null;const asked=stepDate(form.get('date'),chicagoToday());
+  if(title.length<3||title.length>200)refresh('Enter the title of the item, from 3 to 200 characters.');
+  if(address&&!page)refresh('That page address was not recognized. Use an address in the application, such as /learn, or leave it empty.');
+  if(!asked)refresh('Choose the date the review was asked for. It cannot be in the future.');
+  refresh(await saveStep(()=>sql()`insert into editorial_steps(title,page,asked_on) values(${title},${page},${asked}::text::date) on conflict do nothing returning id`,
+    'The request for review is recorded.','This item already has a record. Find it below by its title or page address.'));
+}
+export async function recordReview(form:FormData) {
+  await owner();const id=String(form.get('id')??'');const changes=String(form.get('changes')??'');const reviewed=stepDate(form.get('date'),chicagoToday());
+  if(!RECORD_ID.test(id)||!['yes','no'].includes(changes)||!reviewed)refresh('Choose the date of the review and whether the item needed changes.');
+  refresh(await saveStep(()=>sql()`update editorial_steps set reviewed_on=${reviewed}::text::date,needed_changes=${changes}::text='yes' where id=${id} and reviewed_on is null and asked_on<=${reviewed}::text::date returning id`,
+    'The review is recorded. Approval is a separate step.','Nothing was changed. The review may already be recorded, or its date is earlier than the date it was asked for.'));
+}
+export async function recordApproval(form:FormData) {
+  await owner();const id=String(form.get('id')??'');const approved=stepDate(form.get('date'),chicagoToday());
+  if(!RECORD_ID.test(id)||!approved)refresh('Choose the date of the approval. It cannot be in the future.');
+  refresh(await saveStep(()=>sql()`update editorial_steps set approved_on=${approved}::text::date where id=${id} and approved_on is null and reviewed_on<=${approved}::text::date returning id`,
+    'The approval is recorded. Nothing was published or changed by this.','Nothing was changed. The approval may already be recorded, or its date is earlier than the review.'));
+}
+/** Corrects a mistake by taking back the latest step only, so the dates always stay in order. */
+export async function takeBackStep(form:FormData) {
+  await owner();const id=String(form.get('id')??'');const step=String(form.get('step')??'');
+  if(!RECORD_ID.test(id)||!['request','review','approval'].includes(step))refresh('Choose the step to take back.');
+  const db=sql();
+  refresh(await saveStep(()=>step==='approval'?db`update editorial_steps set approved_on=null where id=${id} and approved_on is not null returning id`
+    :step==='review'?db`update editorial_steps set reviewed_on=null,needed_changes=null where id=${id} and reviewed_on is not null and approved_on is null returning id`
+    :db`delete from editorial_steps where id=${id} and reviewed_on is null returning id`,
+    'The step was taken back. You can record it again with the right date.','Nothing was changed. This item has moved on since you opened the page.'));
 }

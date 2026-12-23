@@ -1,0 +1,17 @@
+{
+  // One DHS's player (docs/ONE-CODEBASE.md, section 7). Its course data is One DHS's; the other page data is shared.
+  "extends": "../../tsconfig.base.json",
+  // The page's data scripts are checked against types.d.ts as they are, without being converted.
+  "compilerOptions": { "allowJs": true, "checkJs": true },
+  "include": [
+    "*.ts",
+    // Page scripts: TypeScript's DOM libraries, as prepared by scripts/browser/build.mjs (prepareDomLibrary).
+    "../../../node_modules/.cache/browser-ts/lib.dom.d.ts",
+    "../../../node_modules/.cache/browser-ts/lib.dom.iterable.d.ts",
+    "../../../public-dhs/equity-toolkit-player/course-data.js",
+    "../../../public/equity-toolkit-player/briefs.js",
+    "../../../public/equity-toolkit-player/readings.js",
+    "../../../public/equity-toolkit-player/topics.js",
+    "../../../public/equity-toolkit-additions/introductions.js"
+  ]
+}

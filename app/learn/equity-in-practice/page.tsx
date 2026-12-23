@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { currentUnit } from "@/lib/unit";
+import { currentUnit, unitId } from "@/lib/unit";
 import { EQUITY_VIDEOS } from "@/lib/equity-toolkit/media";
 import { DSD_ONLY_LINKS, EQUITY_IN_PRACTICE_EXAMPLES, EQUITY_IN_PRACTICE_POLICY_LINKS, type LearnPageLink } from "@/lib/equity-toolkit/in-practice";
 import { publishedLibraryLinks, type LibraryLink } from "@/lib/equity-toolkit/library-links";
@@ -39,7 +39,7 @@ export default async function EquityInPracticePage() {
       <p className="reading">The examples come from one division. Adapt them to your own responsibilities and the goals that apply to your area.</p>
     </>}
 
-    <p className="reading"><Link href="/learn/equity-in-practice/course">Take the Equity in Practice e-learning course</Link>: a foundation module on the Equity Policy and the Equity Analysis Toolkit, then one module for each of the six goals.</p>
+    {unitId() === "dsd" ? <p className="reading"><Link href="/learn/equity-in-practice/course">Take the Equity in Practice e-learning course</Link>: a foundation module on the Equity Policy and the Equity Analysis Toolkit, then one module for each of the six goals.</p> : null}
 
     <section id="understand-the-map" className="media-panel" aria-labelledby="map-title">
       <p className="eyebrow">Part one · Understand the map</p>

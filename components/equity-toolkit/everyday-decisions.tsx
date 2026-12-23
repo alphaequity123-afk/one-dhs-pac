@@ -3,13 +3,11 @@ import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-wor
 import Link from "next/link";
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import data from '@/data/equity-toolkit/everyday-decisions.json';
-import { hasReadyMedia, validCompleted, workbookText, type Curriculum, type Resource } from '@/lib/equity-toolkit/everyday-decisions';
+import { curriculum, hasReadyMedia, validCompleted, workbookText, type Resource } from '@/lib/equity-toolkit/everyday-decisions';
 import './everyday-decisions.css';
 import { MediaFailure } from '@/components/media-failure';
 import { sentenceGroups } from "@/lib/equity-toolkit/paragraphs";
 
-const curriculum = data as unknown as Curriculum;
 const base = '/learn/equity-toolkit/curriculum';
 const progressKey = 'one-dsd-equity-everyday-learning-progress-v1'; // Same key as the original app, so progress carries over.
 

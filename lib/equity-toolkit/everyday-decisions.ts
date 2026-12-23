@@ -1,3 +1,6 @@
+import data from "@/data/equity-toolkit/everyday-decisions.json";
+import { byUnit } from "@/lib/unit";
+
 /** Moved from the original One DSD app (lib/content/equity-decisions-model.ts) on 2026-12-07. */
 export type Chapter = { title: string; start: number };
 export type Resource = { title: string; href: string; description?: string };
@@ -23,6 +26,18 @@ export type Lesson = {
   resources?: Resource[];
 };
 export type Curriculum = { title: string; modules: Lesson[]; sources?: Resource[] };
+
+/** The two applications link "Analyze a decision at the right depth" to different places on the toolkit page. */
+const RIGHT_DEPTH = "/learn/equity-toolkit#supporting-tools";
+const rightDepth = byUnit({ dsd: RIGHT_DEPTH, dhs: "/learn/equity-toolkit#equity-analysis" });
+const shared = data as unknown as Curriculum;
+
+export const curriculum: Curriculum = {
+  ...shared,
+  modules: shared.modules.map(module => module.resources
+    ? { ...module, resources: module.resources.map(link => link.href === RIGHT_DEPTH ? { ...link, href: rightDepth } : link) }
+    : module),
+};
 
 /** No incomplete or unverified player should be exposed in a preview or release. */
 export function hasReadyMedia(lesson: Lesson): boolean {

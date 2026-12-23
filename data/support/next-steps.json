@@ -1,0 +1,151 @@
+{
+  "about": "Who to contact, or where to go next, on Library pages that explain a task and stop before the step that finishes it. components/next-steps.tsx shows an entry near the top of every page named in its slugs. Add or correct a contact here; no other file needs to change. Use only a fact this application or an official public page already states, and record it in source, which is never shown. Give an organization's own phone or shared mailbox, never a person's. tests/next-steps.test.ts checks the links, the contacts and every line of the waiver comparison.",
+  "entries": [
+    {
+      "id": "interpreter",
+      "slugs": [
+        "working-with-an-interpreter",
+        "working-with-an-interpreter--book-one",
+        "dc-s52-working-with-interpreters",
+        "working-with-a-spoken-language-interpreter",
+        "dsd-12-communication-methods--working-with-an-interpreter"
+      ],
+      "heading": "Arrange an interpreter",
+      "lead": "How you book an interpreter depends on your program. These are good places to start.",
+      "source": "data/reference-pages/support/directory/language-blocks.json: \"Interpreter booking and translation arrangements depend on your program.\"",
+      "items": [
+        {
+          "title": "Find the right person",
+          "href": "/support/right-person",
+          "text": "Choose “Accessibility and language access” as the area of work to see which roles can help.",
+          "source": "data/support/right-person.json, area accessibility_language_access"
+        },
+        {
+          "title": "DHS language access resources",
+          "href": "https://mn.gov/dhs/about-us/about-human-services/terms-rights-access/lep/lep-resources/",
+          "text": "The DHS page for limited English proficiency. It notes that the Minnesota Department of Administration has group purchasing contracts for interpreter and translation services.",
+          "source": "The linked mn.gov page's own description"
+        },
+        {
+          "title": "Interpreters for MnCHOICES assessments",
+          "href": "/r/working-with-interpreters-in-mnchoices-assessments-certified-assessor-resource-f",
+          "text": "Certified assessors follow their lead agency’s protocols for getting an interpreter. The service is free to the person.",
+          "source": "data/community-outreach/policies.json, mnchoices-interpreter-guide-dhs-6791t"
+        }
+      ]
+    },
+    {
+      "id": "somali-organizations",
+      "slugs": ["community-somali"],
+      "heading": "Organizations to contact",
+      "lead": "The first two organizations have offices in Minneapolis, in Hennepin County, and the third works across the Twin Cities. No organization speaks for a whole community, and the order is not a ranking. It helps to confirm current services with them before you refer someone.",
+      "source": "The cautions follow the note on /community-outreach/organizations",
+      "items": [
+        {
+          "title": "Confederation of Somali Community in Minnesota",
+          "href": "https://csc-mn.org/",
+          "text": "Help for newcomers with translation, housing and immigration, along with youth, job and health programs. 1507 South 6th Street, Minneapolis.",
+          "email": "info@csc-mn.org",
+          "source": "https://csc-mn.org/ for services, address and email. Its site and its state listing give different phone numbers, so none is shown."
+        },
+        {
+          "title": "Isuroon",
+          "href": "https://isuroon.org/",
+          "text": "A Somali women-led organization offering food, housing, mental health, safety and youth programs. 1600 East Lake Street, Suite 1, Minneapolis.",
+          "phone": "612-886-2731",
+          "source": "https://isuroon.org/ for services, address and phone; the Library's Isuroon record for women-led"
+        },
+        {
+          "title": "Somali Parents Autism Network",
+          "href": "https://www.somaliautism.org/",
+          "text": "Support for Somali families of children with autism, including one-to-one help in Somali with finding services.",
+          "phone": "763-657-0049",
+          "email": "info@somaliautism.org",
+          "source": "data/community-outreach/organizations.json, somali-parents-autism-network"
+        },
+        {
+          "title": "More organizations that serve Somali Minnesotans",
+          "href": "/community-outreach/organizations?community=somali",
+          "text": "Organizations with a public record of working with the Disability Services Division, each with its contact details where they are public.",
+          "source": "app/community-outreach/organizations/page.tsx"
+        }
+      ]
+    },
+    {
+      "id": "waivers-cadi-dd",
+      "slugs": [
+        "community-access-for-disability-inclusion-waiver-policy-summary",
+        "developmental-disabilities-waiver-policy-summary"
+      ],
+      "heading": "CADI and DD side by side",
+      "lead": "Both waivers fund home and community-based services for children and adults. Each one is for people who need a different level of care.",
+      "source": "data/community-outreach/policies.json, the summary of each waiver",
+      "comparison": {
+        "caption": "How the Community Access for Disability Inclusion (CADI) Waiver and the Developmental Disabilities (DD) Waiver differ",
+        "columns": [
+          { "title": "CADI Waiver", "slug": "community-access-for-disability-inclusion-waiver-policy-summary", "policy": "community-access-for-disability-inclusion-waiver" },
+          { "title": "DD Waiver", "slug": "developmental-disabilities-waiver-policy-summary", "policy": "developmental-disabilities-waiver" }
+        ],
+        "rows": [
+          {
+            "label": "Who it serves",
+            "cells": [
+              { "text": "Children and adults with disabilities who need nursing facility level of care and choose to live in the community.", "from": "children and adults with disabilities who need the level of care given in a nursing facility but choose to live in the community" },
+              { "text": "Children and adults with a developmental disability or related condition who need the level of care of an intermediate care facility for persons with developmental disabilities, as an alternative to living in one.", "from": "children and adults with a developmental disability or related condition who need the level of care given in an intermediate care facility for persons with developmental disabilities, as an alternative to living in one" }
+            ]
+          },
+          {
+            "label": "Support plan",
+            "cells": [
+              { "text": "Case managers finish a person-centered support plan.", "from": "case managers must finish the person-centered support plan" },
+              { "text": "A written person-centered support plan, signed by the person and the county.", "from": "a written person-centered support plan signed by the person and the county" }
+            ]
+          },
+          {
+            "label": "Case management",
+            "cells": [
+              { "text": "Comes from a qualified vendor. Case managers explain service options, help find providers and monitor services.", "from": "Each person on the waiver gets case management from a qualified vendor; case managers must finish the person-centered support plan, explain service options, help find providers and monitor services" },
+              { "text": "Includes at least one face-to-face visit each year. A private agency with a financial interest in other services in the plan may not provide it.", "from": "Case managers must make at least one face-to-face visit each year and complete annual training; a private agency with a financial interest in other services in the plan may not provide case management" }
+            ]
+          },
+          {
+            "label": "Waiting lists",
+            "cells": [
+              { "text": "A county or Tribal agency that spends less than 97 percent of its allocation while keeping a waiting list needs a corrective plan. The statute notes that this part is repealed upon federal approval.", "from": "underspending below 97 percent while keeping a waiting list requires a corrective plan (256B.49, subdivisions 26 and 27, which the statute notes are repealed upon federal approval)" },
+              { "text": "Counties keep a list of people who need services and are not receiving them. Statewide priorities include people leaving institutions and people needing protection from abuse or neglect.", "from": "Counties keep a waiting list of people who need but are not receiving services, with statewide priorities for people leaving institutions and people needing protection from abuse or neglect" }
+            ]
+          },
+          {
+            "label": "State law",
+            "cells": [
+              { "text": "Minnesota Statutes 256B.49", "from": "Minnesota Statutes 256B.49 is the state law behind it" },
+              { "text": "Minnesota Statutes 256B.092", "from": "Minnesota Statutes 256B.092 is the state law behind it" }
+            ]
+          }
+        ],
+        "note": "This comparison covers what the two policy summaries say about each waiver. Each summary has more detail and links to its source."
+      }
+    },
+    {
+      "id": "accommodation",
+      "slugs": ["dc-s83-requesting-a-reasonable-accommodation"],
+      "heading": "Make a request",
+      "lead": "You can ask in your own words, out loud or in writing. State policy lets you start with any of these: your supervisor or another manager in your chain of command, the agency’s ADA Coordinator, its Human Resources office, or its Affirmative Action Officer.",
+      "source": "Minnesota Management and Budget Policy 1433, which lets a request be made \"in any manner (e.g., writing, electronically, in person or orally)\" to \"any or all of\" these roles",
+      "items": [
+        {
+          "title": "DHS accommodation guidance",
+          "href": "/support/directory/employee-accommodation",
+          "text": "The DHS policy and the roles that can help. Your HR or ADA contact has the current form.",
+          "source": "data/reference-pages/support/directory/employee-accommodation.json: \"Use your current HR or ADA contact for forms and arrangements.\""
+        },
+        {
+          "title": "State policy on reasonable accommodation",
+          "href": "https://mn.gov/mmb-stat/equal-opportunity/ada/1433-reasonable-accommodation.pdf",
+          "text": "Policy 1433 from Minnesota Management and Budget, with each step from request to decision.",
+          "source": "The course's own source link"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { MENU, MORE_PLACES } from "../lib/menu";
 import { readFileSync, existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { descriptionBeyondTitle, resourceCount } from "../lib/kb/list-labels";
@@ -66,15 +67,13 @@ describe("finishing pass: pages and controls", () => {
       if (has(page)) expect(read(page)).not.toMatch(/Breadcrumb"><Link href="\/">Home<\/Link> \/ /);
     }
   });
-  it("hides the Menu button where it would repeat a visible navigation row", () => {
+  it("keeps the main menu in view at every width, with a Menu button that repeats none of it", () => {
     const css = read("app/finish.css");
-    expect(css).toMatch(/min-width: 601px\) \{\s*html body[^{]*header\.site-header:not\(\[data-unit="dsd"\]\) \.utilities \.menu-button \{ display: none !important; \}/);
+    expect(css).not.toMatch(/\.main-menu[^{]*\{[^}]*display: none/);
+    expect(css).toMatch(/header\.site-header \.nav:not\(\.is-open\) \{ display: none !important; \}/);
     expect(read("app/layout.tsx")).toContain('import "./finish.css";');
-    if (read("components/site-header.tsx").includes("dsd-quick-nav")) {
-      expect(read("components/site-header.tsx")).toContain('"in-quick-row"');
-      expect(css).toContain('.nav li.in-quick-row { display: none !important; }');
-      expect(css).toMatch(/max-width: 850px\) \{\s*html body[^{]*\.dsd-quick-nav \{ display: none !important; \}/);
-    }
+    const row = MENU.map(([, , href]) => href as string);
+    for (const [, href] of MORE_PLACES) expect(row).not.toContain(href);
   });
   it("numbers ten or more parts of a resource without cutting off a digit", () => {
     expect(read("app/r/[slug]/page.tsx")).toContain('listStyle: "decimal", paddingLeft: "2.75rem"');

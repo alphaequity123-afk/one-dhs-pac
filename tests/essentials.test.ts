@@ -10,6 +10,11 @@ import { WORKPLACE_PRACTICES } from "../lib/workplace-practice/practices";
 import { JOB_FAMILIES } from "../lib/workforce/matrix";
 import topics from "../data/discovery/topics.json";
 import briefs from "../data/blocks/ref-community-briefs.json";
+import { byUnit, unitId } from "../lib/unit";
+
+/** The application this run is for. The compact pages are fixed when the application is built, so each run checks one. */
+const UNIT = unitId();
+const dsd = UNIT === "dsd";
 
 const communities = briefs.items.map((c) => ({
   title: c.title,
@@ -17,7 +22,7 @@ const communities = briefs.items.map((c) => ({
 }));
 const pages = views.map((v) => render(v, { communities, available: true }));
 afterEach(() => vi.unstubAllEnvs());
-describe("One DSD Essentials", () => {
+describe.runIf(dsd)("One DSD Essentials", () => {
   it("opens the program at the root in the preview and the server build", () => {
     expect(portablePath("home")).toBe("/");
     expect(portablePath("inside")).toBe("/inside.html");
@@ -33,7 +38,7 @@ describe("One DSD Essentials", () => {
         visible.indexOf("What are you working on?"),
       );
       expect([...visible.matchAll(/<p class="tile-section">([^<]+)<\/p>/g)].map(m => m[1]))
-        .toEqual(["Leadership", "Amplify Equity", "Communities", "Act", "Learn", "Workplace", "Practice", "Begin with equity"]);
+        .toEqual(["Leadership", "Amplify Equity", "Communities", "Your work", "Learn", "Workplace", "Practice", "Begin with equity"]);
       for (const view of views) {
         const page = render(view, { portable });
         expect(page).toContain('href="/" class="brand"');
@@ -60,6 +65,33 @@ describe("One DSD Essentials", () => {
     for (const value of ["Dignity", "Fairness", "Access", "Belonging", "Accountability"])
       expect(start).toContain("<summary>" + value);
   });
+});
+
+describe.skipIf(dsd)("One DHS Essentials", () => {
+  it("preserves the agency directory and equity values", () => {
+    const areas = render("areas");
+    for (const area of AREAS) expect(areas).toContain('href="/areas/' + area.id + '"');
+    const start = render("start");
+    for (const value of ["Dignity", "Access", "Fairness", "Belonging", "Accountability"])
+      expect(start).toContain(value);
+    expect(render("home", { portable: true })).toContain("https://dhs.peopleaccessculture.com");
+  });
+  it("offers the step-by-step demonstrations from every page's recordings", () => {
+    for (const page of pages) expect(page).toContain('href="/user-guide#demonstrations-title"');
+  });
+});
+
+describe("Essentials on both applications", () => {
+  it("name only the application they belong to in the header, title and footer", () => {
+    const { short, other } = byUnit({ dsd: { short: "One DSD", other: "One DHS" }, dhs: { short: "One DHS", other: "One DSD" } });
+    for (const page of pages) {
+      expect(page).toContain(`<span><b>${short}</b>People, Access and Culture</span>`);
+      expect(page).toMatch(new RegExp(`<title>[^<]*${short} People, Access and Culture</title>`));
+      expect(page).toContain(`<footer><div class="wrap"><div class="footer-row"><strong>${short} `);
+      expect(page).toContain(`data-program="${UNIT}"`);
+      expect(page).not.toContain(`<b>${other}</b>`);
+    }
+  });
   it("keeps the directory complete, including Tribal Nations, and the practice choices intact", () => {
     const places = render("communities", { communities });
     for (const c of communities)
@@ -81,13 +113,13 @@ describe("One DSD Essentials", () => {
     }
     // The page also carries the Practice a decision situations added on December 20, 2026
     // (lib/essentials/application.ts), each with its own responses.
-    for (const situation of situations(true)) {
+    for (const situation of situations(dsd)) {
       expect(practice).toContain('id="pac-try-' + situation.id + '"');
       expect(practice).toContain('name="response-' + situation.id + '"');
     }
     expect(practice.match(/class="choice"/g)).toHaveLength(
       WORKPLACE_PRACTICES.flatMap((p) => p.choices).length +
-        situations(true).flatMap((s) => s.choices).length,
+        situations(dsd).flatMap((s) => s.choices).length,
     );
   });
   it("renders actual updates safely and keeps unpublished sections out of the page", () => {
@@ -138,7 +170,9 @@ describe("One DSD Essentials", () => {
   it("keeps all pages directly accessible and assets local", () => {
     for (const [i, html] of pages.entries()) {
       expect(html.match(/<h1>/g)).toHaveLength(1);
-      const full = views[i] === "areas" ? agencyDirectory : paths[views[i]] + "?full=1";
+      const full = dsd && views[i] === "areas" ? agencyDirectory
+        : !dsd && views[i] === "communities" ? "/library?collection=minnesota-communities"
+          : paths[views[i]] + "?full=1";
       expect(html).toContain('href="' + full + '">Full page');
       expect(html).toContain('href="#main"');
       expect(html).not.toContain('href="undefined"');
@@ -167,19 +201,20 @@ describe("One DSD Essentials", () => {
     // The one thing kept: the page a person leaves for Ask, in this tab only, as the full pages keep it.
     expect([...compactScript.matchAll(/sessionStorage\.setItem\(([^,]+),/g)].map(match => match[1])).toEqual(['"ask-last-screen"']);
   });
-  it("only rewrites clean DSD hub requests, keeping the full views and other entry points", async () => {
+  it("only rewrites clean hub requests, keeping the full views and other entry points", async () => {
     const rewrite = async (path: string, headers?: HeadersInit) =>
       (
         await proxy(new NextRequest("https://example.org" + path, { headers }))
       ).headers.get("x-middleware-rewrite");
-    vi.stubEnv("PAC_UNIT", "dsd");
+    vi.stubEnv("PAC_UNIT", UNIT);
     for (const key of views)
       expect(await rewrite(paths[key])).toBe(
         "https://example.org/essentials/" + key,
       );
     for (const path of [
       "/?full=1",
-      "/areas",
+      // One DSD sends /areas on to Begin with equity (next.config.ts); on One DHS it is the directory's own address.
+      ...(dsd ? ["/areas"] : ["/across-dhs"]),
       "/start?full=1",
       "/library?q=access",
       "/learn?view=role",
@@ -213,9 +248,6 @@ describe("One DSD Essentials", () => {
     ])
       expect(await rewrite(path)).toBeNull();
     vi.stubEnv("PAC_ESSENTIALS", "off");
-    for (const key of views) expect(await rewrite(paths[key])).toBeNull();
-    vi.stubEnv("PAC_ESSENTIALS", "on");
-    vi.stubEnv("PAC_UNIT", "dhs");
     for (const key of views) expect(await rewrite(paths[key])).toBeNull();
   });
 });

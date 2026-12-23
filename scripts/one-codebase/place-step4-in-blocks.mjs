@@ -29,7 +29,7 @@ const items = [];
 for (const series of SERIES) {
   const mine = courses.filter(c => c.slug.startsWith(series.prefix));
   mine.forEach((course, i) => items.push({
-    id: course.slug, legacy_id: course.legacy_id, kind: "course", title: course.title, level: series.level, topic: series.topic, competency: series.competency,
+    id: course.slug, legacy_id: course.legacy_id, kind: "course", title: course.title, level: course.tier ?? series.level, topic: series.topic, competency: series.competency,
     skill: series.skill, priority: "enrichment", alignment: "aligns", sequence: items.length + 1, all_job_families: true, job_families: [],
     links: i + 1 < mine.length ? [{ to: mine[i + 1].slug, kind: "next_step", note: "Next in this series." }] : [{ to: series.related, kind: "related", note: "Related course on the same topic." }],
   }));

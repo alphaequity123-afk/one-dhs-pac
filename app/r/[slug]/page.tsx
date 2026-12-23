@@ -46,6 +46,8 @@ import { ReadingDepth } from "@/components/reading-depth";
 import { readingVersions } from "@/lib/depth/versions";
 import { withoutResearchNotes } from "@/lib/kb/research-notes";
 import { withoutRetiredLabels } from "@/lib/kb/retired-labels";
+import { NextSteps } from "@/components/next-steps";
+import { CourseChoice } from "@/components/course-choice";
 import { hcbsPageHref } from "@/lib/hcbs/pages";
 import { applicationHref } from "@/lib/ask/application-evidence";
 
@@ -174,11 +176,15 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
     <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
+    {community ? null : <NextSteps slug={resource.slug} />}
+    <CourseChoice slug={resource.slug} />
     {resource.kind === "course" ? <CoursePodcast slug={resource.slug} title={resource.title} /> : null}
     {resource.slug === "dc-t23-writing-a-team-agreement" && <AgreementSlips unit={currentUnit().id} />}
     {resource.slug === "dc-t14-welcoming-new-team-members" && <NewcomerConversations unit={currentUnit().id} />}
     {resource.parent_slug === "dc-t14-welcoming-new-team-members" && <p><Link href={`/r/dc-t14-welcoming-new-team-members${sequenceQuery}#newcomer-conversations`}>Use the newcomer conversations guide</Link></p>}
     {community && !resource.parent_slug ? <BriefIntroduction slug={resource.slug} title={resource.title} /> : null}
+    {/* A community brief introduces the community before it lists whom to contact. */}
+    {community ? <NextSteps slug={resource.slug} /> : null}
     {engagementContext}
     {learningContext}
     {pills}

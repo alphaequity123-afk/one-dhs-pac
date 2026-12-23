@@ -8,6 +8,8 @@ import { FEEDBACK_CATEGORIES } from "@/lib/quality/model";
 import { SMALLEST_SHOWN } from "@/lib/quality/tallies";
 import { ensurePageCountTables } from "@/lib/quality/page-count-tables";
 import { flushVisits } from "@/lib/quality/visit-buffer";
+import { readEditorialSteps } from "@/lib/quality/editorial-steps";
+import { EditorialStepsPanel } from "./editorial-steps-panel";
 import { withoutOwnerName } from "@/lib/owner-name";
 import { tagTitle, totalsByGoal } from "@/lib/program/goal-map";
 
@@ -43,6 +45,7 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
   ]).catch(()=>[[],[],[]] as const):[[],[],[]];
   const helpful=await db<Array<{unit:string;context:string;target:string;category:string;submissions:number}>>`select unit,context,target,category,sum(submissions)::int as submissions from quality_feedback where day>=current_date-30 and category='helpful' group by 1,2,3,4`.catch(()=>[]);
   const byGoal=totalsByGoal(everyPage,helpful);
+  const editorialSteps=await readEditorialSteps(db);
   const shown=(n:number)=>n>=SMALLEST_SHOWN?n.toLocaleString('en-US'):'Fewer than 10';
   const enabled=settings[0]?.enabled===true;
   return <div className="shell">
@@ -80,6 +83,7 @@ export default async function QualityPage({searchParams}:{searchParams:Promise<{
       </details>)}
       {findings.length===100?<p>Showing the 100 highest-priority findings for this status.</p>:null}
     </section>
+    <EditorialStepsPanel record={editorialSteps}/>
     <section aria-labelledby="quality-feedback"><h2 id="quality-feedback">Staff feedback</h2>
       <p>Voluntary category submissions from the last 30 days. Counts represent submissions, not unique people or employee performance. Questions, answers, attachments and names are not collected with feedback.</p>
       {!feedback.length?<p>No feedback has been submitted yet.</p>:<div style={{overflowX:'auto'}}><table className="grid-table"><caption>Submitted feedback categories</caption><thead><tr><th scope="col">Application and page</th><th scope="col">Feedback</th><th scope="col">Submissions</th></tr></thead><tbody>{feedback.map((row,i)=><tr key={i}><td>{row.unit.toUpperCase()} · {row.target}</td><td>{FEEDBACK_CATEGORIES[row.category as keyof typeof FEEDBACK_CATEGORIES]}</td><td>{row.submissions}</td></tr>)}</tbody></table></div>}

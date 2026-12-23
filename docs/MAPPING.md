@@ -13,7 +13,7 @@ Tone (owner, 2026-12-21): the application is voluntary. The Equity Policy, the T
 | Routing: 14 decision kinds × 11 job families | `data/equity-toolkit/routing.json`, read by `lib/equity-toolkit/routing.ts` (`resolveStart`) | "Start from a decision" on `/work` |
 | Resource titles for the routing links | `data/equity-toolkit/routing-titles.json`, rebuilt by `node scripts/equity-toolkit/routing-titles.mjs` after `npm run kb:build` | The result card's "Read beside it" |
 | Start from a decision | `components/equity-toolkit/starting-point.tsx` (Your work), `lib/essentials/start-decision.ts` (One DSD compact page, the form only), words in `lib/equity-toolkit/start-decision-copy.ts` | `/work#start-decision` |
-| The player's link and track | `app/learn/equity-toolkit/route.ts` | "Find your starting point" in the player's navigation; `?track=full` or `?track=scan` opens the analysis tool in that mode. The course itself is edited in `data/courses/` (docs/COURSE-FORMAT.md). |
+| The player's link and track | `app/learn/equity-toolkit/route.ts` | "Find your starting point" in the player's navigation; `?track=full` or `?track=scan` opens the analysis tool in that mode. One DSD's course is edited in `data/courses/` (docs/COURSE-FORMAT.md). One DHS's player files are in `public-dhs/equity-toolkit-player/` and are not edited. |
 | Ask's routing signal | `lib/ask/routing-context.ts`, added to `answerInput` in `lib/ask/ask.ts` | Ask, as tentative context beside the passages, only when a question names a program or a kind of decision |
 
 ## The equity chain

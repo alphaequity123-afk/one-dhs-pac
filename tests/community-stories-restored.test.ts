@@ -8,7 +8,7 @@ import cases from "@/components/brief-cases.json";
  */
 describe("community stories", () => {
   it("are served whole at /learn/community-stories, with every story's photograph", async () => {
-    const { GET } = await import("@/app/learn/community-stories/route");
+    const { GET } = await import("@/app/learn/community-stories/route.dsd");
     const html = await (await GET()).text();
     expect(html).toContain("/equity-analysis/stories.js");
     expect(html).toContain("Community stories");

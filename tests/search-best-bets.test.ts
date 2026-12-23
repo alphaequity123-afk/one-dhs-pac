@@ -11,6 +11,8 @@ import { keywordQuery } from "@/lib/kb/text";
 import { leadershipCourseMatches } from "@/components/leadership-search-results";
 import { absorbedBy } from "@/lib/leadership/deep";
 import { render } from "@/lib/essentials/render";
+import { paths } from "@/lib/essentials/content";
+import { currentUnit } from "@/lib/unit";
 
 /** Usability re-measure, 2026-12-21, issues 1 and 5: the site's own pages answer common searches. */
 describe("best bets for common searches", () => {
@@ -61,11 +63,11 @@ describe("best bets for common searches", () => {
     expect(first[3]).toBe("/hcbs");
     expect(first[1]).toContain("CADI");
     expect(first[1]).toContain("home and community based services");
-    expect(list).toContain('data-exact="culture calendar|dhs culture calendar|cultural calendar|calendar"><a href="/calendar">Culture Calendar</a>');
+    expect(list).toContain('data-exact="culture calendar|dhs culture calendar|cultural calendar|calendar"><a href="/calendar">' + currentUnit().calendar + "</a>");
     expect(list).toContain('<a href="/learn/leadership?full=1#find-a-style">Find your leadership style</a>');
     // Each page is listed once.
     expect(list.match(/href="\/calendar"/g)).toHaveLength(1);
-    expect(list.match(/href="\/minnesota-communities"/g)).toHaveLength(1);
+    expect(list.split(`href="${paths.communities}"`)).toHaveLength(2);
     const script = readFileSync("public/essentials/app.js", "utf8");
     expect(script).toContain("li.dataset.exact");
     expect(script).toContain("location.assign(page ? page.href : byId(\"more-search\").href)");
