@@ -217,17 +217,21 @@ public file byte for byte. It prints what is left for a person to read.
 
 **Pointing the two Railway services at this branch**
 
-1. Note the active deployment and the branch of each service (`web` for One DHS, `dsd-web` for One DSD).
-2. Check the variable `PAC_UNIT` on each service: `dhs` on `web` (unset also means One DHS) and `dsd` on `dsd-web`. It
+The shared branch is `release/one-code-2027`. A change for either application is proposed to it, and one merge
+redeploys both. The two earlier release branches stay as they were, to go back to; a change merged to one of them no
+longer reaches staff once its service is switched.
+
+1. Note the active deployment and the branch of each service (`one-dhs-2027` for One DHS, `one-dsd-2027` for One DSD).
+2. Check the variable `PAC_UNIT` on each service: `dhs` on `one-dhs-2027` (unset also means One DHS) and `dsd` on `one-dsd-2027`. It
    must be there before the build, because the build decides which pages and files are included.
 3. In each service's Settings, under Source, change only the branch. Keep the start command, the pre-deploy command and
    every other variable.
-4. Deploy `web` first. It is the one that runs `npm run deploy:prepare`. It also
+4. Deploy `one-dhs-2027` first. It is the one that runs `npm run deploy:prepare`. It also
    sets levels and areas on 55 courses, and adds one new table, `editorial_steps` (migration 0025), for the owner's
    review and approval dates. Nothing existing in the database is changed or removed by the migration.
-5. Look at `web`: Home, `/learn/equity-toolkit` (lessons play, and the course is the one with One DHS's recordings),
+5. Look at One DHS: Home, `/learn/equity-toolkit` (lessons play, and the course is the one with One DHS's recordings),
    `/community-briefs`, `/areas`. `/learn/community-stories` and `/learn/equity-in-practice/course` say page not found, as today.
-6. Deploy `dsd-web` and look at Home, `/learn/equity-toolkit` (the Rise course), `/learn/community-stories`,
+6. Deploy `one-dsd-2027` and look at Home, `/learn/equity-toolkit` (the Rise course), `/learn/community-stories`,
    `/learn/equity-in-practice/course` and Ask.
 
 **Pointing back.** Change the service's branch back to `release/one-dhs-2027` or `release/one-dsd-2027`, or redeploy the
