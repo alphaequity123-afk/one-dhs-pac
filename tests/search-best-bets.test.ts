@@ -61,11 +61,11 @@ describe("best bets for common searches", () => {
     expect(first[3]).toBe("/hcbs");
     expect(first[1]).toContain("CADI");
     expect(first[1]).toContain("home and community based services");
-    expect(list).toContain('data-exact="culture calendar|dhs culture calendar|cultural calendar|calendar"><a href="/calendar">Culture Calendar</a>');
+    expect(list).toContain('data-exact="culture calendar|dhs culture calendar|cultural calendar|calendar"><a href="/calendar">DHS Culture Calendar</a>');
     expect(list).toContain('<a href="/learn/leadership?full=1#find-a-style">Find your leadership style</a>');
     // Each page is listed once.
     expect(list.match(/href="\/calendar"/g)).toHaveLength(1);
-    expect(list.match(/href="\/minnesota-communities"/g)).toHaveLength(1);
+    expect(list.match(/href="\/community-briefs"/g)).toHaveLength(1);
     const script = readFileSync("public/essentials/app.js", "utf8");
     expect(script).toContain("li.dataset.exact");
     expect(script).toContain("location.assign(page ? page.href : byId(\"more-search\").href)");
