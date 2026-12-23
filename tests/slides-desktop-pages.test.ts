@@ -99,7 +99,7 @@ describe("the preview page's script", () => {
   function run(parent: (self: object) => unknown) {
     const notice: Tag = { hidden: true, textContent: "" };
     // The stand-in has no header: what the script writes there is in tests/slides-application.test.tsx.
-    const document = { title: "Slide preview", documentElement: { dataset: {} as Record<string, string> }, getElementById: (id: string) => id === "copy-notice" ? notice : null, querySelector: () => null };
+    const document = { title: "Slide preview", documentElement: { dataset: {} as Record<string, string> }, getElementById: (id: string) => id === "copy-notice" ? notice : null, querySelector: () => null, addEventListener: () => {} };
     const window: Record<string, unknown> = {};
     Object.defineProperty(window, "parent", { get: () => parent(window) });
     new Function("window", "document", PREVIEW_SCRIPT)(window, document);

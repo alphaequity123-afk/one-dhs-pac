@@ -23,8 +23,8 @@ export type Painter = { player: NonNullable<PlayerWindow["SlidePlayer"]>; sheet:
 const SMALL = `
 :host { font: 400 1rem/1.3 "Google Sans Flex", "Segoe UI", system-ui, sans-serif; letter-spacing: normal; text-align: start; }
 .stage { border: 0; }
-.stage :is(.button, select, .card-front) { min-height: 0; }
-.stage .q-choice input { min-width: 0; min-height: 0; }
+.stage :is(.button, .q-cell, .card-front) { min-height: 0; }
+.stage :is(.q-choice, .q-cell) input { min-width: 0; min-height: 0; }
 `;
 
 /** The canvas page's player and style, once that page has loaded. None where a browser cannot give a tree a sheet. */

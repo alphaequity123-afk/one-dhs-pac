@@ -136,6 +136,36 @@ async function begin(view, choice = "Begin without sound") {
   await view.locator(".stage").waitFor();
 }
 
+/**
+ * A file the learner takes away, by keyboard: from a button on a slide, in slide view and in reading view, and from its
+ * link under More. It is saved under a name a person knows, the player says so, and the course stays where it is.
+ */
+async function downloadChecks(name, address) {
+  const [{ title }] = course.downloads, want = "Leadership-styles-guide.docx";
+  for (const [view, viewport] of [["slide view", { width: 1440, height: 900 }], ["reading view", { width: 390, height: 844 }]]) {
+    const { context, page, problems } = await open({ viewport }), where = `${name}, ${view}`;
+    const taken = async key => { const [file] = await Promise.all([page.waitForEvent("download"), page.keyboard.press(key)]); return [file.suggestedFilename(), statSync(await file.path()).size]; };
+    const size = course.media.find(item => item.id === course.downloads[0].media).bytes;
+    await page.goto(address);
+    await begin(page);
+    await goTo(page, "slidesumm1");
+    await page.locator("#slide-title").focus();
+    const button = await tabTo(page, page, f => f.object === "s10getbtn1", "the Download button");
+    same(await taken("Enter"), [want, size], `${where}: the button gives the whole file, under its title`);
+    await page.waitForFunction(() => document.querySelector("#player-status")?.textContent).catch(() => undefined);
+    same(await page.locator("#player-status").innerText(), `Here is your file: ${title} (Word).`, `${where}: the player says which file it gave`);
+    same([(await focused(page))?.object, await page.locator(".stage").getAttribute("data-slide")], [button.object, "slidesumm1"], `${where}: the learner is still on the button, on the same slide`);
+    await page.locator("#open-more").click();
+    const link = await tabTo(page, page, f => f.tag === "a", "the file's link under More");
+    ok(new RegExp(`^${title} \\(Word, \\d+ KB\\)$`).test(link.text), `${where}: the link says what the file is and how large ("${link.text}")`);
+    same(await taken("Enter"), [want, size], `${where}: the link under More gives the same file`);
+    same(await page.locator("#more").evaluate(node => node.open), true, `${where}: More stays open`);
+    // From a folder the file goes by way of a tab of its own. Chrome closes that one itself, and the small Chromium leaves it, empty.
+    same([context.pages().filter(other => other !== page).map(other => other.url()).filter(Boolean), problems], [[], []], `${where}: nothing is shown anywhere else, and nothing goes wrong`);
+    await context.close();
+  }
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 
 async function keyboardChecks(name, address) {
@@ -216,6 +246,16 @@ async function readingChecks(width, address) {
     same(await page.locator(".player-tools > *").evaluateAll(nodes => new Set(nodes.filter(node => node.getClientRects().length).map(node => Math.round(node.getBoundingClientRect().y))).size), 1, `${narrow}px: what can be opened at any time stands in one row`);
   }
   await page.setViewportSize({ width, height: 800 });
+  if (width <= 560) {
+    const under = words => page.locator(".under").evaluate((node, words) => {
+      const name = node.querySelector("#player-section"), kept = name.textContent, { paddingLeft, paddingRight } = getComputedStyle(node);
+      name.textContent = words;
+      const [box, count] = [name, node.querySelector("#slide-count")].map(one => one.getBoundingClientRect());
+      name.textContent = kept;
+      return [Math.abs(box.width - (node.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight))) < 1 ? "the whole line" : "part of it", count.top < box.bottom ? "number beside it" : "number under it"];
+    }, words);
+    same([await under("Lesson 12: Step 6: Accountability, Communication, and Evaluation"), await under("Data")], [["the whole line", "number under it"], ["part of it", "number beside it"]], `${width}px: under the slide a long section name has the whole line, and a short one shares it with the slide's number`);
+  }
   await page.locator("#open-contents").click();
   const apart = await page.locator("#contents .contents-item").evaluateAll(items => items.filter(item => {
     const [number, name] = [...item.children].map(part => part.getClientRects()[0]);
@@ -1368,6 +1408,8 @@ try {
   await narrationChecks("file", `${fileUrl}/web/index.html`);
   await narrationChecks("http", `${http}/web/index.html`);
   await webSavingCheck(`${http}/web/index.html`);
+  await downloadChecks("file", `${fileUrl}/web/index.html`);
+  await downloadChecks("http", `${http}/web/index.html`);
   await scormChecks();
   console.log(`Slide player: ${checks} checks passed for ${file.course.title} (${slides.length} slides).`);
 } finally {

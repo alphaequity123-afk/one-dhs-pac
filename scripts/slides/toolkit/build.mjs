@@ -53,8 +53,8 @@ for (let lesson = 2; lesson <= 14; lesson++) RECORDINGS[`L${lesson}-S01`] = `les
 const WITH_MUSIC = new Set(["L1-S01", "L14-S13"]);
 
 const DOWNLOADS = {
-  "L14-S14": { id: "docsheetword", name: "Equity-Analysis-Planning-Sheet.docx", title: "Planning sheet (Word)", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
-  "L14-S15": { id: "docsheetpdf1", name: "Equity-Analysis-Planning-Sheet.pdf", title: "Planning sheet (PDF)", type: "application/pdf" },
+  "L14-S14": { id: "docsheetword", name: "Equity-Analysis-Planning-Sheet.docx", title: "Equity Analysis Planning Sheet", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
+  "L14-S15": { id: "docsheetpdf1", name: "Equity-Analysis-Planning-Sheet.pdf", title: "Equity Analysis Planning Sheet", type: "application/pdf" },
 };
 const downloads = [];
 for (const file of Object.values(DOWNLOADS)) {

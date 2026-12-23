@@ -202,7 +202,7 @@ the course still fits the format; otherwise nothing changes and the owner is tol
     Objects list, Enter goes to the first field, Ctrl+Z undoes, Ctrl+Shift+Z redoes;
   - each move, resize, deletion, undo and redo is announced politely: "Picture 1 moved to 128, 96".
   Where the slide's design keeps a place for a picture and none is there yet, the place is marked on the canvas with a
-  "Choose a picture" button (`choose-picture.tsx`), the next Tab stop after the canvas: the file goes into Course media
+  "Choose a picture" button (`choose-file.tsx`), the next Tab stop after the canvas: the file goes into Course media
   and onto the slide in one step of Undo, and the focus goes on to its description. The mark is for the author alone: it
   is not in the learner's slide, and it goes once something else is put over the middle of the place.
   There is no rotation. Under the slide is a line that says what is selected; "How to work on the slide" opens the list
@@ -232,16 +232,18 @@ the course still fits the format; otherwise nothing changes and the owner is tol
       Any of these is true), each test as a group named in words ("Test 1: “Ready” is equal to no"), "Do these, in
       order" and "Otherwise, do these". Each action is a group named in words, with labelled selects for what it does
       and its target, and Move up, Move down and Remove. The actions are show panel, close panel, go to (next,
-      previous or a slide), show object, change look, set value, add to value, switch value and play narration. No
-      action can hide or stop Previous, Next or Contents. Tests are on a value, a selected object, an opened panel or a
-      viewed slide.
+      previous or a slide), show object, change look, set value, add to value, switch value, play narration and
+      download a file. No action can hide or stop Previous, Next or Contents. Tests are on a value, a selected object,
+      an opened panel or a viewed slide.
     - A practice question: the question, each choice with its words, "This choice fits" and its feedback, "Mix the
       order of the choices for each learner" (off at first) and "Say how many choices fit"; or a sorting question's
       groups and statements, each with its group and feedback. There are no points, tries or pass marks.
     - "Appears at": from the start, or a sentence of the slide's narration. Objects wait for their sentence only while
       the narration plays; paused, without narration or after "Show everything now", everything shows.
-  - Objects: add by kind (a picture from the course, or one chosen from a file on the spot), select, bring forward, send back, name, locked, hide while editing, skip in reading order,
-    hidden at start, duplicate, delete.
+  - Objects: add by kind, select, bring forward, send back, name, locked, hide while editing, skip in reading order,
+    hidden at start, duplicate, delete. A picture is one the course has, or one chosen from a file on the spot. So is
+    the document of a "Download button": the button is named after it ("Download Planning sheet (Word)"), and choosing
+    a file keeps it in the course, offers it under More and puts the button on the slide in one step of Undo.
   - Panels: the base slide and each panel or dialog: show while editing, name, heading, kind, area, "Opened by" (an
     existing button or a new one), delete.
   - Reading order: automatic or custom, Move up and Move down, Skip, each picture's description in place, and numbers
@@ -255,9 +257,11 @@ the course still fits the format; otherwise nothing changes and the owner is tol
     values the player keeps itself (slide number, slides in course, slides viewed). Values last for one visit: the
     player never saves or sends them.
   - Course media: each picture shown whole, each item's description, decorative, document title; uploads; files the site
-    already serves. Here and in every list of pictures or recordings a file goes by a name a person can tell it by
-    (`mediaNames` in `lib/slides/draft.ts`): its own title or file name, else the first words of its description, else
-    the slide a recording is on. Two of the same name are told apart by a number.
+    already serves. A document is offered to learners under More as soon as it is added, by the title it has here, and
+    a line under it says so. It can be removed once no button hands it over. Here and in every list a file goes by a
+    name a person can tell it by (`mediaNames` in `lib/slides/draft.ts`): its own title or file name, else the first
+    words of its description, else the slide a recording is on; a document's name ends with its kind, "(Word)" or
+    "(PDF)". Two of the same name are told apart by a number.
   - Course: title, short name for addresses, summary, and the application the course is for (One DSD or One DHS).
 - **Narrow screens and 200% zoom.** Below 1100 px the three columns stack: canvas, course map, tabs.
 - **Focus stays in place** (`components/slide-builder/focus.ts`). When a change removes the control that had focus
@@ -428,6 +432,8 @@ the view as `window.slideBuilderPreview()` whenever it is given them (`PreviewGi
   (`?slide=<slide id>` on the editor's address).
 - A preview keeps the place and the viewed slides in memory only: nothing is written to the browser's storage, so it
   never changes a learner's saved place or settings, and it never reaches a learning system.
+- **Downloads:** the website's preview gives the file. The desktop program saves no file from its preview: when a
+  download is pressed, the line beside the preview says that a download saves its file in the published course.
 
 ## Check
 

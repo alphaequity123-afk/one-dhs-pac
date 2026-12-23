@@ -7,6 +7,7 @@
  *   refuse to load caption files.
  * - Each slide carries its reading order, complete, and each narration its sentences and, where the timing is known,
  *   when each sentence starts.
+ * - Each download says what its file is called once it is on the learner's computer.
  *
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
@@ -32,7 +33,9 @@ export type LearnerSlide = Omit<Slide, "authorNote" | "narration" | "panels" | "
   titleBar: Design["title"];
 };
 export type LearnerSection = Omit<Section, "slides"> & { slides: LearnerSlide[] };
-export type LearnerCourse = Omit<SlideCourse, "sections" | "media"> & { sections: LearnerSection[]; media: LearnerMedia[] };
+/** `fileName` is what the file is called once a learner has it. */
+export type LearnerDownload = SlideCourse["downloads"][number] & { fileName: string };
+export type LearnerCourse = Omit<SlideCourse, "sections" | "media" | "downloads"> & { sections: LearnerSection[]; media: LearnerMedia[]; downloads: LearnerDownload[] };
 
 export type LearnerFiles = {
   /** The address the page loads a media item from. */
@@ -40,6 +43,13 @@ export type LearnerFiles = {
   /** The cues of a captions item kept in a file (read and parsed by the caller). */
   cues(item: MediaItem): Cue[] | undefined;
 };
+
+/** A file's name on a learner's computer: its title with a hyphen for each space, without the marks Windows keeps for itself, and the ending of its address. */
+export function fileNameOf(title: string, src: string | undefined): string {
+  const ending = /\.[a-z0-9]{2,5}$/i.exec(src ?? "")?.[0].toLowerCase() ?? "";
+  const plain = title.replace(/[:*?"<>|\u0000-\u001f]+/g, "").replace(/[\s\\/-]+/g, "-").replace(/^[-.]+|[-.]+$/g, "");
+  return `${(ending && plain.toLowerCase().endsWith(ending) ? plain.slice(0, -ending.length) : plain) || "Download"}${ending}`;
+}
 
 /** The learner's copy of a course. The course itself is not changed. */
 export function learnerCourse(course: SlideCourse, files: LearnerFiles): LearnerCourse {
@@ -73,7 +83,9 @@ export function learnerCourse(course: SlideCourse, files: LearnerFiles): Learner
     return { ...rest, panels: learnerPanels, ...(said ? { narration: said } : {}), order, titleBar: designOf(item.design).title };
   };
 
-  return { ...course, media, sections: course.sections.map(entry => ({ ...entry, slides: entry.slides.map(slide) })) };
+  const sources = new Map(course.media.map(item => [item.id, item.src]));
+  const downloads = course.downloads.map(entry => ({ ...entry, fileName: fileNameOf(entry.title, sources.get(entry.media)) }));
+  return { ...course, media, downloads, sections: course.sections.map(entry => ({ ...entry, slides: entry.slides.map(slide) })) };
 }
 
 /** Each slide in course order, with its section. */

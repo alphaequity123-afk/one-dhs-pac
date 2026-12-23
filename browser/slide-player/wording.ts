@@ -88,6 +88,7 @@ const WORDS = {
 
   downloads: 'Downloads and links',
   noDownloads: 'This course has no downloads.',
+  yourFile: (title: string) => `Here is your file: ${title}.`,
   transcripts: 'Narration, as text',
   wordsForSlide: 'Words for this slide',
   fileKinds: { 'application/pdf': 'PDF', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'Word', 'application/msword': 'Word', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'Excel', 'application/vnd.openxmlformats-officedocument.presentationml.presentation': 'PowerPoint', 'audio/mpeg': 'MP3 audio', 'audio/mp4': 'M4A audio', 'video/mp4': 'MP4 video', 'image/jpeg': 'JPEG picture', 'image/png': 'PNG picture', 'image/webp': 'WebP picture' } as Record<string, string>,

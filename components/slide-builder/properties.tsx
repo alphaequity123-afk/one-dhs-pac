@@ -15,7 +15,7 @@ import { BUILT_IN_VALUES } from "@/lib/slides/ids";
 import { SLIDE_BACKGROUNDS, SWATCH, SWATCHES, type SlideBackground } from "@/lib/slides/look";
 import type { Panel, SlideObject } from "@/lib/slides/schema";
 import { ActionsEditor } from "./actions";
-import { ChoosePicture } from "./choose-picture";
+import { ChooseFile } from "./choose-file";
 import type { EditorApi } from "./context";
 import { CheckField, MediaPicture, NumberField, SelectField, SwatchField, TextField } from "./fields";
 import { QuestionFields } from "./practice";
@@ -179,7 +179,7 @@ function PictureKind({ api, object, edit }: { api: EditorApi; object: Extract<Sl
   return <>
     <div className="sb-picture-now">
       {item?.src ? <MediaPicture src={api.media.address(item.src)} /> : null}
-      {api.media.adding ? <div><ChoosePicture api={api} object={object.id} label={P.changePicture} /></div> : null}
+      {api.media.adding ? <div><ChooseFile api={api} object={object.id} label={P.changePicture} /></div> : null}
     </div>
     <TextField label={P.pictureDescription} value={object.alt ?? item?.alt ?? ""} help={P.pictureDescriptionHelp} multiline rows={2} field="alt"
       onType={text => edit({ alt: text.trim() ? text : null }, "alt")} onDone={done} disabled={Boolean(object.decorative)} />

@@ -37,7 +37,8 @@ type Effect =
   | { kind: 'show'; object: string }
   | { kind: 'look'; object: string }
   | { kind: 'value'; value: string }
-  | { kind: 'play-narration' };
+  | { kind: 'play-narration' }
+  | { kind: 'download'; file: string };
 
 const BUILT_IN_VALUES = ['slidenumber', 'slidecount', 'slidesviewed'];
 
@@ -126,6 +127,8 @@ function applyAction(action: SlideAction, visit: Visit, place: Place): Effect {
       return { kind: 'value', value: action.value };
     case 'play-narration':
       return { kind: 'play-narration' };
+    case 'download':
+      return { kind: 'download', file: action.file };
   }
 }
 

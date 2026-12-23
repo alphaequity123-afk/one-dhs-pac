@@ -11,7 +11,7 @@
 import { WORDS } from "@/lib/slides/builder-words";
 import { allSlides, type RuleEdit } from "@/lib/slides/draft";
 import {
-  ACTION_KINDS, actionKinds, actionObjects, defaultAction, defaultTest, describeAction, describeRule, describeTest, lookedObjects, matchOf, readScalar, testKindOf,
+  ACTION_KINDS, actionKinds, actionObjects, defaultAction, defaultTest, describeAction, describeRule, describeTest, downloadName, lookedObjects, matchOf, readScalar, testKindOf,
   testKinds, testsOf, type ActionKind, type Branch, type Match, type TestKind,
 } from "@/lib/slides/rules";
 import { BUILT_IN_VALUES } from "@/lib/slides/ids";
@@ -112,6 +112,8 @@ function ActionFields({ api, object, action, r, a, branch, count, rule }: {
     </> : null}
     {action.do === "switch-value" ? <SelectField label={A.value} value={action.value} options={valueOptions(course.values.filter(entry => entry.type === "yes-no"))}
       onChoose={id => set({ do: "switch-value", value: id })} /> : null}
+    {action.do === "download" ? <SelectField label={A.file} value={action.file} options={course.downloads.map(entry => ({ value: entry.id, label: downloadName(course, entry.id)! }))}
+      onChoose={file => set({ do: "download", file })} /> : null}
     <div className="sb-row">
       <button type="button" className="sb-button sb-small" aria-disabled={a === 0 || undefined} aria-label={`${A.moveUp}: ${short}`} onClick={() => { if (a > 0) rule({ op: "move-action", rule: r, branch, index: a, by: -1 }); }}>{A.moveUp}</button>
       <button type="button" className="sb-button sb-small" aria-disabled={a === count - 1 || undefined} aria-label={`${A.moveDown}: ${short}`} onClick={() => { if (a < count - 1) rule({ op: "move-action", rule: r, branch, index: a, by: 1 }); }}>{A.moveDown}</button>

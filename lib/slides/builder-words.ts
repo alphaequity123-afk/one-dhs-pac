@@ -25,6 +25,18 @@ export const STYLE_NAMES = { heading: "Heading", subheading: "Subheading", body:
 export const SHAPE_NAMES = { rectangle: "Rectangle", rounded: "Rounded rectangle", circle: "Circle", line: "Line", arrow: "Arrow" } as const;
 export const BACKGROUND_NAMES = { white: "White", light: "Light blue", navy: "Navy" } as const;
 export const MEDIA_KIND_NAMES = { picture: "Picture", audio: "Recording", video: "Video", captions: "Captions", document: "Document" } as const;
+/** What a document is called beside its title. The player says the same (browser/slide-player/wording.ts). */
+export const DOCUMENT_NAMES: Record<string, string> = {
+  "application/pdf": "PDF",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "Word",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "Excel",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation": "PowerPoint",
+};
+/** A document's title with its kind, which tells the PDF from the Word document of the same title. Any other file's title as it is. */
+export function withKind(title: string, type: string): string {
+  const kind = DOCUMENT_NAMES[type];
+  return !kind || title.endsWith(`(${kind})`) ? title : `${title} (${kind})`;
+}
 /** What each kind of practice question is called in the Objects tab's Add list. */
 export const QUESTION_KIND_NAMES = {
   "choose-one": "Practice: choose one",
@@ -59,6 +71,7 @@ export const WORDS = {
     slide: "New slide",
     text: "Words for this slide.",
     button: "Open",
+    download: (what: string) => `Download ${what}`,
     panelName: (n: number) => `Panel ${n}`,
     dialogName: (n: number) => `Dialog ${n}`,
     panelHeading: "More about this",
@@ -301,9 +314,13 @@ export const WORDS = {
     add: "Add",
     addWhat: "Object to add",
     addButton: "Add object",
-    fromCourse: "Picture from this course",
+    download: "Download button",
+    // What a picture shows and what a Download button hands over: a file the course has, or one from the computer.
+    file: {
+      picture: { fromCourse: "Picture from this course", choose: "Choose a picture", none: "This course has no picture yet. Add one in Course media, then come back here to put it on the slide." },
+      document: { fromCourse: "Document from this course", choose: "Choose a document", none: "This course has no document yet. Add one in Course media, then come back here to put its button on the slide." },
+    },
     orFile: "Or choose one that is not in the course yet.",
-    noPicture: "This course has no picture yet. Add one in Course media, then come back here to put it on the slide.",
     toMedia: "Go to Course media",
     select: (name: string) => `Select ${name}`,
     forward: "Bring forward",
@@ -434,9 +451,10 @@ export const WORDS = {
     what: "Action",
     kinds: {
       "show-panel": "Show panel", "close-panel": "Close panel", "go-to": "Go to", show: "Show object", "change-look": "Change look",
-      "set-value": "Set value", "add-to-value": "Add to value", "switch-value": "Switch value", "play-narration": "Play narration",
+      "set-value": "Set value", "add-to-value": "Add to value", "switch-value": "Switch value", "play-narration": "Play narration", download: "Download a file",
     },
     panel: "Panel",
+    file: "File",
     slide: "Slide",
     nextSlide: "The next slide",
     previousSlide: "The previous slide",
@@ -461,7 +479,7 @@ export const WORDS = {
     moveUp: "Move up",
     moveDown: "Move down",
     remove: "Remove",
-    more: "Add a panel, a value or a look to use more kinds of action.",
+    more: "Add a panel, a value, a look or a document to use more kinds of action.",
     says: {
       when: "When the learner selects this",
       onlyIfAll: "only if all of these are true",
@@ -480,6 +498,7 @@ export const WORDS = {
       addTo: (name: string, amount: number) => `add ${amount} to ${quoted(name)}`,
       switch: (name: string) => `switch ${quoted(name)} between yes and no`,
       play: "play the narration",
+      download: (name: string) => `download ${quoted(name)}`,
       valueIs: (name: string, is: string, to: string) => `${quoted(name)} is ${is} ${to}`,
       selected: (name: string) => `${quoted(name)} was selected`,
       opened: (name: string) => `panel ${quoted(name)} was opened`,
@@ -633,6 +652,7 @@ export const WORDS = {
     open: "Preview",
     title: (course: string) => `Preview: ${course}`,
     lead: "The course as learners will see it, with your saved changes. Nothing you do here is kept: each preview starts afresh.",
+    notSaved: "A download saves its file in the published course. The preview does not save files.",
     back: "Back to the editor",
     size: "Screen size",
     sizes: {
@@ -788,6 +808,8 @@ export const WORDS = {
     remove: "Remove from the course",
     usedOn: (n: number) => `Used on ${plural(n, "slide")}`,
     notUsed: "Not used yet",
+    offered: "Learners find it under More, in Downloads and links.",
+    notOffered: "Learners cannot reach it yet. Add a Download button for it in the Objects tab.",
     kind: (kind: keyof typeof MEDIA_KIND_NAMES) => MEDIA_KIND_NAMES[kind],
     choose: "Choose",
     close: "Close",
@@ -811,6 +833,7 @@ export const WORDS = {
     // Where one kind of file is asked for.
     notPicture: "This is not a picture the Slide builder can use. Choose a JPEG, PNG, WebP or AVIF file. A photo from an iPhone may end in .heic: save it as a JPEG first.",
     notRecording: "This is not a recording the Slide builder can use. Choose an MP3 or M4A file.",
+    notDocument: "This is not a document the Slide builder can use. Choose a PDF, Word, Excel or PowerPoint file.",
     refusedName: (name: string, found: string) => `${name} is named as one kind of file but holds ${found}. Save it with its proper type and try again.`,
     tooLarge: (kind: string, most: string) => `This ${kind.toLowerCase()} is larger than ${most}, the most the Slide builder takes. Make a smaller copy and try again.`,
     empty: "This file is empty.",
@@ -860,6 +883,7 @@ export const WORDS = {
     readingMoved: (object: Named, place: number) => `${object.name} is now number ${place} in the reading order`,
     readingAutomatic: "The slide uses the automatic reading order",
     mediaAdded: (name: string) => `Added ${name} to the course media`,
+    documentAdded: (name: string) => `Added ${name} to the course media. Learners find it under More`,
     mediaChanged: (name: string) => `${name} changed`,
     mediaRemoved: (name: string) => `Removed ${name} from the course media`,
     replaced: "Opened a course file",
@@ -906,6 +930,7 @@ export const WORDS = {
     notFound: "That part of the course is no longer there. Nothing was changed.",
     words: "Write some words here. Nothing was changed.",
     picture: "Choose a picture: a JPEG, PNG, WebP or AVIF file. Nothing was changed.",
+    document: "Choose a document: a PDF, Word, Excel or PowerPoint file. Nothing was changed.",
     slug: "Use 3 to 60 small letters, numbers and hyphens. Nothing was changed.",
     focus: 'Give two percentages, across then down, such as "50% 20%". Nothing was changed.',
     lastAction: "A rule keeps at least one action. Remove the rule instead. Nothing was changed.",

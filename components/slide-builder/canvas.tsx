@@ -18,7 +18,7 @@ import { HANDLES, resizeFrom, snapMove, type Guide, type Handle } from "@/lib/sl
 import type { LearnerCourse, LearnerSlide } from "@/lib/slides/learner";
 import { MIN_BUTTON_UNITS, STAGE } from "@/lib/slides/look";
 import type { Panel, Slide, SlideObject } from "@/lib/slides/schema";
-import { ChoosePicture } from "./choose-picture";
+import { ChooseFile } from "./choose-file";
 import type { EditorApi } from "./context";
 import type { Tried } from "./fields";
 import type { PlayerWindow } from "./thumbnail";
@@ -277,7 +277,7 @@ export function Canvas(props: CanvasProps) {
         }) : null}
       </div>
       {pictureBox ? <div className="sb-picture-place" style={place(pictureBox)} data-picture-place="">
-        {media.adding ? <ChoosePicture key={slide.id} api={{ slide, media, change, announce }} label={WORDS.properties.choosePicture} onPut={onPicture} /> : <p>{WORDS.canvas.pictureHere}</p>}
+        {media.adding ? <ChooseFile key={slide.id} api={{ slide, media, change, announce }} label={WORDS.properties.choosePicture} onPut={onPicture} /> : <p>{WORDS.canvas.pictureHere}</p>}
       </div> : null}
     </div>
     <p className="sb-help" id={helpId}>{selection.length ? `${WORDS.editor.selection.count(selection.length)}: ${selectedNames}.` : `${WORDS.editor.selection.none}.`}</p>

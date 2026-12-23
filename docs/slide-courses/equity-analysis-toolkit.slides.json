@@ -52248,7 +52248,7 @@
         "box": {
          "x": 48,
          "y": 426,
-         "w": 672,
+         "w": 664,
          "h": 96
         },
         "shape": "rectangle",
@@ -52266,61 +52266,31 @@
         "size": 30
        },
        {
-        "kind": "shape",
-        "id": "l14s14x006",
-        "name": "How to get it field",
+        "kind": "button",
+        "id": "l14s14b006",
+        "name": "Download",
         "box": {
-         "x": 0,
-         "y": 536,
-         "w": 720,
-         "h": 184
+         "x": 80,
+         "y": 584,
+         "w": 560,
+         "h": 88
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l14s14x007",
-        "name": "How to get it",
-        "box": {
-         "x": 48,
-         "y": 544,
-         "w": 648,
-         "h": 169
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
+        "label": "Download the Word document",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "To download it, choose "
-           },
-           {
-            "text": "More",
-            "strong": true
-           },
-           {
-            "text": " above the slide. The file is under "
-           },
-           {
-            "text": "Downloads and links",
-            "strong": true
-           },
-           {
-            "text": ": Planning sheet (Word)."
+            "do": "download",
+            "file": "docsheetworddl"
            }
           ]
          }
-        ],
-        "role": "second",
-        "size": 30
+        ]
        },
        {
         "kind": "picture",
-        "id": "l14s14x008",
+        "id": "l14s14x007",
         "name": "First page",
         "box": {
          "x": 787,
@@ -52343,8 +52313,8 @@
        "l14s14x003",
        "l14s14x004",
        "l14s14x005",
-       "l14s14x007",
-       "l14s14x008"
+       "l14s14b006",
+       "l14s14x007"
       ],
       "authorNote": "Storyboard L14-S14 (download, download).\nVisual: Download layout on a white background: a large file card with a small picture of the planning sheet's first page (heading 'Put It Together: Equity Analysis Planning Sheet'), the file name Equity-Analysis-Planning-Sheet.docx beneath it, and a navy Download button.\nNote: Rise attachment block 16. File: planning-sheet/Equity-Analysis-Planning-Sheet.docx (in Rise stored as yuQ7uXjMilgA-b8Z.docx, original name Equity-Analysis-Planning-Sheet.docx). The Rise block has no words of its own, so the short spoken line is new.\nSource blocks: 16"
      },
@@ -52496,57 +52466,27 @@
         ]
        },
        {
-        "kind": "shape",
-        "id": "l14s15x009",
-        "name": "How to get it field",
+        "kind": "button",
+        "id": "l14s15b009",
+        "name": "Download",
         "box": {
-         "x": 688,
-         "y": 456,
-         "w": 592,
-         "h": 264
+         "x": 768,
+         "y": 544,
+         "w": 432,
+         "h": 88
         },
-        "shape": "rectangle",
-        "fill": "blue",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l14s15x010",
-        "name": "How to get it",
-        "box": {
-         "x": 712,
-         "y": 484,
-         "w": 520,
-         "h": 208
-        },
-        "shape": "rectangle",
-        "fill": "blue",
-        "paragraphs": [
+        "label": "Download the PDF",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "To download it, choose "
-           },
-           {
-            "text": "More",
-            "strong": true
-           },
-           {
-            "text": " above the slide. The file is under "
-           },
-           {
-            "text": "Downloads and links",
-            "strong": true
-           },
-           {
-            "text": ": Planning sheet (PDF)."
+            "do": "download",
+            "file": "docsheetpdf1dl"
            }
           ]
          }
-        ],
-        "role": "second",
-        "size": 30
+        ]
        }
       ],
       "panels": [],
@@ -52562,7 +52502,7 @@
        "l14s15x005",
        "l14s15x007",
        "l14s15x008",
-       "l14s15x010"
+       "l14s15b009"
       ],
       "authorNote": "Storyboard L14-S15 (download, download).\nVisual: Same download layout as L14-S14: file card with the first-page picture, the file name Equity-Analysis-Planning-Sheet.pdf beneath it, and a navy Download button.\nNote: Rise attachment block 17. File: planning-sheet/Equity-Analysis-Planning-Sheet.pdf (in Rise stored as nJIJQShT34KyiNZJ.pdf, original name Equity-Analysis-Planning-Sheet.pdf). The Rise block has no words of its own, so the short spoken line is new.\nSource blocks: 17"
      },
@@ -52652,12 +52592,12 @@
   "downloads": [
    {
     "id": "docsheetworddl",
-    "title": "Planning sheet (Word)",
+    "title": "Equity Analysis Planning Sheet",
     "media": "docsheetword"
    },
    {
     "id": "docsheetpdf1dl",
-    "title": "Planning sheet (PDF)",
+    "title": "Equity Analysis Planning Sheet",
     "media": "docsheetpdf1"
    }
   ],
@@ -53258,7 +53198,7 @@
     "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.docx",
     "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     "bytes": 164383,
-    "title": "Planning sheet (Word)"
+    "title": "Equity Analysis Planning Sheet"
    },
    {
     "id": "docsheetpdf1",
@@ -53266,7 +53206,7 @@
     "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.pdf",
     "type": "application/pdf",
     "bytes": 73062,
-    "title": "Planning sheet (PDF)"
+    "title": "Equity Analysis Planning Sheet"
    },
    {
     "id": "audl01s01",

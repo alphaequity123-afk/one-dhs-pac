@@ -6,12 +6,12 @@
  * Arrow keys move between the tabs; each tab's panel follows in the Tab order.
  */
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { WORDS, KIND_NAMES, MEDIA_KIND_NAMES } from "@/lib/slides/builder-words";
+import { WORDS, KIND_NAMES, MEDIA_KIND_NAMES, withKind } from "@/lib/slides/builder-words";
 import { ADD_KINDS, addKindName, locate, mediaName, mediaNames, mediaUse, type AddKind } from "@/lib/slides/draft";
 import type { Added, LibraryFile } from "@/lib/slides/host";
 import { automaticOrder, panelsOpenedBy } from "@/lib/slides/reading-order";
 import type { MediaItem, Panel, SlideObject } from "@/lib/slides/schema";
-import { addFile, ChoosePicture } from "./choose-picture";
+import { addFile, ChooseFile } from "./choose-file";
 import type { EditorApi, TabId } from "./context";
 import { CourseApplication } from "./course-application";
 import { CheckField, MediaPicture, NumberField, SelectField, TextField } from "./fields";
@@ -59,12 +59,13 @@ export function SidePanel({ api, tab, setTab, order }: { api: EditorApi; tab: Ta
 function Objects({ api, toMedia }: { api: EditorApi; toMedia: () => void }) {
   const { course, slide, editingPanel, change, media } = api;
   const [kind, setKind] = useState<AddKind>("text");
-  const pictures = course.media.filter(item => item.kind === "picture");
-  const [picture, setPicture] = useState(pictures[0]?.id ?? "");
-  const kindId = useId(), pictureId = useId();
+  const [chosen, setChosen] = useState("");
+  const takes = kind === "picture" ? "picture" : kind === "download" ? "document" : null, says = takes && WORDS.objects.file[takes];
+  const files = takes ? course.media.filter(item => item.kind === takes) : [], file = (files.find(item => item.id === chosen) ?? files[0])?.id;
+  const kindId = useId(), fileId = useId();
   const panel = slide.panels.find(entry => entry.id === editingPanel);
   const kinds = ADD_KINDS.filter(entry => entry !== "title" || (!panel && !slide.objects.some(object => object.kind === "title")));
-  const add = () => change({ do: "add-object", slide: slide.id, kind, ...(panel ? { panel: panel.id } : {}), ...(kind === "picture" ? { media: picture || pictures[0]?.id } : {}) });
+  const add = () => change({ do: "add-object", slide: slide.id, kind, ...(panel ? { panel: panel.id } : {}), ...(file ? { media: file } : {}) });
   const names = useMemo(() => mediaNames(course), [course]);
   return <div>
     <h3>{WORDS.objects.heading}</h3>
@@ -76,20 +77,20 @@ function Objects({ api, toMedia }: { api: EditorApi; toMedia: () => void }) {
           {kinds.map(entry => <option key={entry} value={entry}>{addKindName(entry)}</option>)}
         </select>
       </div>
-      {kind === "picture" && pictures.length ? <div className="sb-field">
-        <label htmlFor={pictureId}>{WORDS.objects.fromCourse}</label>
-        <select id={pictureId} value={picture || pictures[0].id} onChange={event => setPicture(event.target.value)}>
-          {pictures.map(item => <option key={item.id} value={item.id}>{names.get(item.id)}</option>)}
+      {says && file ? <div className="sb-field">
+        <label htmlFor={fileId}>{says.fromCourse}</label>
+        <select id={fileId} value={file} onChange={event => setChosen(event.target.value)}>
+          {files.map(item => <option key={item.id} value={item.id}>{names.get(item.id)}</option>)}
         </select>
       </div> : null}
-      {kind === "picture" && !pictures.length ? null : <button type="button" className="sb-button is-primary" onClick={add}>
+      {takes && !file ? null : <button type="button" className="sb-button is-primary" onClick={add}>
         {WORDS.objects.addButton}{panel ? ` (${WORDS.objects.inPanel(panel.name)})` : ""}
       </button>}
-      {kind !== "picture" ? null : media.adding ? <div className="sb-add-file">
-        {pictures.length ? <p>{WORDS.objects.orFile}</p> : null}
-        <ChoosePicture key={`${slide.id}${panel?.id}`} api={api} panel={panel?.id} label={WORDS.properties.choosePicture} />
-      </div> : pictures.length ? null : <>
-        <p className="sb-help">{WORDS.objects.noPicture}</p>
+      {!says ? null : media.adding ? <div className="sb-add-file">
+        {file ? <p>{WORDS.objects.orFile}</p> : null}
+        <ChooseFile key={`${takes}${slide.id}${panel?.id}`} api={api} kind={takes!} panel={panel?.id} label={says.choose} />
+      </div> : file ? null : <>
+        <p className="sb-help">{says.none}</p>
         <div className="sb-row"><button type="button" className="sb-button" data-to-media="" onClick={toMedia}>{WORDS.objects.toMedia}</button></div>
       </>}
     </div>
@@ -310,11 +311,12 @@ function Media({ api }: { api: EditorApi }) {
     <ul className="sb-media" data-field="media-list" tabIndex={-1} aria-label={WORDS.media.heading}>
       {course.media.map(item => {
         const uses = mediaUse(course, item.id);
-        const name = item.title || names.get(item.id)!;
+        const name = withKind(item.title || names.get(item.id)!, item.type), offered = course.downloads.some(entry => entry.media === item.id);
         return <li key={item.id} data-media={item.id}>
           {item.kind === "picture" && item.src ? <MediaPicture src={media.address(item.src)} /> : null}
           <p className="sb-media-name"><strong>{name}</strong> <span className="sb-kind">({MEDIA_KIND_NAMES[item.kind]}{item.width && item.height ? `, ${item.width} by ${item.height}` : ""}{item.seconds ? `, ${Math.round(item.seconds)} seconds` : ""})</span></p>
           <p className="sb-help">{uses ? WORDS.media.usedOn(uses) : WORDS.media.notUsed}</p>
+          {item.kind === "document" ? <p className="sb-help">{offered ? WORDS.media.offered : WORDS.media.notOffered}</p> : null}
           {item.kind === "picture" ? <>
             <TextField label={WORDS.media.description} of={name} value={item.alt ?? ""} multiline rows={2} disabled={Boolean(item.decorative)} field={`media-alt:${item.id}`}
               onType={alt => typed({ do: "edit-media", media: item.id, alt: alt.trim() ? alt : null }, `media-alt:${item.id}`)} onDone={done} />

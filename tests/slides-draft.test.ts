@@ -337,7 +337,7 @@ describe("course details and media", () => {
     let course = newCourse("A meeting", options());
     const add = (item: Record<string, unknown>) => { const made = ok(apply(course, { do: "add-media", item: { bytes: 10, ...item } as never }, options())); course = made.course; return made; };
     const long = "Three colleagues talk through a proposal at a long table, with a laptop open and papers spread out between them.";
-    const [site, described, same, cut, plain, song, spare, sheet] = [
+    const [site, described, same, cut, plain, song, spare, sheet, word] = [
       { kind: "picture", src: "/images/welcome/opening-dsd.webp", type: "image/webp", alt: "A logo." },
       { kind: "picture", src: own(1, "webp"), type: "image/webp", alt: "Two colleagues  write a list. A third looks on." },
       { kind: "picture", src: own(2, "webp"), type: "image/webp", alt: "Two colleagues write a list" },
@@ -346,12 +346,13 @@ describe("course details and media", () => {
       { kind: "audio", src: own(5, "mp3"), type: "audio/mpeg" },
       { kind: "audio", src: own(6, "mp3"), type: "audio/mpeg" },
       { kind: "document", src: own(7, "pdf"), type: "application/pdf", title: "Planning sheet" },
+      { kind: "document", src: own(8, "docx"), type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", title: "Planning sheet" },
     ].map(item => add(item).created!);
     const slide = course.sections[0].slides[0].id;
     course = ok(apply(course, { do: "narration", slide, script: "Welcome.", media: song }, options())).course;
     const names = mediaNames(course);
-    expect([site, described, same, cut, plain, song, spare, sheet].map(id => names.get(id))).toEqual([
-      "opening-dsd.webp", "Two colleagues write a list", "Two colleagues write a list (2)", "Three colleagues talk through a proposal at a long table, with…", "Picture", "Recording: A meeting", "Recording", "Planning sheet",
+    expect([site, described, same, cut, plain, song, spare, sheet, word].map(id => names.get(id))).toEqual([
+      "opening-dsd.webp", "Two colleagues write a list", "Two colleagues write a list (2)", "Three colleagues talk through a proposal at a long table, with…", "Picture", "Recording: A meeting", "Recording", "Planning sheet (PDF)", "Planning sheet (Word)",
     ]);
     // What is said when one of them changes names it the same way.
     expect(mediaName(course.media.find(item => item.id === described)!)).toBe("Two colleagues write a list");

@@ -16,7 +16,7 @@
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
 import { APPLICATIONS, type Application } from "./applications.ts";
-import { KIND_NAMES, MEDIA_KIND_NAMES, QUESTION_KIND_NAMES, VALUE_KIND_NAMES, WORDS } from "./builder-words.ts";
+import { DOCUMENT_NAMES, KIND_NAMES, MEDIA_KIND_NAMES, QUESTION_KIND_NAMES, VALUE_KIND_NAMES, withKind, WORDS } from "./builder-words.ts";
 import { captionsFromScript, readVtt, splitSentences, srtToVtt, writeVtt, type Cue } from "./captions.ts";
 import { DESIGNS, openPicturePlace, type DesignId, type Placeholder, type PlaceholderRole } from "./designs.ts";
 import { BUILT_IN_VALUES, collectIds, newId } from "./ids.ts";
@@ -25,7 +25,7 @@ import type { ValueNames } from "./restyle.ts";
 import { LOOK_ID, MIN_BUTTON_UNITS, STAGE, type SlideBackground, BACKGROUND } from "./look.ts";
 import { openSlideFile } from "./migrate.ts";
 import { automaticOrder, type MediaLookup } from "./reading-order.ts";
-import { startOf, testsOf, valueByName, valueName, valueUses, type Branch, type Match, type Scalar } from "./rules.ts";
+import { downloadName, startOf, testsOf, valueByName, valueName, valueUses, type Branch, type Match, type Scalar } from "./rules.ts";
 import {
   checkSlideCourse, checkSlideFile, FORMAT, VERSION, PARAGRAPH_STYLES,
   type Action, type ActionRule, type Look, type MediaItem, type Narration, type Panel, type Paragraph, type Question, type Section,
@@ -35,13 +35,13 @@ import {
 export const HISTORY_LIMIT = 200;
 
 export type Box = { x: number; y: number; w: number; h: number };
-/** The kinds of object the Objects tab adds: the plain kinds, then each kind of practice question. Videos come later. */
+/** What the Objects tab adds: the plain kinds, a button that hands over a document, then each kind of practice question. Videos come later. */
 export const QUESTION_KINDS = ["choose-one", "true-false", "choose-all", "sort"] as const;
 export type QuestionKind = (typeof QUESTION_KINDS)[number];
-export const ADD_KINDS = ["text", "picture", "shape", "button", "cards", "title", ...QUESTION_KINDS] as const;
+export const ADD_KINDS = ["text", "picture", "shape", "button", "download", "cards", "title", ...QUESTION_KINDS] as const;
 export type AddKind = (typeof ADD_KINDS)[number];
 /** What each kind of new object is called in the Objects tab's Add list. */
-export const addKindName = (kind: AddKind): string => (kind in QUESTION_KIND_NAMES ? QUESTION_KIND_NAMES[kind as QuestionKind] : KIND_NAMES[kind as keyof typeof KIND_NAMES]);
+export const addKindName = (kind: AddKind): string => (kind === "download" ? WORDS.objects.download : kind in QUESTION_KIND_NAMES ? QUESTION_KIND_NAMES[kind as QuestionKind] : KIND_NAMES[kind as keyof typeof KIND_NAMES]);
 /** The one action a button's simple field sets: show a panel on this slide, or go to a slide. */
 export type SimpleAction = { do: "show-panel"; panel: string } | { do: "go-to"; slide: string };
 export type ParagraphStyle = (typeof PARAGRAPH_STYLES)[number];
@@ -141,6 +141,8 @@ export type Change =
    * else as a new picture, in the place the slide's design keeps for one while that is open.
    */
   | { do: "use-picture"; slide: string; item: Omit<MediaItem, "id">; object?: string; panel?: string }
+  /** A document of the author's own: kept in the course, listed for learners under More, and handed over by a new button. */
+  | { do: "use-document"; slide: string; item: Omit<MediaItem, "id">; panel?: string }
   | { do: "button-action"; slide: string; object: string; action: SimpleAction | null }
   | { do: "rules"; slide: string; object: string; edit: RuleEdit }
   | { do: "add-value"; type: Value["type"]; name?: string }
@@ -302,9 +304,10 @@ const mediaLookup = (course: SlideCourse): MediaLookup => {
   return id => items.get(id);
 };
 
-/** How many slides use a media item, as a picture, a look's picture, a recording or captions. */
+/** How many slides use a media item, as a picture, a look's picture, a recording, captions, or a file a button hands over. */
 export function mediaUse(course: SlideCourse, mediaId: string): number {
-  return allSlides(course).filter(slide => namedOn(slide).has(mediaId)).length;
+  const ids = [mediaId, ...course.downloads.filter(entry => entry.media === mediaId).map(entry => entry.id)];
+  return allSlides(course).filter(slide => ids.some(id => namedOn(slide).has(id))).length;
 }
 
 /** The ids a slide's parts name. Found once for each state of a slide: a change to a slide is made on a copy of it. */
@@ -600,6 +603,12 @@ export function starterQuestion(kind: QuestionKind, fresh: () => string): Questi
   return kind === "choose-all" ? { type: "choose-all", prompt: starter.prompt, choices } : { type: "choose-one", prompt: starter.prompt, choices };
 }
 
+/** Lists a document among the course's downloads, unless it is there: learners find it under More, and a button can hand it over. Works on the copy it is given. */
+function offer(course: SlideCourse, item: MediaItem | undefined, fresh: () => string): void {
+  if (item?.kind !== "document" || course.downloads.some(entry => entry.media === item.id)) return;
+  course.downloads = [...course.downloads, { id: fresh(), title: mediaName(item).slice(0, 120), media: item.id }];
+}
+
 /** What each new object starts as, before its id and box. */
 function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: Panel | null, mediaId: string | undefined, fresh: () => string, box?: Box): SlideObject {
   const area = areaOf(panel);
@@ -620,6 +629,15 @@ function starterObject(kind: AddKind, course: SlideCourse, slide: Slide, panel: 
       return { kind: "shape", id: fresh(), name: name("shape"), box: place({ ...inset, w: 320, h: 176 }), shape: "rectangle", fill: "light" };
     case "button":
       return { kind: "button", id: fresh(), name: name("button"), box: place({ x: inset.x, y: panel ? area.y + area.h - 96 : 560, w: 320, h: 72 }), label: WORDS.starter.button, style: "primary", when: [] };
+    case "download": {
+      const file = course.downloads.find(entry => entry.media === mediaId) ?? refuse(WORDS.refused.document);
+      // As wide as its words. A title too long for one line is left to the slide's own words.
+      const most = Math.min(1120, area.w - 48), wide = (words: string) => Math.max(320, Math.ceil((words.length * 16 + 56) / 8) * 8);
+      const whole = WORDS.starter.download(downloadName(course, file.id)!), kind = DOCUMENT_NAMES[course.media.find(entry => entry.id === mediaId)!.type];
+      const label = whole.length <= 80 && wide(whole) <= most ? whole : WORDS.starter.download(kind ? `(${kind})` : "").trim();
+      const box = place({ x: inset.x, y: panel ? area.y + area.h - 96 : 560, w: Math.min(most, wide(label)), h: 72 });
+      return { kind: "button", id: fresh(), name: name("button"), box, label, style: "primary", when: [{ then: [{ do: "download", file: file.id }] }] };
+    }
     case "cards":
       return {
         kind: "cards", id: fresh(), name: name("cards"), box: place({ ...inset, w: Math.min(1120, area.w - 48), h: 448 }),
@@ -822,6 +840,7 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
     case "add-object":
       return onSlide(course, change.slide, (slide, next) => {
         const panel = change.panel ? slide.panels.find(entry => entry.id === change.panel) ?? refuse(WORDS.refused.notFound) : null;
+        if (change.kind === "download") offer(next, next.media.find(entry => entry.id === change.media), fresh);
         const object = starterObject(change.kind, next, slide, panel, change.media, fresh, change.box);
         const problem = boxProblem(object, object.box, panel);
         if (problem) refuse(problem);
@@ -1002,6 +1021,12 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
       return make(kept.course, object === undefined ? { do: "add-object", slide, kind: "picture", media, ...(panel ? { panel } : {}) } : { do: "edit-object", slide, object, patch: { media } }, fresh);
     }
 
+    case "use-document": {
+      if (change.item.kind !== "document") refuse(WORDS.refused.document);
+      const kept = make(course, { do: "add-media", item: change.item }, fresh), { slide, panel } = change;
+      return make(kept.course, { do: "add-object", slide, kind: "download", media: kept.created!, ...(panel ? { panel } : {}) }, fresh);
+    }
+
     case "button-action":
       return onSlide(course, change.slide, slide => {
         const found = locate(slide, change.object) ?? refuse(WORDS.refused.notFound);
@@ -1152,10 +1177,11 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
 
     case "add-media": {
       const existing = change.item.src ? course.media.find(item => item.src === change.item.src) : undefined;
-      if (existing) return { course, label: WORDS.done.mediaAdded(mediaName(existing)), created: existing.id };
-      const item = { id: fresh(), ...change.item } as MediaItem;
-      const next = { ...course, media: [...course.media, item] };
-      return { course: next, label: WORDS.done.mediaAdded(mediaName(item)), created: item.id };
+      const item = existing ?? { id: fresh(), ...change.item } as MediaItem;
+      const next = { ...course, media: existing ? course.media : [...course.media, item] };
+      offer(next, item, fresh);
+      const label = (item.kind === "document" ? WORDS.done.documentAdded : WORDS.done.mediaAdded)(mediaName(item));
+      return { course: existing && next.downloads === course.downloads ? course : next, label, created: item.id };
     }
 
     case "edit-media": {
@@ -1176,7 +1202,9 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
       }
       const media = [...course.media];
       media[at] = item;
-      const next = copyCourse({ ...course, media });
+      // A document's title is what learners read under More. With the field empty, they keep the last one.
+      const { title } = item, downloads = title && change.title ? course.downloads.map(entry => (entry.media === item.id ? { ...entry, title } : entry)) : course.downloads;
+      const next = copyCourse({ ...course, media, downloads });
       // A picture that becomes decorative, or stops being, changes what the slides that use it read.
       next.sections.forEach(section => section.slides.forEach((slide, i) => {
         if (!slide.readingOrder) return;
@@ -1190,8 +1218,8 @@ function make(course: SlideCourse, change: Change, fresh: () => string): Made {
     case "remove-media": {
       const item = course.media.find(entry => entry.id === change.media) ?? refuse(WORDS.refused.notFound);
       const uses = mediaUse(course, item.id);
-      if (uses || course.cover?.media === item.id || course.downloads.some(entry => entry.media === item.id)) refuse(WORDS.refused.mediaInUse(mediaName(item), Math.max(1, uses)));
-      return { course: { ...course, media: course.media.filter(entry => entry !== item) }, label: WORDS.done.mediaRemoved(mediaName(item)) };
+      if (uses || course.cover?.media === item.id) refuse(WORDS.refused.mediaInUse(mediaName(item), Math.max(1, uses)));
+      return { course: { ...course, media: course.media.filter(entry => entry !== item), downloads: course.downloads.filter(entry => entry.media !== item.id) }, label: WORDS.done.mediaRemoved(mediaName(item)) };
     }
 
     case "rules":
@@ -1588,13 +1616,13 @@ function shows(item: Pick<MediaItem, "alt">): string | undefined {
 /**
  * A name for each of a course's files, for choosing one from a list: something a person can tell it by, and no two the
  * same. A file that came with a name goes by that. One without goes by what the picture shows, or by its kind and the
- * first slide it is on.
+ * first slide it is on. A document's name says whether it is a PDF or a Word document.
  */
 export function mediaNames(course: SlideCourse): Map<string, string> {
   const names = new Map<string, string>(), given = new Map<string, number>(), slides = allSlides(course);
   for (const item of course.media) {
     const kind = MEDIA_KIND_NAMES[item.kind], on = () => slides.find(slide => namedOn(slide).has(item.id))?.title;
-    const plain = ownName(item) ?? shows(item) ?? [kind, on()].filter(Boolean).join(": ");
+    const plain = withKind(ownName(item) ?? shows(item) ?? [kind, on()].filter(Boolean).join(": "), item.type);
     const times = (given.get(plain) ?? 0) + 1;
     given.set(plain, times);
     names.set(item.id, times > 1 ? `${plain} (${times})` : plain);

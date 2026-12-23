@@ -417,12 +417,14 @@
             "id": "slidesumm1", "number": 10, "title": "Keep these in mind", "design": "summary", "background": "light",
             "objects": [
               { "id": "s10title01", "name": "Title", "role": "title", "kind": "title", "box": { "x": 0, "y": 0, "w": 1280, "h": 136 } },
-              { "id": "s10points1", "name": "Points to keep", "role": "body", "kind": "text", "box": { "x": 80, "y": 168, "w": 760, "h": 392 },
+              { "id": "s10points1", "name": "Points to keep", "role": "body", "kind": "text", "box": { "x": 80, "y": 168, "w": 760, "h": 280 },
                 "paragraphs": [
                   { "style": "list", "runs": [{ "text": "Ask early, while a plan can still change." }] },
                   { "style": "list", "runs": [{ "text": "Name the groups a change affects." }] },
                   { "style": "list", "runs": [{ "text": "Practice is there when it helps you." }] }
                 ] },
+              { "id": "s10getbtn1", "name": "Download the guide", "kind": "button", "label": "Download the guide (Word)", "style": "primary", "box": { "x": 80, "y": 472, "w": 520, "h": 80 },
+                "when": [{ "then": [{ "do": "download", "file": "dlguide001" }] }] },
               { "id": "s10viewed1", "name": "Slides viewed", "kind": "text", "size": 24, "box": { "x": 80, "y": 584, "w": 760, "h": 96 },
                 "paragraphs": [{ "style": "body", "runs": [{ "text": "You have viewed " }, { "text": "0", "value": "slidesviewed" }, { "text": " of " }, { "text": "10", "value": "slidecount" }, { "text": " slides." }] }] },
               { "id": "s10guide01", "name": "Guide picture", "kind": "picture", "media": "mguidepic1", "fit": "fill", "focus": "50% 20%", "decorative": true, "box": { "x": 880, "y": 168, "w": 320, "h": 520 } }

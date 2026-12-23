@@ -15,7 +15,7 @@ import type { SlideCourse } from "../../../lib/slides/schema.ts";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { CALLS, GLOBAL } from "../../slides/shared/bridge.ts";
 import { answer, axe, axePath, axeResults, controls, desktop, focus, keys, makePhotograph, menu, ok, quit, realKeys, refusingProxy, repo, report, run, same, stateOf, step as numbered, stepCount, system, until, within, type Places, type Running } from "./harness.ts";
-import { allAtOnce, choose, drag, edges, fillDisk, fits, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, recordOf, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
+import { allAtOnce, choose, drag, edges, fillDisk, fits, focusIn, gone, heading, hears, menuDialog, notFound, onSlide, outOfSight, player, program, recordOf, said, saved, saving, start, still, tabInto, toTab, windowOf } from "./slides-harness.ts";
 import { mainSide } from "./slides-main.ts";
 
 const work = mkdtempSync(join(tmpdir(), "slides-e2e-"));
@@ -59,6 +59,10 @@ const DESCRIPTION = "A green field under a wide blue sky, at the edge of a town.
 /** What two recordings say, and the recordings: an MP3, and an M4A marked the way many phones mark theirs. */
 const SAID = "The deadline is real. We need the guidance ready, and we also need to know whether people can use it. What can we check before we send it?";
 const [spoken, onPhone] = [["First week.mp3", "public/audio/organizational-culture/c1.mp3"], ["Voice 001.m4a", "tests/fixtures/slides/voice-recording.m4a"]].map(([name, from]) => { const path = join(work, "mine", name); copyFileSync(join(repo, from), path); return path; });
+
+/** A document learners take away: what the author calls it, what its button says, and what a learner's copy of it is called. */
+const sheet = join(work, "mine", "Planning sheet.pdf"), GET = "Download Planning sheet (PDF)", TAKEN = "Planning-sheet.pdf";
+copyFileSync(join(repo, "public/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.pdf"), sheet);
 
 const watch = await refusingProxy();
 let app: Running | undefined, failed: unknown;
@@ -359,6 +363,40 @@ try {
     await kb.push(/^2\. Their first week/, { back: true });
   });
 
+  // ---- A document for learners -----------------------------------------------------------------------------------------------
+  await step("keyboard: a document of the author's own gets a Download button on the slide, and a place under More, in one step of Undo (axe)", async () => {
+    const offered = () => ({ buttons: slidesOf(course())[1].objects.flatMap(object => object.kind === "button" ? [object] : []), files: course().downloads, documents: course().media.filter(item => item.kind === "document") });
+    const counts = () => JSON.stringify(Object.values(offered()).map(all => all.length));
+    await toTab(page(), kb, "Objects", { back: true });
+    await choose(page(), kb, "Object to add", "Download button");
+    await screen("The editor, a Download button for a course with no document", "07-6-editor-download-button");
+    await answer(app!, { open: undefined });
+    await kb.push("Choose a document");
+    await until(async () => (await system(app!)).asked.at(-1), asked => asked === "open: Choose a file to add", "the system's Open window was asked for");
+    same([counts(), await page().locator(".sb-side .sb-problem").count(), (await focus(page())).name], ["[0,0,0]", 0, "Choose a document"], "closing it adds nothing, says nothing is wrong, and the keyboard stays");
+    // A picture is not a document: the page says what can be chosen.
+    await answer(app!, { open: photograph });
+    await kb.press("Enter");
+    const [why] = await until(() => page().locator(".sb-side .sb-problem").allInnerTexts(), all => all.length === 1, "a picture is refused");
+    same([counts(), /Word|PDF/.test(why)], ["[0,0,0]", true], `and the reason says what a document is: “${why}”`);
+    await answer(app!, { open: sheet });
+    await kb.press("Enter");
+    await until(counts, now => now === "[1,1,1]", "the button is on the slide, and its file is in the course");
+    const { buttons: [button], files: [file], documents: [item] } = offered(), bytes = readFileSync(sheet);
+    same([button.label, button.when, file.title, file.media], [GET, [{ then: [{ do: "download", file: file.id }] }], "Planning sheet", item.id], "the button is named after the file and hands it over, and learners find it under More too");
+    same([item.src, item.type, item.bytes, sha256(readFileSync(join(folderOf(id), "files", item.src!.slice(7))))], [`bucket:${sha256(bytes)}.pdf`, "application/pdf", bytes.length, sha256(bytes)], "the file kept with the course is the author's, byte for byte");
+    await screen("The editor, a Download button just added", "07-7-editor-download-button-added");
+    await kb.push("Undo", { back: true });
+    await until(counts, now => now === "[0,0,0]", "one Undo takes back the button and its file");
+    await kb.push("Redo");
+    await until(counts, now => now === "[1,1,1]", "and Redo brings both back");
+    await toTab(page(), kb, "Course media");
+    ok((await page().locator(".sb-side").innerText()).includes("Learners find it under More, in Downloads and links."), "Course media says where learners find it");
+    await screen("The editor, Course media with a document", "07-8-editor-media-document");
+    await toTab(page(), kb, "Narration", { back: true });
+    await saved(page(), "the course is saved");
+  });
+
   // ---- The preview ----------------------------------------------------------------------------------------------------------
   await step("keyboard: in the preview the narration plays when it is asked to, its captions follow it, and the next slide's then goes on by itself (axe, the frame included)", async () => {
     await kb.push("Preview", { back: true });
@@ -397,6 +435,17 @@ try {
     await until(() => frame.locator("main").innerText(), words => words.includes("Their first week") && words.includes("Say hello on the first day."), "it opens at the slide that was open");
     await until(() => frame.locator("main img").evaluate((node: HTMLImageElement) => [node.complete, node.naturalWidth, node.alt]), seen => JSON.stringify(seen) === JSON.stringify([true, 1600, DESCRIPTION]), "with the author's picture and its description");
     await screen("The preview", "08-preview");
+    // A file is handed over in the published course; here the page says so, and the course stays where it is.
+    const says = () => page().locator("[data-preview-says]").innerText(), lead = await says(), inform = "A download saves its file in the published course. The preview does not save files.";
+    await tabInto(kb, frame, GET);
+    await kb.press("Enter");
+    await until(says, words => words === inform, "the page says that the preview saves no files");
+    same([(await system(app!)).asked.filter(asked => asked.startsWith("save:")).length, await focusIn(frame), await frame.locator("#slide-title").innerText()], [1, GET, "Their first week"], "none is saved, and the course is where it was");
+    await screen("The preview, a download pressed", "08-1-preview-download");
+    await tabInto(kb, frame, "Slide text");
+    await kb.press("Enter");
+    await until(says, words => words === lead, "the next thing done in the course takes the words away again");
+    await kb.press("Escape");
     await choose(page(), kb, "Open at slide", "4. What would you do?");
     frame = await until(() => player(page()), one => one.url().includes(encodeURIComponent(slidesOf(course())[3].id)), "the preview went to the question");
     await until(() => frame.locator("main").innerText(), words => words.includes("What would you do first?"), "the question is shown");
@@ -445,6 +494,7 @@ try {
     ], "and what each one is for");
     same([front(join(published, names[0])), front(join(published, names[1]))], [DSD, DSD], "both packages are One DSD's, in their header and their links");
     same([holds(join(published, names[0]), "imsmanifest.xml"), holds(join(published, names[1]), "imsmanifest.xml")], [true, false], "the TrainLink file has its manifest, and the web copy has none");
+    same(names.slice(0, 2).map(name => sha256(zipFile(readFileSync(join(published, name)), `downloads/${TAKEN}`) ?? new Uint8Array())), [sha256(readFileSync(sheet)), sha256(readFileSync(sheet))], "both hold the author's document, under the name learners get it by");
     same(halfMade(), [], "no file is half-made");
     await screen("Publish, a version published", "12-published");
     await kb.push("Open the folder");

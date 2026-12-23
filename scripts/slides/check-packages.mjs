@@ -11,6 +11,7 @@
  *     seen, still completed on a later visit, suspend_data under 4,096 characters, and no score, interaction or
  *     objective calls;
  *   - every slide's recording, played from both packages: as long as the course says, with its captions;
+ *   - every file a button hands over, taken by keyboard from both packages, whole and under its own name;
  *   - axe on every slide of both packages at 1440 pixels (slide view) and 390 (reading view);
  *   - reflow: no sideways scrolling on any slide at 320 and 640 pixels.
  *
@@ -127,7 +128,8 @@ async function open(viewport = { width: 1440, height: 900 }, setup) {
   page.setDefaultTimeout(15000);
   page.on("pageerror", error => problems.push(error.message));
   page.on("console", message => { if (message.type() === "error") problems.push(message.text()); });
-  context.on("request", request => { if (!request.url().startsWith(http) && !request.url().startsWith(fileUrl) && !/^(data|blob):/.test(request.url())) problems.push(`outside: ${request.url()}`); });
+  // A full browser shows a PDF with a viewer of its own, which is at an address inside the browser.
+  context.on("request", request => { if (!request.url().startsWith(http) && !request.url().startsWith(fileUrl) && !/^(data|blob|chrome-extension):/.test(request.url())) problems.push(`outside: ${request.url()}`); });
   return { context, page, problems };
 }
 
@@ -279,6 +281,45 @@ async function recordings(name, address, setup) {
   await context.close();
 }
 
+/**
+ * What a press gives the learner: a file that is saved, or a PDF in a tab of its own, which is what a full browser does
+ * with a course opened from a folder. Its name, and what is in it.
+ */
+async function given(context, page, key, where) {
+  const taken = new Promise((done, fail) => {
+    const late = setTimeout(() => fail(new Error(`${where}: no file came`)), 15000);
+    const give = async (name, path) => { clearTimeout(late); done({ name, bytes: readFileSync(path) }); };
+    page.once("download", async file => give(file.suggestedFilename(), await file.path()));
+    context.once("page", tab => void tab.waitForURL(/^file:.*\.pdf$/).then(async () => { const path = fileURLToPath(tab.url()); await tab.close(); await give(path.split(/[\\/]/).pop(), path); }, () => undefined));
+  });
+  await page.keyboard.press(key);
+  return taken;
+}
+
+/** Every file a button hands over: taken by keyboard, whole, under the name the package keeps it by, with the course still open behind it. */
+async function downloads(name, folder, address, setup) {
+  const offers = slides.flatMap(slide => slide.objects.filter(object => object.kind === "button").flatMap(button =>
+    button.when.flatMap(rule => [...rule.then, ...(rule.otherwise ?? [])]).filter(action => action.do === "download").map(action => ({ slide, button, id: action.file }))));
+  if (!offers.length) return;
+  const { context, page, problems } = await open(undefined, setup);
+  await page.goto(address);
+  await page.getByRole("button", { name: /^Begin/ }).first().click();
+  for (const { slide, button, id } of offers) {
+    await page.locator("#open-contents").click();
+    await page.locator(`#contents [data-contents="${slide.id}"]`).click();
+    await page.locator(`.stage[data-slide="${slide.id}"]`).waitFor();
+    await tabTo(page, page, f => f.text === button.label, `“${button.label}”`);
+    const { src, fileName } = await page.evaluate(id => { const { media, downloads } = window.SLIDE_COURSE, file = downloads.find(entry => entry.id === id); return { ...media.find(item => item.id === file.media), ...file }; }, id);
+    const where = `${name}: “${button.label}” on “${slide.title}”`, taken = await given(context, page, "Enter", where);
+    ok(/^downloads\/[\w-]+\.[a-z0-9]+$/.test(src), `${where}: the package keeps the file under a name of its own (${src})`);
+    ok([fileName, src.split("/").pop()].includes(taken.name), `${where}: it is given under that name (${taken.name})`);
+    ok(taken.bytes.equals(readFileSync(join(work, folder, src))), `${where}: it is the whole file`);
+    same([await page.locator(".stage").getAttribute("data-slide"), (await focused(page))?.text], [slide.id, button.label], `${where}: the course is where it was`);
+  }
+  same(problems, [], `${name}: no errors from its downloads`);
+  await context.close();
+}
+
 /** axe on the start page, every slide and the end page. */
 async function axeEverySlide(name, address, viewport, setup) {
   const { context, page, problems } = await open(viewport, setup);
@@ -318,6 +359,9 @@ try {
   await recordings("web copy over http", `${http}/web/index.html`);
   await recordings("web copy from a file", `${fileUrl}/web/index.html`);
   await recordings("SCORM package", `${http}/lms/course/index.html`, quietApi);
+  await downloads("web copy over http", "web", `${http}/web/index.html`);
+  await downloads("web copy from a file", "web", `${fileUrl}/web/index.html`);
+  await downloads("SCORM package", "lms/course", `${http}/lms/course/index.html`, quietApi);
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await axeEverySlide("web copy", `${http}/web/index.html`, viewport);
     await axeEverySlide("SCORM package", `${http}/lms/course/index.html`, viewport, quietApi);

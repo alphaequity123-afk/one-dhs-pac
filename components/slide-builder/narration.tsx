@@ -13,7 +13,7 @@ import { captionsToCheck } from "@/lib/slides/checks";
 import { mediaNames } from "@/lib/slides/draft";
 import type { SlideHost } from "@/lib/slides/host";
 import type { MediaItem, Narration } from "@/lib/slides/schema";
-import { addFile } from "./choose-picture";
+import { addFile } from "./choose-file";
 import type { EditorApi } from "./context";
 import { CheckField, NumberField, Problem, SelectField, TextField } from "./fields";
 

@@ -71,6 +71,7 @@ export function SlidePreview({ host, course, start, learner }: {
   const [size, setSize] = useState<SizeId>("wide");
   const [view, setView] = useState<View>("slide");
   const [slide, setSlide] = useState(start);
+  const [download, setDownload] = useState(false);
   const sizeName = useId(), viewName = useId(), slideId = useId(), areaId = useId();
   const { width, height } = PREVIEW_SIZES[size];
   const { area, scale } = useWhole(size);
@@ -78,7 +79,8 @@ export function SlidePreview({ host, course, start, learner }: {
 
   // What the framed page is given when it asks: the course, and the slide and view chosen now.
   const give = useRef<PreviewGive | null>(null);
-  give.current = learner ? { course: learner, start: slide, view } : null;
+  give.current = learner ? { course: learner, start: slide, view, pressed: setDownload } : null;
+  useEffect(() => setDownload(false), [src]);
   useEffect(() => {
     if (!learner) return;
     const page = window as unknown as Record<string, unknown>;
@@ -113,7 +115,7 @@ export function SlidePreview({ host, course, start, learner }: {
           {course.slides.map((entry, index) => <option key={entry.id} value={entry.id}>{`${index + 1}. ${entry.title}`}</option>)}
         </select>
       </div>
-      <p className="sb-help">{W.lead}</p>
+      <p className={download ? "sb-notice" : "sb-help"} role="status" data-preview-says="">{download ? W.notSaved : W.lead}</p>
     </div>
     <section ref={area} className="sb-preview-area" aria-labelledby={areaId} tabIndex={0}>
       <h2 id={areaId} className="sr-only">{W.area}</h2>

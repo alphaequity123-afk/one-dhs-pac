@@ -218,5 +218,13 @@
  "wrong-format": {
   "says": "holds \"course-builder\", not a slide course",
   "where": []
+ },
+ "download-unknown-file": {
+  "says": "downloads file filezzzz01, which is not one of the course's downloads",
+  "where": [
+   "Section 2 \"Looking closer\"",
+   "slide 1 \"A panel to open\"",
+   "object \"Open button\" (openbtn001)"
+  ]
  }
 }

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { fileNameOf } from "../lib/slides/learner";
 import { effectiveOrder } from "../lib/slides/reading-order";
 import type { Slide, SlideCourseFile } from "../lib/slides/schema";
 import { typeset } from "../scripts/slides/toolkit/kit.mjs";
@@ -92,6 +93,19 @@ describe("the Equity Analysis Toolkit slide course", () => {
         before = now;
       }
     }
+  });
+
+  it("hands over the planning sheet with a button on each of its two slides, under the name the slide shows", () => {
+    const given = pairs.filter(({ board }) => ["L14-S14", "L14-S15"].includes(board.id)).map(({ board, slide }) => {
+      const button = slide.objects.find(object => object.kind === "button"), action = button?.kind === "button" ? button.when[0].then[0] : undefined;
+      const file = course.downloads.find(entry => action?.do === "download" && entry.id === action.file), item = course.media.find(entry => entry.id === file?.media);
+      const name = file && fileNameOf(file.title, item?.src);
+      return [board.id, button?.kind === "button" && button.label, button?.kind === "button" && button.style, name, shown(slide).includes(name!), item?.src?.endsWith(`/${name}`)];
+    });
+    expect(given).toEqual([
+      ["L14-S14", "Download the Word document", "primary", "Equity-Analysis-Planning-Sheet.docx", true, true],
+      ["L14-S15", "Download the PDF", "primary", "Equity-Analysis-Planning-Sheet.pdf", true, true],
+    ]);
   });
 
   it("puts no guess about the people in a photograph into its file name", () => {

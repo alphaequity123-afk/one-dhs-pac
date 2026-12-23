@@ -79,8 +79,10 @@ export const action = z.discriminatedUnion("do", [
   z.strictObject({ do: z.literal("add-to-value"), value: id, amount: z.number() }),
   z.strictObject({ do: z.literal("switch-value"), value: id }),
   z.strictObject({ do: z.literal("play-narration") }),
+  /** Hands the learner one of the course's downloads. */
+  z.strictObject({ do: z.literal("download"), file: id }),
 ]);
-export const ACTIONS = ["show-panel", "close-panel", "go-to", "show", "change-look", "set-value", "add-to-value", "switch-value", "play-narration"] as const;
+export const ACTIONS = ["show-panel", "close-panel", "go-to", "show", "change-look", "set-value", "add-to-value", "switch-value", "play-narration", "download"] as const;
 
 /** The one event, "when the learner selects this": the actions run in order, or `otherwise` when `onlyIf` fails. */
 export const actionRule = z.strictObject({
@@ -276,6 +278,7 @@ const courseFields = z.strictObject({
   nextNumber: z.int().min(2).max(MOST_SLIDE_NUMBER + 1, `A course gives out at most ${MOST_SLIDE_NUMBER.toLocaleString("en-US")} slide numbers, so its next number is at most ${(MOST_SLIDE_NUMBER + 1).toLocaleString("en-US")}.`),
   values: z.array(value),
   sections: z.array(section).min(1, "A course needs at least one section."),
+  /** Files learners take away. Each is listed under More, and a button can hand it over ("download", above). */
   downloads: z.array(z.strictObject({ id, title: words(120), media: id })),
   media: z.array(mediaItem),
 });
@@ -333,6 +336,7 @@ function checkCourse(course: SlideCourse, context: z.RefinementCtx) {
   });
   if (course.cover) needMedia(course.cover.media, ["picture"], ["cover"], "The cover");
   course.downloads.forEach((entry, d) => needMedia(entry.media, ["document", "picture", "audio", "video"], ["downloads", d], "This download"));
+  const downloads = new Set(course.downloads.map(entry => entry.id));
 
   const values = new Map(course.values.map(entry => [entry.id, entry]));
   course.values.forEach((entry, v) => {
@@ -445,6 +449,7 @@ function checkCourse(course: SlideCourse, context: z.RefinementCtx) {
         case "switch-value": valueRule(entry.value, path, ["yes-no"]); break;
         // It plays the narration where its button is: the panel's own, or else the slide's.
         case "play-narration": if (!item.narration && !(home !== null && panels.get(home)?.narration)) problem(home === null ? "The action plays the slide's narration, and this slide has none. A button in a panel with narration can play the panel's." : "The action plays narration, and neither this panel nor its slide has any.", path); break;
+        case "download": if (!downloads.has(entry.file)) problem(`The action downloads file ${entry.file}, which is not one of the course's downloads.`, path); break;
         case "close-panel": break;
       }
     }

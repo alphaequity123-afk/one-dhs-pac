@@ -46,7 +46,10 @@ describe("the slide packages", async () => {
     expect(made.scorm[1].name).toBe("index.html");
     const names = made.scorm.map(entry => entry.name);
     for (const name of [...Object.keys(SLIDE_KIT), "slide-player/course-data.js"]) expect(names, name).toContain(name);
-    for (const item of example.course.media.filter(entry => entry.src)) expect(names).toContain(`media/${item.id}${/\.[a-z0-9]+$/.exec(item.src!)![0]}`);
+    // A file learners take away has a name of its own (tests/slides-downloads.test.ts); any other is named by its id.
+    const taken = new Set(example.course.downloads.map(entry => entry.media));
+    for (const item of example.course.media.filter(entry => entry.src && !taken.has(entry.id))) expect(names).toContain(`media/${item.id}${/\.[a-z0-9]+$/.exec(item.src!)![0]}`);
+    expect(names).toContain("downloads/Leadership-styles-guide.docx");
     // The web copy has no learning-system runtime and no definitions.
     expect(made.web.map(entry => entry.name).filter(name => /scorm|\.xsd$|imsmanifest/.test(name))).toEqual([]);
   });

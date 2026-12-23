@@ -19,7 +19,7 @@ import type { CourseSite } from "../courses/package/page.ts";
 import type { LearnerCourse } from "../../lib/slides/learner.ts";
 import { learnerCopy, mediaWithFiles, SLIDE_KIT, slidePackages, type SlideKit, type ZipEntry } from "../courses/package/slides.ts";
 
-export { courseData, packagedName, playerPage, PLAYER_SCRIPTS } from "../courses/package/slides.ts";
+export { courseData, playerPage, PLAYER_SCRIPTS } from "../courses/package/slides.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 

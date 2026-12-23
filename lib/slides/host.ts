@@ -249,7 +249,11 @@ export type PreviewAt = { course: string; start: string; view: View };
  * What a preview page may ask the builder page that frames it for, where the page is not made for one course by a
  * server: `window.parent.slideBuilderPreview()`. The preview screen offers it whenever it holds the course.
  */
-export type PreviewGive = { course: LearnerCourse; start: string; view: View };
+export type PreviewGive = {
+  course: LearnerCourse; start: string; view: View;
+  /** Told of each press in the preview: whether it was on a download, which such a page never saves. */
+  pressed?(download: boolean): void;
+};
 export const PREVIEW_GIVE = "slideBuilderPreview";
 
 export type SlideFrames = {

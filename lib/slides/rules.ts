@@ -8,7 +8,7 @@
  *
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
-import { WORDS } from "./builder-words.ts";
+import { WORDS, withKind } from "./builder-words.ts";
 import { BUILT_IN_VALUES, isBuiltInValue } from "./ids.ts";
 import type { Action, ActionRule, Slide, SlideCourse, SlideObject, Test, Value } from "./schema.ts";
 
@@ -18,7 +18,7 @@ export type Branch = "then" | "otherwise";
 export type Match = "always" | "all" | "any";
 export type Scalar = boolean | number | string;
 
-export const ACTION_KINDS: ActionKind[] = ["show-panel", "close-panel", "go-to", "show", "change-look", "set-value", "add-to-value", "switch-value", "play-narration"];
+export const ACTION_KINDS: ActionKind[] = ["show-panel", "close-panel", "go-to", "show", "change-look", "set-value", "add-to-value", "switch-value", "play-narration", "download"];
 export const TEST_KINDS: TestKind[] = ["value", "object", "panel", "slide"];
 
 const slidesOf = (course: SlideCourse) => course.sections.flatMap(section => section.slides);
@@ -36,6 +36,12 @@ const hasNarration = (slide: Slide, self?: string) => {
 
 /** A value's start, by kind. */
 export const startOf = (type: Value["type"]): Scalar => (type === "yes-no" ? false : type === "number" ? 0 : WORDS.starter.valueText);
+
+/** A download as an author knows it: "Planning sheet (Word)". */
+export function downloadName(course: SlideCourse, id: string): string | undefined {
+  const file = course.downloads.find(entry => entry.id === id);
+  return file && withKind(file.title, course.media.find(item => item.id === file.media)?.type ?? "");
+}
 
 /** The first action of a kind on this slide, or null when the slide has nothing it could point at. */
 export function defaultAction(kind: ActionKind, course: SlideCourse, slide: Slide, self?: string): Action | null {
@@ -57,6 +63,7 @@ export function defaultAction(kind: ActionKind, course: SlideCourse, slide: Slid
     case "add-to-value": { const value = values("number")[0]; return value ? { do: "add-to-value", value: value.id, amount: 1 } : null; }
     case "switch-value": { const value = values("yes-no")[0]; return value ? { do: "switch-value", value: value.id } : null; }
     case "play-narration": return hasNarration(slide, self) ? { do: "play-narration" } : null;
+    case "download": return course.downloads[0] ? { do: "download", file: course.downloads[0].id } : null;
   }
 }
 
@@ -148,6 +155,7 @@ export function describeAction(action: Action, course: SlideCourse, slide: Slide
     case "add-to-value": return says.addTo(valueNamed(action.value), action.amount);
     case "switch-value": return says.switch(valueNamed(action.value));
     case "play-narration": return says.play;
+    case "download": return says.download(downloadName(course, action.file) ?? says.missing);
   }
 }
 

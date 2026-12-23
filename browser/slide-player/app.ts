@@ -1640,6 +1640,30 @@ function startPlayer(): void {
     }
   }
 
+  /** A file's title and what it is, which tells two files of one title apart: "Planning sheet (Word)", or with its size, "Planning sheet (Word, 164 KB)". */
+  const fileWords = (download: LearnerCourse['downloads'][number], withSize = false) => {
+    const item = media.get(download.media), about = item ? [WORDS.fileKinds[item.type], withSize ? WORDS.fileSize(item.bytes) : ''].filter(Boolean).join(', ') : '';
+    return about ? `${download.title} (${about})` : download.title;
+  };
+
+  /**
+   * The link that gives a learner one of the course's files, under the file's own name. Where a browser shows a file
+   * rather than saving it, as with a PDF in a copy opened from a folder, it opens beside the course, never over it.
+   */
+  const fileLink = (download: LearnerCourse['downloads'][number]) =>
+    make('a', { href: media.get(download.media)?.src ?? '', download: download.fileName, target: '_blank', rel: 'noopener' }, fileWords(download, true));
+
+  /** A button's download: the same as choosing the file's link under More. A preview that saves nothing answers the click itself. */
+  function handOver(id: string): void {
+    const download = course.downloads.find(entry => entry.id === id);
+    if (!download) return;
+    const link = fileLink(download);
+    link.hidden = true;
+    document.body.append(link);
+    if (link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))) say(WORDS.yourFile(fileWords(download)));
+    link.remove();
+  }
+
   function selectObjectButton(node: HTMLElement): void {
     const object = objectOnSlide(node.dataset.button ?? '');
     if (!object || object.kind !== 'button') return;
@@ -1659,6 +1683,7 @@ function startPlayer(): void {
         case 'look': redrawObject(effect.object); break;
         case 'value': redrawValues(); break;
         case 'play-narration': playNarrationFor(node); break;
+        case 'download': handOver(effect.file); break;
       }
     }
     if (stage) layColumn(stage, slideNow());
@@ -1891,11 +1916,7 @@ function startPlayer(): void {
   // More: downloads, and every slide's narration as text.
   moreButton.addEventListener('click', () => {
     const { body } = dialogs.get('more')!;
-    const downloads = course.downloads.map(download => {
-      const item = media.get(download.media);
-      const kind = item ? WORDS.fileKinds[item.type] ?? '' : '';
-      return make('li', {}, make('a', { href: item?.src ?? '', download: true }, download.title), item ? ` (${[kind, WORDS.fileSize(item.bytes)].filter(Boolean).join(', ')})` : '');
-    });
+    const downloads = course.downloads.map(download => make('li', {}, fileLink(download)));
     const transcripts = make('details', { class: 'transcripts' }, make('summary', {}, WORDS.transcripts),
       ...course.sections.flatMap(section => [make('h4', {}, section.title), ...section.slides.filter(slide => slide.narration).map(slide =>
         make('div', { class: 'transcript' }, make('h5', {}, slide.title), ...slide.narration!.script.split(/\n\s*\n/).map(text => make('p', {}, text))))]));

@@ -18,7 +18,7 @@
  */
 import { siteOf } from "../../../lib/slides/applications.ts";
 import { readVtt } from "../../../lib/slides/captions.ts";
-import { learnerCourse, type LearnerCourse } from "../../../lib/slides/learner.ts";
+import { fileNameOf, learnerCourse, type LearnerCourse } from "../../../lib/slides/learner.ts";
 import type { MediaItem, SlideCourse, SlideCourseFile } from "../../../lib/slides/schema.ts";
 import { escapeXml as esc, manifest, SCORM_DEFINITIONS } from "./manifest.ts";
 import type { CourseSite } from "./page.ts";
@@ -53,8 +53,29 @@ export type SlideKit = Record<SlideKitName, Uint8Array>;
 /** A file's ending, from its address or bucket name: ".mp3". */
 export const ending = (src: string) => /\.[a-z0-9]{1,5}$/i.exec(src)?.[0].toLowerCase() ?? "";
 
-/** The address a media item has in a package: media/<id>.<ext>. */
-export const packagedName = (item: MediaItem) => `media/${item.id}${ending(item.src ?? "")}`;
+/** Letters that do not come apart into a plain one and its mark. */
+const PLAIN_LETTERS: Record<string, string> = { đ: "d", Đ: "D", ø: "o", Ø: "O", ł: "l", Ł: "L", ß: "ss", æ: "ae", Æ: "AE", œ: "oe", Œ: "OE" };
+/** A name in letters every learning system and computer takes: "Guía (Español)" becomes "Guia-Espanol". */
+const plainName = (name: string) => name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐøØłŁßæÆœŒ]/g, letter => PLAIN_LETTERS[letter])
+  .replace(/[^A-Za-z0-9]+/g, "-").replace(/^-/, "").slice(0, 60).replace(/-$/, "");
+
+/**
+ * Where each file of a course is in a package: media/<id>.<ext>. A file learners take away goes by a name of its own,
+ * downloads/Planning-Sheet.docx, because a copy opened from a folder saves a file under the name it has there.
+ */
+export function packagedNames(course: SlideCourse): (item: MediaItem) => string {
+  const names = new Map<string, string>(), taken = new Set<string>();
+  for (const entry of course.downloads) {
+    const src = course.media.find(item => item.id === entry.media)?.src;
+    if (!src || names.has(entry.media)) continue;
+    const end = ending(src), words = plainName(fileNameOf(entry.title, src).slice(0, -end.length || undefined)) || "Download";
+    let name = `downloads/${words}${end}`;
+    for (let n = 2; taken.has(name.toLowerCase()); n++) name = `downloads/${words}-${n}${end}`;
+    taken.add(name.toLowerCase());
+    names.set(entry.media, name);
+  }
+  return item => names.get(item.id) ?? `media/${item.id}${ending(item.src ?? "")}`;
+}
 
 /** Every media item that has a file, in the course's order. */
 export const mediaWithFiles = (course: SlideCourse) => course.media.filter(item => item.src);
@@ -69,7 +90,7 @@ const decoder = new TextDecoder();
  * serves pass `missing: "leave-out"`: those captions are left out and the course still opens (the Check lists
  * captions that are missing).
  */
-export function learnerCopy(course: SlideCourse, bytes: (item: MediaItem) => Uint8Array | undefined, src: (item: MediaItem) => string = packagedName, missing: "stop" | "leave-out" = "stop"): LearnerCourse {
+export function learnerCopy(course: SlideCourse, bytes: (item: MediaItem) => Uint8Array | undefined, src: (item: MediaItem) => string = packagedNames(course), missing: "stop" | "leave-out" = "stop"): LearnerCourse {
   return learnerCourse(course, {
     src,
     cues: item => {
@@ -173,7 +194,8 @@ function packageFiles<D>(file: SlideCourseFile, learner: LearnerCourse, kit: Sli
     fixed("equity-toolkit-player/sans.woff2"),
     fixed("equity-toolkit-player/logo-3x.webp"),
   ];
-  const files: Entry[] = mediaWithFiles(course).map(item => ({ name: packagedName(item), data: held(item) }));
+  const nameOf = packagedNames(course);
+  const files: Entry[] = mediaWithFiles(course).map(item => ({ name: nameOf(item), data: held(item) }));
   const data: Entry = { name: "slide-player/course-data.js", data: bytes(courseData(learner)) };
   const scorm: Entry[] = [page(true), data, fixed("course-copy/scorm.js"), ...player, ...files, ...SCORM_DEFINITIONS.map(fixed)];
   return {

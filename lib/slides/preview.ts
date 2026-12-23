@@ -49,6 +49,10 @@ const WHOSE = "dhs-header__name";
  * The page is made once, for every course, so the script also says whose course this one is, as a published copy
  * does: the header's words and the address the course's links open are those of the application the course names
  * (lib/slides/applications.ts), or One DSD's when it names none.
+ *
+ * A program on a person's own computer saves no file from this page. So the page stops a download, and tells the
+ * builder page of each press, which then says where a download works. The website's preview is another page, made by a
+ * server, and its downloads work.
  */
 export const PREVIEW_SCRIPT = `(function () {
   var give = null, given = null;
@@ -77,6 +81,11 @@ export const PREVIEW_SCRIPT = `(function () {
     whose.appendChild(document.createTextNode(" " + site.organization));
   }
   window.SLIDE_COURSE = given.course;
+  document.addEventListener("click", function (event) {
+    var download = event.target.closest("a[download]") !== null;
+    if (download) event.preventDefault();
+    if (typeof given.pressed === "function") given.pressed(download);
+  }, true);
 })();
 `;
 

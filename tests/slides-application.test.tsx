@@ -353,6 +353,7 @@ describe("the preview page that takes its course from the builder page around it
       querySelector: (selector: string) => selector === ".dhs-header__name" ? name : null,
       createElement: (tag: string) => node(tag),
       createTextNode: (words: string) => node("#text", words),
+      addEventListener: () => {},
     };
     const window: Record<string, unknown> = { parent: { [PREVIEW_GIVE]: () => ({ course, start: "", view: "slide" }) } };
     new Function("window", "document", PREVIEW_SCRIPT)(window, document);

@@ -151,7 +151,7 @@ export function importScript(lessons: ScriptLesson[], options: ImportOptions = {
       // The design: by kind, and practice whenever the slide carries practice.
       let design: DesignId = script.practice ? "practice" : KIND_DESIGNS[script.kind] ?? "title-and-text";
       if (!script.practice && !(script.kind in KIND_DESIGNS)) note(`The kind "${script.kind}" has no design of its own; it became "Title and text".`);
-      if (script.kind === "download") note("A download slide: add the file to the course's downloads, then link it here or let the learner find it under More.");
+      if (script.kind === "download") note("A download slide: choose its file with a Download button on this slide. Learners also find it under More.");
       if (script.kind === "credit") note("A credit slide: check that its addresses are written as links where they should be.");
       if (script.kind === "photo") note("Picture to add: the slide has a place for it on the right. The script's visual and note say which.");
 

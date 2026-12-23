@@ -1101,9 +1101,8 @@ export const SLIDES = {
     d.field("Field", box(0, top, at, foot - top), "navy");
     d.words("Sheet name", { x: X, y: top + 48, w: at - X - 56 }, s.on_screen[0], { on: "navy", size: 52, bold: true, role: "body" });
     d.words("File kind", { x: X, y: top + 48 + 212, w: at - X - 56 }, s.on_screen[1], { on: "navy", size: 40 });
-    d.words("File name", { x: X, y: top + 48 + 212 + 80, w: at - X - 32 }, "Equity-Analysis-Planning-Sheet.docx", { on: "navy", size: 30 });
-    d.field("How to get it field", box(0, foot, at, STAGE.h - foot), "blue");
-    d.words("How to get it", { x: X, y: foot + 16, w: at - X - 56, h: STAGE.h - foot - 32 }, getIt("Planning sheet (Word)"), { on: "blue", size: 30, valign: "middle", role: "second" });
+    d.words("File name", { x: X, y: top + 48 + 212 + 80, w: at - X - 40 }, "Equity-Analysis-Planning-Sheet.docx", { on: "navy", size: 30 });
+    d.button("Download", box(X, foot + (STAGE.h - foot - 88) / 2, at - X * 2, 88), "Download the Word document", download("docsheetworddl"), "primary");
     d.picture("First page", box(at + (STAGE.w - at - w) / 2, top + 28, w, h), SHEET[0].id, { alt: SHEET[0].alt, role: "picture" });
   },
   "L14-S15": (d, s) => {
@@ -1113,8 +1112,7 @@ export const SLIDES = {
     d.field("Field", box(0, foot, at, STAGE.h - foot), "navy");
     d.words("Sheet name", { x: X, y: foot + 28, w: at - X - 40 }, s.on_screen[0], { on: "navy", size: 36, bold: true, role: "body" });
     d.words("File kind", { x: X, y: foot + 28 + 112, w: at - X - 40 }, [s.on_screen[1], "Equity-Analysis-Planning-Sheet.pdf"], { on: "navy", size: 28 });
-    d.field("How to get it field", box(at, foot, STAGE.w - at, STAGE.h - foot), "blue");
-    d.words("How to get it", { x: at + 56, y: foot + 24, w: RIGHT - at - 56, h: STAGE.h - foot - 48 }, getIt("Planning sheet (PDF)"), { on: "blue", size: 30, valign: "middle", role: "second" });
+    d.button("Download", box(at + X, foot + (STAGE.h - foot - 88) / 2, STAGE.w - at - X * 2, 88), "Download the PDF", download("docsheetpdf1dl"), "primary");
   },
   "L14-S16": (d, s) => {
     const top = c.open(d, s, { design: "words-on-navy" });
@@ -1209,5 +1207,5 @@ const evaluation = (d, barH, n) => c.marks(d, barH, { count: 3, now: [n - 1], sa
 /** Lesson 13: the six steps of a conclusion, and the six steps of a repair. */
 const together = (d, barH, now) => steps(d, barH, now, `Steps ${now.map(i => i + 1).join(", ")} of 6.`);
 const repair = (d, barH, now) => steps(d, barH, now, `Repair steps ${now.map(i => i + 1).join(", ")} of 6.`);
-/** Where a file is: the player keeps a course's downloads under More. */
-const getIt = title => [`To download it, choose **More** above the slide. The file is under **Downloads and links**: ${title}.`];
+/** What a button does that hands over one of the course's files, named by its id in build.mjs. */
+const download = file => [{ do: "download", file }];

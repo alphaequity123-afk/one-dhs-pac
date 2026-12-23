@@ -66,7 +66,7 @@ Every object in the format is strict: a field the format does not have is an err
 | `nextNumber` | The next permanent slide number to give out. Every slide's number is below it. At most 10,000: a slide number is at most 9,999, so a learner's saved progress fits in every learning system. |
 | `values` | The course's values (see "Values"). |
 | `sections` | At least one section. |
-| `downloads` | Files offered under More: `id`, `title`, `media`. |
+| `downloads` | Files learners can take away, all offered under More: `id`, `title`, `media`. A button hands one over with `download`. |
 | `media` | Every picture, recording, video, captions file and document the course uses (see "Media"). |
 
 ## Sections and slides
@@ -221,6 +221,7 @@ button's own actions never change which rule applies.
 | `add-to-value` `value` `amount` | Adds to a number value. |
 | `switch-value` `value` | Turns a yes-no value over. |
 | `play-narration` | Plays the slide's narration. |
+| `download` `file` | Gives the learner one of the course's `downloads`, by its id. |
 
 A condition is `{ "all": [...] }` or `{ "any": [...] }` of tests:
 
@@ -377,6 +378,12 @@ Reading view keeps the look of the slide. Nothing has to be set for it, and noth
 Around the slide: Contents (every slide, by section, with "Viewed"), Settings (text size, reading view, narration on
 each slide, captions and their size, less motion), More (downloads and links, and the narration of every slide as
 text), and Slide text (this slide's script). Previous, Next and Contents are always there and never disabled.
+
+A file learners take away is saved under its title, with a hyphen for each space: "Equity Analysis Planning Sheet" is
+saved as `Equity-Analysis-Planning-Sheet.docx`. In a package it is kept under that name too (`downloads/<name>`, in
+plain letters and digits, with a number where two would be the same), because a browser that opens the course from a
+folder saves a file under the name it has there. Every other file is at `media/<id>`. A browser that shows a PDF and
+does not save it opens it in a tab of its own, so the course is never replaced.
 
 The start slide shows the course's title, summary and time, offers to begin with or without narration, and, when there
 is saved progress, "Welcome back. Continue at slide n, title." with "Continue" and "Start from the beginning". After the
