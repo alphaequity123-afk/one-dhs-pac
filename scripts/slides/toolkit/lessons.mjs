@@ -910,7 +910,7 @@ export const SLIDES = {
     area(d, top, 5);
     d.field("Field", box(0, top, STAGE.w, y - top), "navy");
     d.words("First", { x: X, y: top + 24, w: W, h: y - top - 48 }, s.on_screen[0], { on: "navy", ladder: [72, 68, 64, 60], bold: true, valign: "middle", role: "body" });
-    c.thoughts(d, s.on_screen.slice(1).map((words, i) => ({ fill: i ? "light" : "blue", words })), y, { ladder: [56, 52, 48], widths: [704, 576] });
+    c.thoughts(d, s.on_screen.slice(1).map((words, i) => ({ fill: i ? "light" : "blue", words })), y, { ladder: [52, 48] });
   },
   "L11-S12": (d, s) => {
     const top = c.open(d, s, { design: "key-point" }), at = 560;
@@ -944,7 +944,7 @@ export const SLIDES = {
   "L11-S16": (d, s) => {
     const top = c.open(d, s, { room: c.marksRoom(5) }), foot = 536;
     lasting(d, top, 4);
-    c.thoughts(d, s.on_screen.slice(0, 3).map((words, i) => ({ fill: ["navy", "blue", "navy"][i], words })), top, { foot, ladder: [60, 56, 52, 48] });
+    c.thoughts(d, s.on_screen.slice(0, 3).map((words, i) => ({ fill: ["navy", "blue", "navy"][i], words })), top, { foot, ladder: [56, 52, 48], widths: [408, 392, 480] });
     d.field("Field", box(0, foot, STAGE.w, STAGE.h - foot), "light");
     d.words("Every gap", { x: X, y: foot + 24, w: W, h: STAGE.h - foot - 48 }, s.on_screen[3], { on: "light", ladder: [50, 48, 46], bold: true, valign: "middle" });
   },
