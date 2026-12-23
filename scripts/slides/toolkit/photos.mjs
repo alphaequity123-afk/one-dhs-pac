@@ -12,6 +12,14 @@ const WIDE = { shape: 16 / 9, width: 2560, height: 1440 };
 const LARGE = { shape: 16 / 9, width: 3840, height: 2160 };
 
 const lesson = (n, alt, heads) => ({ id: `picphoto${n}`, src: `/equity-toolkit-player/photos/lesson-${n}-2560.webp`, alt, heads, ...LESSON });
+/**
+ * A lesson's photograph without a strip at its sides, where its own edge runs through a lamp or a person far behind:
+ * `from` and `to` are the columns of the photograph that are left. The page course keeps the whole one.
+ */
+const trimmed = (n, alt, heads, from, to) => {
+  const width = to - from, moved = share => (share * LESSON.width - from) / width;
+  return { ...lesson(n, alt, heads.map(([left, right, ...rows]) => [moved(left), moved(right), ...rows])), src: `/equity-toolkit-player/photos/lesson-${n}-trimmed.webp`, shape: width / LESSON.height, width };
+};
 /** A second or third photograph of a lesson, made for one of its slides. */
 const second = (n, alt, heads, letter = "b") => ({ id: `picphoto${n}${letter}`, src: `/equity-toolkit-player/photos/lesson-${n}-${letter}.webp`, alt, heads, ...WIDE });
 /**
@@ -26,11 +34,11 @@ export const COVER = { id: "piccover01", src: "/equity-toolkit-player/images/cov
 export const PHOTOS = {
   "01": lesson("01", "Three colleagues talk through a proposal at a table with a laptop.", [[0.05, 0.285, 0.17, 0.5], [0.39, 0.535, 0.255, 0.55], [0.68, 0.865, 0.225, 0.53]]),
   "02": lesson("02", "Two colleagues work through a document together.", [[0.28, 0.45, 0.08, 0.45], [0.55, 0.755, 0.13, 0.52]]),
-  "03": lesson("03", "Three colleagues plan an analysis around a laptop.", [[0.09, 0.285, 0.17, 0.5], [0.35, 0.51, 0.19, 0.5], [0.725, 0.9, 0.23, 0.53]]),
+  "03": trimmed("03", "Three colleagues plan an analysis around a laptop.", [[0.09, 0.285, 0.17, 0.5], [0.35, 0.51, 0.19, 0.5], [0.725, 0.9, 0.23, 0.53]], 0, 2504),
   "04": lesson("04", "Two colleagues write a list together at a table.", [[0.285, 0.45, 0.08, 0.46], [0.615, 0.805, 0.14, 0.5]]),
   "05": lesson("05", "A presenter points to bar charts on a screen while two colleagues take notes.", [[0, 0.2, 0.01, 0.29], [0.16, 0.305, 0.155, 0.4], [0.44, 0.57, 0.115, 0.36]]),
   "06": lesson("06", "Two people smile and talk in a community kitchen.", [[0.22, 0.47, 0.05, 0.49], [0.625, 0.8, 0.15, 0.5]]),
-  "07": lesson("07", "Three colleagues compare options together at a table.", [[0.07, 0.265, 0.085, 0.46], [0.355, 0.515, 0.185, 0.5], [0.695, 0.85, 0.14, 0.5]]),
+  "07": trimmed("07", "Three colleagues compare options together at a table.", [[0.07, 0.265, 0.085, 0.46], [0.355, 0.515, 0.185, 0.5], [0.695, 0.85, 0.14, 0.5]], 124, 2470),
   "08": lesson("08", "Three colleagues talk at a table with a laptop and notebooks.", [[0.045, 0.2, 0.145, 0.45], [0.4, 0.55, 0.105, 0.4], [0.725, 0.885, 0.19, 0.46]]),
   "09": lesson("09", "Two colleagues work together at a laptop.", [[0.25, 0.46, 0.03, 0.49], [0.53, 0.71, 0.15, 0.56]]),
   "10": lesson("10", "Two colleagues review notes together at a desk.", [[0.28, 0.475, 0.14, 0.56], [0.595, 0.79, 0.07, 0.48]]),

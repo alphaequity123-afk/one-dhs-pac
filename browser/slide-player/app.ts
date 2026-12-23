@@ -40,6 +40,8 @@ const DRAWN_WORDS = .75;
 const FIELD_ROOM = 24;
 /** The least room in pixels between a label set larger and the sides of its box. */
 const LABEL_ROOM = 3;
+/** How much ground a label set larger over an outline has on either side and below, as a share of its size. The style sheet draws it. */
+const LABEL_GROUND = .4;
 /** The tallest a drawing from edge to edge of a wide column is, in root font sizes. */
 const DRAWN_HEIGHT = 30;
 /** A picture narrower than this shares its row in reading view, where the next one is as small. */
@@ -892,7 +894,8 @@ function meet(a: DOMRect, b: DOMRect): boolean {
  * Sets the small words of a drawing `least` pixels large. Says whether they still fit: inside their own shapes, inside
  * the drawing with `air` above and below them, and clear of each other and of the sides of the box that holds them. A
  * label with no shape of its own takes the room it needs around its middle, as long as it covers no shape that it was
- * clear of before.
+ * clear of before. Where the side of an outline passes close to its letters, it hides that side too, and the end of it
+ * under the letters.
  */
 function growWords(figure: HTMLElement, words: HTMLElement[], small: HTMLElement[], least: number, air: number): boolean {
   const past = (part: HTMLElement) => Math.max(part.scrollWidth - part.clientWidth, part.scrollHeight - part.clientHeight);
@@ -914,7 +917,11 @@ function growWords(figure: HTMLElement, words: HTMLElement[], small: HTMLElement
     part.style.top = within(middle[1], part.offsetHeight, figure.clientHeight);
     part.classList.add('is-grown');
     const room = part.getBoundingClientRect();
-    if (clear.some(shape => meet(room, shape.getBoundingClientRect()))) return false;
+    const covers = (place: DOMRect) => clear.some(shape => meet(place, shape.getBoundingClientRect()));
+    if (covers(room)) return false;
+    const beside = least * LABEL_GROUND, wider = new DOMRect(room.x - beside, room.y, room.width + 2 * beside, room.height + beside);
+    part.classList.toggle('is-over', !covers(wider) && shapes.filter(shape => !shape.style.getPropertyValue('--fill')).map(shape => shape.getBoundingClientRect())
+      .some(outline => meet(wider, outline) && [outline.left, outline.right].some(side => side > wider.left && side < wider.right)));
   }
   for (const [part, box] of held) {
     const own = wordsOf(part), room = box.getBoundingClientRect();
@@ -937,7 +944,7 @@ function fitDrawing(node: HTMLElement, least: number): boolean {
   const upright = parts.every(part => part.matches('.o-text,.shape-rectangle,.shape-rounded,.shape-line'));
   figure.style.removeProperty('--tall');
   figure.classList.remove('is-taller');
-  for (const part of words) { part.classList.remove('is-grown'); for (const name of GROWN) part.style.removeProperty(name); }
+  for (const part of words) { part.classList.remove('is-grown', 'is-over'); for (const name of GROWN) part.style.removeProperty(name); }
   const tallest = DRAWN_HEIGHT * parseFloat(getComputedStyle(document.documentElement).fontSize);
   if (upright && node.classList.contains('is-across') && figure.clientHeight > tallest) figure.style.setProperty('--tall', String(tallest / figure.clientHeight));
   for (const bleeds of [false, true]) {
