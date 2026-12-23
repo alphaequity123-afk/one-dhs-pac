@@ -2,13 +2,14 @@
  * Puts a course that was written in Articulate Rise onto slides. The source is a reading of the course's own blocks
  * (its lessons, in order, each a list of [kind, content]), and the words are taken from it as they stand.
  *
- * Usage: node scripts/slides/courses/articulate.mjs <reading.json> <slug> <id> [--out=file] [--items]
+ * Usage: node scripts/slides/courses/articulate.mjs <reading.json> <slug> <id> [--cover=picture] [--out=file] [--items]
  */
 import { readFileSync } from "node:fs";
 import * as layouts from "../toolkit/layouts.mjs";
 import { picks, sentences, set, SlideCourse } from "./course-kit.mjs";
 
 const [source, slug, id] = process.argv.slice(2);
+const cover = process.argv.find(entry => entry.startsWith("--cover="))?.slice(8).split(",") ?? ["12"];
 const out = process.argv.find(entry => entry.startsWith("--out="))?.slice(6);
 const [{ course: name, desc }, ...read] = JSON.parse(readFileSync(source, "utf8"));
 const lessons = read.sort((a, b) => a.pos - b.pos), title = name.replace(/^Copy of /, "");
@@ -53,7 +54,7 @@ const expected = [title, ...desc], taken = new Set();
 const own = (words, lesson) => { words = words.length > 104 ? `${words.slice(0, 104).replace(/[\s,;:—-]+\S*$/, "")}` : words; let entry = words, n = 2; if (taken.has(entry)) entry = `Lesson ${lesson}: ${words}`; while (taken.has(entry)) entry = `Lesson ${lesson}: ${words} (${n++})`; taken.add(entry); return entry.slice(0, 118); };
 
 course.lesson("Welcome");
-course.cover([title, ...desc], picks(desc.join(" "), { most: 1, room: 26 }), "", ["12", "leaflet", "notes"]);
+course.cover([title, ...desc], picks(desc.join(" "), { most: 1, room: 26 }), "", [...cover, "12", "leaflet"]);
 if (lessons.length > 1) course.menu(lessons.length > 5 ? "The lessons" : "In this course", lessons.map((l, i) => `Lesson ${i + 1}: ${l.lesson}`), lessons.map((l, i) => [`${i + 1}. ${short(l.lesson)}`, course.idOf(i + 2, 1)]));
 
 /** A lesson's name on a button, which holds 80 letters: a longer one is called by its words before the colon. */
