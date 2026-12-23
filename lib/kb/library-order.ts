@@ -40,3 +40,26 @@ export function coursesBeforeLessons<T extends Hit>(hits: T[]): T[] {
   }
   return ordered;
 }
+
+/** How many ranked matches the Library reads, so that folding lessons under their course still leaves a full list. */
+export const LIBRARY_CANDIDATES = 60;
+/** How many entries the Library lists, counting a course and its lessons as one. */
+export const LIBRARY_LISTED = 20;
+
+export type HitGroup<T> = { lead: T; parts: T[] };
+
+/**
+ * One entry for a course and its lessons (or a brief and its sections, or a guide and its pages), at the place its
+ * best match earned. A course and its lessons could fill seven of the first ten places and push other answers below
+ * them (search walk, 2026-12-22). A part whose parent is not among the matches leads its own entry, and later parts of
+ * the same parent join it.
+ */
+export function groupParts<T extends Hit>(hits: T[], limit = LIBRARY_LISTED): HitGroup<T>[] {
+  const groups = new Map<string, HitGroup<T>>();
+  for (const hit of coursesBeforeLessons(hits)) {
+    const key = hit.parentId ?? hit.resourceId;
+    const group = groups.get(key);
+    if (group) group.parts.push(hit); else groups.set(key, { lead: hit, parts: [] });
+  }
+  return [...groups.values()].slice(0, limit);
+}
