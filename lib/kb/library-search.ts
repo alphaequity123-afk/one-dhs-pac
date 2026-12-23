@@ -4,7 +4,7 @@ import { sql } from "@/lib/db";
 import { staffVisible } from "./staff-visibility";
 import { aiConfigured, embed } from "@/lib/ask/openai";
 import { acronymRecords } from "@/lib/search/acronyms";
-import { coursesBeforeLessons, libraryKeywordQuery, pinnedFirst } from "./library-order";
+import { coursesBeforeLessons, LIBRARY_CANDIDATES, libraryKeywordQuery, pinnedFirst } from "./library-order";
 
 type Hit = { passageId: number; resourceId: string; parentId: string | null; slug: string; title: string; kind: string; tier: string | null; parentTitle: string | null; content: string };
 
@@ -12,7 +12,8 @@ type Hit = { passageId: number; resourceId: string; parentId: string | null; slu
  * Filter before ranking and limiting, so background material cannot crowd out visible results.
  * A search with no word found in any visible passage returns nothing, so the page can say that nothing matched
  * instead of listing unrelated resources. A program acronym places that program's own record first, and a course is
- * listed before its own lessons (lib/kb/library-order.ts).
+ * listed before its own lessons (lib/kb/library-order.ts). The list is longer than the Library shows, because the page
+ * lists a course once with its lessons under it (groupParts).
  */
 export async function searchLibrary(question: string, collection?: string, includeReferences = false, semantic = true) {
   const db = sql();
@@ -59,11 +60,11 @@ export async function searchLibrary(question: string, collection?: string, inclu
       from scored s join passages p on p.id = s.id join resources r on r.id = p.resource_id
       left join resources parent on parent.id = r.parent_id
       order by r.id, s.score desc, p.ordinal
-    ) matches order by score desc, title, "resourceId" limit 20`;
+    ) matches order by score desc, title, "resourceId" limit ${LIBRARY_CANDIDATES}`;
   const [first, rest] = await Promise.all([pinned, ranked]);
-  const listed = pinnedFirst(first, rest);
-  // A lesson can match more strongly than its own course. When the course matches the search too, it is listed just
-  // before its first lesson, so the first result a person opens is the course (usability re-measure, 2026-12-21).
+  const listed = pinnedFirst(first, rest, LIBRARY_CANDIDATES);
+  // A lesson can match more strongly than its own course, or match when the course itself does not. The course is
+  // listed just before its first lesson, so the lesson is always shown with the course a person can open and start.
   const missing = [...new Set(listed.flatMap(hit => hit.parentId && !listed.some(other => other.resourceId === hit.parentId) ? [hit.parentId] : []))];
   const courses = missing.length ? await db<Hit[]>`
     select distinct on (r.id) p.id as "passageId", r.id as "resourceId", r.parent_id as "parentId", r.slug, r.title, r.kind, r.tier,
@@ -71,7 +72,6 @@ export async function searchLibrary(question: string, collection?: string, inclu
     from resources r join passages p on p.resource_id = r.id
     where r.id = any(${missing}::uuid[]) and r.status = 'published' and r.parent_id is null
       and ${staffVisible(db, "r", includeReferences)} and (${collection ?? null}::text is null or r.collection_id = ${collection ?? null})
-      and p.fts @@ to_tsquery('english', ${terms})
     order by r.id, ts_rank_cd(p.fts, to_tsquery('english', ${terms}), 1) desc, p.ordinal`.catch(error => { console.error("library search: courses unavailable", error instanceof Error ? error.message : error); return [] as Hit[]; }) : [];
-  return coursesBeforeLessons([...listed, ...courses]).slice(0, 20).map(revisedSearchHit);
+  return coursesBeforeLessons([...listed, ...courses]).map(revisedSearchHit);
 }
