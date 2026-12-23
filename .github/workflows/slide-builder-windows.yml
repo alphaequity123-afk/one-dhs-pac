@@ -11,7 +11,7 @@ concurrency:
   group: slide-builder-on-windows
   cancel-in-progress: true
 env:
-  SOURCE: 53773246ce08f54f18848a53d733be6651146575
+  SOURCE: 366b19fb48d1cd9629eb859f4c805a56d4bd0c16
 jobs:
   install:
     name: Install, open, update, remove
@@ -64,6 +64,13 @@ jobs:
         run: |
           try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop; Start-Sleep -Seconds 2 } catch { "The screen stays as it is: $_" }
           Get-CimInstance Win32_VideoController | Select-Object CurrentHorizontalResolution, CurrentVerticalResolution | Format-List | Out-String
+      # The two checkers of a published course ask two programs for a second opinion, which Windows does not have.
+      - name: A zip reader and an XML checker for the tests
+        if: endsWith(matrix.part, 'journey')
+        shell: powershell
+        run: |
+          C:\msys64\usr\bin\bash.exe -lc "pacman -S --noconfirm --needed unzip libxml2" | Select-Object -Last 4
+          C:\msys64\usr\bin\bash.exe -lc "command -v unzip xmllint"
       - name: Unit tests
         if: matrix.part == 'unit'
         working-directory: source
@@ -76,7 +83,7 @@ jobs:
         if: matrix.part == 'window'
         working-directory: source/desktop
         run: |
-          engine="$(node -p "require('electron')")"; echo "The engine: $engine"
+          engine="$(node -p "require('electron')" | tail -1)"; echo "The engine: $engine"
           size() { OUT="$RUNNER_TEMP/size-$1.txt"; export OUT; shift; timeout 120 "$engine" ../../check/window-size.cjs "$@" > "$RUNNER_TEMP/said.txt" 2>&1 || { echo "ended with $?"; tail -20 "$RUNNER_TEMP/said.txt"; }; cat "$OUT" || true; }
           for scale in 1 1.5 2.25; do echo "==== the engine told to draw at $scale"; size "$scale" --force-device-scale-factor=$scale; done
           powershell -NoProfile -Command "New-Item -Force 'HKCU:\Software\Microsoft\Accessibility' | Out-Null; Set-ItemProperty 'HKCU:\Software\Microsoft\Accessibility' TextScaleFactor 150 -Type DWord"
@@ -84,11 +91,11 @@ jobs:
       - name: Course Builder's end-to-end run
         if: matrix.part == 'course-journey'
         working-directory: source
-        run: SHOTS="$RUNNER_TEMP/shots" node desktop/scripts/run.mjs e2e course-builder
+        run: PATH="$PATH:/c/msys64/usr/bin" SHOTS="$RUNNER_TEMP/shots" node desktop/scripts/run.mjs e2e course-builder
       - name: The end-to-end run
         if: matrix.part == 'journey'
         working-directory: source
-        run: SHOTS="$RUNNER_TEMP/shots" node desktop/scripts/run.mjs e2e slide-builder
+        run: PATH="$PATH:/c/msys64/usr/bin" SHOTS="$RUNNER_TEMP/shots" node desktop/scripts/run.mjs e2e slide-builder
       - name: The real course in the real program
         if: matrix.part == 'journey' && !cancelled()
         working-directory: source
