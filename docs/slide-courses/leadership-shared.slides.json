@@ -14,12 +14,19 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 22,
-  "values": [],
+  "nextNumber": 26,
+  "values": [
+   {
+    "id": "myrolechosen",
+    "name": "My role",
+    "type": "text",
+    "start": ""
+   }
+  ],
   "sections": [
    {
     "id": "lesson01sec",
-    "title": "Listen and look",
+    "title": "Welcome",
     "slides": [
      {
       "id": "l01s01sl",
@@ -105,14 +112,14 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Leadership spread across many people, each leading where they know the most.\n\nLeadership does not have to sit with one person. This page helps you spread it widely while keeping clear who answers for the outcome."
+       "script": "Hello, I’m Gary Banks. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division. In this short course, we’ll look at one leadership style, how it can advance equity, and where it can get in the way."
       }
      },
      {
       "id": "l01s02sl",
       "number": 2,
-      "title": "What it means for staff",
-      "design": "words-on-navy",
+      "title": "Two questions to keep with you",
+      "design": "two-halves",
       "background": "white",
       "objects": [
        {
@@ -130,48 +137,102 @@
        {
         "kind": "shape",
         "id": "l01s02x002",
-        "name": "Field",
+        "name": "Field 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 640,
+         "h": 476
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s02x003",
-        "name": "Words",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x004",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "More staff get to lead and be seen; unrecognized leadership work can become a quiet source of burnout."
+            "text": "How does it advance equity?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s02b006",
+        "id": "l01s02b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -182,35 +243,33 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s02p004"
+            "panel": "l01s02p007"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l01s02x007",
-        "name": "Photograph",
+        "kind": "shape",
+        "id": "l01s02x010",
+        "name": "Second half, foot",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
         },
-        "media": "picphoto06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "54% 50%",
-        "alt": "Two people at work together."
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l01s02p004",
-        "name": "What it means for staff",
+        "id": "l01s02p007",
+        "name": "Two questions to keep with you",
         "kind": "panel",
-        "heading": "What it means for staff",
+        "heading": "Two questions to keep with you",
         "area": {
          "x": 16,
          "y": 120,
@@ -220,7 +279,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s02x005",
+          "id": "l01s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -229,32 +288,6 @@
            "h": 452
           },
           "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "At a glance",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Leadership spread across many people, each leading where they know the most."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Why it matters",
-              "strong": true
-             }
-            ]
-           },
            {
             "style": "body",
             "runs": [
@@ -270,15 +303,15 @@
        }
       ],
       "narration": {
-       "script": "More staff get to lead and be seen; unrecognized leadership work can become a quiet source of burnout."
+       "script": "This one is about shared leadership. Keep two questions with you. How does it advance equity? And where can it get in the way? This is for your own awareness. Nothing is scored."
       }
      },
      {
       "id": "l01s03sl",
       "number": 3,
-      "title": "Stretched thin",
+      "title": "Which role is closest to yours?",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -295,45 +328,384 @@
        {
         "kind": "text",
         "id": "l01s03x002",
-        "name": "Statement",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 136,
          "w": 1120,
-         "h": 169
+         "h": 46
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Her leadership work is not in anyone’s job description"
+            "text": "Choose one. You don’t need a title to lead."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b003",
+        "name": "Executive leadership",
+        "box": {
+         "x": 80,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Executive leadership",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "executive"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b004",
+        "name": "Managers and directors",
+        "box": {
+         "x": 652,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Managers and directors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "managers"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b005",
+        "name": "Supervisors",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Supervisors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "supervisors"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b006",
+        "name": "Policy and program",
+        "box": {
+         "x": 652,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Policy and program",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "policy"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b007",
+        "name": "Licensing and investigations",
+        "box": {
+         "x": 80,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Licensing and investigations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "licensing"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b008",
+        "name": "Eligibility and public service",
+        "box": {
+         "x": 652,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Eligibility and public service",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "eligibility"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b009",
+        "name": "Data, research and evaluation",
+        "box": {
+         "x": 80,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Data, research and evaluation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "data"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b010",
+        "name": "Finance, contracts and grants",
+        "box": {
+         "x": 652,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Finance, contracts and grants",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "finance"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b011",
+        "name": "Enterprise services",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Enterprise services",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "enterprise"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b012",
+        "name": "Administrative and technical support",
+        "box": {
+         "x": 652,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Administrative and technical support",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "admin"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b013",
+        "name": "Technology partners",
+        "box": {
+         "x": 80,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Technology partners",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "technology"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b014",
+        "name": "Another role",
+        "box": {
+         "x": 652,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Another role",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "other"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Imagine several colleagues who have stepped up to lead parts of an accessibility project, on top of their regular work. The project is going well. Then one of them tells her supervisor that she is stretched thin, and that her leadership work is not in anyone’s job description.",
-       "media": "audl01s03",
-       "captions": "capl01s03"
+       "script": "First, choose the role closest to yours. You don’t need a title to lead. Later on, I’ll show you this style in work like yours."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The style",
+    "slides": [
      {
-      "id": "l01s04sl",
+      "id": "l02s01sl",
       "number": 4,
-      "title": "Leadership that moves",
+      "title": "What it is",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s04x001",
+        "id": "l02s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -344,11 +716,27 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s04x002",
-        "name": "Field",
+        "kind": "picture",
+        "id": "l02s01x002",
+        "name": "Photograph",
         "box": {
          "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "54% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
          "y": 112,
          "w": 600,
          "h": 608
@@ -359,10 +747,10 @@
        },
        {
         "kind": "text",
-        "id": "l01s04x003",
+        "id": "l02s01x004",
         "name": "Words",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 136,
          "w": 464,
          "h": 456
@@ -372,7 +760,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "The one who knows the most leads that stage"
+            "text": "Leadership moves to the person who knows the most"
            }
           ]
          }
@@ -383,10 +771,10 @@
        },
        {
         "kind": "button",
-        "id": "l01s04b012",
+        "id": "l02s01b013",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 612,
          "w": 360,
          "h": 68
@@ -398,35 +786,19 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s04p009"
+            "panel": "l02s01p010"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s04p009",
-        "name": "Leadership that moves (1 of 3)",
+        "id": "l02s01p010",
+        "name": "What it is (1 of 3)",
         "kind": "panel",
-        "heading": "Leadership that moves (1 of 3)",
+        "heading": "What it is (1 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -436,7 +808,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x010",
+          "id": "l02s01x011",
           "name": "Words",
           "box": {
            "x": 48,
@@ -449,6 +821,14 @@
             "style": "body",
             "runs": [
              {
+              "text": "Leadership spread across many people, each leading where they know the most."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
               "text": "Shared—or distributed—leadership moves beyond the idea that leadership is a single person occupying a box at the top of an org chart. Instead, leadership is treated as a fluid, collective function that rotates across multiple people based on domain expertise, context, and project phase."
              }
             ]
@@ -457,22 +837,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b011",
+          "id": "l02s01b012",
           "name": "Next page",
           "box": {
-           "x": 701,
+           "x": 894,
            "y": 612,
-           "w": 531,
+           "w": 338,
            "h": 68
           },
-          "label": "Leadership that moves, page 2",
+          "label": "What it is, page 2",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p006"
+              "panel": "l02s01p007"
              }
             ]
            }
@@ -481,10 +861,10 @@
         ]
        },
        {
-        "id": "l01s04p006",
-        "name": "Leadership that moves (2 of 3)",
+        "id": "l02s01p007",
+        "name": "What it is (2 of 3)",
         "kind": "panel",
-        "heading": "Leadership that moves (2 of 3)",
+        "heading": "What it is (2 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -494,7 +874,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x007",
+          "id": "l02s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -515,22 +895,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b008",
+          "id": "l02s01b009",
           "name": "Next page",
           "box": {
-           "x": 701,
+           "x": 894,
            "y": 612,
-           "w": 531,
+           "w": 338,
            "h": 68
           },
-          "label": "Leadership that moves, page 3",
+          "label": "What it is, page 3",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p004"
+              "panel": "l02s01p005"
              }
             ]
            }
@@ -539,10 +919,10 @@
         ]
        },
        {
-        "id": "l01s04p004",
-        "name": "Leadership that moves (3 of 3)",
+        "id": "l02s01p005",
+        "name": "What it is (3 of 3)",
         "kind": "panel",
-        "heading": "Leadership that moves (3 of 3)",
+        "heading": "What it is (3 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -552,7 +932,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x005",
+          "id": "l02s01x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -575,207 +955,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: That is such an honest moment, and I suspect it is more common than most organizations realize. So what is shared, or distributed, leadership?\n\nHost: It treats leadership as something that moves across a team, based on who knows the most at each stage. A policy analyst might lead during drafting, a front line specialist during community design, and a technology lead during rollout. The formal manager does not disappear. Their role shifts to building the network, resolving friction, protecting resources and keeping overall accountability.",
-       "media": "audl01s04",
-       "captions": "capl01s04"
+       "script": "Shared leadership means it doesn’t all sit with one person. The lead moves to whoever knows the most about this part of the work. And the person with the title steps in to support them."
       }
      },
      {
-      "id": "l01s05sl",
+      "id": "l02s02sl",
       "number": 5,
-      "title": "Not the same as participative",
-      "design": "title-and-text",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s05x003",
-        "name": "Words 1",
-        "box": {
-         "x": 80,
-         "y": 231,
-         "w": 1120,
-         "h": 67
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Participative: one leader decides",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 480,
-         "w": 1160,
-         "h": 177
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Shared: ownership moves across the group",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: How is that different from participative leadership, where the leader also invites a lot of input before making a decision?\n\nHost: In participative leadership, one leader gathers input and still holds the final call. In shared leadership, actual ownership and authority move across the group. Influence flows to whoever has the most relevant knowledge for the problem at hand, regardless of rank.",
-       "media": "audl01s05",
-       "captions": "capl01s05"
-      }
-     },
-     {
-      "id": "l01s06sl",
-      "number": 6,
       "title": "What you might notice",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l01s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "63% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l01s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s06x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Everyone knows who holds the lead, and when it passes"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: What would I notice on a team that shares leadership well? I imagine it could look a little chaotic from the outside if it were not carefully organized.\n\nHost: Different people chair meetings and represent the team, depending on expertise. Colleagues coordinate and give feedback directly to one another. Budgets, priorities and risks are shared openly, so whoever leads has full context. Senior managers visibly defer to experts and credit them. And for each phase, everyone knows exactly who holds the lead and when it passes to someone else.",
-       "media": "audl01s06",
-       "captions": "capl01s06"
-      }
-     },
-     {
-      "id": "l01s07sl",
-      "number": 7,
-      "title": "Five things to look for",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s07x001",
+        "id": "l02s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -787,30 +979,30 @@
        },
        {
         "kind": "text",
-        "id": "l01s07x002",
+        "id": "l02s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
          "y": 144,
          "w": 1120,
-         "h": 49
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observable behavioral markers in an organizational setting include:"
+            "text": "Five things to look for. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 34
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l01s07b005",
+        "id": "l02s02b005",
         "name": "Open Rotating leadership by expertise",
         "box": {
          "x": 80,
@@ -825,7 +1017,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p003"
+            "panel": "l02s02p003"
            }
           ]
          }
@@ -833,7 +1025,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b008",
+        "id": "l02s02b008",
         "name": "Open Peer-to-peer coordination and accountability",
         "box": {
          "x": 652,
@@ -848,7 +1040,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p006"
+            "panel": "l02s02p006"
            }
           ]
          }
@@ -856,7 +1048,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b011",
+        "id": "l02s02b011",
         "name": "Open Transparent, open information architecture",
         "box": {
          "x": 80,
@@ -871,7 +1063,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p009"
+            "panel": "l02s02p009"
            }
           ]
          }
@@ -879,7 +1071,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b014",
+        "id": "l02s02b014",
         "name": "Open Formal leaders modeling followership",
         "box": {
          "x": 652,
@@ -894,7 +1086,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p012"
+            "panel": "l02s02p012"
            }
           ]
          }
@@ -902,7 +1094,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b017",
+        "id": "l02s02b017",
         "name": "Open Explicit role clarity per phase",
         "box": {
          "x": 80,
@@ -917,7 +1109,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p015"
+            "panel": "l02s02p015"
            }
           ]
          }
@@ -926,7 +1118,7 @@
       ],
       "panels": [
        {
-        "id": "l01s07p003",
+        "id": "l02s02p003",
         "name": "Rotating leadership by expertise",
         "kind": "panel",
         "heading": "Rotating leadership by expertise",
@@ -939,7 +1131,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x004",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -948,6 +1140,14 @@
            "h": 452
           },
           "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Observable behavioral markers in an organizational setting include:"
+             }
+            ]
+           },
            {
             "style": "body",
             "runs": [
@@ -962,7 +1162,7 @@
         ]
        },
        {
-        "id": "l01s07p006",
+        "id": "l02s02p006",
         "name": "Peer-to-peer coordination and accountability",
         "kind": "panel",
         "heading": "Peer-to-peer coordination and accountability",
@@ -975,7 +1175,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x007",
+          "id": "l02s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -998,7 +1198,7 @@
         ]
        },
        {
-        "id": "l01s07p009",
+        "id": "l02s02p009",
         "name": "Transparent, open information architecture",
         "kind": "panel",
         "heading": "Transparent, open information architecture",
@@ -1011,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x010",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1034,7 +1234,7 @@
         ]
        },
        {
-        "id": "l01s07p012",
+        "id": "l02s02p012",
         "name": "Formal leaders modeling followership",
         "kind": "panel",
         "heading": "Formal leaders modeling followership",
@@ -1047,7 +1247,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x013",
+          "id": "l02s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1070,7 +1270,7 @@
         ]
        },
        {
-        "id": "l01s07p015",
+        "id": "l02s02p015",
         "name": "Explicit role clarity per phase",
         "kind": "panel",
         "heading": "Explicit role clarity per phase",
@@ -1083,7 +1283,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x016",
+          "id": "l02s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1107,19 +1307,19 @@
        }
       ],
       "narration": {
-       "script": "Observable behavioral markers in an organizational setting include:"
+       "script": "Here are five things you might notice. Open each one, and think about where you’ve seen it."
       }
      },
      {
-      "id": "l01s08sl",
-      "number": 8,
-      "title": "Where it helps",
-      "design": "title-and-text",
-      "background": "navy",
+      "id": "l02s03sl",
+      "number": 6,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s08x001",
+        "id": "l02s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1130,35 +1330,128 @@
         "role": "title"
        },
        {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
         "kind": "text",
-        "id": "l01s08x002",
-        "name": "Statement",
+        "id": "l02s03x003",
+        "name": "Words",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Problems that cross many specialties"
+            "text": "More staff get to lead and be seen; unrecognized leadership work can become a quiet source of burnout."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "More people get to lead, and more people get seen. But leading is work. If nobody counts it, it becomes a quiet source of burnout."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 7,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When no one person holds all the answers"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l01s08b008",
+        "id": "l02s04b009",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1170,16 +1463,32 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s08p005"
+            "panel": "l02s04p006"
            }
           ]
          }
         ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "63% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s08p005",
+        "id": "l02s04p006",
         "name": "Where it helps (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps (1 of 2)",
@@ -1192,7 +1501,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x006",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1222,7 +1531,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s08b007",
+          "id": "l02s04b008",
           "name": "Next page",
           "box": {
            "x": 822,
@@ -1237,7 +1546,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s08p003"
+              "panel": "l02s04p004"
              }
             ]
            }
@@ -1246,7 +1555,7 @@
         ]
        },
        {
-        "id": "l01s08p003",
+        "id": "l02s04p004",
         "name": "Where it helps (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps (2 of 2)",
@@ -1259,7 +1568,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x004",
+          "id": "l02s04x005",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1291,21 +1600,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Where is this approach most valuable? It sounds especially suited to problems that cross many specialties at once.\n\nHost: Exactly. Cross agency work, integrated service networks and multi partner policy efforts span legal, clinical, technical and community knowledge, and no single executive holds all the answers. Shared leadership puts the right expert in front at the right moment. It also builds resilience: when a manager is away or leaves, the team does not collapse, because many people have practiced leading.",
-       "media": "audl01s08",
-       "captions": "capl01s08"
+       "script": "It works well when a project crosses policy, data, technology and community. No one person holds all of that. So you let the right person lead at the right moment."
       }
      },
      {
-      "id": "l01s09sl",
-      "number": 9,
+      "id": "l02s05sl",
+      "number": 8,
       "title": "Where it falls short",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s09x001",
+        "id": "l02s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1316,49 +1623,35 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s09x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s09x003",
-        "name": "Words",
+        "id": "l02s05x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "No clear lead, and tasks slip"
+            "text": "Everyone’s job can become no one’s job"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l01s09b009",
+        "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1370,32 +1663,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s09p006"
+            "panel": "l02s05p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople23",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s09p006",
+        "id": "l02s05p005",
         "name": "Where it falls short (1 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (1 of 2)",
@@ -1408,7 +1685,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x007",
+          "id": "l02s05x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1438,7 +1715,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s09b008",
+          "id": "l02s05b007",
           "name": "Next page",
           "box": {
            "x": 758,
@@ -1453,7 +1730,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s09p004"
+              "panel": "l02s05p003"
              }
             ]
            }
@@ -1462,7 +1739,7 @@
         ]
        },
        {
-        "id": "l01s09p004",
+        "id": "l02s05p003",
         "name": "Where it falls short (2 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (2 of 2)",
@@ -1475,7 +1752,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x005",
+          "id": "l02s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1507,21 +1784,25 @@
        }
       ],
       "narration": {
-       "script": "Co-host: And the risks? When everyone leads, it seems possible that no one is really accountable.\n\nHost: That is the main risk. Without clear decision rights for each phase, tasks slip, deadlines drift and meetings multiply. In a crisis, teams can lose time debating who should act, so an agreed incident lead is essential. And if formal leaders step back without clear rotation, the most assertive or well connected people quietly take over the shared roles.",
-       "media": "audl01s09",
-       "captions": "capl01s09"
+       "script": "Where it falls short is structure. If you don’t say who decides what, tasks slip, and meetings multiply. Shared leadership needs clear names next to clear decisions."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Equity",
+    "slides": [
      {
-      "id": "l01s10sl",
-      "number": 10,
-      "title": "Influence now, not years from now",
+      "id": "l03s01sl",
+      "number": 9,
+      "title": "How it can advance equity",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s10x001",
+        "id": "l03s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1533,7 +1814,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s10x002",
+        "id": "l03s01x002",
         "name": "Statement",
         "box": {
          "x": 80,
@@ -1546,7 +1827,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Lived experience counts as expertise"
+            "text": "Knowledge from lived experience gets to lead"
            }
           ]
          }
@@ -1554,106 +1835,83 @@
         "role": "body",
         "size": 72,
         "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: The page describes real potential for equity here. What makes shared leadership promising for fairness?\n\nHost: Senior ranks in many institutions are less diverse than the front line and the communities served. Sharing leadership lets diverse specialists, multilingual staff and disabled colleagues hold real influence now, rather than waiting years for executive ranks to change. It treats lived experience as genuine expertise during program design and accessibility testing. And rotating leadership gives more people visible experience that supports promotion.",
-       "media": "audl01s10",
-       "captions": "capl01s10"
-      }
-     },
-     {
-      "id": "l01s11sl",
-      "number": 11,
-      "title": "Unpaid extra labor",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s11x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s11x002",
-        "name": "Field",
+        "kind": "button",
+        "id": "l03s01b005",
+        "name": "Learn more",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
         },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s11x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "Everyone’s responsibility can become no one’s job"
+            "do": "show-panel",
+            "panel": "l03s01p003"
            }
           ]
          }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        ]
        }
       ],
-      "panels": [],
+      "panels": [
+       {
+        "id": "l03s01p003",
+        "name": "How it can advance equity",
+        "kind": "panel",
+        "heading": "How it can advance equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s01x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Shared or distributed leadership holds transformative potential for equity, access and inclusion—because it directly decentralizes power and validates lived experience as legitimate leadership. However, without intentional guardrails, it can also create hidden inequities in workload and recognition."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
       "narration": {
-       "script": "Co-host: And yet our opening story shows the shadow side of that. Leadership that is real but unrecognized, and quietly heavy for the people carrying it.\n\nHost: Exactly. When staff lead without authority, workload relief or recognition, shared leadership becomes unpaid extra labor, and it often falls on the same people. There is also a risk that when equity is everyone’s responsibility, it becomes no one’s job. Without a named owner for accessibility checks or data reviews in each phase, those standards slip during busy periods.",
-       "media": "audl01s11",
-       "captions": "capl01s11"
+       "script": "How does it advance equity? It puts real influence in the hands of people who know the barriers firsthand. They don’t wait years for a title. They lead now, and everyone can see it."
       }
      },
      {
-      "id": "l01s12sl",
-      "number": 12,
-      "title": "How it affects staff and fair service",
+      "id": "l03s02sl",
+      "number": 10,
+      "title": "Ways it advances equity",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s12x001",
+        "id": "l03s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1665,7 +1923,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s12x002",
+        "id": "l03s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -1678,7 +1936,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Open each effect."
+            "text": "Open each one."
            }
           ]
          }
@@ -1688,12 +1946,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b005",
+        "id": "l03s02b005",
         "name": "Open Decentralizing power beyond homogeneous executive tiers",
         "box": {
          "x": 80,
          "y": 240,
-         "w": 548,
+         "w": 1120,
          "h": 96
         },
         "label": "Decentralizing power beyond homogeneous executive tiers",
@@ -1703,7 +1961,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p003"
+            "panel": "l03s02p003"
            }
           ]
          }
@@ -1711,12 +1969,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b008",
+        "id": "l03s02b008",
         "name": "Open Elevating lived experience as core expertise",
         "box": {
-         "x": 652,
-         "y": 240,
-         "w": 548,
+         "x": 80,
+         "y": 356,
+         "w": 1120,
          "h": 96
         },
         "label": "Elevating lived experience as core expertise",
@@ -1726,7 +1984,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p006"
+            "panel": "l03s02p006"
            }
           ]
          }
@@ -1734,12 +1992,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b011",
+        "id": "l03s02b011",
         "name": "Open Expanding visible leadership pathways",
         "box": {
          "x": 80,
-         "y": 356,
-         "w": 548,
+         "y": 472,
+         "w": 1120,
          "h": 96
         },
         "label": "Expanding visible leadership pathways",
@@ -1749,53 +2007,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p009"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b014",
-        "name": "Open Uncompensated “invisible leadership” and burnout",
-        "box": {
-         "x": 652,
-         "y": 356,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Uncompensated “invisible leadership” and burnout",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p012"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b017",
-        "name": "Open Diffused accountability for equity outcomes",
-        "box": {
-         "x": 80,
-         "y": 472,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Diffused accountability for equity outcomes",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p015"
+            "panel": "l03s02p009"
            }
           ]
          }
@@ -1804,7 +2016,7 @@
       ],
       "panels": [
        {
-        "id": "l01s12p003",
+        "id": "l03s02p003",
         "name": "Decentralizing power beyond homogeneous executive tiers",
         "kind": "panel",
         "heading": "Decentralizing power beyond homogeneous executive tiers",
@@ -1817,7 +2029,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x004",
+          "id": "l03s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1840,7 +2052,7 @@
         ]
        },
        {
-        "id": "l01s12p006",
+        "id": "l03s02p006",
         "name": "Elevating lived experience as core expertise",
         "kind": "panel",
         "heading": "Elevating lived experience as core expertise",
@@ -1853,7 +2065,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x007",
+          "id": "l03s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1876,7 +2088,7 @@
         ]
        },
        {
-        "id": "l01s12p009",
+        "id": "l03s02p009",
         "name": "Expanding visible leadership pathways",
         "kind": "panel",
         "heading": "Expanding visible leadership pathways",
@@ -1889,7 +2101,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x010",
+          "id": "l03s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1910,9 +2122,183 @@
           "size": 34
          }
         ]
+       }
+      ],
+      "narration": {
+       "script": "Here are the ways it helps. Open each one and take your time."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 11,
+      "title": "Where it can get in the way",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
        },
        {
-        "id": "l01s12p012",
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Extra work can land on the same people"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto11",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "94% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Where can it get in the way? When we ask someone to lead on top of a full workload, with no relief and no recognition. That isn’t sharing power. That’s sharing the burden."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 12,
+      "title": "What to watch for",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b005",
+        "name": "Open Uncompensated “invisible leadership” and burnout",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Uncompensated “invisible leadership” and burnout",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b008",
+        "name": "Open Diffused accountability for equity outcomes",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Diffused accountability for equity outcomes",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p006"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p003",
         "name": "Uncompensated “invisible leadership” and burnout",
         "kind": "panel",
         "heading": "Uncompensated “invisible leadership” and burnout",
@@ -1925,7 +2311,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x013",
+          "id": "l03s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1948,7 +2334,7 @@
         ]
        },
        {
-        "id": "l01s12p015",
+        "id": "l03s04p006",
         "name": "Diffused accountability for equity outcomes",
         "kind": "panel",
         "heading": "Diffused accountability for equity outcomes",
@@ -1961,7 +2347,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x016",
+          "id": "l03s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1985,25 +2371,25 @@
        }
       ],
       "narration": {
-       "script": "Shared or distributed leadership holds transformative potential for equity, access and inclusion—because it directly decentralizes power and validates lived experience as legitimate leadership. However, without intentional guardrails, it can also create hidden inequities in workload and recognition."
+       "script": "And here’s what to watch for. Open each one. It’s better to see it early."
       }
      }
     ]
    },
    {
-    "id": "lesson02sec",
-    "title": "Your turn",
+    "id": "lesson04sec",
+    "title": "At work",
     "slides": [
      {
-      "id": "l02s01sl",
+      "id": "l04s01sl",
       "number": 13,
-      "title": "A moment at work",
+      "title": "In work like yours",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s01x001",
+        "id": "l04s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2015,7 +2401,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s01x002",
+        "id": "l04s01x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2029,7 +2415,1091 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x003",
+        "id": "l04s01x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 140,
+         "w": 464,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What this style can look like in your role"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b034",
+        "name": "Open the example for my role",
+        "box": {
+         "x": 80,
+         "y": 520,
+         "w": 440,
+         "h": 72
+        },
+        "label": "Open the example for my role",
+        "style": "primary",
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "executive"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p012"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "managers"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p014"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "supervisors"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p016"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "policy"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p018"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "licensing"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p020"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "eligibility"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p022"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "data"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p024"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "finance"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p026"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "enterprise"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p028"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "admin"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p030"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "technology"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p032"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "any": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": ""
+            },
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "other"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b035",
+        "name": "See all 11 roles",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 440,
+         "h": 72
+        },
+        "label": "See all 11 roles",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x036",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto02",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "57% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s01p009",
+        "name": "All 11 roles (1 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Executive leadership. You ask a program specialist to lead the briefing they know best, and you answer only the questions that need your office."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Managers and directors. Your project has four phases. You name a different lead for each one, and you put the names in writing."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Supervisors. Someone on your team runs the best case reviews. You ask them to lead the next one, and you move other work off their desk."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Policy and program. The rule affects people with disabilities. A colleague with that expertise leads the design meetings while you handle the drafting."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b011",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p006",
+        "name": "All 11 roles (2 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Licensing and investigations. Two investigators bring different strengths to a complex review. You agree who leads the interviews and who leads the records."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Eligibility and public service. The newest worker knows the new system best. You ask them to lead the walk-through for the whole shift."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Data, research and evaluation. A community partner leads the talk about what the numbers mean, and you bring the charts."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Finance, contracts and grants. Contract and program staff take turns leading the monthly check-in, so neither side carries it alone."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b008",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p004",
+        "name": "All 11 roles (3 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Enterprise services. Your training team rotates who sets the agenda. You check that quieter colleagues get their turn, with support."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Administrative and technical support. You know why the front desk gets stuck. You lead that part of the meeting, and your supervisor supports you."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Technology partners. The accessibility tester leads the review before launch, with the authority to say the work isn’t ready."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p012",
+        "name": "Executive leadership",
+        "kind": "panel",
+        "heading": "Executive leadership",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You ask a program specialist to lead the briefing they know best, and you answer only the questions that need your office."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p014",
+        "name": "Managers and directors",
+        "kind": "panel",
+        "heading": "Managers and directors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x015",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your project has four phases. You name a different lead for each one, and you put the names in writing."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p016",
+        "name": "Supervisors",
+        "kind": "panel",
+        "heading": "Supervisors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x017",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Someone on your team runs the best case reviews. You ask them to lead the next one, and you move other work off their desk."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p018",
+        "name": "Policy and program",
+        "kind": "panel",
+        "heading": "Policy and program",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The rule affects people with disabilities. A colleague with that expertise leads the design meetings while you handle the drafting."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p020",
+        "name": "Licensing and investigations",
+        "kind": "panel",
+        "heading": "Licensing and investigations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x021",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Two investigators bring different strengths to a complex review. You agree who leads the interviews and who leads the records."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p022",
+        "name": "Eligibility and public service",
+        "kind": "panel",
+        "heading": "Eligibility and public service",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x023",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The newest worker knows the new system best. You ask them to lead the walk-through for the whole shift."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p024",
+        "name": "Data, research and evaluation",
+        "kind": "panel",
+        "heading": "Data, research and evaluation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x025",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A community partner leads the talk about what the numbers mean, and you bring the charts."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p026",
+        "name": "Finance, contracts and grants",
+        "kind": "panel",
+        "heading": "Finance, contracts and grants",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x027",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Contract and program staff take turns leading the monthly check-in, so neither side carries it alone."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p028",
+        "name": "Enterprise services",
+        "kind": "panel",
+        "heading": "Enterprise services",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x029",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your training team rotates who sets the agenda. You check that quieter colleagues get their turn, with support."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p030",
+        "name": "Administrative and technical support",
+        "kind": "panel",
+        "heading": "Administrative and technical support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x031",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You know why the front desk gets stuck. You lead that part of the meeting, and your supervisor supports you."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p032",
+        "name": "Technology partners",
+        "kind": "panel",
+        "heading": "Technology partners",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x033",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The accessibility tester leads the review before launch, with the authority to say the work isn’t ready."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now let’s bring it into your own work. Open the example for your role. Then ask yourself, where have I seen something like this?"
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 14,
+      "title": "An example: CLAS Standard 13",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Partner with the community"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p005",
+        "name": "An example: CLAS Standard 13",
+        "kind": "panel",
+        "heading": "An example: CLAS Standard 13",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "CLAS Standard 13: Community partnership in design, implementation and evaluation."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Take CLAS Standard 13. It asks us to partner with communities to design, carry out and evaluate the work. In shared leadership, a community partner doesn’t only comment on your plan. They lead part of it. And their time is planned for, like everyone else’s."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Take CLAS Standard 13. It asks us to partner with communities to design, carry out and evaluate the work. In shared leadership, a community partner doesn’t only comment on your plan. They lead part of it. And their time is planned for, like everyone else’s."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 15,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2053,7 +3523,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s01x004",
+        "id": "l04s03x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2061,10 +3531,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picphoto03b",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
+        "focus": "0% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -2074,15 +3544,15 @@
       }
      },
      {
-      "id": "l02s02sl",
-      "number": 14,
-      "title": "Your choice",
+      "id": "l04s04sl",
+      "number": 16,
+      "title": "What would you do?",
       "design": "practice",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s02x001",
+        "id": "l04s04x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2094,7 +3564,7 @@
        },
        {
         "kind": "question",
-        "id": "l02s02x005",
+        "id": "l04s04x005",
         "name": "Practice question",
         "box": {
          "x": 0,
@@ -2108,18 +3578,17 @@
          "prompt": "What do you do?",
          "choices": [
           {
-           "id": "l02s02q002",
+           "id": "l04s04q002",
            "text": "Thank her warmly, and encourage her to keep going.",
            "feedback": "Appreciation without relief turns shared leadership into hidden extra work, often for the same people."
           },
           {
-           "id": "l02s02q003",
+           "id": "l04s04q003",
            "text": "Make the leadership work visible: recognize it, adjust workloads, and write it into roles and reviews.",
-           "fits": true,
            "feedback": "Shared leadership lasts when the work is seen and resourced."
           },
           {
-           "id": "l02s02q004",
+           "id": "l04s04q004",
            "text": "Reassign her project tasks to someone else.",
            "feedback": "It relieves her, but it takes away her leadership instead of supporting it."
           }
@@ -2129,19 +3598,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Several colleagues have stepped up to lead parts of an accessibility project, on top of their regular work. One tells you she’s stretched thin, and her leadership work isn’t in anyone’s job description.\n\nWhat do you do?\n\nThank her warmly, and encourage her to keep going.\n\nMake the leadership work visible: recognize it, adjust workloads, and write it into roles and reviews.\n\nReassign her project tasks to someone else."
+       "script": "What would you do? There’s no score here, and nobody is judging you. Choose one, and I’ll tell you what I think."
       }
      },
      {
-      "id": "l02s03sl",
-      "number": 15,
+      "id": "l04s05sl",
+      "number": 17,
       "title": "How each choice lands",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s03x001",
+        "id": "l04s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2153,7 +3622,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s03x002",
+        "id": "l04s05x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2176,7 +3645,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b005",
+        "id": "l04s05b005",
         "name": "Open The first choice",
         "box": {
          "x": 80,
@@ -2191,7 +3660,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p003"
+            "panel": "l04s05p003"
            }
           ]
          }
@@ -2199,7 +3668,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b008",
+        "id": "l04s05b008",
         "name": "Open The second choice",
         "box": {
          "x": 80,
@@ -2214,7 +3683,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p006"
+            "panel": "l04s05p006"
            }
           ]
          }
@@ -2222,7 +3691,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b011",
+        "id": "l04s05b011",
         "name": "Open The third choice",
         "box": {
          "x": 80,
@@ -2237,7 +3706,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p009"
+            "panel": "l04s05p009"
            }
           ]
          }
@@ -2246,7 +3715,7 @@
       ],
       "panels": [
        {
-        "id": "l02s03p003",
+        "id": "l04s05p003",
         "name": "The first choice",
         "kind": "panel",
         "heading": "The first choice",
@@ -2259,7 +3728,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x004",
+          "id": "l04s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2298,7 +3767,7 @@
         ]
        },
        {
-        "id": "l02s03p006",
+        "id": "l04s05p006",
         "name": "The second choice",
         "kind": "panel",
         "heading": "The second choice",
@@ -2311,7 +3780,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x007",
+          "id": "l04s05x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2350,7 +3819,7 @@
         ]
        },
        {
-        "id": "l02s03p009",
+        "id": "l04s05p009",
         "name": "The third choice",
         "kind": "panel",
         "heading": "The third choice",
@@ -2363,7 +3832,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x010",
+          "id": "l04s05x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2403,108 +3872,25 @@
        }
       ],
       "narration": {
-       "script": "Open a choice to see what it does for staff and for the people you serve."
+       "script": "Every choice lands on someone. Open each one, and see what it does for your staff and for the people we serve."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Take it with you",
+    "slides": [
      {
-      "id": "l02s04sl",
-      "number": 16,
-      "title": "A stronger response",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s04x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l02s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto03b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Recognize it"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Adjust her workload, and write it into roles"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So what should the supervisor say to the colleague who is stretched thin? Thanking her warmly is good, but it does not seem like enough.\n\nHost: Make the leadership work visible: recognize it, adjust her workload, and write it into roles and reviews. Shared leadership lasts when the work is seen and resourced. Simply taking her tasks away would relieve her, but it would also take away an opportunity she values.",
-       "media": "audl02s04",
-       "captions": "capl02s04"
-      }
-     },
-     {
-      "id": "l02s05sl",
-      "number": 17,
+      "id": "l05s01sl",
+      "number": 18,
       "title": "What to do",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s05x001",
+        "id": "l05s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2516,46 +3902,91 @@
        },
        {
         "kind": "text",
-        "id": "l02s05x002",
-        "name": "Statement",
+        "id": "l05s01x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 144,
          "w": 1120,
-         "h": 169
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Name one lead and one approver for every phase"
+            "text": "Three things to do. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l02s05b008",
-        "name": "Learn more",
+        "id": "l05s01b005",
+        "name": "Open Define explicit rotating ownership",
         "box": {
-         "x": 460,
-         "y": 612,
-         "w": 360,
-         "h": 68
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
         },
-        "label": "Learn more",
-        "style": "primary",
+        "label": "Define explicit rotating ownership",
+        "style": "secondary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s05p005"
+            "panel": "l05s01p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b008",
+        "name": "Open Match leadership rotation with workload and recognition",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Match leadership rotation with workload and recognition",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b011",
+        "name": "Open Ensure equitable rotation",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Ensure equitable rotation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p009"
            }
           ]
          }
@@ -2564,10 +3995,10 @@
       ],
       "panels": [
        {
-        "id": "l02s05p005",
-        "name": "What to do (1 of 2)",
+        "id": "l05s01p003",
+        "name": "Define explicit rotating ownership",
         "kind": "panel",
-        "heading": "What to do (1 of 2)",
+        "heading": "Define explicit rotating ownership",
         "area": {
          "x": 16,
          "y": 120,
@@ -2577,13 +4008,13 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x006",
+          "id": "l05s01x004",
           "name": "Words",
           "box": {
            "x": 48,
            "y": 216,
            "w": 1184,
-           "h": 376
+           "h": 452
           },
           "paragraphs": [
            {
@@ -2598,50 +4029,20 @@
             "style": "body",
             "runs": [
              {
-              "text": "Define explicit rotating ownership. Use a simple responsibility framework (e.g., clearly naming one Lead, one Approver, and Contributors for every project phase) so accountability never evaporates."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Match leadership rotation with workload and recognition. When a staff member steps up to lead a workstream, temporarily adjust their routine operational load and formally document their leadership in performance evaluations and promotion packets."
+              "text": "Use a simple responsibility framework (e.g., clearly naming one Lead, one Approver, and Contributors for every project phase) so accountability never evaporates."
              }
             ]
            }
-          ]
-         },
-         {
-          "kind": "button",
-          "id": "l02s05b007",
-          "name": "Next page",
-          "box": {
-           "x": 870,
-           "y": 612,
-           "w": 362,
-           "h": 68
-          },
-          "label": "What to do, page 2",
-          "style": "primary",
-          "when": [
-           {
-            "then": [
-             {
-              "do": "show-panel",
-              "panel": "l02s05p003"
-             }
-            ]
-           }
-          ]
+          ],
+          "size": 34
          }
         ]
        },
        {
-        "id": "l02s05p003",
-        "name": "What to do (2 of 2)",
+        "id": "l05s01p006",
+        "name": "Match leadership rotation with workload and recognition",
         "kind": "panel",
-        "heading": "What to do (2 of 2)",
+        "heading": "Match leadership rotation with workload and recognition",
         "area": {
          "x": 16,
          "y": 120,
@@ -2651,7 +4052,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x004",
+          "id": "l05s01x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2664,31 +4065,66 @@
             "style": "body",
             "runs": [
              {
-              "text": "Ensure equitable rotation. Actively track who is getting opportunities to lead high-visibility initiatives—preventing informal cliques from monopolizing the baton and ensuring quieter or neurodivergent experts are intentionally supported to step into lead roles."
+              "text": "When a staff member steps up to lead a workstream, temporarily adjust their routine operational load and formally document their leadership in performance evaluations and promotion packets."
              }
             ]
            }
-          ]
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p009",
+        "name": "Ensure equitable rotation",
+        "kind": "panel",
+        "heading": "Ensure equitable rotation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Actively track who is getting opportunities to lead high-visibility initiatives—preventing informal cliques from monopolizing the baton and ensuring quieter or neurodivergent experts are intentionally supported to step into lead roles."
+             }
+            ]
+           }
+          ],
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "Co-host: What else does the page suggest for teams that want to share leadership well, and keep it sustainable over time?\n\nHost: Name one lead, one approver and the contributors for every phase, so accountability never disappears. When someone steps up to lead, adjust their regular workload and document their leadership in evaluations and promotion materials. And track who gets to lead visible work, so informal circles do not monopolize it and quieter experts are supported to step forward.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
+       "script": "So what do we do about it? Here are three things. Open each one."
       }
      },
      {
-      "id": "l02s06sl",
-      "number": 18,
+      "id": "l05s02sl",
+      "number": 19,
       "title": "A question to carry with you",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s06x001",
+        "id": "l05s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2700,7 +4136,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s06x002",
+        "id": "l05s02x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2714,7 +4150,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s06x003",
+        "id": "l05s02x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2738,7 +4174,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s06x004",
+        "id": "l05s02x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2746,30 +4182,28 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto10c",
+        "media": "picphoto06c",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "focus": "8% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Here is a question to carry with you. What leadership work happens on your team that no one officially owns, and who is carrying it? Thank you for listening.",
-       "media": "audl02s06",
-       "captions": "capl02s06"
+       "script": "Here’s a question to carry with you. What leadership work happens on your team that no one officially owns?"
       }
      },
      {
-      "id": "l02s07sl",
-      "number": 19,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
+      "id": "l05s03sl",
+      "number": 20,
+      "title": "Tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s07x001",
+        "id": "l05s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2780,45 +4214,103 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s07x002",
-        "name": "Photograph",
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 1120,
+         "h": 169
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Name who leads one part, in writing"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Tomorrow, pick one piece of work your team shares. Write down who leads it, who decides, and what comes off that person’s plate. If nothing comes off, talk about that first."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 21,
+      "title": "My commitment",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
         "box": {
          "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "y": 0,
+         "w": 1280,
+         "h": 112
         },
-        "media": "picpeople01",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Two people at work together."
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one for this week. It’s only for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
        },
        {
         "kind": "shape",
-        "id": "l02s07x003",
-        "name": "Field",
+        "id": "l05s04x006",
+        "name": "Row 1",
         "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 153
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
-        "id": "l02s07x004",
-        "name": "Words",
+        "kind": "shape",
+        "id": "l05s04x007",
+        "name": "Commitment 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 216,
+         "w": 910,
+         "h": 130
         },
+        "shape": "rectangle",
+        "fill": "white",
         "paragraphs": [
          {
           "style": "body",
@@ -2829,26 +4321,445 @@
           ]
          }
         ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Choose commitment 1",
+        "box": {
+         "x": 972,
+         "y": 247,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 1",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x012",
+        "name": "Row 2",
+        "box": {
+         "x": 80,
+         "y": 373,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x013",
+        "name": "Commitment 2",
+        "box": {
+         "x": 80,
+         "y": 385,
+         "w": 910,
+         "h": 130
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll hand the lead of one meeting to the person who knows the topic best."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b014",
+        "name": "Choose commitment 2",
+        "box": {
+         "x": 972,
+         "y": 416,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 2",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x018",
+        "name": "Row 3",
+        "box": {
+         "x": 80,
+         "y": 542,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x019",
+        "name": "Commitment 3",
+        "box": {
+         "x": 80,
+         "y": 571,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll check whose turn it hasn’t been yet."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b020",
+        "name": "Choose commitment 3",
+        "box": {
+         "x": 972,
+         "y": 585,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 3",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p003",
+        "name": "My commitment, choice 1",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This week, I’ll name one person’s unofficial leadership, and talk with them about how to recognize it.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p009",
+        "name": "My commitment, choice 2",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x010",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll hand the lead of one meeting to the person who knows the topic best.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x011",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p015",
+        "name": "My commitment, choice 3",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x016",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll check whose turn it hasn’t been yet.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x017",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Last thing. Choose one commitment for this week. Nobody will check it but you. Write it down, and put it where you’ll see it."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 22,
+      "title": "Listen to a conversation",
+      "design": "words-on-navy",
+      "background": "light",
+      "extra": true,
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 576,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s05x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 440,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Optional"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two people talk this style through"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About 5 minutes"
+           }
+          ]
+         }
+        ],
         "role": "body",
-        "size": 52,
+        "size": 44,
         "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l05s05x004",
+        "name": "Photograph",
+        "box": {
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "This week, I’ll name one person’s unofficial leadership, and talk with them about how to recognize it."
+       "script": "Host: Imagine several colleagues who have stepped up to lead parts of an accessibility project, on top of their regular work. The project is going well. Then one of them tells her supervisor that she is stretched thin, and that her leadership work is not in anyone’s job description.\n\nCo-host: That is such an honest moment, and I suspect it is more common than most organizations realize. So what is shared, or distributed, leadership?\n\nHost: It treats leadership as something that moves across a team, based on who knows the most at each stage. A policy analyst might lead during drafting, a front line specialist during community design, and a technology lead during rollout. The formal manager does not disappear. Their role shifts to building the network, resolving friction, protecting resources and keeping overall accountability.\n\nCo-host: How is that different from participative leadership, where the leader also invites a lot of input before making a decision?\n\nHost: In participative leadership, one leader gathers input and still holds the final call. In shared leadership, actual ownership and authority move across the group. Influence flows to whoever has the most relevant knowledge for the problem at hand, regardless of rank.\n\nCo-host: What would I notice on a team that shares leadership well? I imagine it could look a little chaotic from the outside if it were not carefully organized.\n\nHost: Different people chair meetings and represent the team, depending on expertise. Colleagues coordinate and give feedback directly to one another. Budgets, priorities and risks are shared openly, so whoever leads has full context. Senior managers visibly defer to experts and credit them. And for each phase, everyone knows exactly who holds the lead and when it passes to someone else.\n\nCo-host: Where is this approach most valuable? It sounds especially suited to problems that cross many specialties at once.\n\nHost: Exactly. Cross agency work, integrated service networks and multi partner policy efforts span legal, clinical, technical and community knowledge, and no single executive holds all the answers. Shared leadership puts the right expert in front at the right moment. It also builds resilience: when a manager is away or leaves, the team does not collapse, because many people have practiced leading.\n\nCo-host: And the risks? When everyone leads, it seems possible that no one is really accountable.\n\nHost: That is the main risk. Without clear decision rights for each phase, tasks slip, deadlines drift and meetings multiply. In a crisis, teams can lose time debating who should act, so an agreed incident lead is essential. And if formal leaders step back without clear rotation, the most assertive or well connected people quietly take over the shared roles.\n\nCo-host: The page describes real potential for equity here. What makes shared leadership promising for fairness?\n\nHost: Senior ranks in many institutions are less diverse than the front line and the communities served. Sharing leadership lets diverse specialists, multilingual staff and disabled colleagues hold real influence now, rather than waiting years for executive ranks to change. It treats lived experience as genuine expertise during program design and accessibility testing. And rotating leadership gives more people visible experience that supports promotion.\n\nCo-host: And yet our opening story shows the shadow side of that. Leadership that is real but unrecognized, and quietly heavy for the people carrying it.\n\nHost: Exactly. When staff lead without authority, workload relief or recognition, shared leadership becomes unpaid extra labor, and it often falls on the same people. There is also a risk that when equity is everyone’s responsibility, it becomes no one’s job. Without a named owner for accessibility checks or data reviews in each phase, those standards slip during busy periods.\n\nCo-host: So what should the supervisor say to the colleague who is stretched thin? Thanking her warmly is good, but it does not seem like enough.\n\nHost: Make the leadership work visible: recognize it, adjust her workload, and write it into roles and reviews. Shared leadership lasts when the work is seen and resourced. Simply taking her tasks away would relieve her, but it would also take away an opportunity she values.\n\nCo-host: What else does the page suggest for teams that want to share leadership well, and keep it sustainable over time?\n\nHost: Name one lead, one approver and the contributors for every phase, so accountability never disappears. When someone steps up to lead, adjust their regular workload and document their leadership in evaluations and promotion materials. And track who gets to lead visible work, so informal circles do not monopolize it and quieter experts are supported to step forward.\n\nHost: Here is a question to carry with you. What leadership work happens on your team that no one officially owns, and who is carrying it? Thank you for listening.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
-      "id": "l02s08sl",
-      "number": 20,
-      "title": "You’ve reached the end",
+      "id": "l05s06sl",
+      "number": 23,
+      "title": "Thank you",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s08x001",
+        "id": "l05s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2860,7 +4771,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b002",
+        "id": "l05s06b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -2875,7 +4786,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s09sl"
+            "slide": "l05s07sl"
            }
           ]
          }
@@ -2883,7 +4794,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b003",
+        "id": "l05s06b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -2907,19 +4818,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. Open the Resources, or start again."
+       "script": "Thank you for your time today. Somebody on your team is already leading without the title. Notice them, name it, and make room for it."
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 21,
-      "title": "Resources",
+      "id": "l05s07sl",
+      "number": 24,
+      "title": "Resources (1 of 2)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l05s07x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2931,13 +4842,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x002",
+        "id": "l05s07x002",
         "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 152
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "light",
@@ -2945,13 +4856,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x003",
+        "id": "l05s07x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 112,
+         "y": 134,
          "w": 1184,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -2976,17 +4887,17 @@
          }
         ],
         "role": "body",
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "text",
-        "id": "l02s09x004",
+        "id": "l05s07x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 288,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
@@ -3008,17 +4919,17 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "shape",
-        "id": "l02s09x005",
+        "id": "l05s07x005",
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 416,
+         "y": 516,
          "w": 1280,
-         "h": 152
+         "h": 204
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3026,13 +4937,86 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x006",
+        "id": "l05s07x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 416,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leadership collection",
+            "href": "/learn/leadership#collection",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The opening course and all 16 styles."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nShared or distributed leadership: the full page. Everything in this course on one page.\n\nThe leadership collection. The opening course and all 16 styles."
+      }
+     },
+     {
+      "id": "l05s08sl",
+      "number": 25,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
          "w": 704,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3055,15 +5039,16 @@
           ]
          }
         ],
-        "size": "large"
+        "role": "body",
+        "size": 34
        },
        {
         "kind": "button",
-        "id": "l02s09b007",
+        "id": "l05s08b004",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3082,11 +5067,11 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b008",
+        "id": "l05s08b005",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3105,21 +5090,69 @@
        },
        {
         "kind": "text",
-        "id": "l02s09x009",
-        "name": "Resource 4",
+        "id": "l05s08x006",
+        "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 592,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
+            "text": "CLAS Standards course",
+            "href": "/learn/slides/clas-standards",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 15 standards, one at a time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
             "text": "Democratic or participative leadership",
-            "href": "/learn/leadership/styles/participative",
+            "href": "/learn/slides/leadership-participative",
             "strong": true
            }
           ]
@@ -3133,12 +5166,12 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nShared or distributed leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nDemocratic or participative leadership. Often compared with this style."
+       "script": "Leadership styles guide. All 16 styles, to keep.\n\nCLAS Standards course. All 15 standards, one at a time.\n\nDemocratic or participative leadership. Often compared with this style."
       }
      }
     ]
@@ -3178,14 +5211,14 @@
     "alt": "Two people smile and talk in a community kitchen."
    },
    {
-    "id": "picpeople03",
+    "id": "picpeople08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
     "type": "image/webp",
-    "bytes": 633870,
+    "bytes": 626238,
     "width": 3840,
     "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
+    "alt": "One person explains while another listens and takes notes."
    },
    {
     "id": "picpeople13",
@@ -3198,14 +5231,14 @@
     "alt": "Two colleagues talk by an elevator, one with a folder."
    },
    {
-    "id": "picpeople23",
+    "id": "picphoto11",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/french.webp",
+    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
     "type": "image/webp",
-    "bytes": 595646,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a leaflet together beside a rack of leaflets."
+    "bytes": 304576,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review a printed chart at a table."
    },
    {
     "id": "picphoto02",
@@ -3238,35 +5271,35 @@
     "alt": "A call-taker with a headset explains the work to a colleague at a desk."
    },
    {
-    "id": "picphoto10c",
+    "id": "picphoto06c",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
     "type": "image/webp",
-    "bytes": 135194,
+    "bytes": 146136,
     "width": 2560,
     "height": 1440,
-    "alt": "A man in headphones and a colleague talk while he works at a laptop."
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
    },
    {
-    "id": "picpeople01",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/minnesota.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 651618,
+    "bytes": 610056,
     "width": 3840,
     "height": 2160,
-    "alt": "Three people talk over a map at a table."
+    "alt": "One colleague explains a point while another listens."
    },
    {
-    "id": "audl01s03",
+    "id": "audl05s05",
     "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-01.mp3",
+    "src": "/learning-media/leadership-styles/shared/audio.mp3",
     "type": "audio/mpeg",
-    "bytes": 195552,
-    "seconds": 16.296
+    "bytes": 3428397,
+    "seconds": 285.696
    },
    {
-    "id": "capl01s03",
+    "id": "capl05s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3295,565 +5328,405 @@
       "start": 13.43,
       "end": 15.81,
       "text": "leadership work is not in anyone's job description."
-     }
-    ]
-   },
-   {
-    "id": "audl01s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-02.mp3",
-    "type": "audio/mpeg",
-    "bytes": 385920,
-    "seconds": 32.16
-   },
-   {
-    "id": "capl01s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.445,
-      "end": 3.645,
+      "start": 16.7,
+      "end": 19.9,
       "text": "That is such an honest moment, and I suspect it"
      },
      {
-      "start": 3.645,
-      "end": 7.225,
+      "start": 19.9,
+      "end": 23.48,
       "text": "is more common than most organizations realize. So what is"
      },
      {
-      "start": 7.225,
-      "end": 9.025,
+      "start": 23.48,
+      "end": 25.28,
       "text": "shared, or distributed, leadership?"
      },
      {
-      "start": 9.855,
-      "end": 13.235,
+      "start": 26.11,
+      "end": 29.49,
       "text": "It treats leadership as something that moves across a team,"
      },
      {
-      "start": 13.235,
-      "end": 16.655,
+      "start": 29.49,
+      "end": 32.91,
       "text": "based on who knows the most at each stage. A"
      },
      {
-      "start": 16.655,
-      "end": 20.095,
+      "start": 32.91,
+      "end": 36.35,
       "text": "policy analyst might lead during drafting, a front line specialist"
      },
      {
-      "start": 20.095,
-      "end": 24.055,
+      "start": 36.35,
+      "end": 40.31,
       "text": "during community design, and a technology lead during rollout. The"
      },
      {
-      "start": 24.055,
-      "end": 27.455,
+      "start": 40.31,
+      "end": 43.71,
       "text": "formal manager does not disappear. Their role shifts to building"
      },
      {
-      "start": 27.455,
-      "end": 31.655,
+      "start": 43.71,
+      "end": 47.91,
       "text": "the network, resolving friction, protecting resources and keeping overall accountability."
-     }
-    ]
-   },
-   {
-    "id": "audl01s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-03.mp3",
-    "type": "audio/mpeg",
-    "bytes": 275616,
-    "seconds": 22.968
-   },
-   {
-    "id": "capl01s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.485,
-      "end": 3.985,
+      "start": 48.88,
+      "end": 52.38,
       "text": "How is that different from participative leadership, where the leader"
      },
      {
-      "start": 3.985,
-      "end": 6.685,
+      "start": 52.38,
+      "end": 55.08,
       "text": "also invites a lot of input before making a decision?"
      },
      {
-      "start": 7.495,
-      "end": 12.035,
+      "start": 55.89,
+      "end": 60.43,
       "text": "In participative leadership, one leader gathers input and still holds"
      },
      {
-      "start": 12.035,
-      "end": 15.935,
+      "start": 60.43,
+      "end": 64.33,
       "text": "the final call. In shared leadership, actual ownership and authority"
      },
      {
-      "start": 15.935,
-      "end": 19.295,
+      "start": 64.33,
+      "end": 67.69,
       "text": "move across the group. Influence flows to whoever has the"
      },
      {
-      "start": 19.295,
-      "end": 22.115,
+      "start": 67.69,
+      "end": 70.51,
       "text": "most relevant knowledge for the problem at hand, regardless of"
      },
      {
-      "start": 22.115,
-      "end": 22.315,
+      "start": 70.51,
+      "end": 70.71000000000001,
       "text": "rank."
-     }
-    ]
-   },
-   {
-    "id": "audl01s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-04.mp3",
-    "type": "audio/mpeg",
-    "bytes": 372384,
-    "seconds": 31.032
-   },
-   {
-    "id": "capl01s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.635,
-      "end": 3.175,
+      "start": 71.98,
+      "end": 74.52,
       "text": "What would I notice on a team that shares leadership"
      },
      {
-      "start": 3.175,
-      "end": 6.015,
+      "start": 74.52,
+      "end": 77.36,
       "text": "well? I imagine it could look a little chaotic from"
      },
      {
-      "start": 6.015,
-      "end": 7.795,
+      "start": 77.36,
+      "end": 79.14,
       "text": "the outside if it were not carefully organized."
      },
      {
-      "start": 8.645,
-      "end": 12.505,
+      "start": 79.99,
+      "end": 83.85,
       "text": "Different people chair meetings and represent the team, depending on"
      },
      {
-      "start": 12.505,
-      "end": 16.485,
+      "start": 83.85,
+      "end": 87.83,
       "text": "expertise. Colleagues coordinate and give feedback directly to one another."
      },
      {
-      "start": 17.145,
-      "end": 21.245,
+      "start": 88.49,
+      "end": 92.59,
       "text": "Budgets, priorities and risks are shared openly, so whoever leads"
      },
      {
-      "start": 21.245,
-      "end": 25.125,
+      "start": 92.59,
+      "end": 96.47,
       "text": "has full context. Senior managers visibly defer to experts and"
      },
      {
-      "start": 25.125,
-      "end": 28.485,
+      "start": 96.47,
+      "end": 99.83,
       "text": "credit them. And for each phase, everyone knows exactly who"
      },
      {
-      "start": 28.485,
-      "end": 30.685,
+      "start": 99.83,
+      "end": 102.03,
       "text": "holds the lead and when it passes to someone else."
-     }
-    ]
-   },
-   {
-    "id": "audl01s08",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-05.mp3",
-    "type": "audio/mpeg",
-    "bytes": 375552,
-    "seconds": 31.296
-   },
-   {
-    "id": "capl01s08",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.325,
-      "end": 4.365,
+      "start": 102.68,
+      "end": 106.72,
       "text": "Where is this approach most valuable? It sounds especially suited"
      },
      {
-      "start": 4.365,
-      "end": 6.785,
+      "start": 106.72,
+      "end": 109.14,
       "text": "to problems that cross many specialties at once."
      },
      {
-      "start": 7.715,
-      "end": 12.455,
+      "start": 110.07,
+      "end": 114.81,
       "text": "Exactly. Cross agency work, integrated service networks and multi partner"
      },
      {
-      "start": 12.455,
-      "end": 17.075,
+      "start": 114.81,
+      "end": 119.43,
       "text": "policy efforts span legal, clinical, technical and community knowledge, and"
      },
      {
-      "start": 17.075,
-      "end": 20.675,
+      "start": 119.43,
+      "end": 123.03,
       "text": "no single executive holds all the answers. Shared leadership puts"
      },
      {
-      "start": 20.675,
-      "end": 22.495,
+      "start": 123.03,
+      "end": 124.85,
       "text": "the right expert in front at the right moment."
      },
      {
-      "start": 22.815,
-      "end": 26.395,
+      "start": 125.17,
+      "end": 128.75,
       "text": "It also builds resilience: when a manager is away or"
      },
      {
-      "start": 26.395,
-      "end": 30.055,
+      "start": 128.75,
+      "end": 132.41,
       "text": "leaves, the team does not collapse, because many people have"
      },
      {
-      "start": 30.055,
-      "end": 30.795,
+      "start": 132.41,
+      "end": 133.15,
       "text": "practiced leading."
-     }
-    ]
-   },
-   {
-    "id": "audl01s09",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-06.mp3",
-    "type": "audio/mpeg",
-    "bytes": 318240,
-    "seconds": 26.52
-   },
-   {
-    "id": "capl01s09",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.475,
-      "end": 4.255,
+      "start": 134.1,
+      "end": 137.88,
       "text": "And the risks? When everyone leads, it seems possible that"
      },
      {
-      "start": 4.255,
-      "end": 5.435,
+      "start": 137.88,
+      "end": 139.06,
       "text": "no one is really accountable."
      },
      {
-      "start": 6.205,
-      "end": 9.525,
+      "start": 139.82999999999998,
+      "end": 143.15,
       "text": "That is the main risk. Without clear decision rights for"
      },
      {
-      "start": 9.525,
-      "end": 13.905,
+      "start": 143.15,
+      "end": 147.53,
       "text": "each phase, tasks slip, deadlines drift and meetings multiply. In"
      },
      {
-      "start": 13.905,
-      "end": 16.625,
+      "start": 147.53,
+      "end": 150.25,
       "text": "a crisis, teams can lose time debating who should act,"
      },
      {
-      "start": 17.385,
-      "end": 20.045,
+      "start": 151.01,
+      "end": 153.67000000000002,
       "text": "so an agreed incident lead is essential. And if formal"
      },
      {
-      "start": 20.045,
-      "end": 23.705,
+      "start": 153.67000000000002,
+      "end": 157.32999999999998,
       "text": "leaders step back without clear rotation, the most assertive or"
      },
      {
-      "start": 23.705,
-      "end": 26.105,
+      "start": 157.32999999999998,
+      "end": 159.73,
       "text": "well connected people quietly take over the shared roles."
-     }
-    ]
-   },
-   {
-    "id": "audl01s10",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-07.mp3",
-    "type": "audio/mpeg",
-    "bytes": 405504,
-    "seconds": 33.792
-   },
-   {
-    "id": "capl01s10",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.395,
-      "end": 4.635,
+      "start": 160.52,
+      "end": 164.76,
       "text": "The page describes real potential for equity here. What makes"
      },
      {
-      "start": 4.635,
-      "end": 6.835,
+      "start": 164.76,
+      "end": 166.96,
       "text": "shared leadership promising for fairness?"
      },
      {
-      "start": 7.725,
-      "end": 11.465,
+      "start": 167.85,
+      "end": 171.59,
       "text": "Senior ranks in many institutions are less diverse than the"
      },
      {
-      "start": 11.465,
-      "end": 15.005,
+      "start": 171.59,
+      "end": 175.13,
       "text": "front line and the communities served. Sharing leadership lets diverse"
      },
      {
-      "start": 15.005,
-      "end": 20.045,
+      "start": 175.13,
+      "end": 180.17,
       "text": "specialists, multilingual staff and disabled colleagues hold real influence now,"
      },
      {
-      "start": 20.385,
-      "end": 23.685,
+      "start": 180.51,
+      "end": 183.81,
       "text": "rather than waiting years for executive ranks to change. It"
      },
      {
-      "start": 23.685,
-      "end": 27.425,
+      "start": 183.81,
+      "end": 187.55,
       "text": "treats lived experience as genuine expertise during program design and"
      },
      {
-      "start": 27.425,
-      "end": 28.325,
+      "start": 187.55,
+      "end": 188.45,
       "text": "accessibility testing."
      },
      {
-      "start": 28.725,
-      "end": 32.865,
+      "start": 188.85,
+      "end": 192.99,
       "text": "And rotating leadership gives more people visible experience that supports"
      },
      {
-      "start": 32.865,
-      "end": 33.385,
+      "start": 192.99,
+      "end": 193.51,
       "text": "promotion."
-     }
-    ]
-   },
-   {
-    "id": "audl01s11",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-08.mp3",
-    "type": "audio/mpeg",
-    "bytes": 372096,
-    "seconds": 31.008
-   },
-   {
-    "id": "capl01s11",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.375,
-      "end": 3.435,
+      "start": 194.26,
+      "end": 197.32,
       "text": "And yet our opening story shows the shadow side of"
      },
      {
-      "start": 3.435,
-      "end": 7.715,
+      "start": 197.32,
+      "end": 201.6,
       "text": "that. Leadership that is real but unrecognized, and quietly heavy"
      },
      {
-      "start": 7.715,
-      "end": 8.835,
+      "start": 201.6,
+      "end": 202.72,
       "text": "for the people carrying it."
      },
      {
-      "start": 9.305,
-      "end": 13.705,
+      "start": 203.19,
+      "end": 207.59,
       "text": "Exactly. When staff lead without authority, workload relief or recognition,"
      },
      {
-      "start": 14.105,
-      "end": 17.605,
+      "start": 207.99,
+      "end": 211.49,
       "text": "shared leadership becomes unpaid extra labor, and it often falls"
      },
      {
-      "start": 17.605,
-      "end": 20.205,
+      "start": 211.49,
+      "end": 214.09,
       "text": "on the same people. There is also a risk that"
      },
      {
-      "start": 20.205,
-      "end": 23.945,
+      "start": 214.09,
+      "end": 217.82999999999998,
       "text": "when equity is everyone's responsibility, it becomes no one's job."
      },
      {
-      "start": 24.385,
-      "end": 27.285,
+      "start": 218.27,
+      "end": 221.17000000000002,
       "text": "Without a named owner for accessibility checks or data reviews"
      },
      {
-      "start": 27.285,
-      "end": 30.605,
+      "start": 221.17000000000002,
+      "end": 224.49,
       "text": "in each phase, those standards slip during busy periods."
-     }
-    ]
-   },
-   {
-    "id": "audl02s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-09.mp3",
-    "type": "audio/mpeg",
-    "bytes": 285408,
-    "seconds": 23.784
-   },
-   {
-    "id": "capl02s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.375,
-      "end": 3.295,
+      "start": 225.24,
+      "end": 228.16,
       "text": "So what should the supervisor say to the colleague who"
      },
      {
-      "start": 3.295,
-      "end": 6.395,
+      "start": 228.16,
+      "end": 231.26,
       "text": "is stretched thin? Thanking her warmly is good, but it"
      },
      {
-      "start": 6.395,
-      "end": 7.355,
+      "start": 231.26,
+      "end": 232.22,
       "text": "does not seem like enough."
      },
      {
-      "start": 8.025,
-      "end": 12.765,
+      "start": 232.89,
+      "end": 237.63,
       "text": "Make the leadership work visible: recognize it, adjust her workload,"
      },
      {
-      "start": 12.765,
-      "end": 16.045,
+      "start": 237.63,
+      "end": 240.91,
       "text": "and write it into roles and reviews. Shared leadership lasts"
      },
      {
-      "start": 16.045,
-      "end": 19.225,
+      "start": 240.91,
+      "end": 244.09,
       "text": "when the work is seen and resourced. Simply taking her"
      },
      {
-      "start": 19.225,
-      "end": 22.005,
+      "start": 244.09,
+      "end": 246.87,
       "text": "tasks away would relieve her, but it would also take"
      },
      {
-      "start": 22.005,
-      "end": 23.285,
+      "start": 246.87,
+      "end": 248.15,
       "text": "away an opportunity she values."
-     }
-    ]
-   },
-   {
-    "id": "audl02s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-10.mp3",
-    "type": "audio/mpeg",
-    "bytes": 332640,
-    "seconds": 27.72
-   },
-   {
-    "id": "capl02s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.475,
-      "end": 3.135,
+      "start": 249.1,
+      "end": 251.76,
       "text": "What else does the page suggest for teams that want"
      },
      {
-      "start": 3.135,
-      "end": 6.215,
+      "start": 251.76,
+      "end": 254.84,
       "text": "to share leadership well, and keep it sustainable over time?"
      },
      {
-      "start": 6.765,
-      "end": 10.325,
+      "start": 255.39,
+      "end": 258.95,
       "text": "Name one lead, one approver and the contributors for every"
      },
      {
-      "start": 10.325,
-      "end": 15.225,
+      "start": 258.95,
+      "end": 263.85,
       "text": "phase, so accountability never disappears. When someone steps up to"
      },
      {
-      "start": 15.225,
-      "end": 18.505,
+      "start": 263.85,
+      "end": 267.13,
       "text": "lead, adjust their regular workload and document their leadership in"
      },
      {
-      "start": 18.505,
-      "end": 22.145,
+      "start": 267.13,
+      "end": 270.77,
       "text": "evaluations and promotion materials. And track who gets to lead"
      },
      {
-      "start": 22.145,
-      "end": 25.605,
+      "start": 270.77,
+      "end": 274.23,
       "text": "visible work, so informal circles do not monopolize it and"
      },
      {
-      "start": 25.605,
-      "end": 27.365,
+      "start": 274.23,
+      "end": 275.99,
       "text": "quieter experts are supported to step forward."
-     }
-    ]
-   },
-   {
-    "id": "audl02s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/shared/slides/part-11.mp3",
-    "type": "audio/mpeg",
-    "bytes": 112032,
-    "seconds": 9.336
-   },
-   {
-    "id": "capl02s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.325,
-      "end": 3.445,
+      "start": 276.64,
+      "end": 279.76,
       "text": "Here is a question to carry with you. What leadership"
      },
      {
-      "start": 3.445,
-      "end": 6.225,
+      "start": 279.76,
+      "end": 282.54,
       "text": "work happens on your team that no one officially owns,"
      },
      {
-      "start": 6.225,
-      "end": 8.705,
+      "start": 282.54,
+      "end": 285.02,
       "text": "and who is carrying it? Thank you for listening."
      }
     ]

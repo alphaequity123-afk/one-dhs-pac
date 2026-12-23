@@ -14,12 +14,19 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 24,
-  "values": [],
+  "nextNumber": 27,
+  "values": [
+   {
+    "id": "myrolechosen",
+    "name": "My role",
+    "type": "text",
+    "start": ""
+   }
+  ],
   "sections": [
    {
     "id": "lesson01sec",
-    "title": "Listen and look",
+    "title": "Welcome",
     "slides": [
      {
       "id": "l01s01sl",
@@ -105,14 +112,14 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Clear expectations, measured results and consequences that follow from them.\n\nClear expectations are a kindness to staff. This page looks at how to keep that clarity while making sure the measures reward the work that matters most."
+       "script": "Hello, I’m Gary Banks. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division. In this short course, we’ll look at one leadership style, how it can advance equity, and where it can get in the way."
       }
      },
      {
       "id": "l01s02sl",
       "number": 2,
-      "title": "What it means for staff",
-      "design": "words-on-navy",
+      "title": "Two questions to keep with you",
+      "design": "two-halves",
       "background": "white",
       "objects": [
        {
@@ -130,48 +137,102 @@
        {
         "kind": "shape",
         "id": "l01s02x002",
-        "name": "Field",
+        "name": "Field 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 640,
+         "h": 476
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s02x003",
-        "name": "Words",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x004",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Staff know exactly what counts; work that is not measured, including much of the care in the job, can go unseen."
+            "text": "How does it advance equity?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s02b006",
+        "id": "l01s02b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -182,35 +243,33 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s02p004"
+            "panel": "l01s02p007"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l01s02x007",
-        "name": "Photograph",
+        "kind": "shape",
+        "id": "l01s02x010",
+        "name": "Second half, foot",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
         },
-        "media": "picphoto12b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l01s02p004",
-        "name": "What it means for staff",
+        "id": "l01s02p007",
+        "name": "Two questions to keep with you",
         "kind": "panel",
-        "heading": "What it means for staff",
+        "heading": "Two questions to keep with you",
         "area": {
          "x": 16,
          "y": 120,
@@ -220,7 +279,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s02x005",
+          "id": "l01s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -229,32 +288,6 @@
            "h": 452
           },
           "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "At a glance",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Clear expectations, measured results and consequences that follow from them."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Why it matters",
-              "strong": true
-             }
-            ]
-           },
            {
             "style": "body",
             "runs": [
@@ -270,15 +303,15 @@
        }
       ],
       "narration": {
-       "script": "Staff know exactly what counts; work that is not measured, including much of the care in the job, can go unseen."
+       "script": "This one is about transactional leadership. Keep two questions with you. How does it advance equity? And where can it get in the way? This is for your own awareness. Nothing is scored."
       }
      },
      {
       "id": "l01s03sl",
       "number": 3,
-      "title": "Her numbers are lower",
+      "title": "Which role is closest to yours?",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -295,45 +328,384 @@
        {
         "kind": "text",
         "id": "l01s03x002",
-        "name": "Statement",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 136,
          "w": 1120,
-         "h": 169
+         "h": 46
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "She is arranging interpreters and accessible formats"
+            "text": "Choose one. You don’t need a title to lead."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b003",
+        "name": "Executive leadership",
+        "box": {
+         "x": 80,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Executive leadership",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "executive"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b004",
+        "name": "Managers and directors",
+        "box": {
+         "x": 652,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Managers and directors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "managers"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b005",
+        "name": "Supervisors",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Supervisors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "supervisors"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b006",
+        "name": "Policy and program",
+        "box": {
+         "x": 652,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Policy and program",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "policy"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b007",
+        "name": "Licensing and investigations",
+        "box": {
+         "x": 80,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Licensing and investigations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "licensing"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b008",
+        "name": "Eligibility and public service",
+        "box": {
+         "x": 652,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Eligibility and public service",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "eligibility"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b009",
+        "name": "Data, research and evaluation",
+        "box": {
+         "x": 80,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Data, research and evaluation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "data"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b010",
+        "name": "Finance, contracts and grants",
+        "box": {
+         "x": 652,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Finance, contracts and grants",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "finance"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b011",
+        "name": "Enterprise services",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Enterprise services",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "enterprise"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b012",
+        "name": "Administrative and technical support",
+        "box": {
+         "x": 652,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Administrative and technical support",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "admin"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b013",
+        "name": "Technology partners",
+        "box": {
+         "x": 80,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Technology partners",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "technology"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b014",
+        "name": "Another role",
+        "box": {
+         "x": 652,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Another role",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "other"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Picture a unit that is measured on how many applications it processes each month. One colleague’s numbers are noticeably lower than everyone else’s. When her supervisor looks closer, she learns why. This colleague spends extra time arranging interpreters and accessible formats, so people can complete the process fully.",
-       "media": "audl01s03",
-       "captions": "capl01s03"
+       "script": "First, choose the role closest to yours. You don’t need a title to lead. Later on, I’ll show you this style in work like yours."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The style",
+    "slides": [
      {
-      "id": "l01s04sl",
+      "id": "l02s01sl",
       "number": 4,
-      "title": "A clear exchange",
-      "design": "words-on-navy",
+      "title": "What it is",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s04x001",
+        "id": "l02s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -345,13 +717,13 @@
        },
        {
         "kind": "shape",
-        "id": "l01s04x002",
-        "name": "Field",
+        "id": "l02s01x002",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -359,35 +731,89 @@
        },
        {
         "kind": "text",
-        "id": "l01s04x003",
-        "name": "Words",
+        "id": "l02s01x003",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Clear goals, and recognition when they are met"
+            "text": "Clear expectations",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Results that are measured",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s04b012",
+        "id": "l02s01b015",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -398,35 +824,19 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s04p009"
+            "panel": "l02s01p012"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople25",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l01s04p009",
-        "name": "A clear exchange (1 of 3)",
+        "id": "l02s01p012",
+        "name": "What it is (1 of 3)",
         "kind": "panel",
-        "heading": "A clear exchange (1 of 3)",
+        "heading": "What it is (1 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -436,7 +846,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x010",
+          "id": "l02s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -449,6 +859,14 @@
             "style": "body",
             "runs": [
              {
+              "text": "Clear expectations, measured results and consequences that follow from them."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
               "text": "Transactional leadership is built on explicit, structured exchange. The leader defines clear operational goals, measurable performance standards, and exact expectations—and ties them directly to contingent rewards (compensation, bonuses, promotions, formal recognition, preferred assignments) or corrective consequences when standards are missed."
              }
             ]
@@ -457,22 +875,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b011",
+          "id": "l02s01b014",
           "name": "Next page",
           "box": {
-           "x": 783,
+           "x": 894,
            "y": 612,
-           "w": 449,
+           "w": 338,
            "h": 68
           },
-          "label": "A clear exchange, page 2",
+          "label": "What it is, page 2",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p006"
+              "panel": "l02s01p009"
              }
             ]
            }
@@ -481,10 +899,10 @@
         ]
        },
        {
-        "id": "l01s04p006",
-        "name": "A clear exchange (2 of 3)",
+        "id": "l02s01p009",
+        "name": "What it is (2 of 3)",
         "kind": "panel",
-        "heading": "A clear exchange (2 of 3)",
+        "heading": "What it is (2 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -494,7 +912,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x007",
+          "id": "l02s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -515,22 +933,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b008",
+          "id": "l02s01b011",
           "name": "Next page",
           "box": {
-           "x": 783,
+           "x": 894,
            "y": 612,
-           "w": 449,
+           "w": 338,
            "h": 68
           },
-          "label": "A clear exchange, page 3",
+          "label": "What it is, page 3",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p004"
+              "panel": "l02s01p007"
              }
             ]
            }
@@ -539,10 +957,10 @@
         ]
        },
        {
-        "id": "l01s04p004",
-        "name": "A clear exchange (3 of 3)",
+        "id": "l02s01p007",
+        "name": "What it is (3 of 3)",
         "kind": "panel",
-        "heading": "A clear exchange (3 of 3)",
+        "heading": "What it is (3 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -552,7 +970,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x005",
+          "id": "l02s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -575,207 +993,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: So the measure says she is behind, and the reality says she may be doing some of the most important work on the team. That tension seems to sit right at the center of today’s style.\n\nHost: It does. Transactional leadership is built on clear exchange. The leader sets clear goals and measurable standards, recognizes people when they meet them, and steps in promptly when work falls short. It does not try to reshape the culture or inspire deep change. It makes the existing system run reliably, predictably and fairly.",
-       "media": "audl01s04",
-       "captions": "capl01s04"
+       "script": "Transactional leadership is a clear agreement. Here’s what’s expected, here’s how we’ll measure it, and here’s what follows. People know where they stand."
       }
      },
      {
-      "id": "l01s05sl",
+      "id": "l02s02sl",
       "number": 5,
-      "title": "Two parts to it",
-      "design": "title-and-text",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s05x003",
-        "name": "Words 1",
-        "box": {
-         "x": 80,
-         "y": 231,
-         "w": 1120,
-         "h": 67
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Reward: recognize what was delivered",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 511,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Exception: step in when something slips",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: That sounds a little dry when you say it out loud. But I suspect many people actually appreciate knowing exactly where they stand with their supervisor.\n\nHost: Many do. Researchers describe two parts to it. One is contingent reward: being clear about what is expected and reliably recognizing people when they deliver it. The other is management by exception: watching performance against standards and stepping in when something slips. When the measures are fair and visible, people know exactly what success looks like.",
-       "media": "audl01s05",
-       "captions": "capl01s05"
-      }
-     },
-     {
-      "id": "l01s06sl",
-      "number": 6,
       "title": "What you might notice",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l01s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l01s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s06x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Targets, deadlines, and quick, specific feedback"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: Give me a picture of a transactional leader on a typical week. What would I see in their meetings and in their feedback?\n\nHost: Clear targets for each role, such as turnaround times, accuracy rates or project milestones. Prompt recognition for people who meet them. Quick, specific feedback when something misses the standard, based on the written expectation rather than personal criticism. Meetings that focus on deliverables and deadlines. And a preference for proven procedures over untested experiments.",
-       "media": "audl01s06",
-       "captions": "capl01s06"
-      }
-     },
-     {
-      "id": "l01s07sl",
-      "number": 7,
-      "title": "Five things to look for",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s07x001",
+        "id": "l02s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -787,30 +1017,30 @@
        },
        {
         "kind": "text",
-        "id": "l01s07x002",
+        "id": "l02s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
          "y": 144,
          "w": 1120,
-         "h": 49
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observable behavioral markers in an organizational setting include:"
+            "text": "Five things to look for. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 34
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l01s07b005",
+        "id": "l02s02b005",
         "name": "Open Crystal-clear KPIs and service-level agreements (SLAs)",
         "box": {
          "x": 80,
@@ -825,7 +1055,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p003"
+            "panel": "l02s02p003"
            }
           ]
          }
@@ -833,7 +1063,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b008",
+        "id": "l02s02b008",
         "name": "Open Direct link between performance and recognition",
         "box": {
          "x": 652,
@@ -848,7 +1078,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p006"
+            "panel": "l02s02p006"
            }
           ]
          }
@@ -856,7 +1086,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b011",
+        "id": "l02s02b011",
         "name": "Open Prompt, objective corrective feedback",
         "box": {
          "x": 80,
@@ -871,7 +1101,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p009"
+            "panel": "l02s02p009"
            }
           ]
          }
@@ -879,7 +1109,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b014",
+        "id": "l02s02b014",
         "name": "Open Focus on short-to-medium-term execution",
         "box": {
          "x": 652,
@@ -894,7 +1124,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p012"
+            "panel": "l02s02p012"
            }
           ]
          }
@@ -902,7 +1132,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b017",
+        "id": "l02s02b017",
         "name": "Open Stability over experimentation",
         "box": {
          "x": 80,
@@ -917,7 +1147,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p015"
+            "panel": "l02s02p015"
            }
           ]
          }
@@ -926,7 +1156,7 @@
       ],
       "panels": [
        {
-        "id": "l01s07p003",
+        "id": "l02s02p003",
         "name": "Crystal-clear KPIs and service-level agreements (SLAs)",
         "kind": "panel",
         "heading": "Crystal-clear KPIs and service-level agreements (SLAs)",
@@ -939,7 +1169,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x004",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -948,6 +1178,14 @@
            "h": 452
           },
           "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Observable behavioral markers in an organizational setting include:"
+             }
+            ]
+           },
            {
             "style": "body",
             "runs": [
@@ -962,7 +1200,7 @@
         ]
        },
        {
-        "id": "l01s07p006",
+        "id": "l02s02p006",
         "name": "Direct link between performance and recognition",
         "kind": "panel",
         "heading": "Direct link between performance and recognition",
@@ -975,7 +1213,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x007",
+          "id": "l02s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -998,7 +1236,7 @@
         ]
        },
        {
-        "id": "l01s07p009",
+        "id": "l02s02p009",
         "name": "Prompt, objective corrective feedback",
         "kind": "panel",
         "heading": "Prompt, objective corrective feedback",
@@ -1011,7 +1249,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x010",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1034,7 +1272,7 @@
         ]
        },
        {
-        "id": "l01s07p012",
+        "id": "l02s02p012",
         "name": "Focus on short-to-medium-term execution",
         "kind": "panel",
         "heading": "Focus on short-to-medium-term execution",
@@ -1047,7 +1285,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x013",
+          "id": "l02s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1070,7 +1308,7 @@
         ]
        },
        {
-        "id": "l01s07p015",
+        "id": "l02s02p015",
         "name": "Stability over experimentation",
         "kind": "panel",
         "heading": "Stability over experimentation",
@@ -1083,7 +1321,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x016",
+          "id": "l02s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1107,19 +1345,19 @@
        }
       ],
       "narration": {
-       "script": "Observable behavioral markers in an organizational setting include:"
+       "script": "Here are five things you might notice. Open each one, and think about where you’ve seen it."
       }
      },
      {
-      "id": "l01s08sl",
-      "number": 8,
-      "title": "Where it helps",
-      "design": "title-and-text",
-      "background": "navy",
+      "id": "l02s03sl",
+      "number": 6,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s08x001",
+        "id": "l02s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1130,35 +1368,128 @@
         "role": "title"
        },
        {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
         "kind": "text",
-        "id": "l01s08x002",
-        "name": "Statement",
+        "id": "l02s03x003",
+        "name": "Words",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "High-volume work with rules and deadlines"
+            "text": "Staff know exactly what counts; work that is not measured, including much of the care in the job, can go unseen."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "35% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "People know exactly what counts. But a lot of the care in this work never gets measured. And what isn’t measured can go unseen."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 7,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "High volume, clear rules, firm deadlines"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l01s08b008",
+        "id": "l02s04b009",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1170,16 +1501,32 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s08p005"
+            "panel": "l02s04p006"
            }
           ]
          }
         ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s08p005",
+        "id": "l02s04p006",
         "name": "Where it helps (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps (1 of 2)",
@@ -1192,7 +1539,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x006",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1222,7 +1569,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s08b007",
+          "id": "l02s04b008",
           "name": "Next page",
           "box": {
            "x": 822,
@@ -1237,7 +1584,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s08p003"
+              "panel": "l02s04p004"
              }
             ]
            }
@@ -1246,7 +1593,7 @@
         ]
        },
        {
-        "id": "l01s08p003",
+        "id": "l02s04p004",
         "name": "Where it helps (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps (2 of 2)",
@@ -1259,7 +1606,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x004",
+          "id": "l02s04x005",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1291,21 +1638,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Where does this approach genuinely shine? I imagine there are kinds of work where it is not just useful but necessary.\n\nHost: High volume, regulated, deadline driven work: processing benefits, payroll, technical help desks, grant compliance. People need clear standards and consistent accountability there. And the page makes a striking point: even the most inspiring strategy will collapse without this discipline underneath it, meaning clear milestones, named owners and consistent follow-through.",
-       "media": "audl01s08",
-       "captions": "capl01s08"
+       "script": "It helps when the work is high volume, with rules and deadlines. When the measures are fair and everyone can see them, people can do well."
       }
      },
      {
-      "id": "l01s09sl",
-      "number": 9,
+      "id": "l02s05sl",
+      "number": 8,
       "title": "Where it falls short",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s09x001",
+        "id": "l02s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1316,49 +1661,35 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s09x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s09x003",
-        "name": "Words",
+        "id": "l02s05x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It buys compliance, not commitment."
+            "text": "It gets people to comply, not to care more"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l01s09b009",
+        "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1370,32 +1701,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s09p006"
+            "panel": "l02s05p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "7% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s09p006",
+        "id": "l02s05p005",
         "name": "Where it falls short (1 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (1 of 2)",
@@ -1408,7 +1723,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x007",
+          "id": "l02s05x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1438,7 +1753,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s09b008",
+          "id": "l02s05b007",
           "name": "Next page",
           "box": {
            "x": 758,
@@ -1453,7 +1768,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s09p004"
+              "panel": "l02s05p003"
              }
             ]
            }
@@ -1462,7 +1777,7 @@
         ]
        },
        {
-        "id": "l01s09p004",
+        "id": "l02s05p003",
         "name": "Where it falls short (2 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (2 of 2)",
@@ -1475,7 +1790,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x005",
+          "id": "l02s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1507,207 +1822,25 @@
        }
       ],
       "narration": {
-       "script": "Co-host: And yet there is a ceiling, isn’t there? What can this style not do, no matter how well it is run?\n\nHost: The page puts it simply: it buys compliance, not commitment. People rarely go above and beyond, challenge broken systems or help across teams if those things are not rewarded. And in public service, where pay scales and budgets limit rewards, a leader who relies only on incentives runs out of levers quickly.",
-       "media": "audl01s09",
-       "captions": "capl01s09"
+       "script": "Where does it fall short? It gets people to meet the number. It doesn’t get them to speak up when the number is wrong. When a measure becomes the whole goal, the real goal gets lost."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Equity",
+    "slides": [
      {
-      "id": "l01s10sl",
-      "number": 10,
-      "title": "When a measure becomes a target",
-      "design": "title-and-text",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s10x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l01s10x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s10x003",
-        "name": "Words 1",
-        "box": {
-         "x": 80,
-         "y": 231,
-         "w": 1120,
-         "h": 67
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The dashboard turns green",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l01s10x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l01s10x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 511,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The outcomes for real people get worse",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: There is a famous idea about measures that seems to apply here. Can you explain it in plain terms for listeners who have not heard of it?\n\nHost: It is often called Goodhart’s law: when a measure becomes a target, it stops being a good measure. If a unit is judged only on how fast cases close, people may rush complex situations or avoid hard cases to protect their numbers. The dashboard turns green while the outcomes for real people get worse.",
-       "media": "audl01s10",
-       "captions": "capl01s10"
-      }
-     },
-     {
-      "id": "l01s11sl",
-      "number": 11,
-      "title": "Fair when it is written down",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s11x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l01s11x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s11x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Clear criteria protect people from vague judgments"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto12b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: Which brings us back to the colleague arranging interpreters. How does the page describe transactional leadership’s effect on fair service and on staff?\n\nHost: As double-edged, and surprisingly important. On the helpful side, it can turn equity from good intentions into real accountability, by building things like timely accommodations or accessible documents into how performance is measured. And clear, written criteria protect people from vague judgments, such as someone just not feeling like leadership material, which is exactly where bias tends to hide.",
-       "media": "audl01s11",
-       "captions": "capl01s11"
-      }
-     },
-     {
-      "id": "l01s12sl",
-      "number": 12,
-      "title": "When the measure punishes care",
+      "id": "l03s01sl",
+      "number": 9,
+      "title": "How it can advance equity",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s12x001",
+        "id": "l03s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1719,7 +1852,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s12x002",
+        "id": "l03s01x002",
         "name": "Statement",
         "box": {
          "x": 80,
@@ -1732,7 +1865,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Extra time with someone looks like a slow day"
+            "text": "A goal with a name and a date gets done"
            }
           ]
          }
@@ -1740,25 +1873,83 @@
         "role": "body",
         "size": 72,
         "align": "center"
+       },
+       {
+        "kind": "button",
+        "id": "l03s01b005",
+        "name": "Learn more",
+        "box": {
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s01p003"
+           }
+          ]
+         }
+        ]
        }
       ],
-      "panels": [],
+      "panels": [
+       {
+        "id": "l03s01p003",
+        "name": "How it can advance equity",
+        "kind": "panel",
+        "heading": "How it can advance equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s01x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transactional leadership has a surprisingly important—yet double-edged—role in equity, access and inclusion. On its own, it cannot build a deeply inclusive culture; however, without transactional accountability, equity initiatives almost always stall into voluntary good intentions."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
       "narration": {
-       "script": "Co-host: And on the harmful side, I suspect the opening story is the clearest example we could ask for. Measures that quietly punish the people doing the most careful work.\n\nHost: Exactly. If a worker is measured only on calls closed per hour, spending extra time with someone who uses an interpreter or has a cognitive disability makes her numbers look worse. Poorly designed measures can reward unequal service. They can also miss invisible work entirely, such as mentoring newer colleagues or working around tools that are not accessible.",
-       "media": "audl01s12",
-       "captions": "capl01s12"
+       "script": "How does it advance equity? Good intentions stall. A clear measure, with a name and a date, gets done. And written criteria protect people from being judged on a feeling."
       }
      },
      {
-      "id": "l01s13sl",
-      "number": 13,
-      "title": "How it affects staff and fair service",
+      "id": "l03s02sl",
+      "number": 10,
+      "title": "Ways it advances equity",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s13x001",
+        "id": "l03s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1770,7 +1961,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s13x002",
+        "id": "l03s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -1783,7 +1974,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Open each effect."
+            "text": "Open each one."
            }
           ]
          }
@@ -1793,13 +1984,13 @@
        },
        {
         "kind": "button",
-        "id": "l01s13b005",
+        "id": "l03s02b005",
         "name": "Open Turning equity from vague values into measurable accountability",
         "box": {
          "x": 80,
          "y": 240,
          "w": 1120,
-         "h": 72
+         "h": 96
         },
         "label": "Turning equity from vague values into measurable accountability",
         "style": "secondary",
@@ -1808,7 +1999,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s13p003"
+            "panel": "l03s02p003"
            }
           ]
          }
@@ -1816,13 +2007,13 @@
        },
        {
         "kind": "button",
-        "id": "l01s13b008",
+        "id": "l03s02b008",
         "name": "Open Reducing subjective bias through objective criteria",
         "box": {
          "x": 80,
-         "y": 332,
+         "y": 356,
          "w": 1120,
-         "h": 72
+         "h": 96
         },
         "label": "Reducing subjective bias through objective criteria",
         "style": "secondary",
@@ -1831,76 +2022,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s13p006"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s13b011",
-        "name": "Open “Check-the-box” compliance without cultural change",
-        "box": {
-         "x": 80,
-         "y": 424,
-         "w": 1120,
-         "h": 72
-        },
-        "label": "“Check-the-box” compliance without cultural change",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s13p009"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s13b014",
-        "name": "Open Biased metrics that penalize equity-centered work",
-        "box": {
-         "x": 80,
-         "y": 516,
-         "w": 1120,
-         "h": 72
-        },
-        "label": "Biased metrics that penalize equity-centered work",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s13p012"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s13b017",
-        "name": "Open Ignoring invisible emotional and accessibility labor",
-        "box": {
-         "x": 80,
-         "y": 608,
-         "w": 1120,
-         "h": 72
-        },
-        "label": "Ignoring invisible emotional and accessibility labor",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s13p015"
+            "panel": "l03s02p006"
            }
           ]
          }
@@ -1909,7 +2031,7 @@
       ],
       "panels": [
        {
-        "id": "l01s13p003",
+        "id": "l03s02p003",
         "name": "Turning equity from vague values into measurable accountabilit",
         "kind": "panel",
         "heading": "Turning equity from vague values into measurable accountabilit",
@@ -1922,7 +2044,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s13x004",
+          "id": "l03s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1945,7 +2067,7 @@
         ]
        },
        {
-        "id": "l01s13p006",
+        "id": "l03s02p006",
         "name": "Reducing subjective bias through objective criteria",
         "kind": "panel",
         "heading": "Reducing subjective bias through objective criteria",
@@ -1958,7 +2080,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s13x007",
+          "id": "l03s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1979,9 +2101,206 @@
           "size": 34
          }
         ]
+       }
+      ],
+      "narration": {
+       "script": "Here are the ways it helps. Open each one and take your time."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 11,
+      "title": "Where it can get in the way",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
        },
        {
-        "id": "l01s13p009",
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The measure can punish good care"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "5% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Where can it get in the way? Picture two workers. One rushes. One takes the time to bring in an interpreter. If we count only speed, the second one looks worse. That measure is working against us."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 12,
+      "title": "What to watch for",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b005",
+        "name": "Open “Check-the-box” compliance without cultural change",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "“Check-the-box” compliance without cultural change",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b008",
+        "name": "Open Biased metrics that penalize equity-centered work",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Biased metrics that penalize equity-centered work",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b011",
+        "name": "Open Ignoring invisible emotional and accessibility labor",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Ignoring invisible emotional and accessibility labor",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p003",
         "name": "“Check-the-box” compliance without cultural change",
         "kind": "panel",
         "heading": "“Check-the-box” compliance without cultural change",
@@ -1994,7 +2313,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s13x010",
+          "id": "l03s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2017,7 +2336,7 @@
         ]
        },
        {
-        "id": "l01s13p012",
+        "id": "l03s04p006",
         "name": "Biased metrics that penalize equity-centered work",
         "kind": "panel",
         "heading": "Biased metrics that penalize equity-centered work",
@@ -2030,7 +2349,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s13x013",
+          "id": "l03s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2053,7 +2372,7 @@
         ]
        },
        {
-        "id": "l01s13p015",
+        "id": "l03s04p009",
         "name": "Ignoring invisible emotional and accessibility labor",
         "kind": "panel",
         "heading": "Ignoring invisible emotional and accessibility labor",
@@ -2066,7 +2385,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s13x016",
+          "id": "l03s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2090,25 +2409,962 @@
        }
       ],
       "narration": {
-       "script": "Transactional leadership has a surprisingly important—yet double-edged—role in equity, access and inclusion. On its own, it cannot build a deeply inclusive culture; however, without transactional accountability, equity initiatives almost always stall into voluntary good intentions."
+       "script": "And here’s what to watch for. Open each one. It’s better to see it early."
       }
      }
     ]
    },
    {
-    "id": "lesson02sec",
-    "title": "Your turn",
+    "id": "lesson04sec",
+    "title": "At work",
     "slides": [
      {
-      "id": "l02s01sl",
-      "number": 14,
-      "title": "A moment at work (1 of 2)",
+      "id": "l04s01sl",
+      "number": 13,
+      "title": "In work like yours",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s01x001",
+        "id": "l04s01x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s01x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s01x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 140,
+         "w": 464,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What this style can look like in your role"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b034",
+        "name": "Open the example for my role",
+        "box": {
+         "x": 80,
+         "y": 520,
+         "w": 440,
+         "h": 72
+        },
+        "label": "Open the example for my role",
+        "style": "primary",
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "executive"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p012"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "managers"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p014"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "supervisors"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p016"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "policy"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p018"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "licensing"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p020"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "eligibility"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p022"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "data"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p024"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "finance"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p026"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "enterprise"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p028"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "admin"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p030"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "technology"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p032"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "any": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": ""
+            },
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "other"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b035",
+        "name": "See all 11 roles",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 440,
+         "h": 72
+        },
+        "label": "See all 11 roles",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x036",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto12b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s01p009",
+        "name": "All 11 roles (1 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Executive leadership. Every division reports on one access measure, right next to its budget measures."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Managers and directors. You find that a speed target makes staff skip questions about access. You add a quality measure beside it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Supervisors. You recognize the person whose careful calls take longer, and you tell the team why it matters."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Policy and program. Your workplan gives each equity action an owner and a date, like everything else in it."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b011",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p006",
+        "name": "All 11 roles (2 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Licensing and investigations. You track how fast reviews close, and also whether people understood the result."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Eligibility and public service. The call timer is running and an interpreter is on the line. Your team marks those calls so the extra time counts as good work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Data, research and evaluation. You ask what a measure leaves out before it goes on the dashboard."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Finance, contracts and grants. The contract includes an accessibility requirement, and you check it before the payment is made."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b008",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p004",
+        "name": "All 11 roles (3 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Enterprise services. Interviewers use the same questions and the same scoring for everyone, agreed before the first interview."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Administrative and technical support. You’re counted on how many calls you answer. You also note how many people needed another format."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Technology partners. A ticket isn’t closed when the code ships. It’s closed when it works with a screen reader."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p012",
+        "name": "Executive leadership",
+        "kind": "panel",
+        "heading": "Executive leadership",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Every division reports on one access measure, right next to its budget measures."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p014",
+        "name": "Managers and directors",
+        "kind": "panel",
+        "heading": "Managers and directors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x015",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You find that a speed target makes staff skip questions about access. You add a quality measure beside it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p016",
+        "name": "Supervisors",
+        "kind": "panel",
+        "heading": "Supervisors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x017",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You recognize the person whose careful calls take longer, and you tell the team why it matters."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p018",
+        "name": "Policy and program",
+        "kind": "panel",
+        "heading": "Policy and program",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your workplan gives each equity action an owner and a date, like everything else in it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p020",
+        "name": "Licensing and investigations",
+        "kind": "panel",
+        "heading": "Licensing and investigations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x021",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You track how fast reviews close, and also whether people understood the result."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p022",
+        "name": "Eligibility and public service",
+        "kind": "panel",
+        "heading": "Eligibility and public service",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x023",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The call timer is running and an interpreter is on the line. Your team marks those calls so the extra time counts as good work."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p024",
+        "name": "Data, research and evaluation",
+        "kind": "panel",
+        "heading": "Data, research and evaluation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x025",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You ask what a measure leaves out before it goes on the dashboard."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p026",
+        "name": "Finance, contracts and grants",
+        "kind": "panel",
+        "heading": "Finance, contracts and grants",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x027",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The contract includes an accessibility requirement, and you check it before the payment is made."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p028",
+        "name": "Enterprise services",
+        "kind": "panel",
+        "heading": "Enterprise services",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x029",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Interviewers use the same questions and the same scoring for everyone, agreed before the first interview."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p030",
+        "name": "Administrative and technical support",
+        "kind": "panel",
+        "heading": "Administrative and technical support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x031",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You’re counted on how many calls you answer. You also note how many people needed another format."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p032",
+        "name": "Technology partners",
+        "kind": "panel",
+        "heading": "Technology partners",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x033",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A ticket isn’t closed when the code ships. It’s closed when it works with a screen reader."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now let’s bring it into your own work. Open the example for your role. Then ask yourself, where have I seen something like this?"
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 14,
+      "title": "An example: CLAS Standard 10",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2120,7 +3376,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s01x002",
+        "id": "l04s02x002",
         "name": "Photograph",
         "box": {
          "x": 0,
@@ -2128,15 +3384,15 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople08",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "18% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
-        "id": "l02s01x003",
+        "id": "l04s02x003",
         "name": "Field",
         "box": {
          "x": 680,
@@ -2150,10 +3406,141 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x004",
+        "id": "l04s02x004",
         "name": "Words",
         "box": {
          "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Keep checking, and keep improving"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p005",
+        "name": "An example: CLAS Standard 10",
+        "kind": "panel",
+        "heading": "An example: CLAS Standard 10",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "CLAS Standard 10: Ongoing assessment and quality improvement."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Take CLAS Standard 10. It asks us to keep checking how we’re doing on this work, and to build it into how we measure quality. So a transactional leader puts language access on the same page as speed. If it matters, we count it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Take CLAS Standard 10. It asks us to keep checking how we’re doing on this work, and to build it into how we measure quality. So a transactional leader puts language access on the same page as speed. If it matters, we count it."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 15,
+      "title": "A moment at work (1 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
          "y": 136,
          "w": 464,
          "h": 560
@@ -2171,6 +3558,22 @@
         "role": "body",
         "size": 52,
         "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l04s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
@@ -2179,15 +3582,15 @@
       }
      },
      {
-      "id": "l02s02sl",
-      "number": 15,
+      "id": "l04s04sl",
+      "number": 16,
       "title": "A moment at work (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s02x001",
+        "id": "l04s04x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2199,7 +3602,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s02x002",
+        "id": "l04s04x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2213,7 +3616,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s02x003",
+        "id": "l04s04x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2237,7 +3640,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s02x004",
+        "id": "l04s04x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2258,15 +3661,15 @@
       }
      },
      {
-      "id": "l02s03sl",
-      "number": 16,
-      "title": "Your choice",
+      "id": "l04s05sl",
+      "number": 17,
+      "title": "What would you do?",
       "design": "practice",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s03x001",
+        "id": "l04s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2278,7 +3681,7 @@
        },
        {
         "kind": "question",
-        "id": "l02s03x005",
+        "id": "l04s05x005",
         "name": "Practice question",
         "box": {
          "x": 0,
@@ -2292,19 +3695,18 @@
          "prompt": "What do you do?",
          "choices": [
           {
-           "id": "l02s03q002",
+           "id": "l04s05q002",
            "text": "Remind her of the target, and ask her to speed up.",
            "feedback": "The number improves, but the care that makes assessments fair is lost. The team learns that access work doesn’t count."
           },
           {
-           "id": "l02s03q003",
+           "id": "l04s05q003",
            "text": "Quietly excuse her from the target this month.",
            "feedback": "It’s kind, but it treats access work as an exception rather than part of the job, and the measure that hid it stays the same."
           },
           {
-           "id": "l02s03q004",
+           "id": "l04s05q004",
            "text": "Recognize the access work openly, and propose adding it to how the unit measures quality, alongside the count.",
-           "fits": true,
            "feedback": "Clear expectations stay, but now they reward the work that makes assessments fair."
           }
          ]
@@ -2313,19 +3715,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Your unit is measured on how many applications are processed each month. One colleague’s numbers are lower, and you learn why: she spends extra time arranging interpreters and accessible formats so people can complete the process fully.\n\nWhat do you do?\n\nRemind her of the target, and ask her to speed up.\n\nQuietly excuse her from the target this month.\n\nRecognize the access work openly, and propose adding it to how the unit measures quality, alongside the count."
+       "script": "What would you do? There’s no score here, and nobody is judging you. Choose one, and I’ll tell you what I think."
       }
      },
      {
-      "id": "l02s04sl",
-      "number": 17,
+      "id": "l04s06sl",
+      "number": 18,
       "title": "How each choice lands",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s04x001",
+        "id": "l04s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2337,7 +3739,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x002",
+        "id": "l04s06x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2360,7 +3762,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b005",
+        "id": "l04s06b005",
         "name": "Open The first choice",
         "box": {
          "x": 80,
@@ -2375,7 +3777,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p003"
+            "panel": "l04s06p003"
            }
           ]
          }
@@ -2383,7 +3785,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b008",
+        "id": "l04s06b008",
         "name": "Open The second choice",
         "box": {
          "x": 80,
@@ -2398,7 +3800,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p006"
+            "panel": "l04s06p006"
            }
           ]
          }
@@ -2406,7 +3808,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b011",
+        "id": "l04s06b011",
         "name": "Open The third choice",
         "box": {
          "x": 80,
@@ -2421,7 +3823,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p009"
+            "panel": "l04s06p009"
            }
           ]
          }
@@ -2430,7 +3832,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p003",
+        "id": "l04s06p003",
         "name": "The first choice",
         "kind": "panel",
         "heading": "The first choice",
@@ -2443,7 +3845,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x004",
+          "id": "l04s06x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2482,7 +3884,7 @@
         ]
        },
        {
-        "id": "l02s04p006",
+        "id": "l04s06p006",
         "name": "The second choice",
         "kind": "panel",
         "heading": "The second choice",
@@ -2495,7 +3897,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x007",
+          "id": "l04s06x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2534,7 +3936,7 @@
         ]
        },
        {
-        "id": "l02s04p009",
+        "id": "l04s06p009",
         "name": "The third choice",
         "kind": "panel",
         "heading": "The third choice",
@@ -2547,7 +3949,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x010",
+          "id": "l04s06x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2587,100 +3989,25 @@
        }
       ],
       "narration": {
-       "script": "Open a choice to see what it does for staff and for the people you serve."
+       "script": "Every choice lands on someone. Open each one, and see what it does for your staff and for the people we serve."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Take it with you",
+    "slides": [
      {
-      "id": "l02s05sl",
-      "number": 18,
-      "title": "A stronger response",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l02s05x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Count the access work too"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l02s05x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople18",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So what should that supervisor actually do? Telling her to speed up feels wrong, but simply excusing her from the target does not feel quite right either.\n\nHost: Recognize the access work openly, and propose adding it to how the unit measures quality, alongside the count. Clear expectations stay, but now they reward the work that makes the process fair. Access becomes the standard for everyone, rather than one person’s extra effort.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
-      }
-     },
-     {
-      "id": "l02s06sl",
+      "id": "l05s01sl",
       "number": 19,
       "title": "What to do",
-      "design": "two-halves",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s06x001",
+        "id": "l05s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2691,141 +4018,104 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s06x002",
-        "name": "Field 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 640,
-         "h": 476
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s06x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 476
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s06x004",
-        "name": "Words 1",
+        "id": "l05s01x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 286,
-         "w": 504,
-         "h": 129
+         "y": 144,
+         "w": 1120,
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Balance speed with quality",
-            "strong": true
+            "text": "Three things to do. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s06x005",
-        "name": "Words 2",
-        "box": {
-         "x": 664,
-         "y": 262,
-         "w": 568,
-         "h": 177
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Pair the measures with purpose",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s06x006",
-        "name": "Foot",
-        "box": {
-         "x": 0,
-         "y": 588,
-         "w": 1280,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l02s06b012",
-        "name": "Learn more",
+        "id": "l05s01b005",
+        "name": "Open Audit every KPI for equity side effects",
         "box": {
          "x": 80,
-         "y": 620,
-         "w": 360,
-         "h": 68
+         "y": 240,
+         "w": 1120,
+         "h": 96
         },
-        "label": "Learn more",
-        "style": "primary",
+        "label": "Audit every KPI for equity side effects",
+        "style": "secondary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s06p009"
+            "panel": "l05s01p003"
            }
           ]
          }
         ]
        },
        {
-        "kind": "shape",
-        "id": "l02s06x013",
-        "name": "Second half, foot",
+        "kind": "button",
+        "id": "l05s01b008",
+        "name": "Open Include inclusive behaviors in supervisory evaluations",
         "box": {
-         "x": 640,
-         "y": 588,
-         "w": 640,
-         "h": 132
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
         },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
+        "label": "Include inclusive behaviors in supervisory evaluations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b011",
+        "name": "Open Pair transactional accountability with transformational purpose",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Pair transactional accountability with transformational purpose",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p009"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [
        {
-        "id": "l02s06p009",
-        "name": "What to do (1 of 2)",
+        "id": "l05s01p003",
+        "name": "Audit every KPI for equity side effects",
         "kind": "panel",
-        "heading": "What to do (1 of 2)",
+        "heading": "Audit every KPI for equity side effects",
         "area": {
          "x": 16,
          "y": 120,
@@ -2835,13 +4125,13 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s06x010",
+          "id": "l05s01x004",
           "name": "Words",
           "box": {
            "x": 48,
            "y": 216,
            "w": 1184,
-           "h": 376
+           "h": 452
           },
           "paragraphs": [
            {
@@ -2856,50 +4146,20 @@
             "style": "body",
             "runs": [
              {
-              "text": "Audit every KPI for equity side effects. Ask of every performance metric: “Does hitting this number encourage staff to rush past clients with language, disability, or complex access needs?” Balance speed metrics with quality and equity-outcome metrics."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Include inclusive behaviors in supervisory evaluations. Make equitable people management, accessibility compliance, and psychological safety formal components of manager performance reviews—not optional extras."
+              "text": "Ask of every performance metric: “Does hitting this number encourage staff to rush past clients with language, disability, or complex access needs?” Balance speed metrics with quality and equity-outcome metrics."
              }
             ]
            }
-          ]
-         },
-         {
-          "kind": "button",
-          "id": "l02s06b011",
-          "name": "Next page",
-          "box": {
-           "x": 870,
-           "y": 612,
-           "w": 362,
-           "h": 68
-          },
-          "label": "What to do, page 2",
-          "style": "primary",
-          "when": [
-           {
-            "then": [
-             {
-              "do": "show-panel",
-              "panel": "l02s06p007"
-             }
-            ]
-           }
-          ]
+          ],
+          "size": 34
          }
         ]
        },
        {
-        "id": "l02s06p007",
-        "name": "What to do (2 of 2)",
+        "id": "l05s01p006",
+        "name": "Include inclusive behaviors in supervisory evaluations",
         "kind": "panel",
-        "heading": "What to do (2 of 2)",
+        "heading": "Include inclusive behaviors in supervisory evaluations",
         "area": {
          "x": 16,
          "y": 120,
@@ -2909,7 +4169,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s06x008",
+          "id": "l05s01x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2922,23 +4182,58 @@
             "style": "body",
             "runs": [
              {
-              "text": "Pair transactional accountability with transformational purpose. Use clear metrics to guarantee baseline fairness and execution, while grounding the team in why those standards matter to human dignity and community trust."
+              "text": "Make equitable people management, accessibility compliance, and psychological safety formal components of manager performance reviews—not optional extras."
              }
             ]
            }
-          ]
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p009",
+        "name": "Pair transactional accountability with transformational purpos",
+        "kind": "panel",
+        "heading": "Pair transactional accountability with transformational purpos",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Use clear metrics to guarantee baseline fairness and execution, while grounding the team in why those standards matter to human dignity and community trust."
+             }
+            ]
+           }
+          ],
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "Co-host: That feels like the real lesson of the style: keep the clarity, but measure the right things. What else does the page recommend for leaders who rely on measures?\n\nHost: Look at every measure and ask whether hitting it encourages people to rush past someone with language, disability or complex needs, and balance speed with quality. Include fair people management and accessibility in how supervisors themselves are evaluated. And pair the measures with purpose, so the team understands why the standards matter to people’s dignity and to public trust.",
-       "media": "audl02s06",
-       "captions": "capl02s06"
+       "script": "So what do we do about it? Here are three things. Open each one."
       }
      },
      {
-      "id": "l02s07sl",
+      "id": "l05s02sl",
       "number": 20,
       "title": "A question to carry with you",
       "design": "words-on-navy",
@@ -2946,7 +4241,7 @@
       "objects": [
        {
         "kind": "title",
-        "id": "l02s07x001",
+        "id": "l05s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2957,11 +4252,27 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s07x002",
-        "name": "Field",
+        "kind": "picture",
+        "id": "l05s02x002",
+        "name": "Photograph",
         "box": {
          "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople18",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
          "y": 112,
          "w": 600,
          "h": 608
@@ -2972,10 +4283,10 @@
        },
        {
         "kind": "text",
-        "id": "l02s07x003",
+        "id": "l05s02x004",
         "name": "Words",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 136,
          "w": 464,
          "h": 560
@@ -2993,41 +4304,482 @@
         "role": "body",
         "size": 52,
         "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l02s07x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "94% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Here is a question to carry with you. What important work on your team does not show up in any measure, and who is doing it? Thank you for listening.",
-       "media": "audl02s07",
-       "captions": "capl02s07"
+       "script": "Here’s a question to carry with you. What important work on your team doesn’t show up in any measure?"
       }
      },
      {
-      "id": "l02s08sl",
+      "id": "l05s03sl",
       "number": 21,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
+      "title": "Tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s08x001",
+        "id": "l05s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 1120,
+         "h": 169
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Find what your measure leaves out"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Tomorrow, take one number your team is judged on. Ask, who could be hurt when we hit this number? Then ask what we should count beside it."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 22,
+      "title": "My commitment",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one for this week. It’s only for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x006",
+        "name": "Row 1",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x007",
+        "name": "Commitment 1",
+        "box": {
+         "x": 80,
+         "y": 216,
+         "w": 910,
+         "h": 130
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll name one piece of unmeasured work out loud, and thank the person who does it."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Choose commitment 1",
+        "box": {
+         "x": 972,
+         "y": 247,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 1",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x012",
+        "name": "Row 2",
+        "box": {
+         "x": 80,
+         "y": 373,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x013",
+        "name": "Commitment 2",
+        "box": {
+         "x": 80,
+         "y": 402,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll put a name and a date next to one equity goal."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b014",
+        "name": "Choose commitment 2",
+        "box": {
+         "x": 972,
+         "y": 416,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 2",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x018",
+        "name": "Row 3",
+        "box": {
+         "x": 80,
+         "y": 542,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x019",
+        "name": "Commitment 3",
+        "box": {
+         "x": 80,
+         "y": 571,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll share the criteria before I make the judgment."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b020",
+        "name": "Choose commitment 3",
+        "box": {
+         "x": 972,
+         "y": 585,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 3",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p003",
+        "name": "My commitment, choice 1",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This week, I’ll name one piece of unmeasured work out loud, and thank the person who does it.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p009",
+        "name": "My commitment, choice 2",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x010",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll put a name and a date next to one equity goal.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x011",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p015",
+        "name": "My commitment, choice 3",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x016",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll share the criteria before I make the judgment.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x017",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Last thing. Choose one commitment for this week. Nobody will check it but you. Write it down, and put it where you’ll see it."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 23,
+      "title": "Listen to a conversation",
+      "design": "words-on-navy",
+      "background": "light",
+      "extra": true,
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -3039,26 +4791,26 @@
        },
        {
         "kind": "shape",
-        "id": "l02s08x002",
+        "id": "l05s05x002",
         "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 576,
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "white",
+        "fill": "light",
         "stroke": 1
        },
        {
         "kind": "text",
-        "id": "l02s08x003",
+        "id": "l05s05x003",
         "name": "Words",
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 440,
          "h": 560
         },
         "paragraphs": [
@@ -3066,47 +4818,65 @@
           "style": "body",
           "runs": [
            {
-            "text": "This week, I’ll name one piece of unmeasured work out loud, and thank the person who does it."
+            "text": "Optional"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two people talk this style through"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About 5 minutes"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
+        "size": 44,
         "ruled": true
        },
        {
         "kind": "picture",
-        "id": "l02s08x004",
+        "id": "l05s05x004",
         "name": "Photograph",
         "box": {
-         "x": 600,
+         "x": 576,
          "y": 112,
-         "w": 680,
+         "w": 704,
          "h": 608
         },
-        "media": "picphoto02",
+        "media": "picpeople25",
         "fit": "fill",
         "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "This week, I’ll name one piece of unmeasured work out loud, and thank the person who does it."
+       "script": "Host: Picture a unit that is measured on how many applications it processes each month. One colleague’s numbers are noticeably lower than everyone else’s. When her supervisor looks closer, she learns why. This colleague spends extra time arranging interpreters and accessible formats, so people can complete the process fully.\n\nCo-host: So the measure says she is behind, and the reality says she may be doing some of the most important work on the team. That tension seems to sit right at the center of today’s style.\n\nHost: It does. Transactional leadership is built on clear exchange. The leader sets clear goals and measurable standards, recognizes people when they meet them, and steps in promptly when work falls short. It does not try to reshape the culture or inspire deep change. It makes the existing system run reliably, predictably and fairly.\n\nCo-host: That sounds a little dry when you say it out loud. But I suspect many people actually appreciate knowing exactly where they stand with their supervisor.\n\nHost: Many do. Researchers describe two parts to it. One is contingent reward: being clear about what is expected and reliably recognizing people when they deliver it. The other is management by exception: watching performance against standards and stepping in when something slips. When the measures are fair and visible, people know exactly what success looks like.\n\nCo-host: Give me a picture of a transactional leader on a typical week. What would I see in their meetings and in their feedback?\n\nHost: Clear targets for each role, such as turnaround times, accuracy rates or project milestones. Prompt recognition for people who meet them. Quick, specific feedback when something misses the standard, based on the written expectation rather than personal criticism. Meetings that focus on deliverables and deadlines. And a preference for proven procedures over untested experiments.\n\nCo-host: Where does this approach genuinely shine? I imagine there are kinds of work where it is not just useful but necessary.\n\nHost: High volume, regulated, deadline driven work: processing benefits, payroll, technical help desks, grant compliance. People need clear standards and consistent accountability there. And the page makes a striking point: even the most inspiring strategy will collapse without this discipline underneath it, meaning clear milestones, named owners and consistent follow-through.\n\nCo-host: And yet there is a ceiling, isn’t there? What can this style not do, no matter how well it is run?\n\nHost: The page puts it simply: it buys compliance, not commitment. People rarely go above and beyond, challenge broken systems or help across teams if those things are not rewarded. And in public service, where pay scales and budgets limit rewards, a leader who relies only on incentives runs out of levers quickly.\n\nCo-host: There is a famous idea about measures that seems to apply here. Can you explain it in plain terms for listeners who have not heard of it?\n\nHost: It is often called Goodhart’s law: when a measure becomes a target, it stops being a good measure. If a unit is judged only on how fast cases close, people may rush complex situations or avoid hard cases to protect their numbers. The dashboard turns green while the outcomes for real people get worse.\n\nCo-host: Which brings us back to the colleague arranging interpreters. How does the page describe transactional leadership’s effect on fair service and on staff?\n\nHost: As double-edged, and surprisingly important. On the helpful side, it can turn equity from good intentions into real accountability, by building things like timely accommodations or accessible documents into how performance is measured. And clear, written criteria protect people from vague judgments, such as someone just not feeling like leadership material, which is exactly where bias tends to hide.\n\nCo-host: And on the harmful side, I suspect the opening story is the clearest example we could ask for. Measures that quietly punish the people doing the most careful work.\n\nHost: Exactly. If a worker is measured only on calls closed per hour, spending extra time with someone who uses an interpreter or has a cognitive disability makes her numbers look worse. Poorly designed measures can reward unequal service. They can also miss invisible work entirely, such as mentoring newer colleagues or working around tools that are not accessible.\n\nCo-host: So what should that supervisor actually do? Telling her to speed up feels wrong, but simply excusing her from the target does not feel quite right either.\n\nHost: Recognize the access work openly, and propose adding it to how the unit measures quality, alongside the count. Clear expectations stay, but now they reward the work that makes the process fair. Access becomes the standard for everyone, rather than one person’s extra effort.\n\nCo-host: That feels like the real lesson of the style: keep the clarity, but measure the right things. What else does the page recommend for leaders who rely on measures?\n\nHost: Look at every measure and ask whether hitting it encourages people to rush past someone with language, disability or complex needs, and balance speed with quality. Include fair people management and accessibility in how supervisors themselves are evaluated. And pair the measures with purpose, so the team understands why the standards matter to people’s dignity and to public trust.\n\nHost: Here is a question to carry with you. What important work on your team does not show up in any measure, and who is doing it? Thank you for listening.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 22,
-      "title": "You’ve reached the end",
+      "id": "l05s06sl",
+      "number": 24,
+      "title": "Thank you",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l05s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -3118,7 +4888,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b002",
+        "id": "l05s06b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -3133,7 +4903,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s10sl"
+            "slide": "l05s07sl"
            }
           ]
          }
@@ -3141,7 +4911,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b003",
+        "id": "l05s06b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -3165,19 +4935,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. Open the Resources, or start again."
+       "script": "Thank you for being here. People work toward what we count. So let’s make sure we’re counting the right things."
       }
      },
      {
-      "id": "l02s10sl",
-      "number": 23,
-      "title": "Resources",
+      "id": "l05s07sl",
+      "number": 25,
+      "title": "Resources (1 of 2)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s10x001",
+        "id": "l05s07x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -3189,13 +4959,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x002",
+        "id": "l05s07x002",
         "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 152
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3203,13 +4973,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x003",
+        "id": "l05s07x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 112,
+         "y": 134,
          "w": 1184,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3234,17 +5004,17 @@
          }
         ],
         "role": "body",
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "text",
-        "id": "l02s10x004",
+        "id": "l05s07x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 288,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
@@ -3266,17 +5036,17 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "shape",
-        "id": "l02s10x005",
+        "id": "l05s07x005",
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 416,
+         "y": 516,
          "w": 1280,
-         "h": 152
+         "h": 204
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3284,13 +5054,86 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x006",
+        "id": "l05s07x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 416,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leadership collection",
+            "href": "/learn/leadership#collection",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The opening course and all 16 styles."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nTransactional leadership: the full page. Everything in this course on one page.\n\nThe leadership collection. The opening course and all 16 styles."
+      }
+     },
+     {
+      "id": "l05s08sl",
+      "number": 26,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
          "w": 704,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3313,15 +5156,16 @@
           ]
          }
         ],
-        "size": "large"
+        "role": "body",
+        "size": 34
        },
        {
         "kind": "button",
-        "id": "l02s10b007",
+        "id": "l05s08b004",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3340,11 +5184,11 @@
        },
        {
         "kind": "button",
-        "id": "l02s10b008",
+        "id": "l05s08b005",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3363,21 +5207,69 @@
        },
        {
         "kind": "text",
-        "id": "l02s10x009",
-        "name": "Resource 4",
+        "id": "l05s08x006",
+        "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 592,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
+            "text": "CLAS Standards course",
+            "href": "/learn/slides/clas-standards",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 15 standards, one at a time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
             "text": "Bureaucratic or procedural leadership",
-            "href": "/learn/leadership/styles/procedural",
+            "href": "/learn/slides/leadership-procedural",
             "strong": true
            }
           ]
@@ -3391,12 +5283,12 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nTransactional leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nBureaucratic or procedural leadership. Often compared with this style."
+       "script": "Leadership styles guide. All 16 styles, to keep.\n\nCLAS Standards course. All 15 standards, one at a time.\n\nBureaucratic or procedural leadership. Often compared with this style."
       }
      }
     ]
@@ -3426,24 +5318,14 @@
     "alt": "Two colleagues talk over coffee by a library window."
    },
    {
-    "id": "picphoto12b",
+    "id": "picphoto13",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
     "type": "image/webp",
-    "bytes": 175806,
+    "bytes": 176948,
     "width": 2560,
-    "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
-   },
-   {
-    "id": "picpeople25",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/lebanese.webp",
-    "type": "image/webp",
-    "bytes": 610056,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague explains a point while another listens."
+    "height": 1707,
+    "alt": "Two colleagues plan next steps together at a table."
    },
    {
     "id": "picphoto04",
@@ -3456,14 +5338,34 @@
     "alt": "Two colleagues write a list together at a table."
    },
    {
-    "id": "picphoto05b",
+    "id": "picphoto08b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
     "type": "image/webp",
-    "bytes": 222764,
+    "bytes": 153050,
     "width": 2560,
     "height": 1440,
-    "alt": "Two colleagues sort cards into groups on a big table."
+    "alt": "Two colleagues go over a one-page draft at a desk."
+   },
+   {
+    "id": "picphoto12b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "type": "image/webp",
+    "bytes": 175806,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A staff member talks with two people on a sofa in their living room."
+   },
+   {
+    "id": "picpeople03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/american.webp",
+    "type": "image/webp",
+    "bytes": 633870,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with notebooks."
    },
    {
     "id": "picpeople08",
@@ -3496,35 +5398,25 @@
     "alt": "One person hands another a card across a desk."
    },
    {
-    "id": "picphoto11",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 304576,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review a printed chart at a table."
+    "bytes": 610056,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague explains a point while another listens."
    },
    {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
-   },
-   {
-    "id": "audl01s03",
+    "id": "audl05s05",
     "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-01.mp3",
+    "src": "/learning-media/leadership-styles/transactional/audio.mp3",
     "type": "audio/mpeg",
-    "bytes": 209952,
-    "seconds": 17.496
+    "bytes": 3672333,
+    "seconds": 306.024
    },
    {
-    "id": "capl01s03",
+    "id": "capl05s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3553,641 +5445,465 @@
       "start": 14.38,
       "end": 17.08,
       "text": "formats, so people can complete the process fully."
-     }
-    ]
-   },
-   {
-    "id": "audl01s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-02.mp3",
-    "type": "audio/mpeg",
-    "bytes": 345600,
-    "seconds": 28.8
-   },
-   {
-    "id": "capl01s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.37,
-      "end": 2.87,
+      "start": 17.82,
+      "end": 20.32,
       "text": "So the measure says she is behind, and the reality"
      },
      {
-      "start": 2.87,
-      "end": 5.21,
+      "start": 20.32,
+      "end": 22.66,
       "text": "says she may be doing some of the most important"
      },
      {
-      "start": 5.21,
-      "end": 7.91,
+      "start": 22.66,
+      "end": 25.36,
       "text": "work on the team. That tension seems to sit right"
      },
      {
-      "start": 7.91,
-      "end": 9.09,
+      "start": 25.36,
+      "end": 26.54,
       "text": "at the center of today's style."
      },
      {
-      "start": 9.7,
-      "end": 14.44,
+      "start": 27.15,
+      "end": 31.89,
       "text": "It does. Transactional leadership is built on clear exchange. The"
      },
      {
-      "start": 14.44,
-      "end": 18.06,
+      "start": 31.89,
+      "end": 35.51,
       "text": "leader sets clear goals and measurable standards, recognizes people when"
      },
      {
-      "start": 18.06,
-      "end": 20.32,
+      "start": 35.51,
+      "end": 37.77,
       "text": "they meet them, and steps in promptly when work falls"
      },
      {
-      "start": 20.32,
-      "end": 23.02,
+      "start": 37.77,
+      "end": 40.47,
       "text": "short. It does not try to reshape the culture or"
      },
      {
-      "start": 23.02,
-      "end": 26.66,
+      "start": 40.47,
+      "end": 44.11,
       "text": "inspire deep change. It makes the existing system run reliably,"
      },
      {
-      "start": 27.26,
-      "end": 28.36,
+      "start": 44.71,
+      "end": 45.81,
       "text": "predictably and fairly."
-     }
-    ]
-   },
-   {
-    "id": "audl01s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-03.mp3",
-    "type": "audio/mpeg",
-    "bytes": 320832,
-    "seconds": 26.736
-   },
-   {
-    "id": "capl01s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.415,
-      "end": 2.455,
+      "start": 46.64,
+      "end": 48.68,
       "text": "That sounds a little dry when you say it out"
      },
      {
-      "start": 2.455,
-      "end": 5.535,
+      "start": 48.68,
+      "end": 51.76,
       "text": "loud. But I suspect many people actually appreciate knowing exactly"
      },
      {
-      "start": 5.535,
-      "end": 7.155,
+      "start": 51.76,
+      "end": 53.38,
       "text": "where they stand with their supervisor."
      },
      {
-      "start": 7.985,
-      "end": 11.465,
+      "start": 54.21,
+      "end": 57.69,
       "text": "Many do. Researchers describe two parts to it. One is"
      },
      {
-      "start": 11.465,
-      "end": 14.545,
+      "start": 57.69,
+      "end": 60.77,
       "text": "contingent reward: being clear about what is expected and reliably"
      },
      {
-      "start": 14.545,
-      "end": 17.525,
+      "start": 60.77,
+      "end": 63.75,
       "text": "recognizing people when they deliver it. The other is management"
      },
      {
-      "start": 17.525,
-      "end": 21.165,
+      "start": 63.75,
+      "end": 67.39,
       "text": "by exception: watching performance against standards and stepping in when"
      },
      {
-      "start": 21.165,
-      "end": 24.445,
+      "start": 67.39,
+      "end": 70.67,
       "text": "something slips. When the measures are fair and visible, people"
      },
      {
-      "start": 24.445,
-      "end": 26.305,
+      "start": 70.67,
+      "end": 72.53,
       "text": "know exactly what success looks like."
-     }
-    ]
-   },
-   {
-    "id": "audl01s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-04.mp3",
-    "type": "audio/mpeg",
-    "bytes": 341280,
-    "seconds": 28.44
-   },
-   {
-    "id": "capl01s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.425,
-      "end": 3.045,
+      "start": 73.38,
+      "end": 76,
       "text": "Give me a picture of a transactional leader on a"
      },
      {
-      "start": 3.045,
-      "end": 5.785,
+      "start": 76,
+      "end": 78.74,
       "text": "typical week. What would I see in their meetings and"
      },
      {
-      "start": 5.785,
-      "end": 6.245,
+      "start": 78.74,
+      "end": 79.2,
       "text": "in their feedback?"
      },
      {
-      "start": 7.115,
-      "end": 11.135,
+      "start": 80.07,
+      "end": 84.09,
       "text": "Clear targets for each role, such as turnaround times, accuracy"
      },
      {
-      "start": 11.135,
-      "end": 15.015,
+      "start": 84.09,
+      "end": 87.97,
       "text": "rates or project milestones. Prompt recognition for people who meet"
      },
      {
-      "start": 15.015,
-      "end": 18.675,
+      "start": 87.97,
+      "end": 91.63,
       "text": "them. Quick, specific feedback when something misses the standard, based"
      },
      {
-      "start": 18.675,
-      "end": 22.375,
+      "start": 91.63,
+      "end": 95.33,
       "text": "on the written expectation rather than personal criticism. Meetings that"
      },
      {
-      "start": 22.375,
-      "end": 25.815,
+      "start": 95.33,
+      "end": 98.77000000000001,
       "text": "focus on deliverables and deadlines. And a preference for proven"
      },
      {
-      "start": 25.815,
-      "end": 27.755,
+      "start": 98.77000000000001,
+      "end": 100.71000000000001,
       "text": "procedures over untested experiments."
-     }
-    ]
-   },
-   {
-    "id": "audl01s08",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-05.mp3",
-    "type": "audio/mpeg",
-    "bytes": 343008,
-    "seconds": 28.584
-   },
-   {
-    "id": "capl01s08",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.655,
-      "end": 3.995,
+      "start": 102.02000000000001,
+      "end": 105.36,
       "text": "Where does this approach genuinely shine? I imagine there are"
      },
      {
-      "start": 3.995,
-      "end": 6.215,
+      "start": 105.36,
+      "end": 107.58,
       "text": "kinds of work where it is not just useful but"
      },
      {
-      "start": 6.215,
-      "end": 6.535,
+      "start": 107.58,
+      "end": 107.9,
       "text": "necessary."
      },
      {
-      "start": 7.605,
-      "end": 13.025,
+      "start": 108.97,
+      "end": 114.39,
       "text": "High volume, regulated, deadline driven work: processing benefits, payroll, technical"
      },
      {
-      "start": 13.025,
-      "end": 16.905,
+      "start": 114.39,
+      "end": 118.27000000000001,
       "text": "help desks, grant compliance. People need clear standards and consistent"
      },
      {
-      "start": 16.905,
-      "end": 20.605,
+      "start": 118.27000000000001,
+      "end": 121.97,
       "text": "accountability there. And the page makes a striking point: even"
      },
      {
-      "start": 20.605,
-      "end": 24.045,
+      "start": 121.97,
+      "end": 125.41,
       "text": "the most inspiring strategy will collapse without this discipline underneath"
      },
      {
-      "start": 24.045,
-      "end": 28.245,
+      "start": 125.41,
+      "end": 129.61,
       "text": "it, meaning clear milestones, named owners and consistent follow-through."
-     }
-    ]
-   },
-   {
-    "id": "audl01s09",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-06.mp3",
-    "type": "audio/mpeg",
-    "bytes": 276480,
-    "seconds": 23.04
-   },
-   {
-    "id": "capl01s09",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.305,
-      "end": 3.105,
+      "start": 130.22,
+      "end": 133.02,
       "text": "And yet there is a ceiling, isn't there? What can"
      },
      {
-      "start": 3.105,
-      "end": 5.385,
+      "start": 133.02,
+      "end": 135.3,
       "text": "this style not do, no matter how well it is"
      },
      {
-      "start": 5.385,
-      "end": 5.605,
+      "start": 135.3,
+      "end": 135.52,
       "text": "run?"
      },
      {
-      "start": 6.275,
-      "end": 10.155,
+      "start": 136.19,
+      "end": 140.07,
       "text": "The page puts it simply: it buys compliance, not commitment."
      },
      {
-      "start": 10.915,
-      "end": 13.775,
+      "start": 140.82999999999998,
+      "end": 143.69,
       "text": "People rarely go above and beyond, challenge broken systems or"
      },
      {
-      "start": 13.775,
-      "end": 16.555,
+      "start": 143.69,
+      "end": 146.47,
       "text": "help across teams if those things are not rewarded. And"
      },
      {
-      "start": 16.555,
-      "end": 19.335,
+      "start": 146.47,
+      "end": 149.25,
       "text": "in public service, where pay scales and budgets limit rewards,"
      },
      {
-      "start": 19.995,
-      "end": 22.155,
+      "start": 149.91,
+      "end": 152.07,
       "text": "a leader who relies only on incentives runs out of"
      },
      {
-      "start": 22.155,
-      "end": 22.595,
+      "start": 152.07,
+      "end": 152.51,
       "text": "levers quickly."
-     }
-    ]
-   },
-   {
-    "id": "audl01s10",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-07.mp3",
-    "type": "audio/mpeg",
-    "bytes": 298368,
-    "seconds": 24.864
-   },
-   {
-    "id": "capl01s10",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.425,
-      "end": 3.325,
+      "start": 153.36,
+      "end": 156.26,
       "text": "There is a famous idea about measures that seems to"
      },
      {
-      "start": 3.325,
-      "end": 6.185,
+      "start": 156.26,
+      "end": 159.12,
       "text": "apply here. Can you explain it in plain terms for"
      },
      {
-      "start": 6.185,
-      "end": 7.445,
+      "start": 159.12,
+      "end": 160.38,
       "text": "listeners who have not heard of it?"
      },
      {
-      "start": 7.915,
-      "end": 11.575,
+      "start": 160.85,
+      "end": 164.51,
       "text": "It is often called Goodhart's law: when a measure becomes"
      },
      {
-      "start": 11.575,
-      "end": 13.995,
+      "start": 164.51,
+      "end": 166.93,
       "text": "a target, it stops being a good measure. If a"
      },
      {
-      "start": 13.995,
-      "end": 17.055,
+      "start": 166.93,
+      "end": 169.99,
       "text": "unit is judged only on how fast cases close, people"
      },
      {
-      "start": 17.055,
-      "end": 20.255,
+      "start": 169.99,
+      "end": 173.19,
       "text": "may rush complex situations or avoid hard cases to protect"
      },
      {
-      "start": 20.255,
-      "end": 23.475,
+      "start": 173.19,
+      "end": 176.41,
       "text": "their numbers. The dashboard turns green while the outcomes for"
      },
      {
-      "start": 23.475,
-      "end": 24.435,
+      "start": 176.41,
+      "end": 177.37,
       "text": "real people get worse."
-     }
-    ]
-   },
-   {
-    "id": "audl01s11",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-08.mp3",
-    "type": "audio/mpeg",
-    "bytes": 372096,
-    "seconds": 31.008
-   },
-   {
-    "id": "capl01s11",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.405,
-      "end": 4.425,
+      "start": 178.18,
+      "end": 182.2,
       "text": "Which brings us back to the colleague arranging interpreters. How"
      },
      {
-      "start": 4.425,
-      "end": 8.285,
+      "start": 182.2,
+      "end": 186.06,
       "text": "does the page describe transactional leadership's effect on fair service"
      },
      {
-      "start": 8.285,
-      "end": 8.965,
+      "start": 186.06,
+      "end": 186.74,
       "text": "and on staff?"
      },
      {
-      "start": 9.655,
-      "end": 14.095,
+      "start": 187.43,
+      "end": 191.87,
       "text": "As double-edged, and surprisingly important. On the helpful side, it"
      },
      {
-      "start": 14.095,
-      "end": 17.535,
+      "start": 191.87,
+      "end": 195.31,
       "text": "can turn equity from good intentions into real accountability, by"
      },
      {
-      "start": 17.535,
-      "end": 21.335,
+      "start": 195.31,
+      "end": 199.11,
       "text": "building things like timely accommodations or accessible documents into how"
      },
      {
-      "start": 21.335,
-      "end": 25.295,
+      "start": 199.11,
+      "end": 203.07,
       "text": "performance is measured. And clear, written criteria protect people from"
      },
      {
-      "start": 25.295,
-      "end": 27.975,
+      "start": 203.07,
+      "end": 205.75,
       "text": "vague judgments, such as someone just not feeling like leadership"
      },
      {
-      "start": 27.975,
-      "end": 30.675,
+      "start": 205.75,
+      "end": 208.45,
       "text": "material, which is exactly where bias tends to hide."
-     }
-    ]
-   },
-   {
-    "id": "audl01s12",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-09.mp3",
-    "type": "audio/mpeg",
-    "bytes": 352224,
-    "seconds": 29.352
-   },
-   {
-    "id": "capl01s12",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.315,
-      "end": 2.915,
+      "start": 209.07999999999998,
+      "end": 211.68,
       "text": "And on the harmful side, I suspect the opening story"
      },
      {
-      "start": 2.915,
-      "end": 5.975,
+      "start": 211.68,
+      "end": 214.74,
       "text": "is the clearest example we could ask for. Measures that"
      },
      {
-      "start": 5.975,
-      "end": 8.375,
+      "start": 214.74,
+      "end": 217.14,
       "text": "quietly punish the people doing the most careful work."
      },
      {
-      "start": 8.925,
-      "end": 12.565,
+      "start": 217.69,
+      "end": 221.32999999999998,
       "text": "Exactly. If a worker is measured only on calls closed"
      },
      {
-      "start": 12.565,
-      "end": 15.585,
+      "start": 221.32999999999998,
+      "end": 224.35,
       "text": "per hour, spending extra time with someone who uses an"
      },
      {
-      "start": 15.585,
-      "end": 18.845,
+      "start": 224.35,
+      "end": 227.61,
       "text": "interpreter or has a cognitive disability makes her numbers look"
      },
      {
-      "start": 18.845,
-      "end": 22.885,
+      "start": 227.61,
+      "end": 231.65,
       "text": "worse. Poorly designed measures can reward unequal service. They can"
      },
      {
-      "start": 22.885,
-      "end": 26.445,
+      "start": 231.65,
+      "end": 235.21,
       "text": "also miss invisible work entirely, such as mentoring newer colleagues"
      },
      {
-      "start": 26.445,
-      "end": 28.885,
+      "start": 235.21,
+      "end": 237.65,
       "text": "or working around tools that are not accessible."
-     }
-    ]
-   },
-   {
-    "id": "audl02s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-10.mp3",
-    "type": "audio/mpeg",
-    "bytes": 333216,
-    "seconds": 27.768
-   },
-   {
-    "id": "capl02s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.445,
-      "end": 4.445,
+      "start": 238.54,
+      "end": 242.54,
       "text": "So what should that supervisor actually do? Telling her to"
      },
      {
-      "start": 4.445,
-      "end": 7.705,
+      "start": 242.54,
+      "end": 245.8,
       "text": "speed up feels wrong, but simply excusing her from the"
      },
      {
-      "start": 7.705,
-      "end": 9.545,
+      "start": 245.8,
+      "end": 247.64,
       "text": "target does not feel quite right either."
      },
      {
-      "start": 10.935,
-      "end": 14.495,
+      "start": 249.03,
+      "end": 252.59,
       "text": "Recognize the access work openly, and propose adding it to"
      },
      {
-      "start": 14.495,
-      "end": 18.615,
+      "start": 252.59,
+      "end": 256.71,
       "text": "how the unit measures quality, alongside the count. Clear expectations"
      },
      {
-      "start": 18.615,
-      "end": 21.755,
+      "start": 256.71,
+      "end": 259.85,
       "text": "stay, but now they reward the work that makes the"
      },
      {
-      "start": 21.755,
-      "end": 26.095,
+      "start": 259.85,
+      "end": 264.19,
       "text": "process fair. Access becomes the standard for everyone, rather than"
      },
      {
-      "start": 26.095,
-      "end": 27.355,
+      "start": 264.19,
+      "end": 265.45,
       "text": "one person's extra effort."
-     }
-    ]
-   },
-   {
-    "id": "audl02s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-11.mp3",
-    "type": "audio/mpeg",
-    "bytes": 375840,
-    "seconds": 31.32
-   },
-   {
-    "id": "capl02s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.395,
-      "end": 3.435,
+      "start": 266.24,
+      "end": 269.28,
       "text": "That feels like the real lesson of the style: keep"
      },
      {
-      "start": 3.435,
-      "end": 6.315,
+      "start": 269.28,
+      "end": 272.15999999999997,
       "text": "the clarity, but measure the right things. What else does"
      },
      {
-      "start": 6.315,
-      "end": 8.555,
+      "start": 272.15999999999997,
+      "end": 274.4,
       "text": "the page recommend for leaders who rely on measures?"
      },
      {
-      "start": 9.405,
-      "end": 12.925,
+      "start": 275.25,
+      "end": 278.77,
       "text": "Look at every measure and ask whether hitting it encourages"
      },
      {
-      "start": 12.925,
-      "end": 16.925,
+      "start": 278.77,
+      "end": 282.77,
       "text": "people to rush past someone with language, disability or complex"
      },
      {
-      "start": 16.925,
-      "end": 21.085,
+      "start": 282.77,
+      "end": 286.93,
       "text": "needs, and balance speed with quality. Include fair people management"
      },
      {
-      "start": 21.085,
-      "end": 24.985,
+      "start": 286.93,
+      "end": 290.83,
       "text": "and accessibility in how supervisors themselves are evaluated. And pair"
      },
      {
-      "start": 24.985,
-      "end": 28.065,
+      "start": 290.83,
+      "end": 293.90999999999997,
       "text": "the measures with purpose, so the team understands why the"
      },
      {
-      "start": 28.065,
-      "end": 30.865,
+      "start": 293.90999999999997,
+      "end": 296.71,
       "text": "standards matter to people's dignity and to public trust."
-     }
-    ]
-   },
-   {
-    "id": "audl02s07",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transactional/slides/part-12.mp3",
-    "type": "audio/mpeg",
-    "bytes": 106272,
-    "seconds": 8.856
-   },
-   {
-    "id": "capl02s07",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.415,
-      "end": 3.375,
+      "start": 297.54,
+      "end": 300.5,
       "text": "Here is a question to carry with you. What important"
      },
      {
-      "start": 3.375,
-      "end": 5.435,
+      "start": 300.5,
+      "end": 302.56,
       "text": "work on your team does not show up in any"
      },
      {
-      "start": 5.435,
-      "end": 8.235,
+      "start": 302.56,
+      "end": 305.36,
       "text": "measure, and who is doing it? Thank you for listening."
      }
     ]

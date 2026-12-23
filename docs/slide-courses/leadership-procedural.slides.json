@@ -14,12 +14,19 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 23,
-  "values": [],
+  "nextNumber": 27,
+  "values": [
+   {
+    "id": "myrolechosen",
+    "name": "My role",
+    "type": "text",
+    "start": ""
+   }
+  ],
   "sections": [
    {
     "id": "lesson01sec",
-    "title": "Listen and look",
+    "title": "Welcome",
     "slides": [
      {
       "id": "l01s01sl",
@@ -105,14 +112,14 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Leadership through rules, procedures and documented process.\n\nIn public service, procedure protects people. This page helps you tell the rules that protect from the rules that only protect the routine."
+       "script": "Hello, I’m Gary Banks. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division. In this short course, we’ll look at one leadership style, how it can advance equity, and where it can get in the way."
       }
      },
      {
       "id": "l01s02sl",
       "number": 2,
-      "title": "What it means for staff",
-      "design": "words-on-navy",
+      "title": "Two questions to keep with you",
+      "design": "two-halves",
       "background": "white",
       "objects": [
        {
@@ -130,48 +137,102 @@
        {
         "kind": "shape",
         "id": "l01s02x002",
-        "name": "Field",
+        "name": "Field 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 640,
+         "h": 476
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s02x003",
-        "name": "Words",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x004",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Consistent rules protect staff and the public from favoritism; rigid rules can turn people into case numbers."
+            "text": "How does it advance equity?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s02b006",
+        "id": "l01s02b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -182,35 +243,33 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s02p004"
+            "panel": "l01s02p007"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l01s02x007",
-        "name": "Photograph",
+        "kind": "shape",
+        "id": "l01s02x010",
+        "name": "Second half, foot",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
         },
-        "media": "picphoto10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "64% 50%",
-        "alt": "Two people at work together."
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l01s02p004",
-        "name": "What it means for staff",
+        "id": "l01s02p007",
+        "name": "Two questions to keep with you",
         "kind": "panel",
-        "heading": "What it means for staff",
+        "heading": "Two questions to keep with you",
         "area": {
          "x": 16,
          "y": 120,
@@ -220,7 +279,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s02x005",
+          "id": "l01s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -229,32 +288,6 @@
            "h": 452
           },
           "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "At a glance",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Leadership through rules, procedures and documented process."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Why it matters",
-              "strong": true
-             }
-            ]
-           },
            {
             "style": "body",
             "runs": [
@@ -270,15 +303,15 @@
        }
       ],
       "narration": {
-       "script": "Consistent rules protect staff and the public from favoritism; rigid rules can turn people into case numbers."
+       "script": "This one is about procedural leadership. Keep two questions with you. How does it advance equity? And where can it get in the way? This is for your own awareness. Nothing is scored."
       }
      },
      {
       "id": "l01s03sl",
       "number": 3,
-      "title": "The letter went to an old address",
+      "title": "Which role is closest to yours?",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -295,45 +328,384 @@
        {
         "kind": "text",
         "id": "l01s03x002",
-        "name": "Statement",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 136,
          "w": 1120,
-         "h": 91
+         "h": 46
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The rule says: back of the line"
+            "text": "Choose one. You don’t need a title to lead."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b003",
+        "name": "Executive leadership",
+        "box": {
+         "x": 80,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Executive leadership",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "executive"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b004",
+        "name": "Managers and directors",
+        "box": {
+         "x": 652,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Managers and directors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "managers"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b005",
+        "name": "Supervisors",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Supervisors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "supervisors"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b006",
+        "name": "Policy and program",
+        "box": {
+         "x": 652,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Policy and program",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "policy"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b007",
+        "name": "Licensing and investigations",
+        "box": {
+         "x": 80,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Licensing and investigations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "licensing"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b008",
+        "name": "Eligibility and public service",
+        "box": {
+         "x": 652,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Eligibility and public service",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "eligibility"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b009",
+        "name": "Data, research and evaluation",
+        "box": {
+         "x": 80,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Data, research and evaluation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "data"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b010",
+        "name": "Finance, contracts and grants",
+        "box": {
+         "x": 652,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Finance, contracts and grants",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "finance"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b011",
+        "name": "Enterprise services",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Enterprise services",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "enterprise"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b012",
+        "name": "Administrative and technical support",
+        "box": {
+         "x": 652,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Administrative and technical support",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "admin"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b013",
+        "name": "Technology partners",
+        "box": {
+         "x": 80,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Technology partners",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "technology"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b014",
+        "name": "Another role",
+        "box": {
+         "x": 652,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Another role",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "other"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Imagine someone applying for services who missed a paperwork deadline. The reminder letter went to an old address, after they moved into supported housing. The rule is clear: late applications go to the back of the line. And the person responsible for the decision has to choose what to do.",
-       "media": "audl01s03",
-       "captions": "capl01s03"
+       "script": "First, choose the role closest to yours. You don’t need a title to lead. Later on, I’ll show you this style in work like yours."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The style",
+    "slides": [
      {
-      "id": "l01s04sl",
+      "id": "l02s01sl",
       "number": 4,
-      "title": "Rules, not preferences",
+      "title": "What it is",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s04x001",
+        "id": "l02s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -344,11 +716,27 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s04x002",
-        "name": "Field",
+        "kind": "picture",
+        "id": "l02s01x002",
+        "name": "Photograph",
         "box": {
          "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "64% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
          "y": 112,
          "w": 600,
          "h": 608
@@ -359,10 +747,10 @@
        },
        {
         "kind": "text",
-        "id": "l01s04x003",
+        "id": "l02s01x004",
         "name": "Words",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 136,
          "w": 464,
          "h": 456
@@ -372,7 +760,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Predictable and fair, no matter who holds the job"
+            "text": "The written rule guides the decision"
            }
           ]
          }
@@ -383,10 +771,10 @@
        },
        {
         "kind": "button",
-        "id": "l01s04b012",
+        "id": "l02s01b013",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 612,
          "w": 360,
          "h": 68
@@ -398,35 +786,19 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s04p009"
+            "panel": "l02s01p010"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "63% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s04p009",
-        "name": "Rules, not preferences (1 of 3)",
+        "id": "l02s01p010",
+        "name": "What it is (1 of 3)",
         "kind": "panel",
-        "heading": "Rules, not preferences (1 of 3)",
+        "heading": "What it is (1 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -436,7 +808,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x010",
+          "id": "l02s01x011",
           "name": "Words",
           "box": {
            "x": 48,
@@ -449,6 +821,14 @@
             "style": "body",
             "runs": [
              {
+              "text": "Leadership through rules, procedures and documented process."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
               "text": "Bureaucratic—or procedural—leadership places supreme authority not in the personality, charisma, or personal preference of the leader, but in written rules, statutes, standard operating procedures (SOPs), and formal chains of command. Originally theorized by sociologist Max Weber as an antidote to nepotism and arbitrary rule, bureaucracy was designed to ensure that institutions operate with predictability, impartiality, documented accountability, and continuity regardless of who holds a particular title."
              }
             ]
@@ -457,22 +837,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b011",
+          "id": "l02s01b012",
           "name": "Next page",
           "box": {
-           "x": 707,
+           "x": 894,
            "y": 612,
-           "w": 525,
+           "w": 338,
            "h": 68
           },
-          "label": "Rules, not preferences, page 2",
+          "label": "What it is, page 2",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p006"
+              "panel": "l02s01p007"
              }
             ]
            }
@@ -481,10 +861,10 @@
         ]
        },
        {
-        "id": "l01s04p006",
-        "name": "Rules, not preferences (2 of 3)",
+        "id": "l02s01p007",
+        "name": "What it is (2 of 3)",
         "kind": "panel",
-        "heading": "Rules, not preferences (2 of 3)",
+        "heading": "What it is (2 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -494,7 +874,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x007",
+          "id": "l02s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -515,22 +895,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b008",
+          "id": "l02s01b009",
           "name": "Next page",
           "box": {
-           "x": 707,
+           "x": 894,
            "y": 612,
-           "w": 525,
+           "w": 338,
            "h": 68
           },
-          "label": "Rules, not preferences, page 3",
+          "label": "What it is, page 3",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p004"
+              "panel": "l02s01p005"
              }
             ]
            }
@@ -539,10 +919,10 @@
         ]
        },
        {
-        "id": "l01s04p004",
-        "name": "Rules, not preferences (3 of 3)",
+        "id": "l02s01p005",
+        "name": "What it is (3 of 3)",
         "kind": "panel",
-        "heading": "Rules, not preferences (3 of 3)",
+        "heading": "What it is (3 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -552,7 +932,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x005",
+          "id": "l02s01x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -575,161 +955,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Most people listening have probably lived some version of that, on one side of the desk or the other. So what is procedural leadership, and why does a moment like this test it?\n\nHost: Procedural leadership, sometimes called bureaucratic leadership, places authority in written rules, laws, standard procedures and a clear chain of command, rather than in one person’s preferences. The sociologist Max Weber described bureaucracy as a remedy for favoritism and arbitrary rule. The goal is that institutions act predictably and fairly, no matter who holds a particular job.",
-       "media": "audl01s04",
-       "captions": "capl01s04"
+       "script": "Procedural leadership means the written rule guides the decision, not who you know. The leader follows the rules like everybody else. In public service, that protects people."
       }
      },
      {
-      "id": "l01s05sl",
+      "id": "l02s02sl",
       "number": 5,
-      "title": "It begins with respect",
-      "design": "title-and-text",
-      "background": "navy",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "text",
-        "id": "l01s05x002",
-        "name": "Statement",
-        "box": {
-         "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The leader is bound by the rules like everyone else"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 72,
-        "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: The word bureaucracy has a pretty poor reputation in everyday conversation. Is the page defending it, or is it more balanced than that?\n\nHost: It is balanced, and it begins with respect. A genuine procedural leader is bound by the rules just like everyone else, and their legitimacy comes from applying them accurately and openly. In public service, that discipline protects public funds, safeguards legal rights and prevents favoritism. It means two people in the same situation should receive the same fair decision.",
-       "media": "audl01s05",
-       "captions": "capl01s05"
-      }
-     },
-     {
-      "id": "l01s06sl",
-      "number": 6,
       "title": "What you might notice",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l01s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople23",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l01s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s06x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Check the rule first"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Write the decision down"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: What would I notice about a leader who works this way? How do they respond when a question or an unusual case comes up?\n\nHost: Their first instinct is to check the governing rule or procedure. Decisions and conversations are documented, so they can stand up to an audit or an appeal. Roles are clear, and people are expected to follow the same steps so results do not vary from one worker to the next. And changes to a process go through a formal review rather than informal experiments.",
-       "media": "audl01s06",
-       "captions": "capl01s06"
-      }
-     },
-     {
-      "id": "l01s07sl",
-      "number": 7,
-      "title": "Five things to look for",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s07x001",
+        "id": "l02s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -741,30 +979,30 @@
        },
        {
         "kind": "text",
-        "id": "l01s07x002",
+        "id": "l02s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
          "y": 144,
          "w": 1120,
-         "h": 49
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observable behavioral markers in an organizational setting include:"
+            "text": "Five things to look for. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 34
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l01s07b005",
+        "id": "l02s02b005",
         "name": "Open Policy-first decision-making",
         "box": {
          "x": 80,
@@ -779,7 +1017,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p003"
+            "panel": "l02s02p003"
            }
           ]
          }
@@ -787,7 +1025,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b008",
+        "id": "l02s02b008",
         "name": "Open Rigorous documentation and audit trails",
         "box": {
          "x": 652,
@@ -802,7 +1040,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p006"
+            "panel": "l02s02p006"
            }
           ]
          }
@@ -810,7 +1048,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b011",
+        "id": "l02s02b011",
         "name": "Open Strict adherence to chain of command and role boundaries",
         "box": {
          "x": 80,
@@ -825,7 +1063,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p009"
+            "panel": "l02s02p009"
            }
           ]
          }
@@ -833,7 +1071,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b014",
+        "id": "l02s02b014",
         "name": "Open Standardized, uniform execution",
         "box": {
          "x": 652,
@@ -848,7 +1086,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p012"
+            "panel": "l02s02p012"
            }
           ]
          }
@@ -856,7 +1094,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b017",
+        "id": "l02s02b017",
         "name": "Open Cautious, structured change management",
         "box": {
          "x": 80,
@@ -871,7 +1109,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p015"
+            "panel": "l02s02p015"
            }
           ]
          }
@@ -880,7 +1118,7 @@
       ],
       "panels": [
        {
-        "id": "l01s07p003",
+        "id": "l02s02p003",
         "name": "Policy-first decision-making",
         "kind": "panel",
         "heading": "Policy-first decision-making",
@@ -893,7 +1131,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x004",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -902,6 +1140,14 @@
            "h": 452
           },
           "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Observable behavioral markers in an organizational setting include:"
+             }
+            ]
+           },
            {
             "style": "body",
             "runs": [
@@ -916,7 +1162,7 @@
         ]
        },
        {
-        "id": "l01s07p006",
+        "id": "l02s02p006",
         "name": "Rigorous documentation and audit trails",
         "kind": "panel",
         "heading": "Rigorous documentation and audit trails",
@@ -929,7 +1175,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x007",
+          "id": "l02s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -952,7 +1198,7 @@
         ]
        },
        {
-        "id": "l01s07p009",
+        "id": "l02s02p009",
         "name": "Strict adherence to chain of command and role boundaries",
         "kind": "panel",
         "heading": "Strict adherence to chain of command and role boundaries",
@@ -965,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x010",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -988,7 +1234,7 @@
         ]
        },
        {
-        "id": "l01s07p012",
+        "id": "l02s02p012",
         "name": "Standardized, uniform execution",
         "kind": "panel",
         "heading": "Standardized, uniform execution",
@@ -1001,7 +1247,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x013",
+          "id": "l02s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1024,7 +1270,7 @@
         ]
        },
        {
-        "id": "l01s07p015",
+        "id": "l02s02p015",
         "name": "Cautious, structured change management",
         "kind": "panel",
         "heading": "Cautious, structured change management",
@@ -1037,7 +1283,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x016",
+          "id": "l02s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1061,19 +1307,19 @@
        }
       ],
       "narration": {
-       "script": "Observable behavioral markers in an organizational setting include:"
+       "script": "Here are five things you might notice. Open each one, and think about where you’ve seen it."
       }
      },
      {
-      "id": "l01s08sl",
-      "number": 8,
-      "title": "Where it helps",
-      "design": "title-and-text",
-      "background": "navy",
+      "id": "l02s03sl",
+      "number": 6,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s08x001",
+        "id": "l02s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1084,35 +1330,128 @@
         "role": "title"
        },
        {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
         "kind": "text",
-        "id": "l01s08x002",
-        "name": "Statement",
+        "id": "l02s03x003",
+        "name": "Words",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Public dollars, civil rights, high stakes"
+            "text": "Consistent rules protect staff and the public from favoritism; rigid rules can turn people into case numbers."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople18",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Consistent rules protect staff and the public from favoritism. But a rule held too tightly can turn a person into a case number."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 7,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Public money and people’s rights"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l01s08b008",
+        "id": "l02s04b009",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1124,16 +1463,32 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s08p005"
+            "panel": "l02s04p006"
            }
           ]
          }
         ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople23",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "59% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s08p005",
+        "id": "l02s04p006",
         "name": "Where it helps (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps (1 of 2)",
@@ -1146,7 +1501,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x006",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1176,7 +1531,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s08b007",
+          "id": "l02s04b008",
           "name": "Next page",
           "box": {
            "x": 822,
@@ -1191,7 +1546,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s08p003"
+              "panel": "l02s04p004"
              }
             ]
            }
@@ -1200,7 +1555,7 @@
         ]
        },
        {
-        "id": "l01s08p003",
+        "id": "l02s04p004",
         "name": "Where it helps (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps (2 of 2)",
@@ -1213,7 +1568,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x004",
+          "id": "l02s04x005",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1245,21 +1600,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: So where is this approach at its best? I suspect state government is close to the top of that list.\n\nHost: It is indispensable in heavily regulated, high stakes work, where public dollars or protected civil rights are involved and improvising is risky. It also keeps knowledge from disappearing when an experienced manager retires. And the page highlights a powerful pairing: when a team discovers a better, fairer or more accessible way to do something, procedural leadership is how that improvement becomes the new standard for everyone.",
-       "media": "audl01s08",
-       "captions": "capl01s08"
+       "script": "It helps when public money or someone’s rights are at stake. Two people in the same situation should get the same fair answer."
       }
      },
      {
-      "id": "l01s09sl",
-      "number": 9,
+      "id": "l02s05sl",
+      "number": 8,
       "title": "Where it falls short",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s09x001",
+        "id": "l02s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1270,49 +1623,35 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s09x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s09x003",
-        "name": "Words",
+        "id": "l02s05x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 321,
+         "w": 1120,
+         "h": 91
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The rule matters more than its purpose"
+            "text": "The rule outlives its purpose"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l01s09b009",
+        "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1324,32 +1663,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s09p006"
+            "panel": "l02s05p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s09p006",
+        "id": "l02s05p005",
         "name": "Where it falls short (1 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (1 of 2)",
@@ -1362,7 +1685,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x007",
+          "id": "l02s05x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1392,7 +1715,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s09b008",
+          "id": "l02s05b007",
           "name": "Next page",
           "box": {
            "x": 758,
@@ -1407,7 +1730,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s09p004"
+              "panel": "l02s05p003"
              }
             ]
            }
@@ -1416,7 +1739,7 @@
         ]
        },
        {
-        "id": "l01s09p004",
+        "id": "l02s05p003",
         "name": "Where it falls short (2 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (2 of 2)",
@@ -1429,7 +1752,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x005",
+          "id": "l02s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1461,21 +1784,25 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Now the harder side. When does following the rules start to work against the people the rules were meant to protect?\n\nHost: When following the rule becomes more important than the purpose behind it. The page calls this goal displacement. Real lives rarely fit neatly into prewritten boxes. When every procedure is treated as untouchable, staff spend more time documenting than solving problems, eligible people are denied support over small clerical issues, and obviously broken forms take months to fix because of layers of sign off.",
-       "media": "audl01s09",
-       "captions": "capl01s09"
+       "script": "Where does it fall short? When following the rule becomes more important than why we have it. Someone who qualifies loses help over a missing signature. Nobody wrote the rule for that."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Equity",
+    "slides": [
      {
-      "id": "l01s10sl",
-      "number": 10,
-      "title": "A shield against bias",
+      "id": "l03s01sl",
+      "number": 9,
+      "title": "How it can advance equity",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s10x001",
+        "id": "l03s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1487,7 +1814,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s10x002",
+        "id": "l03s01x002",
         "name": "Statement",
         "box": {
          "x": 80,
@@ -1500,7 +1827,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Structured questions, open pay ranges, clear timelines"
+            "text": "A fair process protects people from favoritism"
            }
           ]
          }
@@ -1508,106 +1835,83 @@
         "role": "body",
         "size": 72,
         "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: The page describes procedural leadership’s relationship with equity as a paradox. That is a strong word. What makes it a paradox?\n\nHost: Well designed procedures are one of the strongest shields against personal bias. Structured interview questions with scoring guides, transparent pay ranges and clear timelines for accommodations all reduce gut feel favoritism. Civil rights protections, language access and accessibility standards also depend on procedural rigor. At the same time, outdated procedures can be one of the main sources of unequal results.",
-       "media": "audl01s10",
-       "captions": "capl01s10"
-      }
-     },
-     {
-      "id": "l01s11sl",
-      "number": 11,
-      "title": "Neutral, and still shutting people out",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s11x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s11x002",
-        "name": "Field",
+        "kind": "button",
+        "id": "l03s01b005",
+        "name": "Learn more",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
         },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s11x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "Fairness is not sameness"
+            "do": "show-panel",
+            "panel": "l03s01p003"
            }
           ]
          }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto03b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
+        ]
        }
       ],
-      "panels": [],
+      "panels": [
+       {
+        "id": "l03s01p003",
+        "name": "How it can advance equity",
+        "kind": "panel",
+        "heading": "How it can advance equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s01x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Bureaucratic leadership has a profoundly paradoxical relationship with equity, access and inclusion. Well-designed procedures are one of the strongest shields against interpersonal bias; poorly designed or outdated procedures are the primary engine of institutionalized inequity."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
       "narration": {
-       "script": "Co-host: How can a rule that applies the same way to everyone produce unequal results? I think some listeners will find that idea counterintuitive at first.\n\nHost: Rules carry the assumptions of the time they were written. Requiring a four year degree for a role built on lived experience, offering only in person office hours that exclude hourly workers or people with mobility barriers, or using complex English only forms can all look neutral and still shut people out. And a leader who confuses fairness with sameness may refuse flexibility, saying if we do it for one person we have to do it for everyone.",
-       "media": "audl01s11",
-       "captions": "capl01s11"
+       "script": "How does it advance equity? When every applicant gets the same questions and the same scoring, a gut feeling has less room. And when an access check is a required step, it happens every time."
       }
      },
      {
-      "id": "l01s12sl",
-      "number": 12,
-      "title": "How it affects staff and fair service",
+      "id": "l03s02sl",
+      "number": 10,
+      "title": "Ways it advances equity",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s12x001",
+        "id": "l03s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1619,7 +1923,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s12x002",
+        "id": "l03s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -1632,7 +1936,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Open each effect."
+            "text": "Open each one."
            }
           ]
          }
@@ -1642,13 +1946,13 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b005",
+        "id": "l03s02b005",
         "name": "Open Neutralizing interpersonal bias through standardized rubrics",
         "box": {
          "x": 80,
          "y": 240,
          "w": 1120,
-         "h": 72
+         "h": 96
         },
         "label": "Neutralizing interpersonal bias through standardized rubrics",
         "style": "secondary",
@@ -1657,7 +1961,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p003"
+            "panel": "l03s02p003"
            }
           ]
          }
@@ -1665,13 +1969,13 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b008",
+        "id": "l03s02b008",
         "name": "Open Enforcing statutory civil rights and accessibility floors",
         "box": {
          "x": 80,
-         "y": 332,
+         "y": 356,
          "w": 1120,
-         "h": 72
+         "h": 96
         },
         "label": "Enforcing statutory civil rights and accessibility floors",
         "style": "secondary",
@@ -1680,76 +1984,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p006"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b011",
-        "name": "Open Codifying historical and structural bias (“neutral” rules, unequal impact)",
-        "box": {
-         "x": 80,
-         "y": 424,
-         "w": 1120,
-         "h": 72
-        },
-        "label": "Codifying historical and structural bias (“neutral” rules, unequal impact)",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p009"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b014",
-        "name": "Open Dehumanizing service delivery and rigid accommodation denials",
-        "box": {
-         "x": 80,
-         "y": 516,
-         "w": 1120,
-         "h": 72
-        },
-        "label": "Dehumanizing service delivery and rigid accommodation denials",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p012"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b017",
-        "name": "Open Slowing down urgent equity repairs",
-        "box": {
-         "x": 80,
-         "y": 608,
-         "w": 1120,
-         "h": 72
-        },
-        "label": "Slowing down urgent equity repairs",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p015"
+            "panel": "l03s02p006"
            }
           ]
          }
@@ -1758,7 +1993,7 @@
       ],
       "panels": [
        {
-        "id": "l01s12p003",
+        "id": "l03s02p003",
         "name": "Neutralizing interpersonal bias through standardized rubrics",
         "kind": "panel",
         "heading": "Neutralizing interpersonal bias through standardized rubrics",
@@ -1771,7 +2006,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x004",
+          "id": "l03s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1794,7 +2029,7 @@
         ]
        },
        {
-        "id": "l01s12p006",
+        "id": "l03s02p006",
         "name": "Enforcing statutory civil rights and accessibility floors",
         "kind": "panel",
         "heading": "Enforcing statutory civil rights and accessibility floors",
@@ -1807,7 +2042,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x007",
+          "id": "l03s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1828,9 +2063,206 @@
           "size": 34
          }
         ]
+       }
+      ],
+      "narration": {
+       "script": "Here are the ways it helps. Open each one and take your time."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 11,
+      "title": "Where it can get in the way",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
        },
        {
-        "id": "l01s12p009",
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A neutral rule can still shut people out"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Where can it get in the way? A rule can look neutral and still shut people out. In person only. English only. Business hours only. The same treatment isn’t always fair treatment."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 12,
+      "title": "What to watch for",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b005",
+        "name": "Open Codifying historical and structural bias (“neutral” rules, unequal impact)",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Codifying historical and structural bias (“neutral” rules, unequal impact)",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b008",
+        "name": "Open Dehumanizing service delivery and rigid accommodation denials",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Dehumanizing service delivery and rigid accommodation denials",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b011",
+        "name": "Open Slowing down urgent equity repairs",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Slowing down urgent equity repairs",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p003",
         "name": "Codifying historical and structural bias (“neutral” rules, une",
         "kind": "panel",
         "heading": "Codifying historical and structural bias (“neutral” rules, une",
@@ -1843,7 +2275,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x010",
+          "id": "l03s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1866,7 +2298,7 @@
         ]
        },
        {
-        "id": "l01s12p012",
+        "id": "l03s04p006",
         "name": "Dehumanizing service delivery and rigid accommodation denials",
         "kind": "panel",
         "heading": "Dehumanizing service delivery and rigid accommodation denials",
@@ -1879,7 +2311,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x013",
+          "id": "l03s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1902,7 +2334,7 @@
         ]
        },
        {
-        "id": "l01s12p015",
+        "id": "l03s04p009",
         "name": "Slowing down urgent equity repairs",
         "kind": "panel",
         "heading": "Slowing down urgent equity repairs",
@@ -1915,7 +2347,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x016",
+          "id": "l03s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1939,25 +2371,25 @@
        }
       ],
       "narration": {
-       "script": "Bureaucratic leadership has a profoundly paradoxical relationship with equity, access and inclusion. Well-designed procedures are one of the strongest shields against interpersonal bias; poorly designed or outdated procedures are the primary engine of institutionalized inequity."
+       "script": "And here’s what to watch for. Open each one. It’s better to see it early."
       }
      }
     ]
    },
    {
-    "id": "lesson02sec",
-    "title": "Your turn",
+    "id": "lesson04sec",
+    "title": "At work",
     "slides": [
      {
-      "id": "l02s01sl",
+      "id": "l04s01sl",
       "number": 13,
-      "title": "A moment at work (1 of 2)",
+      "title": "In work like yours",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s01x001",
+        "id": "l04s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1969,7 +2401,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s01x002",
+        "id": "l04s01x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -1983,7 +2415,1091 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x003",
+        "id": "l04s01x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 140,
+         "w": 464,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What this style can look like in your role"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b034",
+        "name": "Open the example for my role",
+        "box": {
+         "x": 80,
+         "y": 520,
+         "w": 440,
+         "h": 72
+        },
+        "label": "Open the example for my role",
+        "style": "primary",
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "executive"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p012"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "managers"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p014"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "supervisors"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p016"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "policy"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p018"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "licensing"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p020"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "eligibility"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p022"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "data"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p024"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "finance"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p026"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "enterprise"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p028"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "admin"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p030"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "technology"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p032"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "any": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": ""
+            },
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "other"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b035",
+        "name": "See all 11 roles",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 440,
+         "h": 72
+        },
+        "label": "See all 11 roles",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x036",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto03b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s01p009",
+        "name": "All 11 roles (1 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Executive leadership. You put an equity question into the standard approval form, so it’s asked before every major decision."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Managers and directors. You review one old procedure each quarter and ask who it slows down the most."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Supervisors. You tell your team which rules can’t bend and where they may use their judgment."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Policy and program. You write the exception into the policy, with who can approve it, so it doesn’t depend on who you know."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b011",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p006",
+        "name": "All 11 roles (2 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Licensing and investigations. You apply the same standard to every provider, and you explain it in the language they use."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Eligibility and public service. A form comes in with one box empty. You check whether the rules let you call before you send it back."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Data, research and evaluation. You write down how the data was gathered and what is missing, so others can trust it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Finance, contracts and grants. You publish the scoring criteria with the grant announcement, so first-time applicants know what counts."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b008",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p004",
+        "name": "All 11 roles (3 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Enterprise services. Accommodation requests get a clear timeline and a name to contact, every time."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Administrative and technical support. The checklist for visitors includes asking about an interpreter. You make sure it’s asked every time."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Technology partners. The release checklist includes an accessibility test, and nothing ships without it."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p012",
+        "name": "Executive leadership",
+        "kind": "panel",
+        "heading": "Executive leadership",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You put an equity question into the standard approval form, so it’s asked before every major decision."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p014",
+        "name": "Managers and directors",
+        "kind": "panel",
+        "heading": "Managers and directors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x015",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You review one old procedure each quarter and ask who it slows down the most."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p016",
+        "name": "Supervisors",
+        "kind": "panel",
+        "heading": "Supervisors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x017",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You tell your team which rules can’t bend and where they may use their judgment."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p018",
+        "name": "Policy and program",
+        "kind": "panel",
+        "heading": "Policy and program",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You write the exception into the policy, with who can approve it, so it doesn’t depend on who you know."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p020",
+        "name": "Licensing and investigations",
+        "kind": "panel",
+        "heading": "Licensing and investigations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x021",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You apply the same standard to every provider, and you explain it in the language they use."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p022",
+        "name": "Eligibility and public service",
+        "kind": "panel",
+        "heading": "Eligibility and public service",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x023",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A form comes in with one box empty. You check whether the rules let you call before you send it back."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p024",
+        "name": "Data, research and evaluation",
+        "kind": "panel",
+        "heading": "Data, research and evaluation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x025",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You write down how the data was gathered and what is missing, so others can trust it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p026",
+        "name": "Finance, contracts and grants",
+        "kind": "panel",
+        "heading": "Finance, contracts and grants",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x027",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You publish the scoring criteria with the grant announcement, so first-time applicants know what counts."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p028",
+        "name": "Enterprise services",
+        "kind": "panel",
+        "heading": "Enterprise services",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x029",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Accommodation requests get a clear timeline and a name to contact, every time."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p030",
+        "name": "Administrative and technical support",
+        "kind": "panel",
+        "heading": "Administrative and technical support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x031",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The checklist for visitors includes asking about an interpreter. You make sure it’s asked every time."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p032",
+        "name": "Technology partners",
+        "kind": "panel",
+        "heading": "Technology partners",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x033",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The release checklist includes an accessibility test, and nothing ships without it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now let’s bring it into your own work. Open the example for your role. Then ask yourself, where have I seen something like this?"
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 14,
+      "title": "An example: CLAS Standard 11",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto06c",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "8% 50%",
+        "alt": "A person at work."
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Good information, used with care"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p005",
+        "name": "An example: CLAS Standard 11",
+        "kind": "panel",
+        "heading": "An example: CLAS Standard 11",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "CLAS Standard 11: Accurate, reliable demographic information used responsibly."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Take CLAS Standard 11. It asks for accurate information about the people we serve, gathered and used with care. A procedural leader sets one clear way to ask about language, trains people to use it, and never lets anyone guess from a name or a face."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Take CLAS Standard 11. It asks for accurate information about the people we serve, gathered and used with care. A procedural leader sets one clear way to ask about language, trains people to use it, and never lets anyone guess from a name or a face."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 15,
+      "title": "A moment at work (1 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2007,7 +3523,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s01x004",
+        "id": "l04s03x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2015,11 +3531,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto06c",
+        "media": "picphoto10c",
         "fit": "fill",
         "role": "picture",
-        "focus": "8% 50%",
-        "alt": "A person at work."
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -2028,15 +3544,15 @@
       }
      },
      {
-      "id": "l02s02sl",
-      "number": 14,
+      "id": "l04s04sl",
+      "number": 16,
       "title": "A moment at work (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s02x001",
+        "id": "l04s04x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2047,27 +3563,11 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s02x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
-        "id": "l02s02x003",
+        "id": "l04s04x002",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
          "w": 600,
          "h": 608
@@ -2078,10 +3578,10 @@
        },
        {
         "kind": "text",
-        "id": "l02s02x004",
+        "id": "l04s04x003",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
          "w": 464,
          "h": 560
@@ -2099,6 +3599,22 @@
         "role": "body",
         "size": 52,
         "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l04s04x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople01",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -2107,15 +3623,15 @@
       }
      },
      {
-      "id": "l02s03sl",
-      "number": 15,
-      "title": "Your choice",
+      "id": "l04s05sl",
+      "number": 17,
+      "title": "What would you do?",
       "design": "practice",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s03x001",
+        "id": "l04s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2127,7 +3643,7 @@
        },
        {
         "kind": "question",
-        "id": "l02s03x005",
+        "id": "l04s05x005",
         "name": "Practice question",
         "box": {
          "x": 0,
@@ -2141,19 +3657,18 @@
          "prompt": "What do you do?",
          "choices": [
           {
-           "id": "l02s03q002",
+           "id": "l04s05q002",
            "text": "Apply the rule, and call the person to explain what happened and how to reapply.",
            "feedback": "It’s consistent and courteous, but the person pays for a process failure that wasn’t theirs."
           },
           {
-           "id": "l02s03q003",
+           "id": "l04s05q003",
            "text": "Move the application up quietly, without recording why.",
            "feedback": "It’s kind in the moment, but undocumented exceptions look like favoritism, and the address problem stays hidden."
           },
           {
-           "id": "l02s03q004",
+           "id": "l04s05q004",
            "text": "Use the exception the rules allow, document why, and flag the address problem so it’s fixed for everyone.",
-           "fits": true,
            "feedback": "Rules exist to be fair. A documented exception keeps both consistency and fairness, and fixing the cause protects the next person."
           }
          ]
@@ -2162,19 +3677,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "A person applying for services missed a paperwork deadline. The reminder letter went to an old address after they moved into supported housing. The rule says late applications go to the back of the queue.\n\nWhat do you do?\n\nApply the rule, and call the person to explain what happened and how to reapply.\n\nMove the application up quietly, without recording why.\n\nUse the exception the rules allow, document why, and flag the address problem so it’s fixed for everyone."
+       "script": "What would you do? There’s no score here, and nobody is judging you. Choose one, and I’ll tell you what I think."
       }
      },
      {
-      "id": "l02s04sl",
-      "number": 16,
+      "id": "l04s06sl",
+      "number": 18,
       "title": "How each choice lands",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s04x001",
+        "id": "l04s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2186,7 +3701,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x002",
+        "id": "l04s06x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2209,7 +3724,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b005",
+        "id": "l04s06b005",
         "name": "Open The first choice",
         "box": {
          "x": 80,
@@ -2224,7 +3739,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p003"
+            "panel": "l04s06p003"
            }
           ]
          }
@@ -2232,7 +3747,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b008",
+        "id": "l04s06b008",
         "name": "Open The second choice",
         "box": {
          "x": 80,
@@ -2247,7 +3762,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p006"
+            "panel": "l04s06p006"
            }
           ]
          }
@@ -2255,7 +3770,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b011",
+        "id": "l04s06b011",
         "name": "Open The third choice",
         "box": {
          "x": 80,
@@ -2270,7 +3785,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p009"
+            "panel": "l04s06p009"
            }
           ]
          }
@@ -2279,7 +3794,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p003",
+        "id": "l04s06p003",
         "name": "The first choice",
         "kind": "panel",
         "heading": "The first choice",
@@ -2292,7 +3807,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x004",
+          "id": "l04s06x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2331,7 +3846,7 @@
         ]
        },
        {
-        "id": "l02s04p006",
+        "id": "l04s06p006",
         "name": "The second choice",
         "kind": "panel",
         "heading": "The second choice",
@@ -2344,7 +3859,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x007",
+          "id": "l04s06x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2383,7 +3898,7 @@
         ]
        },
        {
-        "id": "l02s04p009",
+        "id": "l04s06p009",
         "name": "The third choice",
         "kind": "panel",
         "heading": "The third choice",
@@ -2396,7 +3911,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x010",
+          "id": "l04s06x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2436,70 +3951,25 @@
        }
       ],
       "narration": {
-       "script": "Open a choice to see what it does for staff and for the people you serve."
+       "script": "Every choice lands on someone. Open each one, and see what it does for your staff and for the people we serve."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Take it with you",
+    "slides": [
      {
-      "id": "l02s05sl",
-      "number": 17,
-      "title": "A stronger response",
-      "design": "title-and-text",
-      "background": "navy",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "text",
-        "id": "l02s05x002",
-        "name": "Statement",
-        "box": {
-         "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Use the exception. Document why. Fix the cause."
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 72,
-        "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So let’s return to the person whose reminder went to the old address. What would a strong procedural leader actually do in that case?\n\nHost: Use the exception the rules allow, document why, and flag the address problem so it is fixed for everyone. That keeps both consistency and fairness. Quietly moving the application up without a record would look like favoritism. Applying the rule rigidly would make the person pay for a mistake that was not theirs.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
-      }
-     },
-     {
-      "id": "l02s06sl",
-      "number": 18,
+      "id": "l05s01sl",
+      "number": 19,
       "title": "What to do",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s06x001",
+        "id": "l05s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2510,97 +3980,104 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s06x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s06x003",
-        "name": "Words",
+        "id": "l05s01x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 144,
+         "w": 1120,
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Ask who a procedure screens out"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Say where staff may adapt"
+            "text": "Three things to do. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l02s06b009",
-        "name": "Learn more",
+        "id": "l05s01b005",
+        "name": "Open Conduct routine equity audits of existing SOPs",
         "box": {
          "x": 80,
-         "y": 612,
-         "w": 360,
-         "h": 68
+         "y": 240,
+         "w": 1120,
+         "h": 96
         },
-        "label": "Learn more",
-        "style": "primary",
+        "label": "Conduct routine equity audits of existing SOPs",
+        "style": "secondary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s06p006"
+            "panel": "l05s01p003"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l02s06x010",
-        "name": "Photograph",
+        "kind": "button",
+        "id": "l05s01b008",
+        "name": "Open Build “bounded flexibility” into procedures",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
         },
-        "media": "picpeople06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "69% 50%",
-        "alt": "Two people at work together."
+        "label": "Build “bounded flexibility” into procedures",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b011",
+        "name": "Open Hardwire equity into the bureaucracy",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Hardwire equity into the bureaucracy",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p009"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [
        {
-        "id": "l02s06p006",
-        "name": "What to do (1 of 2)",
+        "id": "l05s01p003",
+        "name": "Conduct routine equity audits of existing SOPs",
         "kind": "panel",
-        "heading": "What to do (1 of 2)",
+        "heading": "Conduct routine equity audits of existing SOPs",
         "area": {
          "x": 16,
          "y": 120,
@@ -2610,13 +4087,13 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s06x007",
+          "id": "l05s01x004",
           "name": "Words",
           "box": {
            "x": 48,
            "y": 216,
            "w": 1184,
-           "h": 376
+           "h": 452
           },
           "paragraphs": [
            {
@@ -2631,50 +4108,20 @@
             "style": "body",
             "runs": [
              {
-              "text": "Conduct routine equity audits of existing SOPs. Treat every policy manual as a living document. Periodically review legacy rules and ask: “Who does this procedure unintentionally screen out, delay, or burden?”"
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Build “bounded flexibility” into procedures. Clearly define which rules are non-negotiable statutory floors and where frontline staff have documented authority to adapt methods for accessibility, language, or cultural responsiveness."
+              "text": "Treat every policy manual as a living document. Periodically review legacy rules and ask: “Who does this procedure unintentionally screen out, delay, or burden?”"
              }
             ]
            }
-          ]
-         },
-         {
-          "kind": "button",
-          "id": "l02s06b008",
-          "name": "Next page",
-          "box": {
-           "x": 870,
-           "y": 612,
-           "w": 362,
-           "h": 68
-          },
-          "label": "What to do, page 2",
-          "style": "primary",
-          "when": [
-           {
-            "then": [
-             {
-              "do": "show-panel",
-              "panel": "l02s06p004"
-             }
-            ]
-           }
-          ]
+          ],
+          "size": 34
          }
         ]
        },
        {
-        "id": "l02s06p004",
-        "name": "What to do (2 of 2)",
+        "id": "l05s01p006",
+        "name": "Build “bounded flexibility” into procedures",
         "kind": "panel",
-        "heading": "What to do (2 of 2)",
+        "heading": "Build “bounded flexibility” into procedures",
         "area": {
          "x": 16,
          "y": 120,
@@ -2684,7 +4131,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s06x005",
+          "id": "l05s01x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2697,31 +4144,66 @@
             "style": "body",
             "runs": [
              {
-              "text": "Hardwire equity into the bureaucracy. Embed accessibility checks, plain-language standards, and demographic impact reviews directly into standard approval workflows so equity becomes the default procedure."
+              "text": "Clearly define which rules are non-negotiable statutory floors and where frontline staff have documented authority to adapt methods for accessibility, language, or cultural responsiveness."
              }
             ]
            }
-          ]
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p009",
+        "name": "Hardwire equity into the bureaucracy",
+        "kind": "panel",
+        "heading": "Hardwire equity into the bureaucracy",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Embed accessibility checks, plain-language standards, and demographic impact reviews directly into standard approval workflows so equity becomes the default procedure."
+             }
+            ]
+           }
+          ],
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "Co-host: That example shows how rules and judgment can work together instead of against each other. What does the page suggest leaders do to keep procedures fair over time?\n\nHost: Treat every policy manual as a living document, and regularly ask who a procedure unintentionally screens out, delays or burdens. Build in bounded flexibility, meaning a clear statement of which rules are fixed by law and where staff have documented authority to adapt for accessibility, language or culture. And make equity part of the procedure itself, with accessibility checks and plain language built into standard approvals.\n\nCo-host: I like that last idea. Instead of treating equity as an exception to the process, you make it part of the process, so it happens every time without anyone having to ask.",
-       "media": "audl02s06",
-       "captions": "capl02s06"
+       "script": "So what do we do about it? Here are three things. Open each one."
       }
      },
      {
-      "id": "l02s07sl",
-      "number": 19,
+      "id": "l05s02sl",
+      "number": 20,
       "title": "A question to carry with you",
-      "design": "title-and-text",
-      "background": "navy",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s07x001",
+        "id": "l05s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2732,14 +4214,44 @@
         "role": "title"
        },
        {
-        "kind": "text",
-        "id": "l02s07x002",
-        "name": "Statement",
+        "kind": "picture",
+        "id": "l05s02x002",
+        "name": "Photograph",
         "box": {
-         "x": 80,
-         "y": 243,
-         "w": 1120,
-         "h": 247
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople06",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "69% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
@@ -2752,27 +4264,484 @@
          }
         ],
         "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Here’s a question to carry with you. Which of your procedures has a hidden cost for people whose lives don’t fit the form?"
+      }
+     },
+     {
+      "id": "l05s03sl",
+      "number": 21,
+      "title": "Tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 321,
+         "w": 1120,
+         "h": 91
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask who one rule is hardest on"
+           }
+          ]
+         }
+        ],
+        "role": "body",
         "size": 72,
         "align": "center"
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: That is the strength of this style, used well. Here is a question to carry with you. Which of the procedures you rely on has a hidden cost for people whose lives do not fit the form? Thank you for listening.",
-       "media": "audl02s07",
-       "captions": "capl02s07"
+       "script": "Tomorrow, pick one rule you enforce. Ask what it’s there to protect, and who it’s hardest on. If those answers bother you, take it to the person who can change it."
       }
      },
      {
-      "id": "l02s08sl",
-      "number": 20,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
+      "id": "l05s04sl",
+      "number": 22,
+      "title": "My commitment",
+      "design": "title-and-text",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s08x001",
+        "id": "l05s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one for this week. It’s only for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x006",
+        "name": "Row 1",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x007",
+        "name": "Commitment 1",
+        "box": {
+         "x": 80,
+         "y": 216,
+         "w": 910,
+         "h": 130
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll look at one rule we enforce, and ask who it is hardest on."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Choose commitment 1",
+        "box": {
+         "x": 972,
+         "y": 247,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 1",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x012",
+        "name": "Row 2",
+        "box": {
+         "x": 80,
+         "y": 373,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x013",
+        "name": "Commitment 2",
+        "box": {
+         "x": 80,
+         "y": 402,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll explain the purpose of a rule when I apply it."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b014",
+        "name": "Choose commitment 2",
+        "box": {
+         "x": 972,
+         "y": 416,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 2",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x018",
+        "name": "Row 3",
+        "box": {
+         "x": 80,
+         "y": 542,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x019",
+        "name": "Commitment 3",
+        "box": {
+         "x": 80,
+         "y": 571,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll document one exception and fix what caused it."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b020",
+        "name": "Choose commitment 3",
+        "box": {
+         "x": 972,
+         "y": 585,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 3",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p003",
+        "name": "My commitment, choice 1",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This week, I’ll look at one rule we enforce, and ask who it is hardest on.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p009",
+        "name": "My commitment, choice 2",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x010",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll explain the purpose of a rule when I apply it.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x011",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p015",
+        "name": "My commitment, choice 3",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x016",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll document one exception and fix what caused it.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x017",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Last thing. Choose one commitment for this week. Nobody will check it but you. Write it down, and put it where you’ll see it."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 23,
+      "title": "Listen to a conversation",
+      "design": "words-on-navy",
+      "background": "light",
+      "extra": true,
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2784,26 +4753,26 @@
        },
        {
         "kind": "shape",
-        "id": "l02s08x002",
+        "id": "l05s05x002",
         "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 576,
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "white",
+        "fill": "light",
         "stroke": 1
        },
        {
         "kind": "text",
-        "id": "l02s08x003",
+        "id": "l05s05x003",
         "name": "Words",
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 440,
          "h": 560
         },
         "paragraphs": [
@@ -2811,47 +4780,65 @@
           "style": "body",
           "runs": [
            {
-            "text": "This week, I’ll look at one rule we enforce, and ask who it is hardest on."
+            "text": "Optional"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two people talk this style through"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About 5 minutes"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
+        "size": 44,
         "ruled": true
        },
        {
         "kind": "picture",
-        "id": "l02s08x004",
+        "id": "l05s05x004",
         "name": "Photograph",
         "box": {
-         "x": 600,
+         "x": 576,
          "y": 112,
-         "w": 680,
+         "w": 704,
          "h": 608
         },
-        "media": "picpeople16",
+        "media": "picpeople25",
         "fit": "fill",
         "role": "picture",
-        "focus": "49% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "This week, I’ll look at one rule we enforce, and ask who it is hardest on."
+       "script": "Host: Imagine someone applying for services who missed a paperwork deadline. The reminder letter went to an old address, after they moved into supported housing. The rule is clear: late applications go to the back of the line. And the person responsible for the decision has to choose what to do.\n\nCo-host: Most people listening have probably lived some version of that, on one side of the desk or the other. So what is procedural leadership, and why does a moment like this test it?\n\nHost: Procedural leadership, sometimes called bureaucratic leadership, places authority in written rules, laws, standard procedures and a clear chain of command, rather than in one person’s preferences. The sociologist Max Weber described bureaucracy as a remedy for favoritism and arbitrary rule. The goal is that institutions act predictably and fairly, no matter who holds a particular job.\n\nCo-host: The word bureaucracy has a pretty poor reputation in everyday conversation. Is the page defending it, or is it more balanced than that?\n\nHost: It is balanced, and it begins with respect. A genuine procedural leader is bound by the rules just like everyone else, and their legitimacy comes from applying them accurately and openly. In public service, that discipline protects public funds, safeguards legal rights and prevents favoritism. It means two people in the same situation should receive the same fair decision.\n\nCo-host: What would I notice about a leader who works this way? How do they respond when a question or an unusual case comes up?\n\nHost: Their first instinct is to check the governing rule or procedure. Decisions and conversations are documented, so they can stand up to an audit or an appeal. Roles are clear, and people are expected to follow the same steps so results do not vary from one worker to the next. And changes to a process go through a formal review rather than informal experiments.\n\nCo-host: So where is this approach at its best? I suspect state government is close to the top of that list.\n\nHost: It is indispensable in heavily regulated, high stakes work, where public dollars or protected civil rights are involved and improvising is risky. It also keeps knowledge from disappearing when an experienced manager retires. And the page highlights a powerful pairing: when a team discovers a better, fairer or more accessible way to do something, procedural leadership is how that improvement becomes the new standard for everyone.\n\nCo-host: Now the harder side. When does following the rules start to work against the people the rules were meant to protect?\n\nHost: When following the rule becomes more important than the purpose behind it. The page calls this goal displacement. Real lives rarely fit neatly into prewritten boxes. When every procedure is treated as untouchable, staff spend more time documenting than solving problems, eligible people are denied support over small clerical issues, and obviously broken forms take months to fix because of layers of sign off.\n\nCo-host: The page describes procedural leadership’s relationship with equity as a paradox. That is a strong word. What makes it a paradox?\n\nHost: Well designed procedures are one of the strongest shields against personal bias. Structured interview questions with scoring guides, transparent pay ranges and clear timelines for accommodations all reduce gut feel favoritism. Civil rights protections, language access and accessibility standards also depend on procedural rigor. At the same time, outdated procedures can be one of the main sources of unequal results.\n\nCo-host: How can a rule that applies the same way to everyone produce unequal results? I think some listeners will find that idea counterintuitive at first.\n\nHost: Rules carry the assumptions of the time they were written. Requiring a four year degree for a role built on lived experience, offering only in person office hours that exclude hourly workers or people with mobility barriers, or using complex English only forms can all look neutral and still shut people out. And a leader who confuses fairness with sameness may refuse flexibility, saying if we do it for one person we have to do it for everyone.\n\nCo-host: So let’s return to the person whose reminder went to the old address. What would a strong procedural leader actually do in that case?\n\nHost: Use the exception the rules allow, document why, and flag the address problem so it is fixed for everyone. That keeps both consistency and fairness. Quietly moving the application up without a record would look like favoritism. Applying the rule rigidly would make the person pay for a mistake that was not theirs.\n\nCo-host: That example shows how rules and judgment can work together instead of against each other. What does the page suggest leaders do to keep procedures fair over time?\n\nHost: Treat every policy manual as a living document, and regularly ask who a procedure unintentionally screens out, delays or burdens. Build in bounded flexibility, meaning a clear statement of which rules are fixed by law and where staff have documented authority to adapt for accessibility, language or culture. And make equity part of the procedure itself, with accessibility checks and plain language built into standard approvals.\n\nCo-host: I like that last idea. Instead of treating equity as an exception to the process, you make it part of the process, so it happens every time without anyone having to ask.\n\nHost: That is the strength of this style, used well. Here is a question to carry with you. Which of the procedures you rely on has a hidden cost for people whose lives do not fit the form? Thank you for listening.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 21,
-      "title": "You’ve reached the end",
+      "id": "l05s06sl",
+      "number": 24,
+      "title": "Thank you",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l05s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2863,7 +4850,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b002",
+        "id": "l05s06b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -2878,7 +4865,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s10sl"
+            "slide": "l05s07sl"
            }
           ]
          }
@@ -2886,7 +4873,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b003",
+        "id": "l05s06b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -2910,19 +4897,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. Open the Resources, or start again."
+       "script": "Thank you for your time. A good rule protects people. When it stops doing that, the most responsible thing we can do is fix it."
       }
      },
      {
-      "id": "l02s10sl",
-      "number": 22,
-      "title": "Resources",
+      "id": "l05s07sl",
+      "number": 25,
+      "title": "Resources (1 of 2)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s10x001",
+        "id": "l05s07x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2934,13 +4921,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x002",
+        "id": "l05s07x002",
         "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 152
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "light",
@@ -2948,13 +4935,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x003",
+        "id": "l05s07x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 112,
+         "y": 134,
          "w": 1184,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -2979,17 +4966,17 @@
          }
         ],
         "role": "body",
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "text",
-        "id": "l02s10x004",
+        "id": "l05s07x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 288,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
@@ -3011,17 +4998,17 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "shape",
-        "id": "l02s10x005",
+        "id": "l05s07x005",
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 416,
+         "y": 516,
          "w": 1280,
-         "h": 152
+         "h": 204
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3029,13 +5016,86 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x006",
+        "id": "l05s07x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 416,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leadership collection",
+            "href": "/learn/leadership#collection",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The opening course and all 16 styles."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nBureaucratic or procedural leadership: the full page. Everything in this course on one page.\n\nThe leadership collection. The opening course and all 16 styles."
+      }
+     },
+     {
+      "id": "l05s08sl",
+      "number": 26,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
          "w": 704,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3058,15 +5118,16 @@
           ]
          }
         ],
-        "size": "large"
+        "role": "body",
+        "size": 34
        },
        {
         "kind": "button",
-        "id": "l02s10b007",
+        "id": "l05s08b004",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3085,11 +5146,11 @@
        },
        {
         "kind": "button",
-        "id": "l02s10b008",
+        "id": "l05s08b005",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3108,21 +5169,69 @@
        },
        {
         "kind": "text",
-        "id": "l02s10x009",
-        "name": "Resource 4",
+        "id": "l05s08x006",
+        "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 592,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
+            "text": "CLAS Standards course",
+            "href": "/learn/slides/clas-standards",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 15 standards, one at a time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
             "text": "Transactional leadership",
-            "href": "/learn/leadership/styles/transactional",
+            "href": "/learn/slides/leadership-transactional",
             "strong": true
            }
           ]
@@ -3136,12 +5245,12 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nBureaucratic or procedural leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nTransactional leadership. Often compared with this style."
+       "script": "Leadership styles guide. All 16 styles, to keep.\n\nCLAS Standards course. All 15 standards, one at a time.\n\nTransactional leadership. Often compared with this style."
       }
      }
     ]
@@ -3181,14 +5290,14 @@
     "alt": "Two colleagues review notes together at a desk."
    },
    {
-    "id": "picpeople13",
+    "id": "picpeople18",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/liberian.webp",
+    "src": "/equity-toolkit-player/people/kenyan.webp",
     "type": "image/webp",
-    "bytes": 560354,
+    "bytes": 684820,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues talk by an elevator, one with a folder."
+    "alt": "One person hands another a card across a desk."
    },
    {
     "id": "picpeople23",
@@ -3201,14 +5310,14 @@
     "alt": "Two people read a leaflet together beside a rack of leaflets."
    },
    {
-    "id": "picphoto02",
+    "id": "picphoto08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
     "type": "image/webp",
-    "bytes": 201844,
+    "bytes": 171860,
     "width": 2560,
     "height": 1707,
-    "alt": "Two colleagues work through a document together."
+    "alt": "Three colleagues talk at a table with a laptop and notebooks."
    },
    {
     "id": "picphoto03b",
@@ -3241,6 +5350,16 @@
     "alt": "A man in headphones and a colleague talk while he works at a laptop."
    },
    {
+    "id": "picpeople01",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/minnesota.webp",
+    "type": "image/webp",
+    "bytes": 651618,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three people talk over a map at a table."
+   },
+   {
     "id": "picpeople06",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/hmong.webp",
@@ -3251,25 +5370,25 @@
     "alt": "Two colleagues look at a planning notebook together."
    },
    {
-    "id": "picpeople16",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/chinese.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 526402,
+    "bytes": 610056,
     "width": 3840,
     "height": 2160,
-    "alt": "Two people read a page together."
+    "alt": "One colleague explains a point while another listens."
    },
    {
-    "id": "audl01s03",
+    "id": "audl05s05",
     "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-01.mp3",
+    "src": "/learning-media/leadership-styles/procedural/audio.mp3",
     "type": "audio/mpeg",
-    "bytes": 192096,
-    "seconds": 16.008
+    "bytes": 3831597,
+    "seconds": 319.296
    },
    {
-    "id": "capl01s03",
+    "id": "capl05s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3298,655 +5417,495 @@
       "start": 13.29,
       "end": 15.65,
       "text": "responsible for the decision has to choose what to do."
-     }
-    ]
-   },
-   {
-    "id": "audl01s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-02.mp3",
-    "type": "audio/mpeg",
-    "bytes": 404064,
-    "seconds": 33.672
-   },
-   {
-    "id": "capl01s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.325,
-      "end": 3.925,
+      "start": 16.3,
+      "end": 19.9,
       "text": "Most people listening have probably lived some version of that,"
      },
      {
-      "start": 3.925,
-      "end": 6.065,
+      "start": 19.9,
+      "end": 22.04,
       "text": "on one side of the desk or the other. So"
      },
      {
-      "start": 6.065,
-      "end": 9.145,
+      "start": 22.04,
+      "end": 25.12,
       "text": "what is procedural leadership, and why does a moment like"
      },
      {
-      "start": 9.145,
-      "end": 9.845,
+      "start": 25.12,
+      "end": 25.82,
       "text": "this test it?"
      },
      {
-      "start": 10.645,
-      "end": 15.605,
+      "start": 26.62,
+      "end": 31.58,
       "text": "Procedural leadership, sometimes called bureaucratic leadership, places authority in written"
      },
      {
-      "start": 15.605,
-      "end": 19.245,
+      "start": 31.58,
+      "end": 35.22,
       "text": "rules, laws, standard procedures and a clear chain of command,"
      },
      {
-      "start": 19.725,
-      "end": 23.365,
+      "start": 35.7,
+      "end": 39.34,
       "text": "rather than in one person's preferences. The sociologist Max Weber"
      },
      {
-      "start": 23.365,
-      "end": 27.405,
+      "start": 39.34,
+      "end": 43.38,
       "text": "described bureaucracy as a remedy for favoritism and arbitrary rule."
      },
      {
-      "start": 28.065,
-      "end": 31.665,
+      "start": 44.04,
+      "end": 47.64,
       "text": "The goal is that institutions act predictably and fairly, no"
      },
      {
-      "start": 31.665,
-      "end": 33.265,
+      "start": 47.64,
+      "end": 49.24,
       "text": "matter who holds a particular job."
-     }
-    ]
-   },
-   {
-    "id": "audl01s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-03.mp3",
-    "type": "audio/mpeg",
-    "bytes": 353376,
-    "seconds": 29.448
-   },
-   {
-    "id": "capl01s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.38,
-      "end": 3.84,
+      "start": 50,
+      "end": 53.46,
       "text": "The word bureaucracy has a pretty poor reputation in everyday"
      },
      {
-      "start": 3.84,
-      "end": 7.28,
+      "start": 53.46,
+      "end": 56.9,
       "text": "conversation. Is the page defending it, or is it more"
      },
      {
-      "start": 7.28,
-      "end": 8.02,
+      "start": 56.9,
+      "end": 57.64,
       "text": "balanced than that?"
      },
      {
-      "start": 8.59,
-      "end": 12.37,
+      "start": 58.21,
+      "end": 61.99,
       "text": "It is balanced, and it begins with respect. A genuine"
      },
      {
-      "start": 12.37,
-      "end": 15.27,
+      "start": 61.99,
+      "end": 64.89,
       "text": "procedural leader is bound by the rules just like everyone"
      },
      {
-      "start": 15.27,
-      "end": 18.87,
+      "start": 64.89,
+      "end": 68.49,
       "text": "else, and their legitimacy comes from applying them accurately and"
      },
      {
-      "start": 18.87,
-      "end": 23.47,
+      "start": 68.49,
+      "end": 73.09,
       "text": "openly. In public service, that discipline protects public funds, safeguards"
      },
      {
-      "start": 23.47,
-      "end": 26.77,
+      "start": 73.09,
+      "end": 76.39,
       "text": "legal rights and prevents favoritism. It means two people in"
      },
      {
-      "start": 26.77,
-      "end": 29.03,
+      "start": 76.39,
+      "end": 78.65,
       "text": "the same situation should receive the same fair decision."
-     }
-    ]
-   },
-   {
-    "id": "audl01s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-04.mp3",
-    "type": "audio/mpeg",
-    "bytes": 346464,
-    "seconds": 28.872
-   },
-   {
-    "id": "capl01s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.405,
-      "end": 2.705,
+      "start": 79.46000000000001,
+      "end": 81.76,
       "text": "What would I notice about a leader who works this"
      },
      {
-      "start": 2.705,
-      "end": 5.205,
+      "start": 81.76,
+      "end": 84.26,
       "text": "way? How do they respond when a question or an"
      },
      {
-      "start": 5.205,
-      "end": 6.445,
+      "start": 84.26,
+      "end": 85.5,
       "text": "unusual case comes up?"
      },
      {
-      "start": 7.015,
-      "end": 10.255,
+      "start": 86.07,
+      "end": 89.31,
       "text": "Their first instinct is to check the governing rule or"
      },
      {
-      "start": 10.255,
-      "end": 14.575,
+      "start": 89.31,
+      "end": 93.63,
       "text": "procedure. Decisions and conversations are documented, so they can stand"
      },
      {
-      "start": 14.575,
-      "end": 17.355,
+      "start": 93.63,
+      "end": 96.41,
       "text": "up to an audit or an appeal. Roles are clear,"
      },
      {
-      "start": 17.355,
-      "end": 20.055,
+      "start": 96.41,
+      "end": 99.11,
       "text": "and people are expected to follow the same steps so"
      },
      {
-      "start": 20.055,
-      "end": 22.215,
+      "start": 99.11,
+      "end": 101.27000000000001,
       "text": "results do not vary from one worker to the next."
      },
      {
-      "start": 22.655,
-      "end": 26.335,
+      "start": 101.71000000000001,
+      "end": 105.39,
       "text": "And changes to a process go through a formal review"
      },
      {
-      "start": 26.335,
-      "end": 28.255,
+      "start": 105.39,
+      "end": 107.31,
       "text": "rather than informal experiments."
-     }
-    ]
-   },
-   {
-    "id": "audl01s08",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-05.mp3",
-    "type": "audio/mpeg",
-    "bytes": 354816,
-    "seconds": 29.568
-   },
-   {
-    "id": "capl01s08",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.585,
-      "end": 3.045,
+      "start": 108.47999999999999,
+      "end": 110.94,
       "text": "So where is this approach at its best? I suspect"
      },
      {
-      "start": 3.045,
-      "end": 4.925,
+      "start": 110.94,
+      "end": 112.82,
       "text": "state government is close to the top of that list."
      },
      {
-      "start": 5.515,
-      "end": 9.855,
+      "start": 113.41,
+      "end": 117.75,
       "text": "It is indispensable in heavily regulated, high stakes work, where"
      },
      {
-      "start": 9.855,
-      "end": 13.095,
+      "start": 117.75,
+      "end": 120.99,
       "text": "public dollars or protected civil rights are involved and improvising"
      },
      {
-      "start": 13.095,
-      "end": 16.235,
+      "start": 120.99,
+      "end": 124.13,
       "text": "is risky. It also keeps knowledge from disappearing when an"
      },
      {
-      "start": 16.235,
-      "end": 17.595,
+      "start": 124.13,
+      "end": 125.49,
       "text": "experienced manager retires."
      },
      {
-      "start": 18.115,
-      "end": 21.935,
+      "start": 126.01,
+      "end": 129.83,
       "text": "And the page highlights a powerful pairing: when a team"
      },
      {
-      "start": 21.935,
-      "end": 24.495,
+      "start": 129.83,
+      "end": 132.39,
       "text": "discovers a better, fairer or more accessible way to do"
      },
      {
-      "start": 24.495,
-      "end": 28.215,
+      "start": 132.39,
+      "end": 136.11,
       "text": "something, procedural leadership is how that improvement becomes the new"
      },
      {
-      "start": 28.215,
-      "end": 29.175,
+      "start": 136.11,
+      "end": 137.07,
       "text": "standard for everyone."
-     }
-    ]
-   },
-   {
-    "id": "audl01s09",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-06.mp3",
-    "type": "audio/mpeg",
-    "bytes": 383616,
-    "seconds": 31.968
-   },
-   {
-    "id": "capl01s09",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.375,
-      "end": 4.655,
+      "start": 137.82,
+      "end": 142.1,
       "text": "Now the harder side. When does following the rules start"
      },
      {
-      "start": 4.655,
-      "end": 7.375,
+      "start": 142.1,
+      "end": 144.82,
       "text": "to work against the people the rules were meant to"
      },
      {
-      "start": 7.375,
-      "end": 7.655,
+      "start": 144.82,
+      "end": 145.1,
       "text": "protect?"
      },
      {
-      "start": 8.505,
-      "end": 11.405,
+      "start": 145.95,
+      "end": 148.85,
       "text": "When following the rule becomes more important than the purpose"
      },
      {
-      "start": 11.405,
-      "end": 15.005,
+      "start": 148.85,
+      "end": 152.45,
       "text": "behind it. The page calls this goal displacement. Real lives"
      },
      {
-      "start": 15.005,
-      "end": 18.785,
+      "start": 152.45,
+      "end": 156.23,
       "text": "rarely fit neatly into prewritten boxes. When every procedure is"
      },
      {
-      "start": 18.785,
-      "end": 22.325,
+      "start": 156.23,
+      "end": 159.77,
       "text": "treated as untouchable, staff spend more time documenting than solving"
      },
      {
-      "start": 22.325,
-      "end": 26.685,
+      "start": 159.77,
+      "end": 164.13,
       "text": "problems, eligible people are denied support over small clerical issues,"
      },
      {
-      "start": 26.685,
-      "end": 29.845,
+      "start": 164.13,
+      "end": 167.29,
       "text": "and obviously broken forms take months to fix because of"
      },
      {
-      "start": 29.985,
-      "end": 31.605,
+      "start": 167.43,
+      "end": 169.05,
       "text": "layers of sign off."
-     }
-    ]
-   },
-   {
-    "id": "audl01s10",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-07.mp3",
-    "type": "audio/mpeg",
-    "bytes": 394560,
-    "seconds": 32.88
-   },
-   {
-    "id": "capl01s10",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.335,
-      "end": 4.775,
+      "start": 169.72,
+      "end": 174.16,
       "text": "The page describes procedural leadership's relationship with equity as a"
      },
      {
-      "start": 4.775,
-      "end": 7.695,
+      "start": 174.16,
+      "end": 177.07999999999998,
       "text": "paradox. That is a strong word. What makes it a"
      },
      {
-      "start": 7.695,
-      "end": 7.955,
+      "start": 177.07999999999998,
+      "end": 177.34,
       "text": "paradox?"
      },
      {
-      "start": 8.865,
-      "end": 12.385,
+      "start": 178.25,
+      "end": 181.77,
       "text": "Well designed procedures are one of the strongest shields against"
      },
      {
-      "start": 12.385,
-      "end": 17.365,
+      "start": 181.77,
+      "end": 186.75,
       "text": "personal bias. Structured interview questions with scoring guides, transparent pay"
      },
      {
-      "start": 17.365,
-      "end": 21.045,
+      "start": 186.75,
+      "end": 190.43,
       "text": "ranges and clear timelines for accommodations all reduce gut feel"
      },
      {
-      "start": 21.045,
-      "end": 26.245,
+      "start": 190.43,
+      "end": 195.63,
       "text": "favoritism. Civil rights protections, language access and accessibility standards also"
      },
      {
-      "start": 26.245,
-      "end": 29.965,
+      "start": 195.63,
+      "end": 199.35,
       "text": "depend on procedural rigor. At the same time, outdated procedures"
      },
      {
-      "start": 29.965,
-      "end": 32.465,
+      "start": 199.35,
+      "end": 201.85,
       "text": "can be one of the main sources of unequal results."
-     }
-    ]
-   },
-   {
-    "id": "audl01s11",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-08.mp3",
-    "type": "audio/mpeg",
-    "bytes": 410400,
-    "seconds": 34.2
-   },
-   {
-    "id": "capl01s11",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.385,
-      "end": 2.785,
+      "start": 202.62,
+      "end": 205.02,
       "text": "How can a rule that applies the same way to"
      },
      {
-      "start": 2.785,
-      "end": 6.185,
+      "start": 205.02,
+      "end": 208.42000000000002,
       "text": "everyone produce unequal results? I think some listeners will find"
      },
      {
-      "start": 6.185,
-      "end": 7.845,
+      "start": 208.42000000000002,
+      "end": 210.07999999999998,
       "text": "that idea counterintuitive at first."
      },
      {
-      "start": 8.595,
-      "end": 11.295,
+      "start": 210.82999999999998,
+      "end": 213.53,
       "text": "Rules carry the assumptions of the time they were written."
      },
      {
-      "start": 12.235,
-      "end": 14.875,
+      "start": 214.47,
+      "end": 217.11,
       "text": "Requiring a four year degree for a role built on"
      },
      {
-      "start": 14.875,
-      "end": 18.395,
+      "start": 217.11,
+      "end": 220.63,
       "text": "lived experience, offering only in person office hours that exclude"
      },
      {
-      "start": 18.395,
-      "end": 21.995,
+      "start": 220.63,
+      "end": 224.23,
       "text": "hourly workers or people with mobility barriers, or using complex"
      },
      {
-      "start": 21.995,
-      "end": 24.675,
+      "start": 224.23,
+      "end": 226.91,
       "text": "English only forms can all look neutral and still shut"
      },
      {
-      "start": 24.675,
-      "end": 25.135,
+      "start": 226.91,
+      "end": 227.37,
       "text": "people out."
      },
      {
-      "start": 25.435,
-      "end": 29.535,
+      "start": 227.67000000000002,
+      "end": 231.77,
       "text": "And a leader who confuses fairness with sameness may refuse"
      },
      {
-      "start": 29.535,
-      "end": 32.395,
+      "start": 231.77,
+      "end": 234.63,
       "text": "flexibility, saying if we do it for one person we"
      },
      {
-      "start": 32.395,
-      "end": 33.555,
+      "start": 234.63,
+      "end": 235.79,
       "text": "have to do it for everyone."
-     }
-    ]
-   },
-   {
-    "id": "audl02s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-09.mp3",
-    "type": "audio/mpeg",
-    "bytes": 304128,
-    "seconds": 25.344
-   },
-   {
-    "id": "capl02s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.615,
-      "end": 3.375,
+      "start": 237.02,
+      "end": 239.78,
       "text": "So let's return to the person whose reminder went to"
      },
      {
-      "start": 3.375,
-      "end": 6.695,
+      "start": 239.78,
+      "end": 243.1,
       "text": "the old address. What would a strong procedural leader actually"
      },
      {
-      "start": 6.695,
-      "end": 7.655,
+      "start": 243.1,
+      "end": 244.06,
       "text": "do in that case?"
      },
      {
-      "start": 8.405,
-      "end": 11.805,
+      "start": 244.81,
+      "end": 248.21,
       "text": "Use the exception the rules allow, document why, and flag"
      },
      {
-      "start": 11.805,
-      "end": 14.685,
+      "start": 248.21,
+      "end": 251.09,
       "text": "the address problem so it is fixed for everyone. That"
      },
      {
-      "start": 14.685,
-      "end": 18.945,
+      "start": 251.09,
+      "end": 255.35,
       "text": "keeps both consistency and fairness. Quietly moving the application up"
      },
      {
-      "start": 18.945,
-      "end": 22.085,
+      "start": 255.35,
+      "end": 258.49,
       "text": "without a record would look like favoritism. Applying the rule"
      },
      {
-      "start": 22.085,
-      "end": 24.385,
+      "start": 258.49,
+      "end": 260.79,
       "text": "rigidly would make the person pay for a mistake that"
      },
      {
-      "start": 24.385,
-      "end": 24.925,
+      "start": 260.79,
+      "end": 261.33,
       "text": "was not theirs."
-     }
-    ]
-   },
-   {
-    "id": "audl02s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-10.mp3",
-    "type": "audio/mpeg",
-    "bytes": 539424,
-    "seconds": 44.952
-   },
-   {
-    "id": "capl02s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.405,
-      "end": 3.805,
+      "start": 262.14,
+      "end": 265.54,
       "text": "That example shows how rules and judgment can work together"
      },
      {
-      "start": 4.265,
-      "end": 7.145,
+      "start": 266,
+      "end": 268.88,
       "text": "instead of against each other. What does the page suggest"
      },
      {
-      "start": 7.145,
-      "end": 9.705,
+      "start": 268.88,
+      "end": 271.44,
       "text": "leaders do to keep procedures fair over time?"
      },
      {
-      "start": 10.375,
-      "end": 14.175,
+      "start": 272.11,
+      "end": 275.90999999999997,
       "text": "Treat every policy manual as a living document, and regularly"
      },
      {
-      "start": 14.175,
-      "end": 18.415,
+      "start": 275.90999999999997,
+      "end": 280.15,
       "text": "ask who a procedure unintentionally screens out, delays or burdens."
      },
      {
-      "start": 18.955,
-      "end": 22.615,
+      "start": 280.69,
+      "end": 284.35,
       "text": "Build in bounded flexibility, meaning a clear statement of which"
      },
      {
-      "start": 22.615,
-      "end": 25.115,
+      "start": 284.35,
+      "end": 286.85,
       "text": "rules are fixed by law and where staff have documented"
      },
      {
-      "start": 25.115,
-      "end": 28.195,
+      "start": 286.85,
+      "end": 289.93,
       "text": "authority to adapt for accessibility, language or culture."
      },
      {
-      "start": 28.575,
-      "end": 32.175,
+      "start": 290.31,
+      "end": 293.90999999999997,
       "text": "And make equity part of the procedure itself, with accessibility"
      },
      {
-      "start": 32.175,
-      "end": 34.975,
+      "start": 293.90999999999997,
+      "end": 296.71,
       "text": "checks and plain language built into standard approvals."
      },
      {
-      "start": 35.905,
-      "end": 39.165,
+      "start": 297.64,
+      "end": 300.9,
       "text": "I like that last idea. Instead of treating equity as"
      },
      {
-      "start": 39.165,
-      "end": 41.405,
+      "start": 300.9,
+      "end": 303.14,
       "text": "an exception to the process, you make it part of"
      },
      {
-      "start": 41.405,
-      "end": 44.145,
+      "start": 303.14,
+      "end": 305.88,
       "text": "the process, so it happens every time without anyone having"
      },
      {
-      "start": 44.145,
-      "end": 44.545,
+      "start": 305.88,
+      "end": 306.28,
       "text": "to ask."
-     }
-    ]
-   },
-   {
-    "id": "audl02s07",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/procedural/slides/part-11.mp3",
-    "type": "audio/mpeg",
-    "bytes": 151200,
-    "seconds": 12.6
-   },
-   {
-    "id": "capl02s07",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.385,
-      "end": 3.625,
+      "start": 307.05,
+      "end": 310.29,
       "text": "That is the strength of this style, used well. Here"
      },
      {
-      "start": 3.625,
-      "end": 5.905,
+      "start": 310.29,
+      "end": 312.57,
       "text": "is a question to carry with you. Which of the"
      },
      {
-      "start": 5.905,
-      "end": 8.925,
+      "start": 312.57,
+      "end": 315.59,
       "text": "procedures you rely on has a hidden cost for people"
      },
      {
-      "start": 8.925,
-      "end": 11.645,
+      "start": 315.59,
+      "end": 318.31,
       "text": "whose lives do not fit the form? Thank you for"
      },
      {
-      "start": 11.645,
-      "end": 11.965,
+      "start": 318.31,
+      "end": 318.63,
       "text": "listening."
      }
     ]

@@ -54,7 +54,8 @@ export function paperCover(d, title, photograph, line, { w = 640 } = {}) {
   Object.assign(d, { design: "title", background: "navy" });
   const tall = at => lineCount(runsOf(title), 64, at - X - 64, 700, 700, -0.015) * 70 + 44;
   // A long title has a wider half, so it keeps to five lines.
-  w = [w, 720, 800].find(at => at >= w && tall(at) <= 394) ?? 800;
+  const longest = Math.max(...title.split(/\s+/).map(word => textWidth(word, 64, 700)));
+  w = [w, 720, 800].find(at => at >= w && tall(at) <= 394 && longest <= at - X - 72) ?? 800;
   const words = w - X - 64;
   photograph(box(w, 0, 1280 - w, 720));
   // A title of four lines takes the room a shorter one leaves to the words under it.

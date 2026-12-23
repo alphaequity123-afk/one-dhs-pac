@@ -14,12 +14,19 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 22,
-  "values": [],
+  "nextNumber": 26,
+  "values": [
+   {
+    "id": "myrolechosen",
+    "name": "My role",
+    "type": "text",
+    "start": ""
+   }
+  ],
   "sections": [
    {
     "id": "lesson01sec",
-    "title": "Listen and look",
+    "title": "Welcome",
     "slides": [
      {
       "id": "l01s01sl",
@@ -105,14 +112,14 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Inviting structured input before a decision, while the leader keeps the final call.\n\nAsking for input is one of the most respectful things a leader can do. This page shows how to make sure every voice has a real chance to count."
+       "script": "Hello, I’m Gary Banks. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division. In this short course, we’ll look at one leadership style, how it can advance equity, and where it can get in the way."
       }
      },
      {
       "id": "l01s02sl",
       "number": 2,
-      "title": "What it means for staff",
-      "design": "words-on-navy",
+      "title": "Two questions to keep with you",
+      "design": "two-halves",
       "background": "white",
       "objects": [
        {
@@ -130,48 +137,102 @@
        {
         "kind": "shape",
         "id": "l01s02x002",
-        "name": "Field",
+        "name": "Field 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 640,
+         "h": 476
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s02x003",
-        "name": "Words",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x004",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Staff own the decisions they helped shape; open discussion can still favor the loudest voices."
+            "text": "How does it advance equity?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s02b006",
+        "id": "l01s02b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -182,35 +243,33 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s02p004"
+            "panel": "l01s02p007"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l01s02x007",
-        "name": "Photograph",
+        "kind": "shape",
+        "id": "l01s02x010",
+        "name": "Second half, foot",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
         },
-        "media": "picphoto14b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Three people at work together."
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l01s02p004",
-        "name": "What it means for staff",
+        "id": "l01s02p007",
+        "name": "Two questions to keep with you",
         "kind": "panel",
-        "heading": "What it means for staff",
+        "heading": "Two questions to keep with you",
         "area": {
          "x": 16,
          "y": 120,
@@ -220,7 +279,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s02x005",
+          "id": "l01s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -229,32 +288,6 @@
            "h": 452
           },
           "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "At a glance",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Inviting structured input before a decision, while the leader keeps the final call."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Why it matters",
-              "strong": true
-             }
-            ]
-           },
            {
             "style": "body",
             "runs": [
@@ -270,15 +303,15 @@
        }
       ],
       "narration": {
-       "script": "Staff own the decisions they helped shape; open discussion can still favor the loudest voices."
+       "script": "This one is about participative leadership. Keep two questions with you. How does it advance equity? And where can it get in the way? This is for your own awareness. Nothing is scored."
       }
      },
      {
       "id": "l01s03sl",
       "number": 3,
-      "title": "The same three people talk",
+      "title": "Which role is closest to yours?",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -295,45 +328,384 @@
        {
         "kind": "text",
         "id": "l01s03x002",
-        "name": "Statement",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 136,
          "w": 1120,
-         "h": 169
+         "h": 46
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Everyone else nods along or stays quiet"
+            "text": "Choose one. You don’t need a title to lead."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b003",
+        "name": "Executive leadership",
+        "box": {
+         "x": 80,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Executive leadership",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "executive"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b004",
+        "name": "Managers and directors",
+        "box": {
+         "x": 652,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Managers and directors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "managers"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b005",
+        "name": "Supervisors",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Supervisors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "supervisors"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b006",
+        "name": "Policy and program",
+        "box": {
+         "x": 652,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Policy and program",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "policy"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b007",
+        "name": "Licensing and investigations",
+        "box": {
+         "x": 80,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Licensing and investigations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "licensing"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b008",
+        "name": "Eligibility and public service",
+        "box": {
+         "x": 652,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Eligibility and public service",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "eligibility"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b009",
+        "name": "Data, research and evaluation",
+        "box": {
+         "x": 80,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Data, research and evaluation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "data"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b010",
+        "name": "Finance, contracts and grants",
+        "box": {
+         "x": 652,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Finance, contracts and grants",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "finance"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b011",
+        "name": "Enterprise services",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Enterprise services",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "enterprise"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b012",
+        "name": "Administrative and technical support",
+        "box": {
+         "x": 652,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Administrative and technical support",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "admin"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b013",
+        "name": "Technology partners",
+        "box": {
+         "x": 80,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Technology partners",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "technology"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b014",
+        "name": "Another role",
+        "box": {
+         "x": 652,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Another role",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "other"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Imagine a supervisor asking the team for input on a new intake process. The intention is genuine. But in the meeting, the same three people do almost all of the talking, and everyone else nods along or stays quiet.",
-       "media": "audl01s03",
-       "captions": "capl01s03"
+       "script": "First, choose the role closest to yours. You don’t need a title to lead. Later on, I’ll show you this style in work like yours."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The style",
+    "slides": [
      {
-      "id": "l01s04sl",
+      "id": "l02s01sl",
       "number": 4,
-      "title": "Input first, then a decision",
-      "design": "words-on-navy",
+      "title": "What it is",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s04x001",
+        "id": "l02s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -345,13 +717,13 @@
        },
        {
         "kind": "shape",
-        "id": "l01s04x002",
-        "name": "Field",
+        "id": "l02s01x002",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -359,35 +731,89 @@
        },
        {
         "kind": "text",
-        "id": "l01s04x003",
-        "name": "Words",
+        "id": "l02s01x003",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The leader keeps the final call"
+            "text": "Ask for input before the decision",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leader still makes the final call",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s04b012",
+        "id": "l02s01b015",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -398,35 +824,19 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s04p009"
+            "panel": "l02s01p012"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l01s04p009",
-        "name": "Input first, then a decision (1 of 3)",
+        "id": "l02s01p012",
+        "name": "What it is (1 of 3)",
         "kind": "panel",
-        "heading": "Input first, then a decision (1 of 3)",
+        "heading": "What it is (1 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -436,7 +846,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x010",
+          "id": "l02s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -449,6 +859,14 @@
             "style": "body",
             "runs": [
              {
+              "text": "Inviting structured input before a decision, while the leader keeps the final call."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
               "text": "Democratic—or participative—leadership centers on structured collective input before decisions are finalized. Rather than hoarding judgment at the top, the leader treats the team as active co-architects of strategy, workflow, and policy. Information is shared broadly, competing perspectives are solicited intentionally, and the rationale behind final choices is communicated openly."
              }
             ]
@@ -457,22 +875,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b011",
+          "id": "l02s01b014",
           "name": "Next page",
           "box": {
-           "x": 655,
+           "x": 894,
            "y": 612,
-           "w": 577,
+           "w": 338,
            "h": 68
           },
-          "label": "Input first, then a decision, page 2",
+          "label": "What it is, page 2",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p006"
+              "panel": "l02s01p009"
              }
             ]
            }
@@ -481,10 +899,10 @@
         ]
        },
        {
-        "id": "l01s04p006",
-        "name": "Input first, then a decision (2 of 3)",
+        "id": "l02s01p009",
+        "name": "What it is (2 of 3)",
         "kind": "panel",
-        "heading": "Input first, then a decision (2 of 3)",
+        "heading": "What it is (2 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -494,7 +912,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x007",
+          "id": "l02s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -515,22 +933,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b008",
+          "id": "l02s01b011",
           "name": "Next page",
           "box": {
-           "x": 655,
+           "x": 894,
            "y": 612,
-           "w": 577,
+           "w": 338,
            "h": 68
           },
-          "label": "Input first, then a decision, page 3",
+          "label": "What it is, page 3",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p004"
+              "panel": "l02s01p007"
              }
             ]
            }
@@ -539,10 +957,10 @@
         ]
        },
        {
-        "id": "l01s04p004",
-        "name": "Input first, then a decision (3 of 3)",
+        "id": "l02s01p007",
+        "name": "What it is (3 of 3)",
         "kind": "panel",
-        "heading": "Input first, then a decision (3 of 3)",
+        "heading": "What it is (3 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -552,7 +970,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x005",
+          "id": "l02s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -575,207 +993,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: I think that scene plays out in a lot of meetings, often without anyone noticing it. So what does the page mean by democratic or participative leadership?\n\nHost: It means inviting structured input before a decision, while the leader keeps the final call. Information is shared widely, different views are sought on purpose, and the reasoning behind the final choice is explained. The page is clear that this does not mean voting on everything or giving up accountability. It changes how authority is used, not who holds it.",
-       "media": "audl01s04",
-       "captions": "capl01s04"
+       "script": "Participative leadership means you ask for real input before the decision is made. You still make the final call. But people can see how their thinking shaped it."
       }
      },
      {
-      "id": "l01s05sl",
+      "id": "l02s02sl",
       "number": 5,
-      "title": "What changes is ownership",
-      "design": "title-and-text",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s05x003",
-        "name": "Words 1",
-        "box": {
-         "x": 80,
-         "y": 231,
-         "w": 1120,
-         "h": 67
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "“I was told to do this”",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 511,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "“We built this”",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So the leader still decides, but the decision is shaped by the people who will actually carry it out. How does that change the way the team feels about it?\n\nHost: Ownership. Instead of, I was told to do this, people say, we built this, and I understand why it looks the way it does. That shift from compliance to ownership is the main reason this style is so effective when it works.",
-       "media": "audl01s05",
-       "captions": "capl01s05"
-      }
-     },
-     {
-      "id": "l01s06sl",
-      "number": 6,
       "title": "What you might notice",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l01s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople19",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "31% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l01s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s06x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "What is fixed, and what is genuinely open"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: What does a strong participative leader actually do in a meeting? I imagine there is more to it than asking whether anyone has thoughts.\n\nHost: They start by naming what is fixed, such as laws, budgets and deadlines, and what is genuinely open. They ask open questions and listen before sharing their own preference, so people do not simply agree with the boss. They manage airtime so quieter, newer and remote colleagues can contribute. And when they decide, they explain what input they considered and why they chose the path they did.",
-       "media": "audl01s06",
-       "captions": "capl01s06"
-      }
-     },
-     {
-      "id": "l01s07sl",
-      "number": 7,
-      "title": "Five things to look for",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s07x001",
+        "id": "l02s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -787,30 +1017,30 @@
        },
        {
         "kind": "text",
-        "id": "l01s07x002",
+        "id": "l02s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
          "y": 144,
          "w": 1120,
-         "h": 49
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observable behavioral markers in an organizational setting include:"
+            "text": "Five things to look for. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 34
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l01s07b005",
+        "id": "l02s02b005",
         "name": "Open Transparent framing of constraints",
         "box": {
          "x": 80,
@@ -825,7 +1055,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p003"
+            "panel": "l02s02p003"
            }
           ]
          }
@@ -833,7 +1063,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b008",
+        "id": "l02s02b008",
         "name": "Open Structured inquiry before advocacy",
         "box": {
          "x": 652,
@@ -848,7 +1078,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p006"
+            "panel": "l02s02p006"
            }
           ]
          }
@@ -856,7 +1086,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b011",
+        "id": "l02s02b011",
         "name": "Open Visible integration of feedback",
         "box": {
          "x": 80,
@@ -871,7 +1101,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p009"
+            "panel": "l02s02p009"
            }
           ]
          }
@@ -879,7 +1109,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b014",
+        "id": "l02s02b014",
         "name": "Open Distributed airtime and facilitation",
         "box": {
          "x": 652,
@@ -894,7 +1124,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p012"
+            "panel": "l02s02p012"
            }
           ]
          }
@@ -902,7 +1132,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b017",
+        "id": "l02s02b017",
         "name": "Open Collaborative problem-solving rituals",
         "box": {
          "x": 80,
@@ -917,7 +1147,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p015"
+            "panel": "l02s02p015"
            }
           ]
          }
@@ -926,7 +1156,7 @@
       ],
       "panels": [
        {
-        "id": "l01s07p003",
+        "id": "l02s02p003",
         "name": "Transparent framing of constraints",
         "kind": "panel",
         "heading": "Transparent framing of constraints",
@@ -939,7 +1169,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x004",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -948,6 +1178,14 @@
            "h": 452
           },
           "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Observable behavioral markers in an organizational setting include:"
+             }
+            ]
+           },
            {
             "style": "body",
             "runs": [
@@ -962,7 +1200,7 @@
         ]
        },
        {
-        "id": "l01s07p006",
+        "id": "l02s02p006",
         "name": "Structured inquiry before advocacy",
         "kind": "panel",
         "heading": "Structured inquiry before advocacy",
@@ -975,7 +1213,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x007",
+          "id": "l02s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -998,7 +1236,7 @@
         ]
        },
        {
-        "id": "l01s07p009",
+        "id": "l02s02p009",
         "name": "Visible integration of feedback",
         "kind": "panel",
         "heading": "Visible integration of feedback",
@@ -1011,7 +1249,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x010",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1034,7 +1272,7 @@
         ]
        },
        {
-        "id": "l01s07p012",
+        "id": "l02s02p012",
         "name": "Distributed airtime and facilitation",
         "kind": "panel",
         "heading": "Distributed airtime and facilitation",
@@ -1047,7 +1285,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x013",
+          "id": "l02s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1070,7 +1308,7 @@
         ]
        },
        {
-        "id": "l01s07p015",
+        "id": "l02s02p015",
         "name": "Collaborative problem-solving rituals",
         "kind": "panel",
         "heading": "Collaborative problem-solving rituals",
@@ -1083,7 +1321,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x016",
+          "id": "l02s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1107,19 +1345,19 @@
        }
       ],
       "narration": {
-       "script": "Observable behavioral markers in an organizational setting include:"
+       "script": "Here are five things you might notice. Open each one, and think about where you’ve seen it."
       }
      },
      {
-      "id": "l01s08sl",
-      "number": 8,
-      "title": "Where it helps",
-      "design": "title-and-text",
-      "background": "navy",
+      "id": "l02s03sl",
+      "number": 6,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s08x001",
+        "id": "l02s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1130,35 +1368,128 @@
         "role": "title"
        },
        {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
         "kind": "text",
-        "id": "l01s08x002",
-        "name": "Statement",
+        "id": "l02s03x003",
+        "name": "Words",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "When quality and buy-in matter more than speed"
+            "text": "Staff own the decisions they helped shape; open discussion can still favor the loudest voices."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "People own a decision they helped shape. But an open discussion isn’t automatically a fair one. The loudest voices can still win."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 7,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When quality and support matter more than speed"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l01s08b008",
+        "id": "l02s04b009",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1170,16 +1501,32 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s08p005"
+            "panel": "l02s04p006"
            }
           ]
          }
         ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople19",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "31% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s08p005",
+        "id": "l02s04p006",
         "name": "Where it helps (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps (1 of 2)",
@@ -1192,7 +1539,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x006",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1222,7 +1569,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s08b007",
+          "id": "l02s04b008",
           "name": "Next page",
           "box": {
            "x": 822,
@@ -1237,7 +1584,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s08p003"
+              "panel": "l02s04p004"
              }
             ]
            }
@@ -1246,7 +1593,7 @@
         ]
        },
        {
-        "id": "l01s08p003",
+        "id": "l02s04p004",
         "name": "Where it helps (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps (2 of 2)",
@@ -1259,7 +1606,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x004",
+          "id": "l02s04x005",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1291,21 +1638,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Where does this approach make the biggest difference? It seems especially useful for changes that affect how people do their daily work.\n\nHost: When the quality of the decision and real buy in matter more than speed. Redesigning a workflow, revising standards or adopting new technology rarely works when designed in isolation. Front line staff see problems senior leaders miss. Involving them early catches flaws before launch and avoids the quiet resistance that sinks decisions made from the top. It also grows future leaders, because people learn how budget, policy and outcomes fit together.",
-       "media": "audl01s08",
-       "captions": "capl01s08"
+       "script": "It helps when you need a good decision and you need people behind it. The people closest to the work will catch the flaw you can’t see from your desk."
       }
      },
      {
-      "id": "l01s09sl",
-      "number": 9,
+      "id": "l02s05sl",
+      "number": 8,
       "title": "Where it falls short",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s09x001",
+        "id": "l02s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1316,49 +1661,35 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s09x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s09x003",
-        "name": "Words",
+        "id": "l02s05x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Asking about a decision already made"
+            "text": "Asking after you have already decided"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l01s09b009",
+        "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1370,32 +1701,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s09p006"
+            "panel": "l02s05p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto12",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "91% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s09p006",
+        "id": "l02s05p005",
         "name": "Where it falls short (1 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (1 of 2)",
@@ -1408,7 +1723,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x007",
+          "id": "l02s05x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1438,7 +1753,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s09b008",
+          "id": "l02s05b007",
           "name": "Next page",
           "box": {
            "x": 758,
@@ -1453,7 +1768,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s09p004"
+              "panel": "l02s05p003"
              }
             ]
            }
@@ -1462,7 +1777,7 @@
         ]
        },
        {
-        "id": "l01s09p004",
+        "id": "l02s05p003",
         "name": "Where it falls short (2 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (2 of 2)",
@@ -1475,7 +1790,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x005",
+          "id": "l02s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1507,21 +1822,25 @@
        }
       ],
       "narration": {
-       "script": "Co-host: And where does it fall short? I can imagine some of these processes going on for a very long time.\n\nHost: Participation takes time and skilled facilitation. Without clear decision rights and deadlines, discussions go in circles. Leaders who confuse participation with unanimity can end up with watered down decisions. It is the wrong tool in an urgent crisis. And the most damaging failure is fake consultation: asking for input on a decision already made. People recognize it immediately, and stop offering ideas at all.",
-       "media": "audl01s09",
-       "captions": "capl01s09"
+       "script": "Where does it fall short? It takes time. And the fastest way to lose trust is to ask for input on something you’ve already decided. If it’s decided, say so."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Equity",
+    "slides": [
      {
-      "id": "l01s10sl",
-      "number": 10,
-      "title": "Voice is not a guarantee",
+      "id": "l03s01sl",
+      "number": 9,
+      "title": "How it can advance equity",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s10x001",
+        "id": "l03s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1533,7 +1852,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s10x002",
+        "id": "l03s01x002",
         "name": "Statement",
         "box": {
          "x": 80,
@@ -1546,7 +1865,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "How the process is run decides who is heard"
+            "text": "Barriers surface before the policy is final"
            }
           ]
          }
@@ -1554,106 +1873,83 @@
         "role": "body",
         "size": 72,
         "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: The page says participation is a foundation for inclusion but not a guarantee of equity. That is an interesting distinction. Can you unpack it?\n\nHost: On the helpful side, co designing hiring criteria, accessible communication standards or culturally responsive service practices with front line staff and community partners makes them more realistic and lasting. It also gives diverse staff a chance to flag barriers before a policy is locked in. But how the process is run decides whether it widens voice or quietly repeats existing power.",
-       "media": "audl01s10",
-       "captions": "capl01s10"
-      }
-     },
-     {
-      "id": "l01s11sl",
-      "number": 11,
-      "title": "Silence is not agreement",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s11x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s11x002",
-        "name": "Field",
+        "kind": "button",
+        "id": "l03s01b005",
+        "name": "Learn more",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
         },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s11x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "A vote can outvote the people most affected"
+            "do": "show-panel",
+            "panel": "l03s01p003"
            }
           ]
          }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        ]
        }
       ],
-      "panels": [],
+      "panels": [
+       {
+        "id": "l03s01p003",
+        "name": "How it can advance equity",
+        "kind": "panel",
+        "heading": "How it can advance equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s01x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Democratic leadership is frequently assumed to be automatically equitable and inclusive. In reality, participation is a necessary foundation for inclusion, but it is not a guarantee of equity. How democratic processes are facilitated determines whether they expand voice or quietly reproduce existing power hierarchies."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
       "narration": {
-       "script": "Co-host: How can a fair sounding process repeat existing power? I think that is the part most people would not see coming.\n\nHost: In two ways. First, majority vote can outvote the people most affected. Deciding by vote whether to keep a workflow that is convenient for most staff but unusable for colleagues who rely on screen readers is a misuse of participation. Second, an open floor is rarely equal. Senior, louder and more outgoing voices dominate, while others stay silent, and the leader mistakes silence for agreement. There is also a hidden cost when the same few colleagues are asked again and again to advise on equity without any reduction in their workload.",
-       "media": "audl01s11",
-       "captions": "capl01s11"
+       "script": "How does it advance equity? You hear about the barrier before the policy is final, from the people who would run into it. That’s a lot better than repairing it later."
       }
      },
      {
-      "id": "l01s12sl",
-      "number": 12,
-      "title": "How it affects staff and fair service",
+      "id": "l03s02sl",
+      "number": 10,
+      "title": "Ways it advances equity",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s12x001",
+        "id": "l03s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1665,7 +1961,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s12x002",
+        "id": "l03s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -1678,7 +1974,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Open each effect."
+            "text": "Open each one."
            }
           ]
          }
@@ -1688,12 +1984,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b005",
+        "id": "l03s02b005",
         "name": "Open Legitimacy and shared ownership of equity initiatives",
         "box": {
          "x": 80,
          "y": 240,
-         "w": 548,
+         "w": 1120,
          "h": 96
         },
         "label": "Legitimacy and shared ownership of equity initiatives",
@@ -1703,7 +1999,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p003"
+            "panel": "l03s02p003"
            }
           ]
          }
@@ -1711,12 +2007,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b008",
+        "id": "l03s02b008",
         "name": "Open Surfacing lived experience before policy lock-in",
         "box": {
-         "x": 652,
-         "y": 240,
-         "w": 548,
+         "x": 80,
+         "y": 356,
+         "w": 1120,
          "h": 96
         },
         "label": "Surfacing lived experience before policy lock-in",
@@ -1726,76 +2022,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p006"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b011",
-        "name": "Open When the majority outvotes the people most affected",
-        "box": {
-         "x": 80,
-         "y": 356,
-         "w": 548,
-         "h": 96
-        },
-        "label": "When the majority outvotes the people most affected",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p009"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b014",
-        "name": "Open Unequal participation and voice bias",
-        "box": {
-         "x": 652,
-         "y": 356,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Unequal participation and voice bias",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p012"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b017",
-        "name": "Open Uncompensated emotional and advisory labor (“equity tax”)",
-        "box": {
-         "x": 80,
-         "y": 472,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Uncompensated emotional and advisory labor (“equity tax”)",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p015"
+            "panel": "l03s02p006"
            }
           ]
          }
@@ -1804,7 +2031,7 @@
       ],
       "panels": [
        {
-        "id": "l01s12p003",
+        "id": "l03s02p003",
         "name": "Legitimacy and shared ownership of equity initiatives",
         "kind": "panel",
         "heading": "Legitimacy and shared ownership of equity initiatives",
@@ -1817,7 +2044,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x004",
+          "id": "l03s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1840,7 +2067,7 @@
         ]
        },
        {
-        "id": "l01s12p006",
+        "id": "l03s02p006",
         "name": "Surfacing lived experience before policy lock-in",
         "kind": "panel",
         "heading": "Surfacing lived experience before policy lock-in",
@@ -1853,7 +2080,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x007",
+          "id": "l03s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1874,9 +2101,206 @@
           "size": 34
          }
         ]
+       }
+      ],
+      "narration": {
+       "script": "Here are the ways it helps. Open each one and take your time."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 11,
+      "title": "Where it can get in the way",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
        },
        {
-        "id": "l01s12p009",
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The most voices can outvote the most affected"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Where can it get in the way? People who are most affected are often few in number. A simple vote can leave them behind. Access and civil rights are the floor. We don’t vote on those. We ask how to meet them."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 12,
+      "title": "What to watch for",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b005",
+        "name": "Open When the majority outvotes the people most affected",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "When the majority outvotes the people most affected",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b008",
+        "name": "Open Unequal participation and voice bias",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Unequal participation and voice bias",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b011",
+        "name": "Open Uncompensated emotional and advisory labor (“equity tax”)",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Uncompensated emotional and advisory labor (“equity tax”)",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p003",
         "name": "When the majority outvotes the people most affected",
         "kind": "panel",
         "heading": "When the majority outvotes the people most affected",
@@ -1889,7 +2313,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x010",
+          "id": "l03s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1912,7 +2336,7 @@
         ]
        },
        {
-        "id": "l01s12p012",
+        "id": "l03s04p006",
         "name": "Unequal participation and voice bias",
         "kind": "panel",
         "heading": "Unequal participation and voice bias",
@@ -1925,7 +2349,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x013",
+          "id": "l03s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1948,7 +2372,7 @@
         ]
        },
        {
-        "id": "l01s12p015",
+        "id": "l03s04p009",
         "name": "Uncompensated emotional and advisory labor (“equity tax”)",
         "kind": "panel",
         "heading": "Uncompensated emotional and advisory labor (“equity tax”)",
@@ -1961,7 +2385,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x016",
+          "id": "l03s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1985,25 +2409,25 @@
        }
       ],
       "narration": {
-       "script": "Democratic leadership is frequently assumed to be automatically equitable and inclusive. In reality, participation is a necessary foundation for inclusion, but it is not a guarantee of equity. How democratic processes are facilitated determines whether they expand voice or quietly reproduce existing power hierarchies."
+       "script": "And here’s what to watch for. Open each one. It’s better to see it early."
       }
      }
     ]
    },
    {
-    "id": "lesson02sec",
-    "title": "Your turn",
+    "id": "lesson04sec",
+    "title": "At work",
     "slides": [
      {
-      "id": "l02s01sl",
+      "id": "l04s01sl",
       "number": 13,
-      "title": "A moment at work",
+      "title": "In work like yours",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s01x001",
+        "id": "l04s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2015,7 +2439,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s01x002",
+        "id": "l04s01x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2029,7 +2453,1091 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x003",
+        "id": "l04s01x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 140,
+         "w": 464,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What this style can look like in your role"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b034",
+        "name": "Open the example for my role",
+        "box": {
+         "x": 80,
+         "y": 520,
+         "w": 440,
+         "h": 72
+        },
+        "label": "Open the example for my role",
+        "style": "primary",
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "executive"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p012"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "managers"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p014"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "supervisors"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p016"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "policy"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p018"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "licensing"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p020"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "eligibility"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p022"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "data"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p024"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "finance"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p026"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "enterprise"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p028"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "admin"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p030"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "technology"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p032"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "any": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": ""
+            },
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "other"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b035",
+        "name": "See all 11 roles",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 440,
+         "h": 72
+        },
+        "label": "See all 11 roles",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x036",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s01p009",
+        "name": "All 11 roles (1 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Executive leadership. You tell the group what is fixed and what is still open, and you say who will make the final call."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Managers and directors. You ask for written input before the meeting, so the discussion doesn’t start with the loudest view."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Supervisors. The shift plan is changing. You ask people on every shift, and you explain which ideas you used and why."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Policy and program. You bring in people who receive the service while the draft can still change, and you plan for their access needs."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b011",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p006",
+        "name": "All 11 roles (2 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Licensing and investigations. You ask providers and families what makes a visit hard, and you change what the rules let you change."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Eligibility and public service. Before the phone script changes, the people who take the calls try it and mark what doesn’t work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Data, research and evaluation. You ask a community group which questions the survey should ask, not only for their answers."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Finance, contracts and grants. You ask small grantees to review the reporting form before the next cycle opens."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b008",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p004",
+        "name": "All 11 roles (3 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Enterprise services. Your survey offers more than one format, and you share what people said and what will change."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Administrative and technical support. Your supervisor asks for ideas about the front desk. You add what visitors have told you."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Technology partners. You hold two short feedback sessions at different times, so evening staff can take part."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p012",
+        "name": "Executive leadership",
+        "kind": "panel",
+        "heading": "Executive leadership",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You tell the group what is fixed and what is still open, and you say who will make the final call."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p014",
+        "name": "Managers and directors",
+        "kind": "panel",
+        "heading": "Managers and directors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x015",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You ask for written input before the meeting, so the discussion doesn’t start with the loudest view."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p016",
+        "name": "Supervisors",
+        "kind": "panel",
+        "heading": "Supervisors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x017",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The shift plan is changing. You ask people on every shift, and you explain which ideas you used and why."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p018",
+        "name": "Policy and program",
+        "kind": "panel",
+        "heading": "Policy and program",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You bring in people who receive the service while the draft can still change, and you plan for their access needs."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p020",
+        "name": "Licensing and investigations",
+        "kind": "panel",
+        "heading": "Licensing and investigations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x021",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You ask providers and families what makes a visit hard, and you change what the rules let you change."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p022",
+        "name": "Eligibility and public service",
+        "kind": "panel",
+        "heading": "Eligibility and public service",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x023",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Before the phone script changes, the people who take the calls try it and mark what doesn’t work."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p024",
+        "name": "Data, research and evaluation",
+        "kind": "panel",
+        "heading": "Data, research and evaluation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x025",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You ask a community group which questions the survey should ask, not only for their answers."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p026",
+        "name": "Finance, contracts and grants",
+        "kind": "panel",
+        "heading": "Finance, contracts and grants",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x027",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You ask small grantees to review the reporting form before the next cycle opens."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p028",
+        "name": "Enterprise services",
+        "kind": "panel",
+        "heading": "Enterprise services",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x029",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your survey offers more than one format, and you share what people said and what will change."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p030",
+        "name": "Administrative and technical support",
+        "kind": "panel",
+        "heading": "Administrative and technical support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x031",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your supervisor asks for ideas about the front desk. You add what visitors have told you."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p032",
+        "name": "Technology partners",
+        "kind": "panel",
+        "heading": "Technology partners",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x033",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You hold two short feedback sessions at different times, so evening staff can take part."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now let’s bring it into your own work. Open the example for your role. Then ask yourself, where have I seen something like this?"
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 14,
+      "title": "An example: CLAS Standard 12",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Know the community’s strengths and needs"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p005",
+        "name": "An example: CLAS Standard 12",
+        "kind": "panel",
+        "heading": "An example: CLAS Standard 12",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "CLAS Standard 12: Regular assessment of community assets and needs."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Take CLAS Standard 12. It asks us to look regularly at a community’s strengths and needs, and to use what we learn. A participative leader doesn’t guess what a community wants. They ask, they ask early, and they come back to say what changed."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Take CLAS Standard 12. It asks us to look regularly at a community’s strengths and needs, and to use what we learn. A participative leader doesn’t guess what a community wants. They ask, they ask early, and they come back to say what changed."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 15,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2053,7 +3561,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s01x004",
+        "id": "l04s03x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2061,10 +3569,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto04b",
+        "media": "picphoto07b",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
+        "focus": "84% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -2074,15 +3582,15 @@
       }
      },
      {
-      "id": "l02s02sl",
-      "number": 14,
-      "title": "Your choice",
+      "id": "l04s04sl",
+      "number": 16,
+      "title": "What would you do?",
       "design": "practice",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s02x001",
+        "id": "l04s04x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2094,7 +3602,7 @@
        },
        {
         "kind": "question",
-        "id": "l02s02x005",
+        "id": "l04s04x005",
         "name": "Practice question",
         "box": {
          "x": 0,
@@ -2108,18 +3616,17 @@
          "prompt": "What do you do?",
          "choices": [
           {
-           "id": "l02s02q002",
+           "id": "l04s04q002",
            "text": "Call on the quieter people by name.",
            "feedback": "It’s well meant, but being put on the spot can silence people further."
           },
           {
-           "id": "l02s02q003",
+           "id": "l04s04q003",
            "text": "Offer more ways to contribute: a quick written round before discussion, small pairs, and a way to add ideas afterward. Then explain how you’ll decide.",
-           "fits": true,
            "feedback": "Structured input lets quieter voices and different communication styles be heard, and explaining the decision keeps trust."
           },
           {
-           "id": "l02s02q004",
+           "id": "l04s04q004",
            "text": "Go with the ideas from the discussion, since everyone had a chance to speak.",
            "feedback": "Open discussion isn’t the same as an equal voice. The loudest views become the decision."
           }
@@ -2129,19 +3636,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’re asking the team for input on a new intake process. In the meeting, the same three people do almost all the talking.\n\nWhat do you do?\n\nCall on the quieter people by name.\n\nOffer more ways to contribute: a quick written round before discussion, small pairs, and a way to add ideas afterward. Then explain how you’ll decide.\n\nGo with the ideas from the discussion, since everyone had a chance to speak."
+       "script": "What would you do? There’s no score here, and nobody is judging you. Choose one, and I’ll tell you what I think."
       }
      },
      {
-      "id": "l02s03sl",
-      "number": 15,
+      "id": "l04s05sl",
+      "number": 17,
       "title": "How each choice lands",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s03x001",
+        "id": "l04s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2153,7 +3660,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s03x002",
+        "id": "l04s05x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2176,7 +3683,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b005",
+        "id": "l04s05b005",
         "name": "Open The first choice",
         "box": {
          "x": 80,
@@ -2191,7 +3698,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p003"
+            "panel": "l04s05p003"
            }
           ]
          }
@@ -2199,7 +3706,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b008",
+        "id": "l04s05b008",
         "name": "Open The second choice",
         "box": {
          "x": 80,
@@ -2214,7 +3721,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p006"
+            "panel": "l04s05p006"
            }
           ]
          }
@@ -2222,7 +3729,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b011",
+        "id": "l04s05b011",
         "name": "Open The third choice",
         "box": {
          "x": 80,
@@ -2237,7 +3744,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p009"
+            "panel": "l04s05p009"
            }
           ]
          }
@@ -2246,7 +3753,7 @@
       ],
       "panels": [
        {
-        "id": "l02s03p003",
+        "id": "l04s05p003",
         "name": "The first choice",
         "kind": "panel",
         "heading": "The first choice",
@@ -2259,7 +3766,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x004",
+          "id": "l04s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2298,7 +3805,7 @@
         ]
        },
        {
-        "id": "l02s03p006",
+        "id": "l04s05p006",
         "name": "The second choice",
         "kind": "panel",
         "heading": "The second choice",
@@ -2311,7 +3818,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x007",
+          "id": "l04s05x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2350,7 +3857,7 @@
         ]
        },
        {
-        "id": "l02s03p009",
+        "id": "l04s05p009",
         "name": "The third choice",
         "kind": "panel",
         "heading": "The third choice",
@@ -2363,7 +3870,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x010",
+          "id": "l04s05x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2403,108 +3910,25 @@
        }
       ],
       "narration": {
-       "script": "Open a choice to see what it does for staff and for the people you serve."
+       "script": "Every choice lands on someone. Open each one, and see what it does for your staff and for the people we serve."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Take it with you",
+    "slides": [
      {
-      "id": "l02s04sl",
-      "number": 16,
-      "title": "A stronger response",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s04x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l02s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto07b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "84% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Offer more ways to contribute"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Then say how you will decide"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So, back to the intake meeting with three people talking. Calling on the quiet people by name might feel helpful, but it might also put them on the spot.\n\nHost: Exactly. A stronger response offers more ways to contribute: a quick written round before discussion, small pairs, and a way to add ideas afterward. Then the leader explains how the decision will be made. Quieter voices and different communication styles are heard, and trust holds.",
-       "media": "audl02s04",
-       "captions": "capl02s04"
-      }
-     },
-     {
-      "id": "l02s05sl",
-      "number": 17,
+      "id": "l05s01sl",
+      "number": 18,
       "title": "What to do",
       "design": "title-and-text",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s05x001",
+        "id": "l05s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2515,115 +3939,92 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s05x003",
-        "name": "Words 1",
+        "id": "l05s01x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 198,
+         "y": 144,
          "w": 1120,
-         "h": 67
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Keep civil rights off the voting table",
-            "strong": true
+            "text": "Three things to do. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 350,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 412,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Recognize people for their advice",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x006",
-        "name": "Foot",
-        "box": {
-         "x": 0,
-         "y": 588,
-         "w": 1280,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l02s05b012",
-        "name": "Learn more",
+        "id": "l05s01b005",
+        "name": "Open Separate non-negotiable equity standards from open debate",
         "box": {
          "x": 80,
-         "y": 620,
-         "w": 360,
-         "h": 68
+         "y": 240,
+         "w": 1120,
+         "h": 96
         },
-        "label": "Learn more",
-        "style": "primary",
+        "label": "Separate non-negotiable equity standards from open debate",
+        "style": "secondary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s05p009"
+            "panel": "l05s01p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b008",
+        "name": "Open Design multi-modal participation",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Design multi-modal participation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b011",
+        "name": "Open Protect against the equity tax",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Protect against the equity tax",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p009"
            }
           ]
          }
@@ -2632,10 +4033,10 @@
       ],
       "panels": [
        {
-        "id": "l02s05p009",
-        "name": "What to do (1 of 2)",
+        "id": "l05s01p003",
+        "name": "Separate non-negotiable equity standards from open debate",
         "kind": "panel",
-        "heading": "What to do (1 of 2)",
+        "heading": "Separate non-negotiable equity standards from open debate",
         "area": {
          "x": 16,
          "y": 120,
@@ -2645,13 +4046,13 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x010",
+          "id": "l05s01x004",
           "name": "Words",
           "box": {
            "x": 48,
            "y": 216,
            "w": 1184,
-           "h": 376
+           "h": 452
           },
           "paragraphs": [
            {
@@ -2666,50 +4067,20 @@
             "style": "body",
             "runs": [
              {
-              "text": "Separate non-negotiable equity standards from open debate. Accessibility, civil rights, and anti-bias requirements are baseline floors, not items up for a majority vote. Use democratic input to decide how to meet and exceed those standards, not whether to uphold them."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Design multi-modal participation. Offer asynchronous written feedback, anonymous pre-meeting prompts, and structured round-robins alongside live discussions so introverted, neurodivergent, and junior staff have equal influence."
+              "text": "Accessibility, civil rights, and anti-bias requirements are baseline floors, not items up for a majority vote. Use democratic input to decide how to meet and exceed those standards, not whether to uphold them."
              }
             ]
            }
-          ]
-         },
-         {
-          "kind": "button",
-          "id": "l02s05b011",
-          "name": "Next page",
-          "box": {
-           "x": 870,
-           "y": 612,
-           "w": 362,
-           "h": 68
-          },
-          "label": "What to do, page 2",
-          "style": "primary",
-          "when": [
-           {
-            "then": [
-             {
-              "do": "show-panel",
-              "panel": "l02s05p007"
-             }
-            ]
-           }
-          ]
+          ],
+          "size": 34
          }
         ]
        },
        {
-        "id": "l02s05p007",
-        "name": "What to do (2 of 2)",
+        "id": "l05s01p006",
+        "name": "Design multi-modal participation",
         "kind": "panel",
-        "heading": "What to do (2 of 2)",
+        "heading": "Design multi-modal participation",
         "area": {
          "x": 16,
          "y": 120,
@@ -2719,7 +4090,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x008",
+          "id": "l05s01x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2732,31 +4103,66 @@
             "style": "body",
             "runs": [
              {
-              "text": "Protect against the equity tax. Formally allocate workload hours, recognition, or stipends when staff are asked to contribute specialized lived-experience or equity and access advisory work."
+              "text": "Offer asynchronous written feedback, anonymous pre-meeting prompts, and structured round-robins alongside live discussions so introverted, neurodivergent, and junior staff have equal influence."
              }
             ]
            }
-          ]
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p009",
+        "name": "Protect against the equity tax",
+        "kind": "panel",
+        "heading": "Protect against the equity tax",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Formally allocate workload hours, recognition, or stipends when staff are asked to contribute specialized lived-experience or equity and access advisory work."
+             }
+            ]
+           }
+          ],
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "Co-host: That is a very practical change that almost anyone could make in their very next meeting. What else does the page suggest?\n\nHost: Keep accessibility, civil rights and anti bias requirements off the voting table, and use participation to decide how to meet them. Offer written, anonymous and structured ways to contribute alongside live discussion. And when people give specialized equity or lived experience advice, recognize it formally, with time, credit or compensation.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
+       "script": "So what do we do about it? Here are three things. Open each one."
       }
      },
      {
-      "id": "l02s06sl",
-      "number": 18,
+      "id": "l05s02sl",
+      "number": 19,
       "title": "A question to carry with you",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s06x001",
+        "id": "l05s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2768,7 +4174,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s06x002",
+        "id": "l05s02x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2782,7 +4188,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s06x003",
+        "id": "l05s02x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2806,7 +4212,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s06x004",
+        "id": "l05s02x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2814,30 +4220,28 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople02",
+        "media": "picphoto11b",
         "fit": "fill",
         "role": "picture",
-        "focus": "61% 50%",
+        "focus": "100% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Here is a question to carry with you. Whose ideas tend to shape your decisions, and whose rarely reach you at all? Thank you for listening.",
-       "media": "audl02s06",
-       "captions": "capl02s06"
+       "script": "Here’s a question to carry with you. Whose ideas tend to shape your decisions, and whose rarely reach you?"
       }
      },
      {
-      "id": "l02s07sl",
-      "number": 19,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
+      "id": "l05s03sl",
+      "number": 20,
+      "title": "Tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s07x001",
+        "id": "l05s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2848,45 +4252,103 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s07x002",
-        "name": "Photograph",
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 1120,
+         "h": 169
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Say what is open, and what is already decided"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Tomorrow, before one meeting, tell people what’s open for input and what’s already decided. Then give them a way to answer in writing."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 21,
+      "title": "My commitment",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
         "box": {
          "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "y": 0,
+         "w": 1280,
+         "h": 112
         },
-        "media": "picpeople07",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 50%",
-        "alt": "Two people at work together."
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one for this week. It’s only for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
        },
        {
         "kind": "shape",
-        "id": "l02s07x003",
-        "name": "Field",
+        "id": "l05s04x006",
+        "name": "Row 1",
         "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 153
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
-        "id": "l02s07x004",
-        "name": "Words",
+        "kind": "shape",
+        "id": "l05s04x007",
+        "name": "Commitment 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 216,
+         "w": 910,
+         "h": 130
         },
+        "shape": "rectangle",
+        "fill": "white",
         "paragraphs": [
          {
           "style": "body",
@@ -2897,26 +4359,445 @@
           ]
          }
         ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Choose commitment 1",
+        "box": {
+         "x": 972,
+         "y": 247,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 1",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x012",
+        "name": "Row 2",
+        "box": {
+         "x": 80,
+         "y": 373,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x013",
+        "name": "Commitment 2",
+        "box": {
+         "x": 80,
+         "y": 402,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll tell people how their input was used."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b014",
+        "name": "Choose commitment 2",
+        "box": {
+         "x": 972,
+         "y": 416,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 2",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x018",
+        "name": "Row 3",
+        "box": {
+         "x": 80,
+         "y": 542,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x019",
+        "name": "Commitment 3",
+        "box": {
+         "x": 80,
+         "y": 554,
+         "w": 910,
+         "h": 130
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll ask the people most affected before I ask for a show of hands."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b020",
+        "name": "Choose commitment 3",
+        "box": {
+         "x": 972,
+         "y": 585,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 3",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p003",
+        "name": "My commitment, choice 1",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This week, I’ll try one new way for people to contribute before a decision.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p009",
+        "name": "My commitment, choice 2",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x010",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll tell people how their input was used.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x011",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p015",
+        "name": "My commitment, choice 3",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x016",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll ask the people most affected before I ask for a show of hands.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x017",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Last thing. Choose one commitment for this week. Nobody will check it but you. Write it down, and put it where you’ll see it."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 22,
+      "title": "Listen to a conversation",
+      "design": "words-on-navy",
+      "background": "light",
+      "extra": true,
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 576,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s05x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 440,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Optional"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two people talk this style through"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About 5 minutes"
+           }
+          ]
+         }
+        ],
         "role": "body",
-        "size": 52,
+        "size": 44,
         "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l05s05x004",
+        "name": "Photograph",
+        "box": {
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "This week, I’ll try one new way for people to contribute before a decision."
+       "script": "Host: Imagine a supervisor asking the team for input on a new intake process. The intention is genuine. But in the meeting, the same three people do almost all of the talking, and everyone else nods along or stays quiet.\n\nCo-host: I think that scene plays out in a lot of meetings, often without anyone noticing it. So what does the page mean by democratic or participative leadership?\n\nHost: It means inviting structured input before a decision, while the leader keeps the final call. Information is shared widely, different views are sought on purpose, and the reasoning behind the final choice is explained. The page is clear that this does not mean voting on everything or giving up accountability. It changes how authority is used, not who holds it.\n\nCo-host: So the leader still decides, but the decision is shaped by the people who will actually carry it out. How does that change the way the team feels about it?\n\nHost: Ownership. Instead of, I was told to do this, people say, we built this, and I understand why it looks the way it does. That shift from compliance to ownership is the main reason this style is so effective when it works.\n\nCo-host: What does a strong participative leader actually do in a meeting? I imagine there is more to it than asking whether anyone has thoughts.\n\nHost: They start by naming what is fixed, such as laws, budgets and deadlines, and what is genuinely open. They ask open questions and listen before sharing their own preference, so people do not simply agree with the boss. They manage airtime so quieter, newer and remote colleagues can contribute. And when they decide, they explain what input they considered and why they chose the path they did.\n\nCo-host: Where does this approach make the biggest difference? It seems especially useful for changes that affect how people do their daily work.\n\nHost: When the quality of the decision and real buy in matter more than speed. Redesigning a workflow, revising standards or adopting new technology rarely works when designed in isolation. Front line staff see problems senior leaders miss. Involving them early catches flaws before launch and avoids the quiet resistance that sinks decisions made from the top. It also grows future leaders, because people learn how budget, policy and outcomes fit together.\n\nCo-host: And where does it fall short? I can imagine some of these processes going on for a very long time.\n\nHost: Participation takes time and skilled facilitation. Without clear decision rights and deadlines, discussions go in circles. Leaders who confuse participation with unanimity can end up with watered down decisions. It is the wrong tool in an urgent crisis. And the most damaging failure is fake consultation: asking for input on a decision already made. People recognize it immediately, and stop offering ideas at all.\n\nCo-host: The page says participation is a foundation for inclusion but not a guarantee of equity. That is an interesting distinction. Can you unpack it?\n\nHost: On the helpful side, co designing hiring criteria, accessible communication standards or culturally responsive service practices with front line staff and community partners makes them more realistic and lasting. It also gives diverse staff a chance to flag barriers before a policy is locked in. But how the process is run decides whether it widens voice or quietly repeats existing power.\n\nCo-host: How can a fair sounding process repeat existing power? I think that is the part most people would not see coming.\n\nHost: In two ways. First, majority vote can outvote the people most affected. Deciding by vote whether to keep a workflow that is convenient for most staff but unusable for colleagues who rely on screen readers is a misuse of participation. Second, an open floor is rarely equal. Senior, louder and more outgoing voices dominate, while others stay silent, and the leader mistakes silence for agreement. There is also a hidden cost when the same few colleagues are asked again and again to advise on equity without any reduction in their workload.\n\nCo-host: So, back to the intake meeting with three people talking. Calling on the quiet people by name might feel helpful, but it might also put them on the spot.\n\nHost: Exactly. A stronger response offers more ways to contribute: a quick written round before discussion, small pairs, and a way to add ideas afterward. Then the leader explains how the decision will be made. Quieter voices and different communication styles are heard, and trust holds.\n\nCo-host: That is a very practical change that almost anyone could make in their very next meeting. What else does the page suggest?\n\nHost: Keep accessibility, civil rights and anti bias requirements off the voting table, and use participation to decide how to meet them. Offer written, anonymous and structured ways to contribute alongside live discussion. And when people give specialized equity or lived experience advice, recognize it formally, with time, credit or compensation.\n\nHost: Here is a question to carry with you. Whose ideas tend to shape your decisions, and whose rarely reach you at all? Thank you for listening.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
-      "id": "l02s08sl",
-      "number": 20,
-      "title": "You’ve reached the end",
+      "id": "l05s06sl",
+      "number": 23,
+      "title": "Thank you",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s08x001",
+        "id": "l05s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2928,7 +4809,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b002",
+        "id": "l05s06b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -2943,7 +4824,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s09sl"
+            "slide": "l05s07sl"
            }
           ]
          }
@@ -2951,7 +4832,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b003",
+        "id": "l05s06b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -2975,19 +4856,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. Open the Resources, or start again."
+       "script": "Thank you for taking part. When you ask people what they think, they’re trusting you with something. Show them what you did with it."
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 21,
-      "title": "Resources",
+      "id": "l05s07sl",
+      "number": 24,
+      "title": "Resources (1 of 2)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l05s07x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2999,13 +4880,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x002",
+        "id": "l05s07x002",
         "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 152
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3013,13 +4894,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x003",
+        "id": "l05s07x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 112,
+         "y": 134,
          "w": 1184,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3044,17 +4925,17 @@
          }
         ],
         "role": "body",
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "text",
-        "id": "l02s09x004",
+        "id": "l05s07x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 288,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
@@ -3076,17 +4957,17 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "shape",
-        "id": "l02s09x005",
+        "id": "l05s07x005",
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 416,
+         "y": 516,
          "w": 1280,
-         "h": 152
+         "h": 204
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3094,13 +4975,86 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x006",
+        "id": "l05s07x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 416,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leadership collection",
+            "href": "/learn/leadership#collection",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The opening course and all 16 styles."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nDemocratic or participative leadership: the full page. Everything in this course on one page.\n\nThe leadership collection. The opening course and all 16 styles."
+      }
+     },
+     {
+      "id": "l05s08sl",
+      "number": 25,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
          "w": 704,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3123,15 +5077,16 @@
           ]
          }
         ],
-        "size": "large"
+        "role": "body",
+        "size": 34
        },
        {
         "kind": "button",
-        "id": "l02s09b007",
+        "id": "l05s08b004",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3150,11 +5105,11 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b008",
+        "id": "l05s08b005",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3173,21 +5128,69 @@
        },
        {
         "kind": "text",
-        "id": "l02s09x009",
-        "name": "Resource 4",
+        "id": "l05s08x006",
+        "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 592,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
+            "text": "CLAS Standards course",
+            "href": "/learn/slides/clas-standards",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 15 standards, one at a time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
             "text": "Shared or distributed leadership",
-            "href": "/learn/leadership/styles/shared",
+            "href": "/learn/slides/leadership-shared",
             "strong": true
            }
           ]
@@ -3201,12 +5204,12 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nDemocratic or participative leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nShared or distributed leadership. Often compared with this style."
+       "script": "Leadership styles guide. All 16 styles, to keep.\n\nCLAS Standards course. All 15 standards, one at a time.\n\nShared or distributed leadership. Often compared with this style."
       }
      }
     ]
@@ -3236,24 +5239,14 @@
     "alt": "Three colleagues talk at a table with notebooks."
    },
    {
-    "id": "picphoto14b",
+    "id": "picpeople14",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "src": "/equity-toolkit-player/people/somali.webp",
     "type": "image/webp",
-    "bytes": 198474,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues laugh together as they leave a building in the snow."
-   },
-   {
-    "id": "picpeople09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/nigerian.webp",
-    "type": "image/webp",
-    "bytes": 709330,
+    "bytes": 595674,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues compare documents at a desk."
+    "alt": "Two colleagues work through a page together."
    },
    {
     "id": "picpeople19",
@@ -3266,14 +5259,14 @@
     "alt": "Two colleagues check a page beside a copier."
    },
    {
-    "id": "picphoto12",
+    "id": "picphoto04",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
     "type": "image/webp",
-    "bytes": 224768,
+    "bytes": 109284,
     "width": 2560,
     "height": 1707,
-    "alt": "Three colleagues talk around a table with a laptop."
+    "alt": "Two colleagues write a list together at a table."
    },
    {
     "id": "picphoto08",
@@ -3306,35 +5299,35 @@
     "alt": "Two people talk while they wait at a bus stop in winter."
    },
    {
-    "id": "picpeople02",
+    "id": "picphoto11b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/ethiopian.webp",
+    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
     "type": "image/webp",
-    "bytes": 515014,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues compare two pages at a desk."
+    "bytes": 173700,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues work through one page of a plan at a table."
    },
    {
-    "id": "picpeople07",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/thai.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 839548,
+    "bytes": 610056,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues check figures on a page with a calculator."
+    "alt": "One colleague explains a point while another listens."
    },
    {
-    "id": "audl01s03",
+    "id": "audl05s05",
     "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-01.mp3",
+    "src": "/learning-media/leadership-styles/participative/audio.mp3",
     "type": "audio/mpeg",
-    "bytes": 159840,
-    "seconds": 13.32
+    "bytes": 3538125,
+    "seconds": 294.84
    },
    {
-    "id": "capl01s03",
+    "id": "capl05s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3358,610 +5351,450 @@
       "start": 10.01,
       "end": 12.91,
       "text": "talking, and everyone else nods along or stays quiet."
-     }
-    ]
-   },
-   {
-    "id": "audl01s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-02.mp3",
-    "type": "audio/mpeg",
-    "bytes": 354528,
-    "seconds": 29.544
-   },
-   {
-    "id": "capl01s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.375,
-      "end": 2.395,
+      "start": 13.66,
+      "end": 15.68,
       "text": "I think that scene plays out in a lot of"
      },
      {
-      "start": 2.395,
-      "end": 5.515,
+      "start": 15.68,
+      "end": 18.8,
       "text": "meetings, often without anyone noticing it. So what does the"
      },
      {
-      "start": 5.515,
-      "end": 8.535,
+      "start": 18.8,
+      "end": 21.82,
       "text": "page mean by democratic or participative leadership?"
      },
      {
-      "start": 9.305,
-      "end": 13.325,
+      "start": 22.59,
+      "end": 26.61,
       "text": "It means inviting structured input before a decision, while the"
      },
      {
-      "start": 13.325,
-      "end": 17.245,
+      "start": 26.61,
+      "end": 30.53,
       "text": "leader keeps the final call. Information is shared widely, different"
      },
      {
-      "start": 17.245,
-      "end": 20.125,
+      "start": 30.53,
+      "end": 33.41,
       "text": "views are sought on purpose, and the reasoning behind the"
      },
      {
-      "start": 20.125,
-      "end": 22.945,
+      "start": 33.41,
+      "end": 36.23,
       "text": "final choice is explained. The page is clear that this"
      },
      {
-      "start": 22.945,
-      "end": 25.465,
+      "start": 36.23,
+      "end": 38.75,
       "text": "does not mean voting on everything or giving up accountability."
      },
      {
-      "start": 26.225,
-      "end": 29.225,
+      "start": 39.51,
+      "end": 42.51,
       "text": "It changes how authority is used, not who holds it."
-     }
-    ]
-   },
-   {
-    "id": "audl01s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-03.mp3",
-    "type": "audio/mpeg",
-    "bytes": 253152,
-    "seconds": 21.096
-   },
-   {
-    "id": "capl01s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.305,
-      "end": 3.145,
+      "start": 43.12,
+      "end": 45.96,
       "text": "So the leader still decides, but the decision is shaped"
      },
      {
-      "start": 3.145,
-      "end": 5.565,
+      "start": 45.96,
+      "end": 48.38,
       "text": "by the people who will actually carry it out. How"
      },
      {
-      "start": 5.565,
-      "end": 7.445,
+      "start": 48.38,
+      "end": 50.26,
       "text": "does that change the way the team feels about it?"
      },
      {
-      "start": 7.955,
-      "end": 10.995,
+      "start": 50.77,
+      "end": 53.81,
       "text": "Ownership. Instead of, I was told to do this, people"
      },
      {
-      "start": 10.995,
-      "end": 13.615,
+      "start": 53.81,
+      "end": 56.43,
       "text": "say, we built this, and I understand why it looks"
      },
      {
-      "start": 13.615,
-      "end": 16.815,
+      "start": 56.43,
+      "end": 59.63,
       "text": "the way it does. That shift from compliance to ownership"
      },
      {
-      "start": 16.815,
-      "end": 20.395,
+      "start": 59.63,
+      "end": 63.21,
       "text": "is the main reason this style is so effective when"
      },
      {
-      "start": 20.395,
-      "end": 20.675,
+      "start": 63.21,
+      "end": 63.49,
       "text": "it works."
-     }
-    ]
-   },
-   {
-    "id": "audl01s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-04.mp3",
-    "type": "audio/mpeg",
-    "bytes": 381888,
-    "seconds": 31.824
-   },
-   {
-    "id": "capl01s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.385,
-      "end": 3.445,
+      "start": 64.26,
+      "end": 67.32,
       "text": "What does a strong participative leader actually do in a"
      },
      {
-      "start": 3.445,
-      "end": 5.425,
+      "start": 67.32,
+      "end": 69.3,
       "text": "meeting? I imagine there is more to it than asking"
      },
      {
-      "start": 5.425,
-      "end": 6.705,
+      "start": 69.3,
+      "end": 70.58,
       "text": "whether anyone has thoughts."
      },
      {
-      "start": 7.555,
-      "end": 11.035,
+      "start": 71.43,
+      "end": 74.91,
       "text": "They start by naming what is fixed, such as laws,"
      },
      {
-      "start": 11.355,
-      "end": 15.295,
+      "start": 75.23,
+      "end": 79.17,
       "text": "budgets and deadlines, and what is genuinely open. They ask"
      },
      {
-      "start": 15.295,
-      "end": 19.035,
+      "start": 79.17,
+      "end": 82.91,
       "text": "open questions and listen before sharing their own preference, so"
      },
      {
-      "start": 19.035,
-      "end": 21.775,
+      "start": 82.91,
+      "end": 85.65,
       "text": "people do not simply agree with the boss. They manage"
      },
      {
-      "start": 21.775,
-      "end": 25.375,
+      "start": 85.65,
+      "end": 89.25,
       "text": "airtime so quieter, newer and remote colleagues can contribute."
      },
      {
-      "start": 25.835,
-      "end": 29.655,
+      "start": 89.71000000000001,
+      "end": 93.53,
       "text": "And when they decide, they explain what input they considered"
      },
      {
-      "start": 29.655,
-      "end": 31.495,
+      "start": 93.53,
+      "end": 95.37,
       "text": "and why they chose the path they did."
-     }
-    ]
-   },
-   {
-    "id": "audl01s08",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-05.mp3",
-    "type": "audio/mpeg",
-    "bytes": 401184,
-    "seconds": 33.432
-   },
-   {
-    "id": "capl01s08",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.315,
-      "end": 3.535,
+      "start": 96,
+      "end": 99.22,
       "text": "Where does this approach make the biggest difference? It seems"
      },
      {
-      "start": 3.535,
-      "end": 6.295,
+      "start": 99.22,
+      "end": 101.97999999999999,
       "text": "especially useful for changes that affect how people do their"
      },
      {
-      "start": 6.295,
-      "end": 6.815,
+      "start": 101.97999999999999,
+      "end": 102.5,
       "text": "daily work."
      },
      {
-      "start": 7.485,
-      "end": 10.465,
+      "start": 103.17,
+      "end": 106.15,
       "text": "When the quality of the decision and real buy in"
      },
      {
-      "start": 10.465,
-      "end": 14.745,
+      "start": 106.15,
+      "end": 110.43,
       "text": "matter more than speed. Redesigning a workflow, revising standards or"
      },
      {
-      "start": 14.745,
-      "end": 18.785,
+      "start": 110.43,
+      "end": 114.47,
       "text": "adopting new technology rarely works when designed in isolation. Front"
      },
      {
-      "start": 18.785,
-      "end": 22.485,
+      "start": 114.47,
+      "end": 118.17,
       "text": "line staff see problems senior leaders miss. Involving them early"
      },
      {
-      "start": 22.485,
-      "end": 25.865,
+      "start": 118.17,
+      "end": 121.55,
       "text": "catches flaws before launch and avoids the quiet resistance that"
      },
      {
-      "start": 25.865,
-      "end": 27.305,
+      "start": 121.55,
+      "end": 122.99,
       "text": "sinks decisions made from the top."
      },
      {
-      "start": 27.605,
-      "end": 31.445,
+      "start": 123.29,
+      "end": 127.13,
       "text": "It also grows future leaders, because people learn how budget,"
      },
      {
-      "start": 31.445,
-      "end": 33.045,
+      "start": 127.13,
+      "end": 128.73,
       "text": "policy and outcomes fit together."
-     }
-    ]
-   },
-   {
-    "id": "audl01s09",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-06.mp3",
-    "type": "audio/mpeg",
-    "bytes": 366048,
-    "seconds": 30.504
-   },
-   {
-    "id": "capl01s09",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.345,
-      "end": 3.085,
+      "start": 129.42,
+      "end": 132.16,
       "text": "And where does it fall short? I can imagine some"
      },
      {
-      "start": 3.085,
-      "end": 5.365,
+      "start": 132.16,
+      "end": 134.44,
       "text": "of these processes going on for a very long time."
      },
      {
-      "start": 6.555,
-      "end": 10.595,
+      "start": 135.63,
+      "end": 139.67000000000002,
       "text": "Participation takes time and skilled facilitation. Without clear decision rights"
      },
      {
-      "start": 10.595,
-      "end": 14.375,
+      "start": 139.67000000000002,
+      "end": 143.45,
       "text": "and deadlines, discussions go in circles. Leaders who confuse participation"
      },
      {
-      "start": 14.375,
-      "end": 18.355,
+      "start": 143.45,
+      "end": 147.43,
       "text": "with unanimity can end up with watered down decisions. It"
      },
      {
-      "start": 18.355,
-      "end": 21.015,
+      "start": 147.43,
+      "end": 150.09,
       "text": "is the wrong tool in an urgent crisis. And the"
      },
      {
-      "start": 21.015,
-      "end": 24.695,
+      "start": 150.09,
+      "end": 153.77,
       "text": "most damaging failure is fake consultation: asking for input on"
      },
      {
-      "start": 24.695,
-      "end": 25.755,
+      "start": 153.77,
+      "end": 154.82999999999998,
       "text": "a decision already made."
      },
      {
-      "start": 26.115,
-      "end": 30.035,
+      "start": 155.19,
+      "end": 159.11,
       "text": "People recognize it immediately, and stop offering ideas at all."
-     }
-    ]
-   },
-   {
-    "id": "audl01s10",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-07.mp3",
-    "type": "audio/mpeg",
-    "bytes": 379584,
-    "seconds": 31.632
-   },
-   {
-    "id": "capl01s10",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.465,
-      "end": 4.025,
+      "start": 160.04,
+      "end": 163.6,
       "text": "The page says participation is a foundation for inclusion but"
      },
      {
-      "start": 4.025,
-      "end": 6.925,
+      "start": 163.6,
+      "end": 166.5,
       "text": "not a guarantee of equity. That is an interesting distinction."
      },
      {
-      "start": 7.305,
-      "end": 7.945,
+      "start": 166.88,
+      "end": 167.52,
       "text": "Can you unpack it?"
      },
      {
-      "start": 8.515,
-      "end": 13.075,
+      "start": 168.09,
+      "end": 172.65,
       "text": "On the helpful side, co designing hiring criteria, accessible communication"
      },
      {
-      "start": 13.075,
-      "end": 17.135,
+      "start": 172.65,
+      "end": 176.71,
       "text": "standards or culturally responsive service practices with front line staff"
      },
      {
-      "start": 17.135,
-      "end": 20.935,
+      "start": 176.71,
+      "end": 180.51,
       "text": "and community partners makes them more realistic and lasting. It"
      },
      {
-      "start": 20.935,
-      "end": 23.675,
+      "start": 180.51,
+      "end": 183.25,
       "text": "also gives diverse staff a chance to flag barriers before"
      },
      {
-      "start": 23.675,
-      "end": 24.695,
+      "start": 183.25,
+      "end": 184.27,
       "text": "a policy is locked in."
      },
      {
-      "start": 24.955,
-      "end": 28.395,
+      "start": 184.53,
+      "end": 187.97,
       "text": "But how the process is run decides whether it widens"
      },
      {
-      "start": 28.395,
-      "end": 31.235,
+      "start": 187.97,
+      "end": 190.81,
       "text": "voice or quietly repeats existing power."
-     }
-    ]
-   },
-   {
-    "id": "audl01s11",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-08.mp3",
-    "type": "audio/mpeg",
-    "bytes": 490176,
-    "seconds": 40.848
-   },
-   {
-    "id": "capl01s11",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.365,
-      "end": 4.205,
+      "start": 191.54,
+      "end": 195.38,
       "text": "How can a fair sounding process repeat existing power? I"
      },
      {
-      "start": 4.205,
-      "end": 6.105,
+      "start": 195.38,
+      "end": 197.28,
       "text": "think that is the part most people would not see"
      },
      {
-      "start": 6.105,
-      "end": 6.425,
+      "start": 197.28,
+      "end": 197.6,
       "text": "coming."
      },
      {
-      "start": 7.055,
-      "end": 11.255,
+      "start": 198.23,
+      "end": 202.43,
       "text": "In two ways. First, majority vote can outvote the people"
      },
      {
-      "start": 11.255,
-      "end": 14.615,
+      "start": 202.43,
+      "end": 205.79,
       "text": "most affected. Deciding by vote whether to keep a workflow"
      },
      {
-      "start": 14.615,
-      "end": 18.155,
+      "start": 205.79,
+      "end": 209.32999999999998,
       "text": "that is convenient for most staff but unusable for colleagues"
      },
      {
-      "start": 18.155,
-      "end": 21.115,
+      "start": 209.32999999999998,
+      "end": 212.29,
       "text": "who rely on screen readers is a misuse of participation."
      },
      {
-      "start": 22.175,
-      "end": 25.115,
+      "start": 213.35,
+      "end": 216.29,
       "text": "Second, an open floor is rarely equal."
      },
      {
-      "start": 26.215,
-      "end": 30.155,
+      "start": 217.39,
+      "end": 221.32999999999998,
       "text": "Senior, louder and more outgoing voices dominate, while others stay"
      },
      {
-      "start": 30.155,
-      "end": 34.135,
+      "start": 221.32999999999998,
+      "end": 225.31,
       "text": "silent, and the leader mistakes silence for agreement. There is"
      },
      {
-      "start": 34.135,
-      "end": 36.615,
+      "start": 225.31,
+      "end": 227.79,
       "text": "also a hidden cost when the same few colleagues are"
      },
      {
-      "start": 36.615,
-      "end": 39.395,
+      "start": 227.79,
+      "end": 230.57,
       "text": "asked again and again to advise on equity without any"
      },
      {
-      "start": 39.395,
-      "end": 40.415,
+      "start": 230.57,
+      "end": 231.59,
       "text": "reduction in their workload."
-     }
-    ]
-   },
-   {
-    "id": "audl02s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-09.mp3",
-    "type": "audio/mpeg",
-    "bytes": 321120,
-    "seconds": 26.76
-   },
-   {
-    "id": "capl02s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.405,
-      "end": 3.525,
+      "start": 232.4,
+      "end": 235.52,
       "text": "So, back to the intake meeting with three people talking."
      },
      {
-      "start": 4.225,
-      "end": 6.665,
+      "start": 236.22,
+      "end": 238.66,
       "text": "Calling on the quiet people by name might feel helpful,"
      },
      {
-      "start": 7.185,
-      "end": 8.665,
+      "start": 239.18,
+      "end": 240.66,
       "text": "but it might also put them on the spot."
      },
      {
-      "start": 9.255,
-      "end": 14.275,
+      "start": 241.25,
+      "end": 246.27,
       "text": "Exactly. A stronger response offers more ways to contribute: a"
      },
      {
-      "start": 14.275,
-      "end": 17.815,
+      "start": 246.27,
+      "end": 249.81,
       "text": "quick written round before discussion, small pairs, and a way"
      },
      {
-      "start": 17.815,
-      "end": 21.115,
+      "start": 249.81,
+      "end": 253.11,
       "text": "to add ideas afterward. Then the leader explains how the"
      },
      {
-      "start": 21.115,
-      "end": 24.875,
+      "start": 253.11,
+      "end": 256.87,
       "text": "decision will be made. Quieter voices and different communication styles"
      },
      {
-      "start": 24.875,
-      "end": 26.315,
+      "start": 256.87,
+      "end": 258.31,
       "text": "are heard, and trust holds."
-     }
-    ]
-   },
-   {
-    "id": "audl02s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-10.mp3",
-    "type": "audio/mpeg",
-    "bytes": 331776,
-    "seconds": 27.648
-   },
-   {
-    "id": "capl02s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.415,
-      "end": 3.355,
+      "start": 259.14,
+      "end": 262.08,
       "text": "That is a very practical change that almost anyone could"
      },
      {
-      "start": 3.355,
-      "end": 5.655,
+      "start": 262.08,
+      "end": 264.38,
       "text": "make in their very next meeting. What else does the"
      },
      {
-      "start": 5.655,
-      "end": 6.255,
+      "start": 264.38,
+      "end": 264.98,
       "text": "page suggest?"
      },
      {
-      "start": 7.425,
-      "end": 11.585,
+      "start": 266.15,
+      "end": 270.31,
       "text": "Keep accessibility, civil rights and anti bias requirements off the"
      },
      {
-      "start": 11.585,
-      "end": 14.765,
+      "start": 270.31,
+      "end": 273.49,
       "text": "voting table, and use participation to decide how to meet"
      },
      {
-      "start": 14.765,
-      "end": 18.785,
+      "start": 273.49,
+      "end": 277.51,
       "text": "them. Offer written, anonymous and structured ways to contribute alongside"
      },
      {
-      "start": 18.785,
-      "end": 22.785,
+      "start": 277.51,
+      "end": 281.51,
       "text": "live discussion. And when people give specialized equity or lived"
      },
      {
-      "start": 22.785,
-      "end": 27.245,
+      "start": 281.51,
+      "end": 285.97,
       "text": "experience advice, recognize it formally, with time, credit or compensation."
-     }
-    ]
-   },
-   {
-    "id": "audl02s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/participative/slides/part-11.mp3",
-    "type": "audio/mpeg",
-    "bytes": 101376,
-    "seconds": 8.448
-   },
-   {
-    "id": "capl02s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.395,
-      "end": 3.275,
+      "start": 286.76,
+      "end": 289.64,
       "text": "Here is a question to carry with you. Whose ideas"
      },
      {
-      "start": 3.275,
-      "end": 6.155,
+      "start": 289.64,
+      "end": 292.52,
       "text": "tend to shape your decisions, and whose rarely reach you"
      },
      {
-      "start": 6.155,
-      "end": 7.855,
+      "start": 292.52,
+      "end": 294.22,
       "text": "at all? Thank you for listening."
      }
     ]

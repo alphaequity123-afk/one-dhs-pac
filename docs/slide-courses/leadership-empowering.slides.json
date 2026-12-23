@@ -14,12 +14,19 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 22,
-  "values": [],
+  "nextNumber": 26,
+  "values": [
+   {
+    "id": "myrolechosen",
+    "name": "My role",
+    "type": "text",
+    "start": ""
+   }
+  ],
   "sections": [
    {
     "id": "lesson01sec",
-    "title": "Listen and look",
+    "title": "Welcome",
     "slides": [
      {
       "id": "l01s01sl",
@@ -105,14 +112,14 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Handing over real authority, with clear goals, resources and support.\n\nReal delegation is one of the strongest ways to grow people. This page looks at how to extend that trust fairly, and how to set people up to succeed."
+       "script": "Hello, I’m Gary Banks. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division. In this short course, we’ll look at one leadership style, how it can advance equity, and where it can get in the way."
       }
      },
      {
       "id": "l01s02sl",
       "number": 2,
-      "title": "What it means for staff",
-      "design": "words-on-navy",
+      "title": "Two questions to keep with you",
+      "design": "two-halves",
       "background": "white",
       "objects": [
        {
@@ -130,48 +137,102 @@
        {
         "kind": "shape",
         "id": "l01s02x002",
-        "name": "Field",
+        "name": "Field 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 640,
+         "h": 476
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s02x003",
-        "name": "Words",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x004",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Staff grow by owning real decisions; trust that is extended unevenly holds some of them back."
+            "text": "How does it advance equity?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s02b006",
+        "id": "l01s02b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -182,35 +243,33 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s02p004"
+            "panel": "l01s02p007"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l01s02x007",
-        "name": "Photograph",
+        "kind": "shape",
+        "id": "l01s02x010",
+        "name": "Second half, foot",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
         },
-        "media": "picphoto14b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Three people at work together."
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l01s02p004",
-        "name": "What it means for staff",
+        "id": "l01s02p007",
+        "name": "Two questions to keep with you",
         "kind": "panel",
-        "heading": "What it means for staff",
+        "heading": "Two questions to keep with you",
         "area": {
          "x": 16,
          "y": 120,
@@ -220,7 +279,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s02x005",
+          "id": "l01s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -229,32 +288,6 @@
            "h": 452
           },
           "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "At a glance",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Handing over real authority, with clear goals, resources and support."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Why it matters",
-              "strong": true
-             }
-            ]
-           },
            {
             "style": "body",
             "runs": [
@@ -270,15 +303,15 @@
        }
       ],
       "narration": {
-       "script": "Staff grow by owning real decisions; trust that is extended unevenly holds some of them back."
+       "script": "This one is about empowering leadership. Keep two questions with you. How does it advance equity? And where can it get in the way? This is for your own awareness. Nothing is scored."
       }
      },
      {
       "id": "l01s03sl",
       "number": 3,
-      "title": "Who gets the lead?",
-      "design": "two-halves",
-      "background": "white",
+      "title": "Which role is closest to yours?",
+      "design": "title-and-text",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -293,101 +326,386 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s03x002",
-        "name": "Field 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l01s03x003",
-        "name": "Field 2",
-        "box": {
-         "x": 640,
-         "y": 112,
-         "w": 640,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s03x004",
-        "name": "Words 1",
+        "id": "l01s03x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 320,
-         "w": 480,
-         "h": 192
+         "y": 136,
+         "w": 1120,
+         "h": 46
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "A trusted colleague of many years",
-            "strong": true
+            "text": "Choose one. You don’t need a title to lead."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
+        "size": "large"
        },
        {
-        "kind": "shape",
-        "id": "l01s03x005",
-        "name": "Words 2",
+        "kind": "button",
+        "id": "l01s03b003",
+        "name": "Executive leadership",
         "box": {
-         "x": 664,
-         "y": 296,
-         "w": 568,
-         "h": 240
+         "x": 80,
+         "y": 200,
+         "w": 548,
+         "h": 68
         },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
+        "label": "Executive leadership",
+        "style": "secondary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "A newer colleague from the community",
-            "strong": true
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "executive"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
            }
           ]
          }
-        ],
-        "role": "second",
-        "size": 52
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b004",
+        "name": "Managers and directors",
+        "box": {
+         "x": 652,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Managers and directors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "managers"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b005",
+        "name": "Supervisors",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Supervisors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "supervisors"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b006",
+        "name": "Policy and program",
+        "box": {
+         "x": 652,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Policy and program",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "policy"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b007",
+        "name": "Licensing and investigations",
+        "box": {
+         "x": 80,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Licensing and investigations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "licensing"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b008",
+        "name": "Eligibility and public service",
+        "box": {
+         "x": 652,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Eligibility and public service",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "eligibility"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b009",
+        "name": "Data, research and evaluation",
+        "box": {
+         "x": 80,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Data, research and evaluation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "data"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b010",
+        "name": "Finance, contracts and grants",
+        "box": {
+         "x": 652,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Finance, contracts and grants",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "finance"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b011",
+        "name": "Enterprise services",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Enterprise services",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "enterprise"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b012",
+        "name": "Administrative and technical support",
+        "box": {
+         "x": 652,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Administrative and technical support",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "admin"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b013",
+        "name": "Technology partners",
+        "box": {
+         "x": 80,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Technology partners",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "technology"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b014",
+        "name": "Another role",
+        "box": {
+         "x": 652,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Another role",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "other"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Imagine a supervisor who wants to hand someone the lead on a community listening session. Two colleagues are interested. One is a trusted colleague of many years. The other is newer, and comes from the community the session is meant to reach.",
-       "media": "audl01s03",
-       "captions": "capl01s03"
+       "script": "First, choose the role closest to yours. You don’t need a title to lead. Later on, I’ll show you this style in work like yours."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The style",
+    "slides": [
      {
-      "id": "l01s04sl",
+      "id": "l02s01sl",
       "number": 4,
-      "title": "Real authority, with support",
+      "title": "What it is",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s04x001",
+        "id": "l02s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -398,11 +716,27 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s04x002",
-        "name": "Field",
+        "kind": "picture",
+        "id": "l02s01x002",
+        "name": "Photograph",
         "box": {
          "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto14b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "98% 50%",
+        "alt": "Three people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
          "y": 112,
          "w": 600,
          "h": 608
@@ -413,10 +747,10 @@
        },
        {
         "kind": "text",
-        "id": "l01s04x003",
+        "id": "l02s01x004",
         "name": "Words",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 136,
          "w": 464,
          "h": 456
@@ -426,7 +760,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "The leader sets the destination and the limits"
+            "text": "Real authority, with clear goals and support"
            }
           ]
          }
@@ -437,10 +771,10 @@
        },
        {
         "kind": "button",
-        "id": "l01s04b012",
+        "id": "l02s01b013",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 612,
          "w": 360,
          "h": 68
@@ -452,35 +786,19 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s04p009"
+            "panel": "l02s01p010"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople05",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "52% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s04p009",
-        "name": "Real authority, with support (1 of 3)",
+        "id": "l02s01p010",
+        "name": "What it is (1 of 3)",
         "kind": "panel",
-        "heading": "Real authority, with support (1 of 3)",
+        "heading": "What it is (1 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -490,7 +808,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x010",
+          "id": "l02s01x011",
           "name": "Words",
           "box": {
            "x": 48,
@@ -503,6 +821,14 @@
             "style": "body",
             "runs": [
              {
+              "text": "Handing over real authority, with clear goals, resources and support."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
               "text": "Empowering—or delegative—leadership intentionally transfers genuine decision-making authority, ownership, and autonomy over how work is accomplished to the people closest to the execution. Unlike laissez-faire leadership (which is passive abdication without clarity or support), empowering leadership is highly structured and actively supported. The leader defines the destination, clarifies the non-negotiable guardrails (budget, statutory compliance, deadlines, quality standards), ensures the employee has the authority and resources required, and then steps back from micromanaging the path."
              }
             ]
@@ -511,22 +837,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b011",
+          "id": "l02s01b012",
           "name": "Next page",
           "box": {
-           "x": 630,
+           "x": 894,
            "y": 612,
-           "w": 602,
+           "w": 338,
            "h": 68
           },
-          "label": "Real authority, with support, page 2",
+          "label": "What it is, page 2",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p006"
+              "panel": "l02s01p007"
              }
             ]
            }
@@ -535,10 +861,10 @@
         ]
        },
        {
-        "id": "l01s04p006",
-        "name": "Real authority, with support (2 of 3)",
+        "id": "l02s01p007",
+        "name": "What it is (2 of 3)",
         "kind": "panel",
-        "heading": "Real authority, with support (2 of 3)",
+        "heading": "What it is (2 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -548,7 +874,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x007",
+          "id": "l02s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -569,22 +895,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b008",
+          "id": "l02s01b009",
           "name": "Next page",
           "box": {
-           "x": 630,
+           "x": 894,
            "y": 612,
-           "w": 602,
+           "w": 338,
            "h": 68
           },
-          "label": "Real authority, with support, page 3",
+          "label": "What it is, page 3",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p004"
+              "panel": "l02s01p005"
              }
             ]
            }
@@ -593,10 +919,10 @@
         ]
        },
        {
-        "id": "l01s04p004",
-        "name": "Real authority, with support (3 of 3)",
+        "id": "l02s01p005",
+        "name": "What it is (3 of 3)",
         "kind": "panel",
-        "heading": "Real authority, with support (3 of 3)",
+        "heading": "What it is (3 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -606,7 +932,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x005",
+          "id": "l02s01x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -629,153 +955,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: That decision looks small, but it says a lot about how trust works on a team. So what does the page mean by empowering, or delegative, leadership?\n\nHost: It means handing over real decision making authority, with clear goals, resources and support. The leader sets the destination and the limits, such as budget, legal requirements, deadlines and quality, makes sure the person has the authority and tools they need, and then steps back from managing every step of the path.",
-       "media": "audl01s04",
-       "captions": "capl01s04"
+       "script": "Empowering leadership means handing over a real decision. You set the goal, you’re clear about the limits, you make sure the person has what they need, and then you let them do it their way."
       }
      },
      {
-      "id": "l01s05sl",
+      "id": "l02s02sl",
       "number": 5,
-      "title": "Not the same as leaving people alone",
-      "design": "title-and-text",
-      "background": "navy",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "text",
-        "id": "l01s05x002",
-        "name": "Statement",
-        "box": {
-         "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Structured, and actively supported"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 72,
-        "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: How is that different from a leader who simply leaves people alone? From the outside, both seem hands off.\n\nHost: That is the key distinction. Laissez-faire leadership is stepping back without clarity or support. Empowering leadership is structured and actively supported. The leader stays involved in alignment, coordination and coaching when asked, and gives people cover so they can make real decisions without being second guessed.",
-       "media": "audl01s05",
-       "captions": "capl01s05"
-      }
-     },
-     {
-      "id": "l01s06sl",
-      "number": 6,
       "title": "What you might notice",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l01s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople15",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
-        "kind": "shape",
-        "id": "l01s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s06x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "You know what you can decide alone"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: What would I notice day to day with an empowering leader? What makes delegation feel like genuine trust rather than just more work landing on my desk?\n\nHost: You would be given whole, meaningful pieces of work, not only the tedious tasks. You would know exactly what you can decide alone, what needs a quick heads up, and what needs sign off. The leader would back your authority in front of others. Check-ins would happen at agreed milestones, not hourly. And when a reasonable call falls short, it becomes a chance to learn, not a reason to take the authority back.",
-       "media": "audl01s06",
-       "captions": "capl01s06"
-      }
-     },
-     {
-      "id": "l01s07sl",
-      "number": 7,
-      "title": "Five things to look for",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s07x001",
+        "id": "l02s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -787,30 +979,30 @@
        },
        {
         "kind": "text",
-        "id": "l01s07x002",
+        "id": "l02s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
          "y": 144,
          "w": 1120,
-         "h": 49
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observable behavioral markers in an organizational setting include:"
+            "text": "Five things to look for. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 34
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l01s07b005",
+        "id": "l02s02b005",
         "name": "Open Outcome-based delegation (not task-dumping)",
         "box": {
          "x": 80,
@@ -825,7 +1017,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p003"
+            "panel": "l02s02p003"
            }
           ]
          }
@@ -833,7 +1025,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b008",
+        "id": "l02s02b008",
         "name": "Open Explicit “decision boundaries”",
         "box": {
          "x": 652,
@@ -848,7 +1040,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p006"
+            "panel": "l02s02p006"
            }
           ]
          }
@@ -856,7 +1048,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b011",
+        "id": "l02s02b011",
         "name": "Open Resource and authority alignment",
         "box": {
          "x": 80,
@@ -871,7 +1063,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p009"
+            "panel": "l02s02p009"
            }
           ]
          }
@@ -879,7 +1071,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b014",
+        "id": "l02s02b014",
         "name": "Open Structured check-ins without hover-management",
         "box": {
          "x": 652,
@@ -894,7 +1086,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p012"
+            "panel": "l02s02p012"
            }
           ]
          }
@@ -902,7 +1094,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b017",
+        "id": "l02s02b017",
         "name": "Open Safe learning from well-reasoned mistakes",
         "box": {
          "x": 80,
@@ -917,7 +1109,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p015"
+            "panel": "l02s02p015"
            }
           ]
          }
@@ -926,7 +1118,7 @@
       ],
       "panels": [
        {
-        "id": "l01s07p003",
+        "id": "l02s02p003",
         "name": "Outcome-based delegation (not task-dumping)",
         "kind": "panel",
         "heading": "Outcome-based delegation (not task-dumping)",
@@ -939,7 +1131,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x004",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -948,6 +1140,14 @@
            "h": 452
           },
           "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Observable behavioral markers in an organizational setting include:"
+             }
+            ]
+           },
            {
             "style": "body",
             "runs": [
@@ -962,7 +1162,7 @@
         ]
        },
        {
-        "id": "l01s07p006",
+        "id": "l02s02p006",
         "name": "Explicit “decision boundaries”",
         "kind": "panel",
         "heading": "Explicit “decision boundaries”",
@@ -975,7 +1175,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x007",
+          "id": "l02s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -998,7 +1198,7 @@
         ]
        },
        {
-        "id": "l01s07p009",
+        "id": "l02s02p009",
         "name": "Resource and authority alignment",
         "kind": "panel",
         "heading": "Resource and authority alignment",
@@ -1011,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x010",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1034,7 +1234,7 @@
         ]
        },
        {
-        "id": "l01s07p012",
+        "id": "l02s02p012",
         "name": "Structured check-ins without hover-management",
         "kind": "panel",
         "heading": "Structured check-ins without hover-management",
@@ -1047,7 +1247,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x013",
+          "id": "l02s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1070,7 +1270,7 @@
         ]
        },
        {
-        "id": "l01s07p015",
+        "id": "l02s02p015",
         "name": "Safe learning from well-reasoned mistakes",
         "kind": "panel",
         "heading": "Safe learning from well-reasoned mistakes",
@@ -1083,7 +1283,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x016",
+          "id": "l02s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1107,19 +1307,19 @@
        }
       ],
       "narration": {
-       "script": "Observable behavioral markers in an organizational setting include:"
+       "script": "Here are five things you might notice. Open each one, and think about where you’ve seen it."
       }
      },
      {
-      "id": "l01s08sl",
-      "number": 8,
-      "title": "Where it helps",
-      "design": "title-and-text",
-      "background": "navy",
+      "id": "l02s03sl",
+      "number": 6,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s08x001",
+        "id": "l02s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1130,35 +1330,128 @@
         "role": "title"
        },
        {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
         "kind": "text",
-        "id": "l01s08x002",
-        "name": "Statement",
+        "id": "l02s03x003",
+        "name": "Words",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Experienced people move faster without bottlenecks"
+            "text": "Staff grow by owning real decisions; trust that is extended unevenly holds some of them back."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople10",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "40% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "People grow when they own a real decision. But they also notice who gets that trust and who doesn’t. If trust goes out unevenly, you hold some of your people back."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 7,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Capable people, and decisions close to the work"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l01s08b008",
+        "id": "l02s04b009",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1170,16 +1463,32 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s08p005"
+            "panel": "l02s04p006"
            }
           ]
          }
         ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople15",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l01s08p005",
+        "id": "l02s04p006",
         "name": "Where it helps (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps (1 of 2)",
@@ -1192,7 +1501,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x006",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1222,7 +1531,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s08b007",
+          "id": "l02s04b008",
           "name": "Next page",
           "box": {
            "x": 822,
@@ -1237,7 +1546,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s08p003"
+              "panel": "l02s04p004"
              }
             ]
            }
@@ -1246,7 +1555,7 @@
         ]
        },
        {
-        "id": "l01s08p003",
+        "id": "l02s04p004",
         "name": "Where it helps (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps (2 of 2)",
@@ -1259,7 +1568,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x004",
+          "id": "l02s04x005",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1291,21 +1600,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Where does this style work best? It sounds especially valuable in complex organizations where no single leader can know everything.\n\nHost: Exactly there. With experienced, motivated professionals, delegating decisions removes approval bottlenecks, speeds up responses to the public and builds pride in the work. Over time, gradually widening people’s decision rights builds a bench of colleagues who can step into larger roles when turnover comes.",
-       "media": "audl01s08",
-       "captions": "capl01s08"
+       "script": "It helps most when people know their work well, and waiting for approval only slows things down. The decision sits with the person who is closest to it."
       }
      },
      {
-      "id": "l01s09sl",
-      "number": 9,
+      "id": "l02s05sl",
+      "number": 8,
       "title": "Where it falls short",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s09x001",
+        "id": "l02s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1316,28 +1623,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s09x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s09x003",
-        "name": "Words",
+        "id": "l02s05x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 321,
+         "w": 1120,
+         "h": 91
         },
         "paragraphs": [
          {
@@ -1350,15 +1643,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l01s09b009",
+        "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1370,32 +1663,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s09p006"
+            "panel": "l02s05p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople25",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l01s09p006",
+        "id": "l02s05p005",
         "name": "Where it falls short (1 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (1 of 2)",
@@ -1408,7 +1685,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x007",
+          "id": "l02s05x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1438,7 +1715,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s09b008",
+          "id": "l02s05b007",
           "name": "Next page",
           "box": {
            "x": 758,
@@ -1453,7 +1730,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s09p004"
+              "panel": "l02s05p003"
              }
             ]
            }
@@ -1462,7 +1739,7 @@
         ]
        },
        {
-        "id": "l01s09p004",
+        "id": "l02s05p003",
         "name": "Where it falls short (2 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (2 of 2)",
@@ -1475,7 +1752,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x005",
+          "id": "l02s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1507,21 +1784,25 @@
        }
       ],
       "narration": {
-       "script": "Co-host: And where does it go wrong? I imagine handing over authority too early could feel more like being abandoned than empowered.\n\nHost: Delegation only empowers when the person is ready and resourced. Handing a high stakes, unclear project to someone brand new, without training or boundaries, sets them up to struggle. Delegating responsibility without authority, so people must deliver results while asking permission for every small thing, is deeply frustrating. And giving the best opportunities only to a small inner circle burns that circle out while everyone else disengages.",
-       "media": "audl01s09",
-       "captions": "capl01s09"
+       "script": "Where does it fall short? When we hand someone the result but not the authority. Or when we hand it over and disappear. That’s not trust. That’s leaving someone on their own."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Equity",
+    "slides": [
      {
-      "id": "l01s10sl",
-      "number": 10,
-      "title": "It builds a track record",
+      "id": "l03s01sl",
+      "number": 9,
+      "title": "How it can advance equity",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s10x001",
+        "id": "l03s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1533,7 +1814,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s10x002",
+        "id": "l03s01x002",
         "name": "Statement",
         "box": {
          "x": 80,
@@ -1546,7 +1827,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Shared fairly, it opens the way to promotion"
+            "text": "It opens the door to real experience"
            }
           ]
          }
@@ -1554,106 +1835,83 @@
         "role": "body",
         "size": 72,
         "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: The page says this style can accelerate equity or amplify bias, depending on who gets empowered. That seems like the crux of the whole conversation.\n\nHost: It is. Fairly distributed authority directly builds the track record people need for promotion, which helps close gaps in who reaches leadership. It lets front line staff with lived experience adapt how they serve people in real time. And focusing on outcomes rather than methods gives neurodivergent colleagues, disabled colleagues and caregivers flexibility to work in the way that suits them best.",
-       "media": "audl01s10",
-       "captions": "capl01s10"
-      }
-     },
-     {
-      "id": "l01s11sl",
-      "number": 11,
-      "title": "Whom do we trust first?",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s11x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s11x002",
-        "name": "Field",
+        "kind": "button",
+        "id": "l03s01b005",
+        "name": "Learn more",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
         },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s11x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "Often, people who resemble us"
+            "do": "show-panel",
+            "panel": "l03s01p003"
            }
           ]
          }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
+        ]
        }
       ],
-      "panels": [],
+      "panels": [
+       {
+        "id": "l03s01p003",
+        "name": "How it can advance equity",
+        "kind": "panel",
+        "heading": "How it can advance equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s01x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Empowering leadership can be a powerful accelerator of equity and career advancement—or a subtle amplifier of bias—depending entirely on who gets empowered and how decision rights are distributed."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
       "narration": {
-       "script": "Co-host: And the risks? I suspect they relate to whom we naturally trust first, without really noticing that we are doing it.\n\nHost: Yes. People tend to extend trust faster to those who resemble them, and apply closer scrutiny to others with the same qualifications. When that happens, empowerment itself becomes unequal. The page also describes the glass cliff: giving underrepresented staff risky, underfunded projects without backing, so they absorb the blame when the project struggles.",
-       "media": "audl01s11",
-       "captions": "capl01s11"
+       "script": "How does it advance equity? Many people are passed over because they’ve never been given the chance to show what they can do. Give them real authority, with real support, and you help build the record that opens the next door."
       }
      },
      {
-      "id": "l01s12sl",
-      "number": 12,
-      "title": "How it affects staff and fair service",
+      "id": "l03s02sl",
+      "number": 10,
+      "title": "Ways it advances equity",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s12x001",
+        "id": "l03s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1665,7 +1923,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s12x002",
+        "id": "l03s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -1678,7 +1936,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Open each effect."
+            "text": "Open each one."
            }
           ]
          }
@@ -1688,13 +1946,13 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b005",
+        "id": "l03s02b005",
         "name": "Open Closing the representation gap in leadership pipelines",
         "box": {
          "x": 80,
          "y": 240,
          "w": 1120,
-         "h": 72
+         "h": 96
         },
         "label": "Closing the representation gap in leadership pipelines",
         "style": "secondary",
@@ -1703,7 +1961,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p003"
+            "panel": "l03s02p003"
            }
           ]
          }
@@ -1711,13 +1969,13 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b008",
+        "id": "l03s02b008",
         "name": "Open Enabling culturally responsive and accessible frontline adaptation",
         "box": {
          "x": 80,
-         "y": 332,
+         "y": 356,
          "w": 1120,
-         "h": 72
+         "h": 96
         },
         "label": "Enabling culturally responsive and accessible frontline adaptation",
         "style": "secondary",
@@ -1726,7 +1984,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p006"
+            "panel": "l03s02p006"
            }
           ]
          }
@@ -1734,13 +1992,13 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b011",
+        "id": "l03s02b011",
         "name": "Open Honoring diverse work styles and neurodiversity",
         "box": {
          "x": 80,
-         "y": 424,
+         "y": 472,
          "w": 1120,
-         "h": 72
+         "h": 96
         },
         "label": "Honoring diverse work styles and neurodiversity",
         "style": "secondary",
@@ -1749,53 +2007,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p009"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b014",
-        "name": "Open The “trust tax” and biased delegation",
-        "box": {
-         "x": 80,
-         "y": 516,
-         "w": 1120,
-         "h": 72
-        },
-        "label": "The “trust tax” and biased delegation",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p012"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b017",
-        "name": "Open The “glass cliff” (setting diverse staff up to fail)",
-        "box": {
-         "x": 80,
-         "y": 608,
-         "w": 1120,
-         "h": 72
-        },
-        "label": "The “glass cliff” (setting diverse staff up to fail)",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p015"
+            "panel": "l03s02p009"
            }
           ]
          }
@@ -1804,7 +2016,7 @@
       ],
       "panels": [
        {
-        "id": "l01s12p003",
+        "id": "l03s02p003",
         "name": "Closing the representation gap in leadership pipelines",
         "kind": "panel",
         "heading": "Closing the representation gap in leadership pipelines",
@@ -1817,7 +2029,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x004",
+          "id": "l03s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1840,7 +2052,7 @@
         ]
        },
        {
-        "id": "l01s12p006",
+        "id": "l03s02p006",
         "name": "Enabling culturally responsive and accessible frontline adapta",
         "kind": "panel",
         "heading": "Enabling culturally responsive and accessible frontline adapta",
@@ -1853,7 +2065,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x007",
+          "id": "l03s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1876,7 +2088,7 @@
         ]
        },
        {
-        "id": "l01s12p009",
+        "id": "l03s02p009",
         "name": "Honoring diverse work styles and neurodiversity",
         "kind": "panel",
         "heading": "Honoring diverse work styles and neurodiversity",
@@ -1889,7 +2101,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x010",
+          "id": "l03s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1910,9 +2122,183 @@
           "size": 34
          }
         ]
+       }
+      ],
+      "narration": {
+       "script": "Here are the ways it helps. Open each one and take your time."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 11,
+      "title": "Where it can get in the way",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
        },
        {
-        "id": "l01s12p012",
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Trust often goes first to people like us"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "35% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Where can it get in the way? We tend to trust the people who remind us of ourselves. So check your own pattern. And never hand someone the project that’s set up to fail, and call it an opportunity."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 12,
+      "title": "What to watch for",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b005",
+        "name": "Open The “trust tax” and biased delegation",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The “trust tax” and biased delegation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b008",
+        "name": "Open The “glass cliff” (setting diverse staff up to fail)",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "The “glass cliff” (setting diverse staff up to fail)",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p006"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p003",
         "name": "The “trust tax” and biased delegation",
         "kind": "panel",
         "heading": "The “trust tax” and biased delegation",
@@ -1925,7 +2311,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x013",
+          "id": "l03s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1948,7 +2334,7 @@
         ]
        },
        {
-        "id": "l01s12p015",
+        "id": "l03s04p006",
         "name": "The “glass cliff” (setting diverse staff up to fail)",
         "kind": "panel",
         "heading": "The “glass cliff” (setting diverse staff up to fail)",
@@ -1961,7 +2347,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x016",
+          "id": "l03s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1985,25 +2371,25 @@
        }
       ],
       "narration": {
-       "script": "Empowering leadership can be a powerful accelerator of equity and career advancement—or a subtle amplifier of bias—depending entirely on who gets empowered and how decision rights are distributed."
+       "script": "And here’s what to watch for. Open each one. It’s better to see it early."
       }
      }
     ]
    },
    {
-    "id": "lesson02sec",
-    "title": "Your turn",
+    "id": "lesson04sec",
+    "title": "At work",
     "slides": [
      {
-      "id": "l02s01sl",
+      "id": "l04s01sl",
       "number": 13,
-      "title": "A moment at work",
+      "title": "In work like yours",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s01x001",
+        "id": "l04s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2015,7 +2401,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s01x002",
+        "id": "l04s01x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2029,7 +2415,1091 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x003",
+        "id": "l04s01x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 140,
+         "w": 464,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What this style can look like in your role"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b034",
+        "name": "Open the example for my role",
+        "box": {
+         "x": 80,
+         "y": 520,
+         "w": 440,
+         "h": 72
+        },
+        "label": "Open the example for my role",
+        "style": "primary",
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "executive"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p012"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "managers"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p014"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "supervisors"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p016"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "policy"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p018"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "licensing"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p020"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "eligibility"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p022"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "data"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p024"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "finance"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p026"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "enterprise"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p028"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "admin"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p030"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "technology"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p032"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "any": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": ""
+            },
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "other"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b035",
+        "name": "See all 11 roles",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 440,
+         "h": 72
+        },
+        "label": "See all 11 roles",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x036",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "68% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s01p009",
+        "name": "All 11 roles (1 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Executive leadership. You give a division the final say on how it meets a goal, and you agree on the few things that must come back to you."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Managers and directors. You hand a manager the full budget for a pilot, instead of asking for sign-off on each purchase."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Supervisors. You list who led the last five visible assignments. The next one goes to someone who isn’t on the list, with a check-in each week."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Policy and program. A newer colleague drafts the recommendation and presents it. You help them prepare, and you let them take the questions."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b011",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p006",
+        "name": "All 11 roles (2 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Licensing and investigations. You agree which minor findings a licensor can settle on site, so providers get an answer that day."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Eligibility and public service. You make clear when a worker may extend a deadline for an interpreter, without waiting for approval."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Data, research and evaluation. An analyst chooses the method and explains it to leadership. You check in on the way, and you don’t redo the work."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Finance, contracts and grants. You give a grant manager the authority to approve small budget changes, with clear limits."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b008",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p004",
+        "name": "All 11 roles (3 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Enterprise services. A trainer from the community you’re serving designs the session, with time and money set aside to do it well."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Administrative and technical support. Your supervisor lets you decide how appointments are set up. You add a question about access needs to every call."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Technology partners. The team closest to the users decides which fixes come first, within the security and access rules."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p012",
+        "name": "Executive leadership",
+        "kind": "panel",
+        "heading": "Executive leadership",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You give a division the final say on how it meets a goal, and you agree on the few things that must come back to you."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p014",
+        "name": "Managers and directors",
+        "kind": "panel",
+        "heading": "Managers and directors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x015",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You hand a manager the full budget for a pilot, instead of asking for sign-off on each purchase."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p016",
+        "name": "Supervisors",
+        "kind": "panel",
+        "heading": "Supervisors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x017",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You list who led the last five visible assignments. The next one goes to someone who isn’t on the list, with a check-in each week."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p018",
+        "name": "Policy and program",
+        "kind": "panel",
+        "heading": "Policy and program",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A newer colleague drafts the recommendation and presents it. You help them prepare, and you let them take the questions."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p020",
+        "name": "Licensing and investigations",
+        "kind": "panel",
+        "heading": "Licensing and investigations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x021",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You agree which minor findings a licensor can settle on site, so providers get an answer that day."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p022",
+        "name": "Eligibility and public service",
+        "kind": "panel",
+        "heading": "Eligibility and public service",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x023",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You make clear when a worker may extend a deadline for an interpreter, without waiting for approval."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p024",
+        "name": "Data, research and evaluation",
+        "kind": "panel",
+        "heading": "Data, research and evaluation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x025",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "An analyst chooses the method and explains it to leadership. You check in on the way, and you don’t redo the work."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p026",
+        "name": "Finance, contracts and grants",
+        "kind": "panel",
+        "heading": "Finance, contracts and grants",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x027",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You give a grant manager the authority to approve small budget changes, with clear limits."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p028",
+        "name": "Enterprise services",
+        "kind": "panel",
+        "heading": "Enterprise services",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x029",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A trainer from the community you’re serving designs the session, with time and money set aside to do it well."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p030",
+        "name": "Administrative and technical support",
+        "kind": "panel",
+        "heading": "Administrative and technical support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x031",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your supervisor lets you decide how appointments are set up. You add a question about access needs to every call."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p032",
+        "name": "Technology partners",
+        "kind": "panel",
+        "heading": "Technology partners",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x033",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The team closest to the users decides which fixes come first, within the security and access rules."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now let’s bring it into your own work. Open the example for your role. Then ask yourself, where have I seen something like this?"
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 14,
+      "title": "An example: CLAS Standard 3",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto09",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "42% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A workforce that reflects and can respond"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p005",
+        "name": "An example: CLAS Standard 3",
+        "kind": "panel",
+        "heading": "An example: CLAS Standard 3",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "CLAS Standard 3: A workforce equipped and supported to respond to population needs."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Take CLAS Standard 3. It’s about recruiting, promoting and supporting a workforce that can respond to the people we serve. An empowering leader looks at who gets the assignments that lead to promotion. Bilingual staff are often asked to interpret. How often are they asked to lead?"
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Take CLAS Standard 3. It’s about recruiting, promoting and supporting a workforce that can respond to the people we serve. An empowering leader looks at who gets the assignments that lead to promotion. Bilingual staff are often asked to interpret. How often are they asked to lead?"
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 15,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2053,7 +3523,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s01x004",
+        "id": "l04s03x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2061,10 +3531,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto09",
+        "media": "picphoto05b",
         "fit": "fill",
         "role": "picture",
-        "focus": "42% 50%",
+        "focus": "7% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -2074,15 +3544,15 @@
       }
      },
      {
-      "id": "l02s02sl",
-      "number": 14,
-      "title": "Your choice",
+      "id": "l04s04sl",
+      "number": 16,
+      "title": "What would you do?",
       "design": "practice",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s02x001",
+        "id": "l04s04x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2094,7 +3564,7 @@
        },
        {
         "kind": "question",
-        "id": "l02s02x005",
+        "id": "l04s04x005",
         "name": "Practice question",
         "box": {
          "x": 0,
@@ -2108,18 +3578,17 @@
          "prompt": "What do you do?",
          "choices": [
           {
-           "id": "l02s02q002",
+           "id": "l04s04q002",
            "text": "Offer it to the newer colleague, with clear goals, resources and a check-in, and invite the experienced colleague to support them.",
-           "fits": true,
            "feedback": "Real authority with real support develops a new leader, and brings community connection into the room."
           },
           {
-           "id": "l02s02q003",
+           "id": "l04s04q003",
            "text": "Give it to the colleague you know well, since you trust their work.",
            "feedback": "It feels safe, but trust extended only to familiar people holds others back, and misses relevant community knowledge."
           },
           {
-           "id": "l02s02q004",
+           "id": "l04s04q004",
            "text": "Hand it to the newer colleague, and step back entirely.",
            "feedback": "Handing over authority without support sets someone up to struggle."
           }
@@ -2129,19 +3598,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You want to hand someone the lead on a community listening session. Two colleagues are interested: one you’ve worked with for years, and a newer colleague from the community the session will reach.\n\nWhat do you do?\n\nOffer it to the newer colleague, with clear goals, resources and a check-in, and invite the experienced colleague to support them.\n\nGive it to the colleague you know well, since you trust their work.\n\nHand it to the newer colleague, and step back entirely."
+       "script": "What would you do? There’s no score here, and nobody is judging you. Choose one, and I’ll tell you what I think."
       }
      },
      {
-      "id": "l02s03sl",
-      "number": 15,
+      "id": "l04s05sl",
+      "number": 17,
       "title": "How each choice lands",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s03x001",
+        "id": "l04s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2153,7 +3622,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s03x002",
+        "id": "l04s05x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2176,7 +3645,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b005",
+        "id": "l04s05b005",
         "name": "Open The first choice",
         "box": {
          "x": 80,
@@ -2191,7 +3660,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p003"
+            "panel": "l04s05p003"
            }
           ]
          }
@@ -2199,7 +3668,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b008",
+        "id": "l04s05b008",
         "name": "Open The second choice",
         "box": {
          "x": 80,
@@ -2214,7 +3683,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p006"
+            "panel": "l04s05p006"
            }
           ]
          }
@@ -2222,7 +3691,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b011",
+        "id": "l04s05b011",
         "name": "Open The third choice",
         "box": {
          "x": 80,
@@ -2237,7 +3706,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p009"
+            "panel": "l04s05p009"
            }
           ]
          }
@@ -2246,7 +3715,7 @@
       ],
       "panels": [
        {
-        "id": "l02s03p003",
+        "id": "l04s05p003",
         "name": "The first choice",
         "kind": "panel",
         "heading": "The first choice",
@@ -2259,7 +3728,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x004",
+          "id": "l04s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2298,7 +3767,7 @@
         ]
        },
        {
-        "id": "l02s03p006",
+        "id": "l04s05p006",
         "name": "The second choice",
         "kind": "panel",
         "heading": "The second choice",
@@ -2311,7 +3780,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x007",
+          "id": "l04s05x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2350,7 +3819,7 @@
         ]
        },
        {
-        "id": "l02s03p009",
+        "id": "l04s05p009",
         "name": "The third choice",
         "kind": "panel",
         "heading": "The third choice",
@@ -2363,7 +3832,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x010",
+          "id": "l04s05x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2403,108 +3872,25 @@
        }
       ],
       "narration": {
-       "script": "Open a choice to see what it does for staff and for the people you serve."
+       "script": "Every choice lands on someone. Open each one, and see what it does for your staff and for the people we serve."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Take it with you",
+    "slides": [
      {
-      "id": "l02s04sl",
-      "number": 16,
-      "title": "A stronger response",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s04x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l02s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "7% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Offer the newer colleague the lead"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Invite the experienced one to support"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So back to the listening session. What should the supervisor do with the two interested colleagues?\n\nHost: Offer the lead to the newer colleague, with clear goals, resources and a check-in, and invite the experienced colleague to support them. Real authority with real support develops a new leader and brings community connection into the room. Handing it over and stepping away entirely would leave the newer colleague exposed.",
-       "media": "audl02s04",
-       "captions": "capl02s04"
-      }
-     },
-     {
-      "id": "l02s05sl",
-      "number": 17,
+      "id": "l05s01sl",
+      "number": 18,
       "title": "What to do",
       "design": "title-and-text",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s05x001",
+        "id": "l05s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2515,115 +3901,92 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s05x003",
-        "name": "Words 1",
+        "id": "l05s01x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 198,
+         "y": 144,
          "w": 1120,
-         "h": 67
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Review who gets the visible work",
-            "strong": true
+            "text": "Three things to do. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 350,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 412,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Affirm their authority in public",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x006",
-        "name": "Foot",
-        "box": {
-         "x": 0,
-         "y": 588,
-         "w": 1280,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l02s05b009",
-        "name": "Learn more",
+        "id": "l05s01b005",
+        "name": "Open Audit delegation patterns",
         "box": {
          "x": 80,
-         "y": 620,
-         "w": 360,
-         "h": 68
+         "y": 240,
+         "w": 1120,
+         "h": 96
         },
-        "label": "Learn more",
-        "style": "primary",
+        "label": "Audit delegation patterns",
+        "style": "secondary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s05p007"
+            "panel": "l05s01p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b008",
+        "name": "Open Pair delegation with explicit air cover",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Pair delegation with explicit air cover",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b011",
+        "name": "Open Calibrate support to readiness, not assumptions",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Calibrate support to readiness, not assumptions",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p009"
            }
           ]
          }
@@ -2632,10 +3995,10 @@
       ],
       "panels": [
        {
-        "id": "l02s05p007",
-        "name": "What to do",
+        "id": "l05s01p003",
+        "name": "Audit delegation patterns",
         "kind": "panel",
-        "heading": "What to do",
+        "heading": "Audit delegation patterns",
         "area": {
          "x": 16,
          "y": 120,
@@ -2645,7 +4008,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x008",
+          "id": "l05s01x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2666,48 +4029,102 @@
             "style": "body",
             "runs": [
              {
-              "text": "Audit delegation patterns. Periodically review who receives high-visibility, autonomous stretch assignments versus routine support tasks across demographic and disability lines."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Pair delegation with explicit air cover. When empowering underrepresented staff to lead cross-unit or equity-sensitive work, publicly affirm their authority and ensure they have the budget, time, and executive backing to succeed."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Calibrate support to readiness, not assumptions. Ask every employee what level of context, check-ins, and resources they need to succeed—never assume someone needs more or less oversight based on identity or background."
+              "text": "Periodically review who receives high-visibility, autonomous stretch assignments versus routine support tasks across demographic and disability lines."
              }
             ]
            }
           ],
-          "size": 30
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p006",
+        "name": "Pair delegation with explicit air cover",
+        "kind": "panel",
+        "heading": "Pair delegation with explicit air cover",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "When empowering underrepresented staff to lead cross-unit or equity-sensitive work, publicly affirm their authority and ensure they have the budget, time, and executive backing to succeed."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p009",
+        "name": "Calibrate support to readiness, not assumptions",
+        "kind": "panel",
+        "heading": "Calibrate support to readiness, not assumptions",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Ask every employee what level of context, check-ins, and resources they need to succeed—never assume someone needs more or less oversight based on identity or background."
+             }
+            ]
+           }
+          ],
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "Co-host: That answer shows trust and support working together rather than against each other. What else does the page suggest leaders try?\n\nHost: Regularly review who receives high visibility, independent assignments and who receives routine tasks. When you empower someone to lead sensitive or cross unit work, affirm their authority publicly and make sure they have the budget, time and backing to succeed. And ask every person what context and check-ins they need, rather than assuming based on identity or background.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
+       "script": "So what do we do about it? Here are three things. Open each one."
       }
      },
      {
-      "id": "l02s06sl",
-      "number": 18,
+      "id": "l05s02sl",
+      "number": 19,
       "title": "A question to carry with you",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s06x001",
+        "id": "l05s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2719,7 +4136,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s06x002",
+        "id": "l05s02x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2733,7 +4150,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s06x003",
+        "id": "l05s02x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2757,7 +4174,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s06x004",
+        "id": "l05s02x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2765,30 +4182,28 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto12b",
+        "media": "picphoto08b",
         "fit": "fill",
         "role": "picture",
-        "focus": "68% 50%",
+        "focus": "5% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Here is a question to carry with you. Who do you trust with real decisions, and why them? Thank you for listening.",
-       "media": "audl02s06",
-       "captions": "capl02s06"
+       "script": "Here’s a question to carry with you. Who do you trust with real decisions, and why them?"
       }
      },
      {
-      "id": "l02s07sl",
-      "number": 19,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
+      "id": "l05s03sl",
+      "number": 20,
+      "title": "Tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s07x001",
+        "id": "l05s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2799,45 +4214,103 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s07x002",
-        "name": "Photograph",
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 321,
+         "w": 1120,
+         "h": 91
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Give away one real decision"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Tomorrow, choose one decision you usually keep. Give it to someone you don’t usually ask. Tell them the goal and the limits, and ask what support they’d like."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 21,
+      "title": "My commitment",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
         "box": {
          "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "y": 0,
+         "w": 1280,
+         "h": 112
         },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one for this week. It’s only for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
        },
        {
         "kind": "shape",
-        "id": "l02s07x003",
-        "name": "Field",
+        "id": "l05s04x006",
+        "name": "Row 1",
         "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 153
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
-        "id": "l02s07x004",
-        "name": "Words",
+        "kind": "shape",
+        "id": "l05s04x007",
+        "name": "Commitment 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 216,
+         "w": 910,
+         "h": 130
         },
+        "shape": "rectangle",
+        "fill": "white",
         "paragraphs": [
          {
           "style": "body",
@@ -2848,26 +4321,445 @@
           ]
          }
         ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Choose commitment 1",
+        "box": {
+         "x": 972,
+         "y": 247,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 1",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x012",
+        "name": "Row 2",
+        "box": {
+         "x": 80,
+         "y": 373,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x013",
+        "name": "Commitment 2",
+        "box": {
+         "x": 80,
+         "y": 402,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll look at who had the last five visible assignments."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b014",
+        "name": "Choose commitment 2",
+        "box": {
+         "x": 972,
+         "y": 416,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 2",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x018",
+        "name": "Row 3",
+        "box": {
+         "x": 80,
+         "y": 542,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x019",
+        "name": "Commitment 3",
+        "box": {
+         "x": 80,
+         "y": 554,
+         "w": 886,
+         "h": 130
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll ask what support someone wants before I decide it for them."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b020",
+        "name": "Choose commitment 3",
+        "box": {
+         "x": 972,
+         "y": 585,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 3",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p003",
+        "name": "My commitment, choice 1",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This week, I’ll hand one real decision to someone I don’t usually delegate to, with clear support.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p009",
+        "name": "My commitment, choice 2",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x010",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll look at who had the last five visible assignments.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x011",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p015",
+        "name": "My commitment, choice 3",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x016",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll ask what support someone wants before I decide it for them.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x017",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Last thing. Choose one commitment for this week. Nobody will check it but you. Write it down, and put it where you’ll see it."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 22,
+      "title": "Listen to a conversation",
+      "design": "words-on-navy",
+      "background": "light",
+      "extra": true,
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 576,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s05x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 440,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Optional"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two people talk this style through"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About 5 minutes"
+           }
+          ]
+         }
+        ],
         "role": "body",
-        "size": 52,
+        "size": 44,
         "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l05s05x004",
+        "name": "Photograph",
+        "box": {
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "This week, I’ll hand one real decision to someone I don’t usually delegate to, with clear support."
+       "script": "Host: Imagine a supervisor who wants to hand someone the lead on a community listening session. Two colleagues are interested. One is a trusted colleague of many years. The other is newer, and comes from the community the session is meant to reach.\n\nCo-host: That decision looks small, but it says a lot about how trust works on a team. So what does the page mean by empowering, or delegative, leadership?\n\nHost: It means handing over real decision making authority, with clear goals, resources and support. The leader sets the destination and the limits, such as budget, legal requirements, deadlines and quality, makes sure the person has the authority and tools they need, and then steps back from managing every step of the path.\n\nCo-host: How is that different from a leader who simply leaves people alone? From the outside, both seem hands off.\n\nHost: That is the key distinction. Laissez-faire leadership is stepping back without clarity or support. Empowering leadership is structured and actively supported. The leader stays involved in alignment, coordination and coaching when asked, and gives people cover so they can make real decisions without being second guessed.\n\nCo-host: What would I notice day to day with an empowering leader? What makes delegation feel like genuine trust rather than just more work landing on my desk?\n\nHost: You would be given whole, meaningful pieces of work, not only the tedious tasks. You would know exactly what you can decide alone, what needs a quick heads up, and what needs sign off. The leader would back your authority in front of others. Check-ins would happen at agreed milestones, not hourly. And when a reasonable call falls short, it becomes a chance to learn, not a reason to take the authority back.\n\nCo-host: Where does this style work best? It sounds especially valuable in complex organizations where no single leader can know everything.\n\nHost: Exactly there. With experienced, motivated professionals, delegating decisions removes approval bottlenecks, speeds up responses to the public and builds pride in the work. Over time, gradually widening people’s decision rights builds a bench of colleagues who can step into larger roles when turnover comes.\n\nCo-host: And where does it go wrong? I imagine handing over authority too early could feel more like being abandoned than empowered.\n\nHost: Delegation only empowers when the person is ready and resourced. Handing a high stakes, unclear project to someone brand new, without training or boundaries, sets them up to struggle. Delegating responsibility without authority, so people must deliver results while asking permission for every small thing, is deeply frustrating. And giving the best opportunities only to a small inner circle burns that circle out while everyone else disengages.\n\nCo-host: The page says this style can accelerate equity or amplify bias, depending on who gets empowered. That seems like the crux of the whole conversation.\n\nHost: It is. Fairly distributed authority directly builds the track record people need for promotion, which helps close gaps in who reaches leadership. It lets front line staff with lived experience adapt how they serve people in real time. And focusing on outcomes rather than methods gives neurodivergent colleagues, disabled colleagues and caregivers flexibility to work in the way that suits them best.\n\nCo-host: And the risks? I suspect they relate to whom we naturally trust first, without really noticing that we are doing it.\n\nHost: Yes. People tend to extend trust faster to those who resemble them, and apply closer scrutiny to others with the same qualifications. When that happens, empowerment itself becomes unequal. The page also describes the glass cliff: giving underrepresented staff risky, underfunded projects without backing, so they absorb the blame when the project struggles.\n\nCo-host: So back to the listening session. What should the supervisor do with the two interested colleagues?\n\nHost: Offer the lead to the newer colleague, with clear goals, resources and a check-in, and invite the experienced colleague to support them. Real authority with real support develops a new leader and brings community connection into the room. Handing it over and stepping away entirely would leave the newer colleague exposed.\n\nCo-host: That answer shows trust and support working together rather than against each other. What else does the page suggest leaders try?\n\nHost: Regularly review who receives high visibility, independent assignments and who receives routine tasks. When you empower someone to lead sensitive or cross unit work, affirm their authority publicly and make sure they have the budget, time and backing to succeed. And ask every person what context and check-ins they need, rather than assuming based on identity or background.\n\nHost: Here is a question to carry with you. Who do you trust with real decisions, and why them? Thank you for listening.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
-      "id": "l02s08sl",
-      "number": 20,
-      "title": "You’ve reached the end",
+      "id": "l05s06sl",
+      "number": 23,
+      "title": "Thank you",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s08x001",
+        "id": "l05s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2879,7 +4771,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b002",
+        "id": "l05s06b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -2894,7 +4786,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s09sl"
+            "slide": "l05s07sl"
            }
           ]
          }
@@ -2902,7 +4794,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b003",
+        "id": "l05s06b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -2926,19 +4818,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. Open the Resources, or start again."
+       "script": "Thank you for learning with me. Trust is one of the most valuable things you give out at work. This week, look at where yours goes."
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 21,
-      "title": "Resources",
+      "id": "l05s07sl",
+      "number": 24,
+      "title": "Resources (1 of 2)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l05s07x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2950,13 +4842,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x002",
+        "id": "l05s07x002",
         "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 152
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "light",
@@ -2964,13 +4856,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x003",
+        "id": "l05s07x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 112,
+         "y": 134,
          "w": 1184,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -2995,17 +4887,17 @@
          }
         ],
         "role": "body",
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "text",
-        "id": "l02s09x004",
+        "id": "l05s07x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 288,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
@@ -3027,17 +4919,17 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "shape",
-        "id": "l02s09x005",
+        "id": "l05s07x005",
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 416,
+         "y": 516,
          "w": 1280,
-         "h": 152
+         "h": 204
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3045,13 +4937,86 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x006",
+        "id": "l05s07x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 416,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leadership collection",
+            "href": "/learn/leadership#collection",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The opening course and all 16 styles."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nEmpowering or delegative leadership: the full page. Everything in this course on one page.\n\nThe leadership collection. The opening course and all 16 styles."
+      }
+     },
+     {
+      "id": "l05s08sl",
+      "number": 25,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
          "w": 704,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3074,15 +5039,16 @@
           ]
          }
         ],
-        "size": "large"
+        "role": "body",
+        "size": 34
        },
        {
         "kind": "button",
-        "id": "l02s09b007",
+        "id": "l05s08b004",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3101,11 +5067,11 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b008",
+        "id": "l05s08b005",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3124,21 +5090,69 @@
        },
        {
         "kind": "text",
-        "id": "l02s09x009",
-        "name": "Resource 4",
+        "id": "l05s08x006",
+        "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 592,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
+            "text": "CLAS Standards course",
+            "href": "/learn/slides/clas-standards",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 15 standards, one at a time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
             "text": "Laissez-faire leadership",
-            "href": "/learn/leadership/styles/laissez-faire",
+            "href": "/learn/slides/leadership-laissez-faire",
             "strong": true
            }
           ]
@@ -3152,12 +5166,12 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nEmpowering or delegative leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nLaissez-faire leadership. Often compared with this style."
+       "script": "Leadership styles guide. All 16 styles, to keep.\n\nCLAS Standards course. All 15 standards, one at a time.\n\nLaissez-faire leadership. Often compared with this style."
       }
      }
     ]
@@ -3197,14 +5211,14 @@
     "alt": "Three colleagues laugh together as they leave a building in the snow."
    },
    {
-    "id": "picpeople05",
+    "id": "picpeople10",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/mexican.webp",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
     "type": "image/webp",
-    "bytes": 765454,
+    "bytes": 660284,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues plan over a calendar."
+    "alt": "Two people read a folder together."
    },
    {
     "id": "picpeople15",
@@ -3217,14 +5231,14 @@
     "alt": "One person talks over a map while a colleague takes notes."
    },
    {
-    "id": "picpeople25",
+    "id": "picphoto13",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/lebanese.webp",
+    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
     "type": "image/webp",
-    "bytes": 610056,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague explains a point while another listens."
+    "bytes": 176948,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues plan next steps together at a table."
    },
    {
     "id": "picphoto04",
@@ -3257,35 +5271,35 @@
     "alt": "Two colleagues sort cards into groups on a big table."
    },
    {
-    "id": "picphoto12b",
+    "id": "picphoto08b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
     "type": "image/webp",
-    "bytes": 175806,
+    "bytes": 153050,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
+    "alt": "Two colleagues go over a one-page draft at a desk."
    },
    {
-    "id": "picpeople03",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 633870,
+    "bytes": 610056,
     "width": 3840,
     "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
+    "alt": "One colleague explains a point while another listens."
    },
    {
-    "id": "audl01s03",
+    "id": "audl05s05",
     "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-01.mp3",
+    "src": "/learning-media/leadership-styles/empowering/audio.mp3",
     "type": "audio/mpeg",
-    "bytes": 161280,
-    "seconds": 13.44
+    "bytes": 3305997,
+    "seconds": 275.496
    },
    {
-    "id": "capl01s03",
+    "id": "capl05s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3314,585 +5328,425 @@
       "start": 12.61,
       "end": 12.97,
       "text": "to reach."
-     }
-    ]
-   },
-   {
-    "id": "audl01s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-02.mp3",
-    "type": "audio/mpeg",
-    "bytes": 334656,
-    "seconds": 27.888
-   },
-   {
-    "id": "capl01s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.425,
-      "end": 3.025,
+      "start": 13.82,
+      "end": 16.42,
       "text": "That decision looks small, but it says a lot about"
      },
      {
-      "start": 3.025,
-      "end": 5.485,
+      "start": 16.42,
+      "end": 18.88,
       "text": "how trust works on a team. So what does the"
      },
      {
-      "start": 5.485,
-      "end": 7.905,
+      "start": 18.88,
+      "end": 21.3,
       "text": "page mean by empowering, or delegative, leadership?"
      },
      {
-      "start": 8.635,
-      "end": 12.615,
+      "start": 22.03,
+      "end": 26.01,
       "text": "It means handing over real decision making authority, with clear"
      },
      {
-      "start": 12.615,
-      "end": 17.155,
+      "start": 26.01,
+      "end": 30.55,
       "text": "goals, resources and support. The leader sets the destination and"
      },
      {
-      "start": 17.155,
-      "end": 21.075,
+      "start": 30.55,
+      "end": 34.47,
       "text": "the limits, such as budget, legal requirements, deadlines and quality,"
      },
      {
-      "start": 21.655,
-      "end": 24.235,
+      "start": 35.05,
+      "end": 37.63,
       "text": "makes sure the person has the authority and tools they"
      },
      {
-      "start": 24.235,
-      "end": 27.255,
+      "start": 37.63,
+      "end": 40.65,
       "text": "need, and then steps back from managing every step of"
      },
      {
-      "start": 27.255,
-      "end": 27.535,
+      "start": 40.65,
+      "end": 40.93,
       "text": "the path."
-     }
-    ]
-   },
-   {
-    "id": "audl01s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-03.mp3",
-    "type": "audio/mpeg",
-    "bytes": 281088,
-    "seconds": 23.424
-   },
-   {
-    "id": "capl01s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.335,
-      "end": 2.635,
+      "start": 41.6,
+      "end": 43.9,
       "text": "How is that different from a leader who simply leaves"
      },
      {
-      "start": 2.635,
-      "end": 5.215,
+      "start": 43.9,
+      "end": 46.48,
       "text": "people alone? From the outside, both seem hands off."
      },
      {
-      "start": 5.905,
-      "end": 10.045,
+      "start": 47.17,
+      "end": 51.31,
       "text": "That is the key distinction. Laissez-faire leadership is stepping back"
      },
      {
-      "start": 10.045,
-      "end": 14.125,
+      "start": 51.31,
+      "end": 55.39,
       "text": "without clarity or support. Empowering leadership is structured and actively"
      },
      {
-      "start": 14.125,
-      "end": 18.445,
+      "start": 55.39,
+      "end": 59.71,
       "text": "supported. The leader stays involved in alignment, coordination and coaching"
      },
      {
-      "start": 18.445,
-      "end": 21.245,
+      "start": 59.71,
+      "end": 62.51,
       "text": "when asked, and gives people cover so they can make"
      },
      {
-      "start": 21.245,
-      "end": 23.105,
+      "start": 62.51,
+      "end": 64.37,
       "text": "real decisions without being second guessed."
-     }
-    ]
-   },
-   {
-    "id": "audl01s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-04.mp3",
-    "type": "audio/mpeg",
-    "bytes": 395424,
-    "seconds": 32.952
-   },
-   {
-    "id": "capl01s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.305,
-      "end": 2.745,
+      "start": 64.98,
+      "end": 67.42,
       "text": "What would I notice day to day with an empowering"
      },
      {
-      "start": 2.745,
-      "end": 6.505,
+      "start": 67.42,
+      "end": 71.18,
       "text": "leader? What makes delegation feel like genuine trust rather than"
      },
      {
-      "start": 6.505,
-      "end": 8.005,
+      "start": 71.18,
+      "end": 72.68,
       "text": "just more work landing on my desk?"
      },
      {
-      "start": 9.335,
-      "end": 12.315,
+      "start": 74.01,
+      "end": 76.99,
       "text": "You would be given whole, meaningful pieces of work, not"
      },
      {
-      "start": 12.315,
-      "end": 15.035,
+      "start": 76.99,
+      "end": 79.71000000000001,
       "text": "only the tedious tasks. You would know exactly what you"
      },
      {
-      "start": 15.035,
-      "end": 17.675,
+      "start": 79.71000000000001,
+      "end": 82.35,
       "text": "can decide alone, what needs a quick heads up, and"
      },
      {
-      "start": 17.675,
-      "end": 20.715,
+      "start": 82.35,
+      "end": 85.39,
       "text": "what needs sign off. The leader would back your authority"
      },
      {
-      "start": 20.715,
-      "end": 24.235,
+      "start": 85.39,
+      "end": 88.91,
       "text": "in front of others. Check-ins would happen at agreed milestones,"
      },
      {
-      "start": 24.235,
-      "end": 25.335,
+      "start": 88.91,
+      "end": 90.01,
       "text": "not hourly."
      },
      {
-      "start": 25.835,
-      "end": 29.255,
+      "start": 90.51,
+      "end": 93.93,
       "text": "And when a reasonable call falls short, it becomes a"
      },
      {
-      "start": 29.255,
-      "end": 32.235,
+      "start": 93.93,
+      "end": 96.91,
       "text": "chance to learn, not a reason to take the authority"
      },
      {
-      "start": 32.235,
-      "end": 32.615,
+      "start": 96.91,
+      "end": 97.28999999999999,
       "text": "back."
-     }
-    ]
-   },
-   {
-    "id": "audl01s08",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-05.mp3",
-    "type": "audio/mpeg",
-    "bytes": 307872,
-    "seconds": 25.656
-   },
-   {
-    "id": "capl01s08",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.315,
-      "end": 4.375,
+      "start": 97.92,
+      "end": 101.97999999999999,
       "text": "Where does this style work best? It sounds especially valuable"
      },
      {
-      "start": 4.375,
-      "end": 8.035,
+      "start": 101.97999999999999,
+      "end": 105.64,
       "text": "in complex organizations where no single leader can know everything."
      },
      {
-      "start": 8.765,
-      "end": 14.485,
+      "start": 106.37,
+      "end": 112.09,
       "text": "Exactly there. With experienced, motivated professionals, delegating decisions removes approval"
      },
      {
-      "start": 14.485,
-      "end": 17.865,
+      "start": 112.09,
+      "end": 115.47,
       "text": "bottlenecks, speeds up responses to the public and builds pride"
      },
      {
-      "start": 17.865,
-      "end": 21.725,
+      "start": 115.47,
+      "end": 119.33,
       "text": "in the work. Over time, gradually widening people's decision rights"
      },
      {
-      "start": 21.725,
-      "end": 24.005,
+      "start": 119.33,
+      "end": 121.61,
       "text": "builds a bench of colleagues who can step into larger"
      },
      {
-      "start": 24.005,
-      "end": 25.225,
+      "start": 121.61,
+      "end": 122.83,
       "text": "roles when turnover comes."
-     }
-    ]
-   },
-   {
-    "id": "audl01s09",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-06.mp3",
-    "type": "audio/mpeg",
-    "bytes": 393120,
-    "seconds": 32.76
-   },
-   {
-    "id": "capl01s09",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.395,
-      "end": 3.255,
+      "start": 123.62,
+      "end": 126.48,
       "text": "And where does it go wrong? I imagine handing over"
      },
      {
-      "start": 3.255,
-      "end": 5.835,
+      "start": 126.48,
+      "end": 129.06,
       "text": "authority too early could feel more like being abandoned than"
      },
      {
-      "start": 5.835,
-      "end": 6.035,
+      "start": 129.06,
+      "end": 129.26,
       "text": "empowered."
      },
      {
-      "start": 7.665,
-      "end": 10.605,
+      "start": 130.89,
+      "end": 133.83,
       "text": "Delegation only empowers when the person is ready and resourced."
      },
      {
-      "start": 11.305,
-      "end": 14.305,
+      "start": 134.53,
+      "end": 137.53,
       "text": "Handing a high stakes, unclear project to someone brand new,"
      },
      {
-      "start": 14.305,
-      "end": 18.185,
+      "start": 137.53,
+      "end": 141.41,
       "text": "without training or boundaries, sets them up to struggle. Delegating"
      },
      {
-      "start": 18.185,
-      "end": 22.145,
+      "start": 141.41,
+      "end": 145.37,
       "text": "responsibility without authority, so people must deliver results while asking"
      },
      {
-      "start": 22.145,
-      "end": 24.925,
+      "start": 145.37,
+      "end": 148.15,
       "text": "permission for every small thing, is deeply frustrating."
      },
      {
-      "start": 25.525,
-      "end": 28.865,
+      "start": 148.75,
+      "end": 152.09,
       "text": "And giving the best opportunities only to a small inner"
      },
      {
-      "start": 28.865,
-      "end": 32.305,
+      "start": 152.09,
+      "end": 155.53,
       "text": "circle burns that circle out while everyone else disengages."
-     }
-    ]
-   },
-   {
-    "id": "audl01s10",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-07.mp3",
-    "type": "audio/mpeg",
-    "bytes": 385056,
-    "seconds": 32.088
-   },
-   {
-    "id": "capl01s10",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.435,
-      "end": 4.035,
+      "start": 156.4,
+      "end": 160,
       "text": "The page says this style can accelerate equity or amplify"
      },
      {
-      "start": 4.035,
-      "end": 7.275,
+      "start": 160,
+      "end": 163.24,
       "text": "bias, depending on who gets empowered. That seems like the"
      },
      {
-      "start": 7.275,
-      "end": 8.195,
+      "start": 163.24,
+      "end": 164.16,
       "text": "crux of the whole conversation."
      },
      {
-      "start": 9.045,
-      "end": 13.385,
+      "start": 165.01,
+      "end": 169.35,
       "text": "It is. Fairly distributed authority directly builds the track record"
      },
      {
-      "start": 13.385,
-      "end": 16.765,
+      "start": 169.35,
+      "end": 172.73,
       "text": "people need for promotion, which helps close gaps in who"
      },
      {
-      "start": 16.765,
-      "end": 20.325,
+      "start": 172.73,
+      "end": 176.29,
       "text": "reaches leadership. It lets front line staff with lived experience"
      },
      {
-      "start": 20.325,
-      "end": 22.645,
+      "start": 176.29,
+      "end": 178.61,
       "text": "adapt how they serve people in real time."
      },
      {
-      "start": 23.085,
-      "end": 27.425,
+      "start": 179.05,
+      "end": 183.39,
       "text": "And focusing on outcomes rather than methods gives neurodivergent colleagues,"
      },
      {
-      "start": 27.425,
-      "end": 30.885,
+      "start": 183.39,
+      "end": 186.85,
       "text": "disabled colleagues and caregivers flexibility to work in the way"
      },
      {
-      "start": 30.885,
-      "end": 31.725,
+      "start": 186.85,
+      "end": 187.69,
       "text": "that suits them best."
-     }
-    ]
-   },
-   {
-    "id": "audl01s11",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-08.mp3",
-    "type": "audio/mpeg",
-    "bytes": 355680,
-    "seconds": 29.64
-   },
-   {
-    "id": "capl01s11",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.345,
-      "end": 3.325,
+      "start": 188.38,
+      "end": 191.36,
       "text": "And the risks? I suspect they relate to whom we"
      },
      {
-      "start": 3.325,
-      "end": 6.545,
+      "start": 191.36,
+      "end": 194.58,
       "text": "naturally trust first, without really noticing that we are doing"
      },
      {
-      "start": 6.545,
-      "end": 6.745,
+      "start": 194.58,
+      "end": 194.78,
       "text": "it."
      },
      {
-      "start": 7.275,
-      "end": 11.375,
+      "start": 195.31,
+      "end": 199.41,
       "text": "Yes. People tend to extend trust faster to those who"
      },
      {
-      "start": 11.375,
-      "end": 14.735,
+      "start": 199.41,
+      "end": 202.77,
       "text": "resemble them, and apply closer scrutiny to others with the"
      },
      {
-      "start": 14.735,
-      "end": 20.115,
+      "start": 202.77,
+      "end": 208.15,
       "text": "same qualifications. When that happens, empowerment itself becomes unequal. The"
      },
      {
-      "start": 20.115,
-      "end": 24.315,
+      "start": 208.15,
+      "end": 212.35,
       "text": "page also describes the glass cliff: giving underrepresented staff risky,"
      },
      {
-      "start": 24.675,
-      "end": 28.435,
+      "start": 212.71,
+      "end": 216.47,
       "text": "underfunded projects without backing, so they absorb the blame when"
      },
      {
-      "start": 28.435,
-      "end": 29.275,
+      "start": 216.47,
+      "end": 217.31,
       "text": "the project struggles."
-     }
-    ]
-   },
-   {
-    "id": "audl02s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-09.mp3",
-    "type": "audio/mpeg",
-    "bytes": 264672,
-    "seconds": 22.056
-   },
-   {
-    "id": "capl02s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.345,
-      "end": 3.225,
+      "start": 218,
+      "end": 220.88,
       "text": "So back to the listening session. What should the supervisor"
      },
      {
-      "start": 3.225,
-      "end": 5.525,
+      "start": 220.88,
+      "end": 223.18,
       "text": "do with the two interested colleagues?"
      },
      {
-      "start": 6.235,
-      "end": 9.195,
+      "start": 223.89,
+      "end": 226.85,
       "text": "Offer the lead to the newer colleague, with clear goals,"
      },
      {
-      "start": 9.235,
-      "end": 12.415,
+      "start": 226.89,
+      "end": 230.07,
       "text": "resources and a check-in, and invite the experienced colleague to"
      },
      {
-      "start": 12.415,
-      "end": 15.415,
+      "start": 230.07,
+      "end": 233.07,
       "text": "support them. Real authority with real support develops a new"
      },
      {
-      "start": 15.415,
-      "end": 18.715,
+      "start": 233.07,
+      "end": 236.37,
       "text": "leader and brings community connection into the room. Handing it"
      },
      {
-      "start": 18.715,
-      "end": 21.355,
+      "start": 236.37,
+      "end": 239.01,
       "text": "over and stepping away entirely would leave the newer colleague"
      },
      {
-      "start": 21.355,
-      "end": 21.675,
+      "start": 239.01,
+      "end": 239.32999999999998,
       "text": "exposed."
-     }
-    ]
-   },
-   {
-    "id": "audl02s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-10.mp3",
-    "type": "audio/mpeg",
-    "bytes": 343584,
-    "seconds": 28.632
-   },
-   {
-    "id": "capl02s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.345,
-      "end": 4.365,
+      "start": 240.02,
+      "end": 244.04,
       "text": "That answer shows trust and support working together rather than"
      },
      {
-      "start": 4.365,
-      "end": 7.245,
+      "start": 244.04,
+      "end": 246.92,
       "text": "against each other. What else does the page suggest leaders"
      },
      {
-      "start": 7.245,
-      "end": 7.605,
+      "start": 246.92,
+      "end": 247.28,
       "text": "try?"
      },
      {
-      "start": 8.995,
-      "end": 12.875,
+      "start": 248.67,
+      "end": 252.55,
       "text": "Regularly review who receives high visibility, independent assignments and who"
      },
      {
-      "start": 12.875,
-      "end": 16.355,
+      "start": 252.55,
+      "end": 256.03,
       "text": "receives routine tasks. When you empower someone to lead sensitive"
      },
      {
-      "start": 16.355,
-      "end": 19.935,
+      "start": 256.03,
+      "end": 259.61,
       "text": "or cross unit work, affirm their authority publicly and make"
      },
      {
-      "start": 19.935,
-      "end": 22.375,
+      "start": 259.61,
+      "end": 262.05,
       "text": "sure they have the budget, time and backing to succeed."
      },
      {
-      "start": 22.935,
-      "end": 25.695,
+      "start": 262.61,
+      "end": 265.37,
       "text": "And ask every person what context and check-ins they need,"
      },
      {
-      "start": 25.695,
-      "end": 28.035,
+      "start": 265.37,
+      "end": 267.71,
       "text": "rather than assuming based on identity or background."
-     }
-    ]
-   },
-   {
-    "id": "audl02s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/empowering/slides/part-11.mp3",
-    "type": "audio/mpeg",
-    "bytes": 86112,
-    "seconds": 7.176
-   },
-   {
-    "id": "capl02s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.565,
-      "end": 3.365,
+      "start": 268.84,
+      "end": 271.64,
       "text": "Here is a question to carry with you. Who do"
      },
      {
-      "start": 3.365,
-      "end": 6.225,
+      "start": 271.64,
+      "end": 274.5,
       "text": "you trust with real decisions, and why them? Thank you"
      },
      {
-      "start": 6.225,
-      "end": 6.645,
+      "start": 274.5,
+      "end": 274.92,
       "text": "for listening."
      }
     ]

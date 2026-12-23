@@ -14,12 +14,19 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 23,
-  "values": [],
+  "nextNumber": 27,
+  "values": [
+   {
+    "id": "myrolechosen",
+    "name": "My role",
+    "type": "text",
+    "start": ""
+   }
+  ],
   "sections": [
    {
     "id": "lesson01sec",
-    "title": "Listen and look",
+    "title": "Welcome",
     "slides": [
      {
       "id": "l01s01sl",
@@ -105,14 +112,14 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Growing people through questions, feedback and stretch opportunities.\n\nCoaching is how leaders multiply what their teams can do. This page helps you make sure that development reaches everyone, not only the people it comes easiest with."
+       "script": "Hello, I’m Gary Banks. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division. In this short course, we’ll look at one leadership style, how it can advance equity, and where it can get in the way."
       }
      },
      {
       "id": "l01s02sl",
       "number": 2,
-      "title": "What it means for staff",
-      "design": "words-on-navy",
+      "title": "Two questions to keep with you",
+      "design": "two-halves",
       "background": "white",
       "objects": [
        {
@@ -130,48 +137,102 @@
        {
         "kind": "shape",
         "id": "l01s02x002",
-        "name": "Field",
+        "name": "Field 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 640,
+         "h": 476
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s02x003",
-        "name": "Words",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x004",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Staff build skill and confidence; coaching time that goes mostly to people like the leader widens gaps."
+            "text": "How does it advance equity?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s02b006",
+        "id": "l01s02b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -182,35 +243,33 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s02p004"
+            "panel": "l01s02p007"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l01s02x007",
-        "name": "Photograph",
+        "kind": "shape",
+        "id": "l01s02x010",
+        "name": "Second half, foot",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
         },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l01s02p004",
-        "name": "What it means for staff",
+        "id": "l01s02p007",
+        "name": "Two questions to keep with you",
         "kind": "panel",
-        "heading": "What it means for staff",
+        "heading": "Two questions to keep with you",
         "area": {
          "x": 16,
          "y": 120,
@@ -220,7 +279,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s02x005",
+          "id": "l01s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -229,32 +288,6 @@
            "h": 452
           },
           "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "At a glance",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Growing people through questions, feedback and stretch opportunities."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Why it matters",
-              "strong": true
-             }
-            ]
-           },
            {
             "style": "body",
             "runs": [
@@ -270,15 +303,15 @@
        }
       ],
       "narration": {
-       "script": "Staff build skill and confidence; coaching time that goes mostly to people like the leader widens gaps."
+       "script": "This one is about coaching leadership. Keep two questions with you. How does it advance equity? And where can it get in the way? This is for your own awareness. Nothing is scored."
       }
      },
      {
       "id": "l01s03sl",
       "number": 3,
-      "title": "Twenty minutes before the big meeting",
+      "title": "Which role is closest to yours?",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -295,45 +328,384 @@
        {
         "kind": "text",
         "id": "l01s03x002",
-        "name": "Statement",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 282,
+         "y": 136,
          "w": 1120,
-         "h": 169
+         "h": 46
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "She has never run a meeting like this"
+            "text": "Choose one. You don’t need a title to lead."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b003",
+        "name": "Executive leadership",
+        "box": {
+         "x": 80,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Executive leadership",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "executive"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b004",
+        "name": "Managers and directors",
+        "box": {
+         "x": 652,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Managers and directors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "managers"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b005",
+        "name": "Supervisors",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Supervisors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "supervisors"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b006",
+        "name": "Policy and program",
+        "box": {
+         "x": 652,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Policy and program",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "policy"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b007",
+        "name": "Licensing and investigations",
+        "box": {
+         "x": 80,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Licensing and investigations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "licensing"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b008",
+        "name": "Eligibility and public service",
+        "box": {
+         "x": 652,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Eligibility and public service",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "eligibility"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b009",
+        "name": "Data, research and evaluation",
+        "box": {
+         "x": 80,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Data, research and evaluation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "data"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b010",
+        "name": "Finance, contracts and grants",
+        "box": {
+         "x": 652,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Finance, contracts and grants",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "finance"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b011",
+        "name": "Enterprise services",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Enterprise services",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "enterprise"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b012",
+        "name": "Administrative and technical support",
+        "box": {
+         "x": 652,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Administrative and technical support",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "admin"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b013",
+        "name": "Technology partners",
+        "box": {
+         "x": 80,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Technology partners",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "technology"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b014",
+        "name": "Another role",
+        "box": {
+         "x": 652,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Another role",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "other"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Imagine a colleague who has been asked to lead the monthly check-in with outside partners for the first time. Two days before, she tells her supervisor she is worried. She has never run a meeting like this, and one partner is known for pushing back hard. The supervisor has twenty minutes free that afternoon.",
-       "media": "audl01s03",
-       "captions": "capl01s03"
+       "script": "First, choose the role closest to yours. You don’t need a title to lead. Later on, I’ll show you this style in work like yours."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The style",
+    "slides": [
      {
-      "id": "l01s04sl",
+      "id": "l02s01sl",
       "number": 4,
-      "title": "Ask before you tell",
-      "design": "words-on-navy",
+      "title": "What it is",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s04x001",
+        "id": "l02s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -345,13 +717,13 @@
        },
        {
         "kind": "shape",
-        "id": "l01s04x002",
-        "name": "Field",
+        "id": "l02s01x002",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -359,35 +731,89 @@
        },
        {
         "kind": "text",
-        "id": "l01s04x003",
-        "name": "Words",
+        "id": "l02s01x003",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Everyday challenges are chances to learn"
+            "text": "Ask first",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Then give honest feedback",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s04b012",
+        "id": "l02s01b015",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -398,35 +824,19 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s04p009"
+            "panel": "l02s01p012"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s04p009",
-        "name": "Ask before you tell (1 of 3)",
+        "id": "l02s01p012",
+        "name": "What it is (1 of 3)",
         "kind": "panel",
-        "heading": "Ask before you tell (1 of 3)",
+        "heading": "What it is (1 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -436,7 +846,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x010",
+          "id": "l02s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -449,6 +859,14 @@
             "style": "body",
             "runs": [
              {
+              "text": "Growing people through questions, feedback and stretch opportunities."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
               "text": "Coaching—or developmental—leadership treats everyday workplace challenges as a structured learning laboratory. Rather than simply issuing orders (directive), managing strictly to metrics (transactional), or focusing broadly on barrier removal (servant), the coaching leader actively partners with each employee to build long-term capability, sharpen judgment, and align individual career aspirations with the organization’s evolving mission."
              }
             ]
@@ -457,22 +875,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b011",
+          "id": "l02s01b014",
           "name": "Next page",
           "box": {
-           "x": 762,
+           "x": 894,
            "y": 612,
-           "w": 470,
+           "w": 338,
            "h": 68
           },
-          "label": "Ask before you tell, page 2",
+          "label": "What it is, page 2",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p006"
+              "panel": "l02s01p009"
              }
             ]
            }
@@ -481,10 +899,10 @@
         ]
        },
        {
-        "id": "l01s04p006",
-        "name": "Ask before you tell (2 of 3)",
+        "id": "l02s01p009",
+        "name": "What it is (2 of 3)",
         "kind": "panel",
-        "heading": "Ask before you tell (2 of 3)",
+        "heading": "What it is (2 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -494,7 +912,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x007",
+          "id": "l02s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -515,22 +933,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b008",
+          "id": "l02s01b011",
           "name": "Next page",
           "box": {
-           "x": 762,
+           "x": 894,
            "y": 612,
-           "w": 470,
+           "w": 338,
            "h": 68
           },
-          "label": "Ask before you tell, page 3",
+          "label": "What it is, page 3",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p004"
+              "panel": "l02s01p007"
              }
             ]
            }
@@ -539,10 +957,10 @@
         ]
        },
        {
-        "id": "l01s04p004",
-        "name": "Ask before you tell (3 of 3)",
+        "id": "l02s01p007",
+        "name": "What it is (3 of 3)",
         "kind": "panel",
-        "heading": "Ask before you tell (3 of 3)",
+        "heading": "What it is (3 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -552,7 +970,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x005",
+          "id": "l02s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -575,161 +993,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Twenty minutes is not much time, and the temptation to just fix it for her must be strong. So what is coaching, or developmental, leadership?\n\nHost: It treats everyday challenges as chances to learn. The leader partners with each person to build long term skill and judgment, and to connect their career goals with the mission. The core move is inquiry before instruction. When someone brings a problem, the leader resists solving it for them, and asks good questions instead.",
-       "media": "audl01s04",
-       "captions": "capl01s04"
+       "script": "Coaching leadership grows people through questions, honest feedback and work that stretches them. When someone brings you a problem, you don’t hand over the answer right away. You ask what they see."
       }
      },
      {
-      "id": "l01s05sl",
+      "id": "l02s02sl",
       "number": 5,
-      "title": "It is not only being positive",
-      "design": "title-and-text",
-      "background": "navy",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "text",
-        "id": "l01s05x002",
-        "name": "Statement",
-        "box": {
-         "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Holding back hard feedback takes away the chance to grow"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 72,
-        "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: Does that mean a coaching leader avoids giving hard feedback, and keeps everything positive and encouraging all the time?\n\nHost: The opposite. The page is clear that a skilled coach does not hold back difficult feedback to be nice, because withholding it takes away the chance to grow. The leader still holds accountability for performance and standards. They simply use that authority mainly to help people develop.",
-       "media": "audl01s05",
-       "captions": "capl01s05"
-      }
-     },
-     {
-      "id": "l01s06sl",
-      "number": 6,
       "title": "What you might notice",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l01s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "99% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l01s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s06x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Questions before advice"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Stretch work, with support"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: What would I notice about a coaching leader in an ordinary month? What makes their conversations feel different from a regular check-in?\n\nHost: Regular one to one meetings that go beyond status to skills, goals and lessons from setbacks. Specific, timely feedback tied to real examples, both what is working and what to grow. Stretch assignments, like leading a cross unit meeting or drafting a policy brief, with support to debrief afterward. Questions before advice. And real advocacy for where each person wants to be in a few years.",
-       "media": "audl01s06",
-       "captions": "capl01s06"
-      }
-     },
-     {
-      "id": "l01s07sl",
-      "number": 7,
-      "title": "Five things to look for",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s07x001",
+        "id": "l02s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -741,30 +1017,30 @@
        },
        {
         "kind": "text",
-        "id": "l01s07x002",
+        "id": "l02s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
          "y": 144,
          "w": 1120,
-         "h": 49
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observable behavioral markers in an organizational setting include:"
+            "text": "Five things to look for. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 34
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l01s07b005",
+        "id": "l02s02b005",
         "name": "Open Regular, dedicated developmental one-on-ones",
         "box": {
          "x": 80,
@@ -779,7 +1055,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p003"
+            "panel": "l02s02p003"
            }
           ]
          }
@@ -787,7 +1063,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b008",
+        "id": "l02s02b008",
         "name": "Open Specific, timely, behavior-based feedback",
         "box": {
          "x": 652,
@@ -802,7 +1078,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p006"
+            "panel": "l02s02p006"
            }
           ]
          }
@@ -810,7 +1086,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b011",
+        "id": "l02s02b011",
         "name": "Open Deliberate stretch assignments with safety nets",
         "box": {
          "x": 80,
@@ -825,7 +1101,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p009"
+            "panel": "l02s02p009"
            }
           ]
          }
@@ -833,7 +1109,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b014",
+        "id": "l02s02b014",
         "name": "Open Diagnostic questioning before advising",
         "box": {
          "x": 652,
@@ -848,7 +1124,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p012"
+            "panel": "l02s02p012"
            }
           ]
          }
@@ -856,7 +1132,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b017",
+        "id": "l02s02b017",
         "name": "Open Long-term career advocacy",
         "box": {
          "x": 80,
@@ -871,7 +1147,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p015"
+            "panel": "l02s02p015"
            }
           ]
          }
@@ -880,7 +1156,7 @@
       ],
       "panels": [
        {
-        "id": "l01s07p003",
+        "id": "l02s02p003",
         "name": "Regular, dedicated developmental one-on-ones",
         "kind": "panel",
         "heading": "Regular, dedicated developmental one-on-ones",
@@ -893,7 +1169,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x004",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -902,6 +1178,14 @@
            "h": 452
           },
           "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Observable behavioral markers in an organizational setting include:"
+             }
+            ]
+           },
            {
             "style": "body",
             "runs": [
@@ -916,7 +1200,7 @@
         ]
        },
        {
-        "id": "l01s07p006",
+        "id": "l02s02p006",
         "name": "Specific, timely, behavior-based feedback",
         "kind": "panel",
         "heading": "Specific, timely, behavior-based feedback",
@@ -929,7 +1213,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x007",
+          "id": "l02s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -952,7 +1236,7 @@
         ]
        },
        {
-        "id": "l01s07p009",
+        "id": "l02s02p009",
         "name": "Deliberate stretch assignments with safety nets",
         "kind": "panel",
         "heading": "Deliberate stretch assignments with safety nets",
@@ -965,7 +1249,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x010",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -988,7 +1272,7 @@
         ]
        },
        {
-        "id": "l01s07p012",
+        "id": "l02s02p012",
         "name": "Diagnostic questioning before advising",
         "kind": "panel",
         "heading": "Diagnostic questioning before advising",
@@ -1001,7 +1285,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x013",
+          "id": "l02s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1024,7 +1308,7 @@
         ]
        },
        {
-        "id": "l01s07p015",
+        "id": "l02s02p015",
         "name": "Long-term career advocacy",
         "kind": "panel",
         "heading": "Long-term career advocacy",
@@ -1037,7 +1321,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x016",
+          "id": "l02s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1061,19 +1345,19 @@
        }
       ],
       "narration": {
-       "script": "Observable behavioral markers in an organizational setting include:"
+       "script": "Here are five things you might notice. Open each one, and think about where you’ve seen it."
       }
      },
      {
-      "id": "l01s08sl",
-      "number": 8,
-      "title": "Where it helps",
-      "design": "title-and-text",
-      "background": "navy",
+      "id": "l02s03sl",
+      "number": 6,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s08x001",
+        "id": "l02s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1084,35 +1368,128 @@
         "role": "title"
        },
        {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
         "kind": "text",
-        "id": "l01s08x002",
-        "name": "Statement",
+        "id": "l02s03x003",
+        "name": "Words",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Once they master it, the team’s capacity grows for good"
+            "text": "Staff build skill and confidence; coaching time that goes mostly to people like the leader widens gaps."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto13b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "People build skill, and they build confidence. But your time is limited. If most of it goes to the people who remind you of yourself, the gaps get wider."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 7,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When there is time to learn"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l01s08b008",
+        "id": "l02s04b009",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1124,16 +1501,32 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s08p005"
+            "panel": "l02s04p006"
            }
           ]
          }
         ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople04",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "99% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s08p005",
+        "id": "l02s04p006",
         "name": "Where it helps (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps (1 of 2)",
@@ -1146,7 +1539,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x006",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1176,7 +1569,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s08b007",
+          "id": "l02s04b008",
           "name": "Next page",
           "box": {
            "x": 822,
@@ -1191,7 +1584,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s08p003"
+              "panel": "l02s04p004"
              }
             ]
            }
@@ -1200,7 +1593,7 @@
         ]
        },
        {
-        "id": "l01s08p003",
+        "id": "l02s04p004",
         "name": "Where it helps (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps (2 of 2)",
@@ -1213,7 +1606,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x004",
+          "id": "l02s04x005",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1245,21 +1638,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Where does this approach pay off the most? It sounds like a long term investment in people rather than a quick fix.\n\nHost: It is, and the returns compound. Coaching someone through a task takes longer than doing it yourself, but once they master it, the team’s capacity grows for good. The page notes that in public agencies facing retirements and tight hiring budgets, coaching is one of the most cost effective ways to grow leaders from within and keep valuable knowledge.",
-       "media": "audl01s08",
-       "captions": "capl01s08"
+       "script": "It helps when someone is ready to grow, and there’s time to learn. It takes longer today. But next month, there are two of you who can do it."
       }
      },
      {
-      "id": "l01s09sl",
-      "number": 9,
+      "id": "l02s05sl",
+      "number": 8,
       "title": "Where it falls short",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s09x001",
+        "id": "l02s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1270,49 +1661,35 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s09x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s09x003",
-        "name": "Words",
+        "id": "l02s05x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 321,
+         "w": 1120,
+         "h": 91
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "A decision is needed in ten minutes"
+            "text": "Not in an emergency"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l01s09b009",
+        "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1324,32 +1701,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s09p006"
+            "panel": "l02s05p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l01s09p006",
+        "id": "l02s05p005",
         "name": "Where it falls short (1 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (1 of 2)",
@@ -1362,7 +1723,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x007",
+          "id": "l02s05x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1392,7 +1753,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s09b008",
+          "id": "l02s05b007",
           "name": "Next page",
           "box": {
            "x": 758,
@@ -1407,7 +1768,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s09p004"
+              "panel": "l02s05p003"
              }
             ]
            }
@@ -1416,7 +1777,7 @@
         ]
        },
        {
-        "id": "l01s09p004",
+        "id": "l02s05p003",
         "name": "Where it falls short (2 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (2 of 2)",
@@ -1429,7 +1790,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x005",
+          "id": "l02s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1461,21 +1822,25 @@
        }
       ],
       "narration": {
-       "script": "Co-host: And the limits? I can think of moments when a long coaching conversation is simply the wrong tool.\n\nHost: In a crisis that needs a decision in ten minutes, coaching is the wrong tool. A supervisor with twenty or more direct reports and a crushing caseload cannot coach everyone deeply without structural support. And coaching cannot fix an unwillingness to meet basic job expectations, which calls for clear accountability. There’s also an organizational risk. When coaching is optional, some units thrive while others stagnate.",
-       "media": "audl01s09",
-       "captions": "capl01s09"
+       "script": "Where does it fall short? In an emergency, people need an answer, not a question. And coaching takes real time, so a leader with a very large team will need support to do it well."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Equity",
+    "slides": [
      {
-      "id": "l01s10sl",
-      "number": 10,
-      "title": "It makes the unwritten rules plain",
+      "id": "l03s01sl",
+      "number": 9,
+      "title": "How it can advance equity",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s10x001",
+        "id": "l03s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1487,7 +1852,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s10x002",
+        "id": "l03s01x002",
         "name": "Statement",
         "box": {
          "x": 80,
@@ -1500,7 +1865,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Not everyone has an insider to tell them"
+            "text": "It says the unwritten rules out loud"
            }
           ]
          }
@@ -1508,106 +1873,83 @@
         "role": "body",
         "size": 72,
         "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: The page calls coaching one of the most powerful levers for workplace equity, if it is applied fairly. What makes it so powerful?\n\nHost: Advancement often depends on unwritten rules, such as how to frame a memo for executives or prepare for a promotional interview. People without insider networks often never hear those rules. A good coach makes them explicit. Coaching also closes what researchers call the feedback gap, where some supervisors give vague or overly cautious feedback to colleagues of color, women or disabled staff, who are then blindsided when they are passed over.",
-       "media": "audl01s10",
-       "captions": "capl01s10"
-      }
-     },
-     {
-      "id": "l01s11sl",
-      "number": 11,
-      "title": "Who gets the twenty minutes?",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s11x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s11x002",
-        "name": "Field",
+        "kind": "button",
+        "id": "l03s01b005",
+        "name": "Learn more",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
         },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s11x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "Leaders tend to coach the people they click with"
+            "do": "show-panel",
+            "panel": "l03s01p003"
            }
           ]
          }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople24",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
+        ]
        }
       ],
-      "panels": [],
+      "panels": [
+       {
+        "id": "l03s01p003",
+        "name": "How it can advance equity",
+        "kind": "panel",
+        "heading": "How it can advance equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s01x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Coaching leadership is one of the most powerful, tangible levers for advancing workplace equity and leadership diversity—provided it is applied with deliberate fairness and cultural awareness."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
       "narration": {
-       "script": "Co-host: And the risks? I suspect much of it comes down to who gets those twenty minutes, and who never does.\n\nHost: Exactly. Busy managers ration their coaching, and without noticing they tend to invest it in people they naturally click with. That widens gaps. A second, subtler risk is coaching people to conform, for example pushing a quiet, analytical leader to be louder, or asking a neurodivergent colleague to mask harmless differences, instead of focusing on actual results.",
-       "media": "audl01s11",
-       "captions": "capl01s11"
+       "script": "How does it advance equity? Every workplace has unwritten rules, and some people have never been told what they are. A coach says them out loud. And a coach gives honest feedback to everyone, not only to the people it’s comfortable with."
       }
      },
      {
-      "id": "l01s12sl",
-      "number": 12,
-      "title": "How it affects staff and fair service",
+      "id": "l03s02sl",
+      "number": 10,
+      "title": "Ways it advances equity",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s12x001",
+        "id": "l03s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1619,7 +1961,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s12x002",
+        "id": "l03s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -1632,7 +1974,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Open each effect."
+            "text": "Open each one."
            }
           ]
          }
@@ -1642,12 +1984,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b005",
+        "id": "l03s02b005",
         "name": "Open Demystifying the “unwritten rules” of advancement",
         "box": {
          "x": 80,
          "y": 240,
-         "w": 548,
+         "w": 1120,
          "h": 96
         },
         "label": "Demystifying the “unwritten rules” of advancement",
@@ -1657,7 +1999,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p003"
+            "panel": "l03s02p003"
            }
           ]
          }
@@ -1665,12 +2007,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b008",
+        "id": "l03s02b008",
         "name": "Open Closing the feedback gap for marginalized talent",
         "box": {
-         "x": 652,
-         "y": 240,
-         "w": 548,
+         "x": 80,
+         "y": 356,
+         "w": 1120,
          "h": 96
         },
         "label": "Closing the feedback gap for marginalized talent",
@@ -1680,7 +2022,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p006"
+            "panel": "l03s02p006"
            }
           ]
          }
@@ -1688,12 +2030,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b011",
+        "id": "l03s02b011",
         "name": "Open Tailoring growth to individual strengths and accommodations",
         "box": {
          "x": 80,
-         "y": 356,
-         "w": 548,
+         "y": 472,
+         "w": 1120,
          "h": 96
         },
         "label": "Tailoring growth to individual strengths and accommodations",
@@ -1703,53 +2045,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p009"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b014",
-        "name": "Open Affinity bias in who gets coached",
-        "box": {
-         "x": 652,
-         "y": 356,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Affinity bias in who gets coached",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p012"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b017",
-        "name": "Open Coaching toward assimilation rather than authentic inclusion",
-        "box": {
-         "x": 80,
-         "y": 472,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Coaching toward assimilation rather than authentic inclusion",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p015"
+            "panel": "l03s02p009"
            }
           ]
          }
@@ -1758,7 +2054,7 @@
       ],
       "panels": [
        {
-        "id": "l01s12p003",
+        "id": "l03s02p003",
         "name": "Demystifying the “unwritten rules” of advancement",
         "kind": "panel",
         "heading": "Demystifying the “unwritten rules” of advancement",
@@ -1771,7 +2067,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x004",
+          "id": "l03s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1794,7 +2090,7 @@
         ]
        },
        {
-        "id": "l01s12p006",
+        "id": "l03s02p006",
         "name": "Closing the feedback gap for marginalized talent",
         "kind": "panel",
         "heading": "Closing the feedback gap for marginalized talent",
@@ -1807,7 +2103,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x007",
+          "id": "l03s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1830,7 +2126,7 @@
         ]
        },
        {
-        "id": "l01s12p009",
+        "id": "l03s02p009",
         "name": "Tailoring growth to individual strengths and accommodations",
         "kind": "panel",
         "heading": "Tailoring growth to individual strengths and accommodations",
@@ -1843,7 +2139,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x010",
+          "id": "l03s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1864,9 +2160,183 @@
           "size": 34
          }
         ]
+       }
+      ],
+      "narration": {
+       "script": "Here are the ways it helps. Open each one and take your time."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 11,
+      "title": "Where it can get in the way",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
        },
        {
-        "id": "l01s12p012",
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Coaching can become “be more like me”"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople19",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "31% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Where can it get in the way? In who gets your time. And in what you coach toward. If your advice is really telling someone to sound more like you, that isn’t growth. That’s asking them to hide."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 12,
+      "title": "What to watch for",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b005",
+        "name": "Open Affinity bias in who gets coached",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Affinity bias in who gets coached",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b008",
+        "name": "Open Coaching toward assimilation rather than authentic inclusion",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Coaching toward assimilation rather than authentic inclusion",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p006"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p003",
         "name": "Affinity bias in who gets coached",
         "kind": "panel",
         "heading": "Affinity bias in who gets coached",
@@ -1879,7 +2349,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x013",
+          "id": "l03s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1902,7 +2372,7 @@
         ]
        },
        {
-        "id": "l01s12p015",
+        "id": "l03s04p006",
         "name": "Coaching toward assimilation rather than authentic inclusion",
         "kind": "panel",
         "heading": "Coaching toward assimilation rather than authentic inclusion",
@@ -1915,7 +2385,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x016",
+          "id": "l03s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1939,25 +2409,25 @@
        }
       ],
       "narration": {
-       "script": "Coaching leadership is one of the most powerful, tangible levers for advancing workplace equity and leadership diversity—provided it is applied with deliberate fairness and cultural awareness."
+       "script": "And here’s what to watch for. Open each one. It’s better to see it early."
       }
      }
     ]
    },
    {
-    "id": "lesson02sec",
-    "title": "Your turn",
+    "id": "lesson04sec",
+    "title": "At work",
     "slides": [
      {
-      "id": "l02s01sl",
+      "id": "l04s01sl",
       "number": 13,
-      "title": "A moment at work (1 of 2)",
+      "title": "In work like yours",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s01x001",
+        "id": "l04s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1969,7 +2439,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s01x002",
+        "id": "l04s01x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -1983,7 +2453,1091 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x003",
+        "id": "l04s01x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 140,
+         "w": 464,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What this style can look like in your role"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b034",
+        "name": "Open the example for my role",
+        "box": {
+         "x": 80,
+         "y": 520,
+         "w": 440,
+         "h": 72
+        },
+        "label": "Open the example for my role",
+        "style": "primary",
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "executive"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p012"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "managers"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p014"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "supervisors"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p016"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "policy"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p018"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "licensing"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p020"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "eligibility"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p022"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "data"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p024"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "finance"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p026"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "enterprise"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p028"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "admin"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p030"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "technology"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p032"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "any": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": ""
+            },
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "other"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b035",
+        "name": "See all 11 roles",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 440,
+         "h": 72
+        },
+        "label": "See all 11 roles",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x036",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople24",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "42% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s01p009",
+        "name": "All 11 roles (1 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Executive leadership. You ask a future director three questions about a hard decision, instead of telling them what you would do."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Managers and directors. You check whether each of your supervisors has had a real career conversation this year, and not only the ones who ask."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Supervisors. You give two people the same honest feedback on the same mistake, with the same offer of help."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Policy and program. A colleague’s draft misses the point. You ask who the reader is and what they need, and let them find the fix."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b011",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p006",
+        "name": "All 11 roles (2 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Licensing and investigations. You bring a new licensor to a visit, and afterward you ask what they noticed before you share your view."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Eligibility and public service. You listen to a call with a coworker. You name one thing they did well with the interpreter, and one thing to try."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Data, research and evaluation. A newer analyst is nervous about presenting. You practice the hard questions together, and then they present."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Finance, contracts and grants. You explain the unwritten steps of a budget request to someone new, so they aren’t left to guess."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b008",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p004",
+        "name": "All 11 roles (3 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Enterprise services. You help a colleague prepare for an interview by asking for examples of their work, not by changing how they speak."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Administrative and technical support. Someone asks how you got so good with the system. You show them, let them try, and stay close by."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Technology partners. In a code review, you ask why a choice was made before you suggest another one."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p012",
+        "name": "Executive leadership",
+        "kind": "panel",
+        "heading": "Executive leadership",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You ask a future director three questions about a hard decision, instead of telling them what you would do."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p014",
+        "name": "Managers and directors",
+        "kind": "panel",
+        "heading": "Managers and directors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x015",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You check whether each of your supervisors has had a real career conversation this year, and not only the ones who ask."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p016",
+        "name": "Supervisors",
+        "kind": "panel",
+        "heading": "Supervisors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x017",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You give two people the same honest feedback on the same mistake, with the same offer of help."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p018",
+        "name": "Policy and program",
+        "kind": "panel",
+        "heading": "Policy and program",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A colleague’s draft misses the point. You ask who the reader is and what they need, and let them find the fix."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p020",
+        "name": "Licensing and investigations",
+        "kind": "panel",
+        "heading": "Licensing and investigations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x021",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You bring a new licensor to a visit, and afterward you ask what they noticed before you share your view."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p022",
+        "name": "Eligibility and public service",
+        "kind": "panel",
+        "heading": "Eligibility and public service",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x023",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You listen to a call with a coworker. You name one thing they did well with the interpreter, and one thing to try."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p024",
+        "name": "Data, research and evaluation",
+        "kind": "panel",
+        "heading": "Data, research and evaluation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x025",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A newer analyst is nervous about presenting. You practice the hard questions together, and then they present."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p026",
+        "name": "Finance, contracts and grants",
+        "kind": "panel",
+        "heading": "Finance, contracts and grants",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x027",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You explain the unwritten steps of a budget request to someone new, so they aren’t left to guess."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p028",
+        "name": "Enterprise services",
+        "kind": "panel",
+        "heading": "Enterprise services",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x029",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You help a colleague prepare for an interview by asking for examples of their work, not by changing how they speak."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p030",
+        "name": "Administrative and technical support",
+        "kind": "panel",
+        "heading": "Administrative and technical support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x031",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Someone asks how you got so good with the system. You show them, let them try, and stay close by."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p032",
+        "name": "Technology partners",
+        "kind": "panel",
+        "heading": "Technology partners",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x033",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "In a code review, you ask why a choice was made before you suggest another one."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now let’s bring it into your own work. Open the example for your role. Then ask yourself, where have I seen something like this?"
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 14,
+      "title": "An example: CLAS Standard 4",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto12",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "91% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Regular learning for leaders and staff"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p005",
+        "name": "An example: CLAS Standard 4",
+        "kind": "panel",
+        "heading": "An example: CLAS Standard 4",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "CLAS Standard 4: Regular workforce and leadership learning."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Take CLAS Standard 4. It asks us to train leaders and staff on these practices on an ongoing basis. One class a year won’t do that. A coaching leader asks after a real call, how did it go with the interpreter? What would you try next time? That’s where the learning sticks."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Take CLAS Standard 4. It asks us to train leaders and staff on these practices on an ongoing basis. One class a year won’t do that. A coaching leader asks after a real call, how did it go with the interpreter? What would you try next time? That’s where the learning sticks."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 15,
+      "title": "A moment at work (1 of 2)",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2007,7 +3561,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s01x004",
+        "id": "l04s03x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2015,10 +3569,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto12",
+        "media": "picphoto04",
         "fit": "fill",
         "role": "picture",
-        "focus": "91% 50%",
+        "focus": "68% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -2028,15 +3582,15 @@
       }
      },
      {
-      "id": "l02s02sl",
-      "number": 14,
+      "id": "l04s04sl",
+      "number": 16,
       "title": "A moment at work (2 of 2)",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s02x001",
+        "id": "l04s04x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2047,27 +3601,11 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s02x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
-        "id": "l02s02x003",
+        "id": "l04s04x002",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
          "w": 600,
          "h": 608
@@ -2078,10 +3616,10 @@
        },
        {
         "kind": "text",
-        "id": "l02s02x004",
+        "id": "l04s04x003",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
          "w": 464,
          "h": 560
@@ -2099,6 +3637,22 @@
         "role": "body",
         "size": 48,
         "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l04s04x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -2107,15 +3661,15 @@
       }
      },
      {
-      "id": "l02s03sl",
-      "number": 15,
-      "title": "Your choice",
+      "id": "l04s05sl",
+      "number": 17,
+      "title": "What would you do?",
       "design": "practice",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s03x001",
+        "id": "l04s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2127,7 +3681,7 @@
        },
        {
         "kind": "question",
-        "id": "l02s03x005",
+        "id": "l04s05x005",
         "name": "Practice question",
         "box": {
          "x": 0,
@@ -2141,18 +3695,17 @@
          "prompt": "What do you do with those twenty minutes?",
          "choices": [
           {
-           "id": "l02s03q002",
+           "id": "l04s05q002",
            "text": "Offer to run this meeting yourself so they can watch and learn, and let them lead the next one.",
            "feedback": "It protects this meeting, but it quietly tells your colleague you’re not sure they can do it. The chance to grow passes, and the next first time will feel just as hard."
           },
           {
-           "id": "l02s03q003",
+           "id": "l04s05q003",
            "text": "Spend the time asking questions: what would a good meeting look like to them, what worries them most, and how might they respond if the county lead pushes back. Then agree on one thing they’ll try, and a short conversation afterward.",
-           "fits": true,
            "feedback": "This is coaching at its best. Your questions draw on what your colleague already knows, the plan is theirs, and the conversation afterward turns the meeting into learning, whatever happens in the room."
           },
           {
-           "id": "l02s03q004",
+           "id": "l04s05q004",
            "text": "Send them a detailed script and last month’s agenda, and tell them to stick to it.",
            "feedback": "Clear direction can steady someone the first time. But a script won’t prepare them for pushback, and it doesn’t draw on their own strengths or judgment."
           }
@@ -2162,19 +3715,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "A colleague on your team has been asked to lead the monthly check-in with county partners for the first time. Two days before, they tell you they’re worried. They have never run a meeting with partners outside DHS, and one county lead is known for pushing back hard. You have twenty minutes free this afternoon.\n\nWhat do you do with those twenty minutes?\n\nOffer to run this meeting yourself so they can watch and learn, and let them lead the next one.\n\nSpend the time asking questions: what would a good meeting look like to them, what worries them most, and how might they respond if the county lead pushes back. Then agree on one thing they’ll try, and a short conversation afterward.\n\nSend them a detailed script and last month’s agenda, and tell them to stick to it."
+       "script": "What would you do? There’s no score here, and nobody is judging you. Choose one, and I’ll tell you what I think."
       }
      },
      {
-      "id": "l02s04sl",
-      "number": 16,
+      "id": "l04s06sl",
+      "number": 18,
       "title": "How each choice lands",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s04x001",
+        "id": "l04s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2186,7 +3739,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x002",
+        "id": "l04s06x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2209,7 +3762,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b005",
+        "id": "l04s06b005",
         "name": "Open The first choice",
         "box": {
          "x": 80,
@@ -2224,7 +3777,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p003"
+            "panel": "l04s06p003"
            }
           ]
          }
@@ -2232,7 +3785,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b008",
+        "id": "l04s06b008",
         "name": "Open The second choice",
         "box": {
          "x": 80,
@@ -2247,7 +3800,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p006"
+            "panel": "l04s06p006"
            }
           ]
          }
@@ -2255,7 +3808,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s04b011",
+        "id": "l04s06b011",
         "name": "Open The third choice",
         "box": {
          "x": 80,
@@ -2270,7 +3823,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p009"
+            "panel": "l04s06p009"
            }
           ]
          }
@@ -2279,7 +3832,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p003",
+        "id": "l04s06p003",
         "name": "The first choice",
         "kind": "panel",
         "heading": "The first choice",
@@ -2292,7 +3845,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x004",
+          "id": "l04s06x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2331,7 +3884,7 @@
         ]
        },
        {
-        "id": "l02s04p006",
+        "id": "l04s06p006",
         "name": "The second choice",
         "kind": "panel",
         "heading": "The second choice",
@@ -2344,7 +3897,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x007",
+          "id": "l04s06x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2383,7 +3936,7 @@
         ]
        },
        {
-        "id": "l02s04p009",
+        "id": "l04s06p009",
         "name": "The third choice",
         "kind": "panel",
         "heading": "The third choice",
@@ -2396,7 +3949,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x010",
+          "id": "l04s06x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2436,124 +3989,25 @@
        }
       ],
       "narration": {
-       "script": "Open a choice to see what it does for staff and for the people you serve."
+       "script": "Every choice lands on someone. Open each one, and see what it does for your staff and for the people we serve."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Take it with you",
+    "slides": [
      {
-      "id": "l02s05sl",
-      "number": 17,
-      "title": "A stronger response",
-      "design": "title-and-text",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l02s05x003",
-        "name": "Words 1",
-        "box": {
-         "x": 80,
-         "y": 231,
-         "w": 1120,
-         "h": 67
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Ask what a good meeting looks like to her",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 511,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Agree on one thing she will try",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So back to those twenty minutes before the partner meeting. Taking over the meeting would protect it, but it would not help her grow.\n\nHost: Spend the time asking questions: what would a good meeting look like to her, what worries her most, and how might she respond if the partner pushes back. Then agree on one thing she will try, and a short conversation afterward. The plan is hers, and the meeting becomes learning, whatever happens in the room.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
-      }
-     },
-     {
-      "id": "l02s06sl",
-      "number": 18,
+      "id": "l05s01sl",
+      "number": 19,
       "title": "What to do",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s06x001",
+        "id": "l05s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2564,97 +4018,104 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s06x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s06x003",
-        "name": "Words",
+        "id": "l05s01x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 144,
+         "w": 1120,
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Coach everyone, at least twice a year"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Track who gets stretch work"
+            "text": "Three things to do. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l02s06b009",
-        "name": "Learn more",
+        "id": "l05s01b005",
+        "name": "Open Standardize developmental expectations",
         "box": {
          "x": 80,
-         "y": 612,
-         "w": 360,
-         "h": 68
+         "y": 240,
+         "w": 1120,
+         "h": 96
         },
-        "label": "Learn more",
-        "style": "primary",
+        "label": "Standardize developmental expectations",
+        "style": "secondary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s06p006"
+            "panel": "l05s01p003"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l02s06x010",
-        "name": "Photograph",
+        "kind": "button",
+        "id": "l05s01b008",
+        "name": "Open Train coaches on bias-aware feedback",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
         },
-        "media": "picphoto04b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "label": "Train coaches on bias-aware feedback",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b011",
+        "name": "Open Track internal mobility and stretch-assignment equity",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Track internal mobility and stretch-assignment equity",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p009"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [
        {
-        "id": "l02s06p006",
-        "name": "What to do (1 of 2)",
+        "id": "l05s01p003",
+        "name": "Standardize developmental expectations",
         "kind": "panel",
-        "heading": "What to do (1 of 2)",
+        "heading": "Standardize developmental expectations",
         "area": {
          "x": 16,
          "y": 120,
@@ -2664,13 +4125,13 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s06x007",
+          "id": "l05s01x004",
           "name": "Words",
           "box": {
            "x": 48,
            "y": 216,
            "w": 1184,
-           "h": 376
+           "h": 452
           },
           "paragraphs": [
            {
@@ -2685,50 +4146,20 @@
             "style": "body",
             "runs": [
              {
-              "text": "Standardize developmental expectations. Require every supervisor to hold structured career-development conversations with every direct report—not just informal favorites—at least twice a year."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Train coaches on bias-aware feedback. Equip managers to separate objective performance standards from personal style preferences, ensuring feedback builds real capability without pressuring staff to assimilate."
+              "text": "Require every supervisor to hold structured career-development conversations with every direct report—not just informal favorites—at least twice a year."
              }
             ]
            }
-          ]
-         },
-         {
-          "kind": "button",
-          "id": "l02s06b008",
-          "name": "Next page",
-          "box": {
-           "x": 870,
-           "y": 612,
-           "w": 362,
-           "h": 68
-          },
-          "label": "What to do, page 2",
-          "style": "primary",
-          "when": [
-           {
-            "then": [
-             {
-              "do": "show-panel",
-              "panel": "l02s06p004"
-             }
-            ]
-           }
-          ]
+          ],
+          "size": 34
          }
         ]
        },
        {
-        "id": "l02s06p004",
-        "name": "What to do (2 of 2)",
+        "id": "l05s01p006",
+        "name": "Train coaches on bias-aware feedback",
         "kind": "panel",
-        "heading": "What to do (2 of 2)",
+        "heading": "Train coaches on bias-aware feedback",
         "area": {
          "x": 16,
          "y": 120,
@@ -2738,7 +4169,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s06x005",
+          "id": "l05s01x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2751,31 +4182,66 @@
             "style": "body",
             "runs": [
              {
-              "text": "Track internal mobility and stretch-assignment equity. Monitor who is receiving formal coaching, leadership rotations, and promotions across demographic and disability groups to verify that developmental investment is reaching everyone fairly."
+              "text": "Equip managers to separate objective performance standards from personal style preferences, ensuring feedback builds real capability without pressuring staff to assimilate."
              }
             ]
            }
-          ]
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p009",
+        "name": "Track internal mobility and stretch-assignment equity",
+        "kind": "panel",
+        "heading": "Track internal mobility and stretch-assignment equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Monitor who is receiving formal coaching, leadership rotations, and promotions across demographic and disability groups to verify that developmental investment is reaching everyone fairly."
+             }
+            ]
+           }
+          ],
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "Co-host: What does the page suggest so that coaching reaches everyone on a team, and not only the people a leader happens to click with?\n\nHost: Make structured career conversations an expectation for every supervisor with every direct report, at least twice a year. Train coaches to separate real performance standards from personal style preferences. And track who receives coaching, stretch assignments and promotions across groups, to make sure development reaches everyone fairly.",
-       "media": "audl02s06",
-       "captions": "capl02s06"
+       "script": "So what do we do about it? Here are three things. Open each one."
       }
      },
      {
-      "id": "l02s07sl",
-      "number": 19,
+      "id": "l05s02sl",
+      "number": 20,
       "title": "A question to carry with you",
-      "design": "title-and-text",
-      "background": "navy",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s07x001",
+        "id": "l05s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2786,14 +4252,44 @@
         "role": "title"
        },
        {
-        "kind": "text",
-        "id": "l02s07x002",
-        "name": "Statement",
+        "kind": "picture",
+        "id": "l05s02x002",
+        "name": "Photograph",
         "box": {
-         "x": 80,
-         "y": 204,
-         "w": 1120,
-         "h": 325
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto04b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
@@ -2806,27 +4302,484 @@
          }
         ],
         "role": "body",
+        "size": 52,
+        "ruled": true
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Here’s a question to carry with you. Coaching time is a resource. Who on your team usually gets twenty minutes like this from you, and who doesn’t?"
+      }
+     },
+     {
+      "id": "l05s03sl",
+      "number": 21,
+      "title": "Tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 1120,
+         "h": 169
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask three questions before you give advice"
+           }
+          ]
+         }
+        ],
+        "role": "body",
         "size": 72,
         "align": "center"
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Here is a question to carry with you. Coaching time is a resource. Who on your team usually gets twenty minutes like this from you, and who does not? Thank you for listening.",
-       "media": "audl02s07",
-       "captions": "capl02s07"
+       "script": "Tomorrow, when someone brings you a problem, ask three questions before you give any advice. And offer twenty minutes to someone you don’t usually coach."
       }
      },
      {
-      "id": "l02s08sl",
-      "number": 20,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
+      "id": "l05s04sl",
+      "number": 22,
+      "title": "My commitment",
+      "design": "title-and-text",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s08x001",
+        "id": "l05s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one for this week. It’s only for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x006",
+        "name": "Row 1",
+        "box": {
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x007",
+        "name": "Commitment 1",
+        "box": {
+         "x": 80,
+         "y": 221,
+         "w": 910,
+         "h": 120
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "This week, I’ll offer one coaching conversation to someone I don’t usually coach, and I’ll ask three questions before I give any advice."
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Choose commitment 1",
+        "box": {
+         "x": 972,
+         "y": 247,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 1",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x012",
+        "name": "Row 2",
+        "box": {
+         "x": 80,
+         "y": 373,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x013",
+        "name": "Commitment 2",
+        "box": {
+         "x": 80,
+         "y": 402,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll give one piece of honest, useful feedback I’ve been avoiding."
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b014",
+        "name": "Choose commitment 2",
+        "box": {
+         "x": 972,
+         "y": 416,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 2",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x018",
+        "name": "Row 3",
+        "box": {
+         "x": 80,
+         "y": 542,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x019",
+        "name": "Commitment 3",
+        "box": {
+         "x": 80,
+         "y": 571,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll explain one unwritten rule to someone who is new."
+           }
+          ]
+         }
+        ],
+        "size": 26
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b020",
+        "name": "Choose commitment 3",
+        "box": {
+         "x": 972,
+         "y": 585,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 3",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p003",
+        "name": "My commitment, choice 1",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This week, I’ll offer one coaching conversation to someone I don’t usually coach, and I’ll ask three questions before I give any advice.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p009",
+        "name": "My commitment, choice 2",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x010",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll give one piece of honest, useful feedback I’ve been avoiding.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x011",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p015",
+        "name": "My commitment, choice 3",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x016",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll explain one unwritten rule to someone who is new.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x017",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Last thing. Choose one commitment for this week. Nobody will check it but you. Write it down, and put it where you’ll see it."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 23,
+      "title": "Listen to a conversation",
+      "design": "words-on-navy",
+      "background": "light",
+      "extra": true,
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2838,26 +4791,26 @@
        },
        {
         "kind": "shape",
-        "id": "l02s08x002",
+        "id": "l05s05x002",
         "name": "Field",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 576,
          "h": 608
         },
         "shape": "rectangle",
-        "fill": "white",
+        "fill": "light",
         "stroke": 1
        },
        {
         "kind": "text",
-        "id": "l02s08x003",
+        "id": "l05s05x003",
         "name": "Words",
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 440,
          "h": 560
         },
         "paragraphs": [
@@ -2865,47 +4818,65 @@
           "style": "body",
           "runs": [
            {
-            "text": "This week, I’ll offer one coaching conversation to someone I don’t usually coach, and I’ll ask three questions before I give any advice."
+            "text": "Optional"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two people talk this style through"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About 5 minutes"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
+        "size": 44,
         "ruled": true
        },
        {
         "kind": "picture",
-        "id": "l02s08x004",
+        "id": "l05s05x004",
         "name": "Photograph",
         "box": {
-         "x": 600,
+         "x": 576,
          "y": 112,
-         "w": 680,
+         "w": 704,
          "h": 608
         },
-        "media": "picphoto11b",
+        "media": "picpeople25",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "This week, I’ll offer one coaching conversation to someone I don’t usually coach, and I’ll ask three questions before I give any advice."
+       "script": "Host: Imagine a colleague who has been asked to lead the monthly check-in with outside partners for the first time. Two days before, she tells her supervisor she is worried. She has never run a meeting like this, and one partner is known for pushing back hard. The supervisor has twenty minutes free that afternoon.\n\nCo-host: Twenty minutes is not much time, and the temptation to just fix it for her must be strong. So what is coaching, or developmental, leadership?\n\nHost: It treats everyday challenges as chances to learn. The leader partners with each person to build long term skill and judgment, and to connect their career goals with the mission. The core move is inquiry before instruction. When someone brings a problem, the leader resists solving it for them, and asks good questions instead.\n\nCo-host: Does that mean a coaching leader avoids giving hard feedback, and keeps everything positive and encouraging all the time?\n\nHost: The opposite. The page is clear that a skilled coach does not hold back difficult feedback to be nice, because withholding it takes away the chance to grow. The leader still holds accountability for performance and standards. They simply use that authority mainly to help people develop.\n\nCo-host: What would I notice about a coaching leader in an ordinary month? What makes their conversations feel different from a regular check-in?\n\nHost: Regular one to one meetings that go beyond status to skills, goals and lessons from setbacks. Specific, timely feedback tied to real examples, both what is working and what to grow. Stretch assignments, like leading a cross unit meeting or drafting a policy brief, with support to debrief afterward. Questions before advice. And real advocacy for where each person wants to be in a few years.\n\nCo-host: Where does this approach pay off the most? It sounds like a long term investment in people rather than a quick fix.\n\nHost: It is, and the returns compound. Coaching someone through a task takes longer than doing it yourself, but once they master it, the team’s capacity grows for good. The page notes that in public agencies facing retirements and tight hiring budgets, coaching is one of the most cost effective ways to grow leaders from within and keep valuable knowledge.\n\nCo-host: And the limits? I can think of moments when a long coaching conversation is simply the wrong tool.\n\nHost: In a crisis that needs a decision in ten minutes, coaching is the wrong tool. A supervisor with twenty or more direct reports and a crushing caseload cannot coach everyone deeply without structural support. And coaching cannot fix an unwillingness to meet basic job expectations, which calls for clear accountability. There’s also an organizational risk. When coaching is optional, some units thrive while others stagnate.\n\nCo-host: The page calls coaching one of the most powerful levers for workplace equity, if it is applied fairly. What makes it so powerful?\n\nHost: Advancement often depends on unwritten rules, such as how to frame a memo for executives or prepare for a promotional interview. People without insider networks often never hear those rules. A good coach makes them explicit. Coaching also closes what researchers call the feedback gap, where some supervisors give vague or overly cautious feedback to colleagues of color, women or disabled staff, who are then blindsided when they are passed over.\n\nCo-host: And the risks? I suspect much of it comes down to who gets those twenty minutes, and who never does.\n\nHost: Exactly. Busy managers ration their coaching, and without noticing they tend to invest it in people they naturally click with. That widens gaps. A second, subtler risk is coaching people to conform, for example pushing a quiet, analytical leader to be louder, or asking a neurodivergent colleague to mask harmless differences, instead of focusing on actual results.\n\nCo-host: So back to those twenty minutes before the partner meeting. Taking over the meeting would protect it, but it would not help her grow.\n\nHost: Spend the time asking questions: what would a good meeting look like to her, what worries her most, and how might she respond if the partner pushes back. Then agree on one thing she will try, and a short conversation afterward. The plan is hers, and the meeting becomes learning, whatever happens in the room.\n\nCo-host: What does the page suggest so that coaching reaches everyone on a team, and not only the people a leader happens to click with?\n\nHost: Make structured career conversations an expectation for every supervisor with every direct report, at least twice a year. Train coaches to separate real performance standards from personal style preferences. And track who receives coaching, stretch assignments and promotions across groups, to make sure development reaches everyone fairly.\n\nHost: Here is a question to carry with you. Coaching time is a resource. Who on your team usually gets twenty minutes like this from you, and who does not? Thank you for listening.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 21,
-      "title": "You’ve reached the end",
+      "id": "l05s06sl",
+      "number": 24,
+      "title": "Thank you",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l05s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2917,7 +4888,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b002",
+        "id": "l05s06b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -2932,7 +4903,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s10sl"
+            "slide": "l05s07sl"
            }
           ]
          }
@@ -2940,7 +4911,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b003",
+        "id": "l05s06b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -2964,19 +4935,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. Open the Resources, or start again."
+       "script": "Thank you for your time. Somebody once took the time to explain things to you. This week, be that person for someone who hasn’t had one."
       }
      },
      {
-      "id": "l02s10sl",
-      "number": 22,
-      "title": "Resources",
+      "id": "l05s07sl",
+      "number": 25,
+      "title": "Resources (1 of 2)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s10x001",
+        "id": "l05s07x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2988,13 +4959,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x002",
+        "id": "l05s07x002",
         "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 152
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3002,13 +4973,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x003",
+        "id": "l05s07x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 112,
+         "y": 134,
          "w": 1184,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3033,17 +5004,17 @@
          }
         ],
         "role": "body",
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "text",
-        "id": "l02s10x004",
+        "id": "l05s07x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 288,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
@@ -3065,17 +5036,17 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "shape",
-        "id": "l02s10x005",
+        "id": "l05s07x005",
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 416,
+         "y": 516,
          "w": 1280,
-         "h": 152
+         "h": 204
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3083,13 +5054,86 @@
        },
        {
         "kind": "shape",
-        "id": "l02s10x006",
+        "id": "l05s07x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 416,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leadership collection",
+            "href": "/learn/leadership#collection",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The opening course and all 16 styles."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nCoaching or developmental leadership: the full page. Everything in this course on one page.\n\nThe leadership collection. The opening course and all 16 styles."
+      }
+     },
+     {
+      "id": "l05s08sl",
+      "number": 26,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
          "w": 704,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3112,15 +5156,16 @@
           ]
          }
         ],
-        "size": "large"
+        "role": "body",
+        "size": 34
        },
        {
         "kind": "button",
-        "id": "l02s10b007",
+        "id": "l05s08b004",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3139,11 +5184,11 @@
        },
        {
         "kind": "button",
-        "id": "l02s10b008",
+        "id": "l05s08b005",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3162,21 +5207,69 @@
        },
        {
         "kind": "text",
-        "id": "l02s10x009",
-        "name": "Resource 4",
+        "id": "l05s08x006",
+        "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 592,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
+            "text": "CLAS Standards course",
+            "href": "/learn/slides/clas-standards",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 15 standards, one at a time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
             "text": "Servant leadership",
-            "href": "/learn/leadership/styles/servant",
+            "href": "/learn/slides/leadership-servant",
             "strong": true
            }
           ]
@@ -3190,12 +5283,12 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nCoaching or developmental leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nServant leadership. Often compared with this style."
+       "script": "Leadership styles guide. All 16 styles, to keep.\n\nCLAS Standards course. All 15 standards, one at a time.\n\nServant leadership. Often compared with this style."
       }
      }
     ]
@@ -3225,24 +5318,14 @@
     "alt": "Two colleagues talk over coffee by a library window."
    },
    {
-    "id": "picpeople08",
+    "id": "picphoto13b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
     "type": "image/webp",
-    "bytes": 626238,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person explains while another listens and takes notes."
-   },
-   {
-    "id": "picphoto09b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
-    "type": "image/webp",
-    "bytes": 137162,
+    "bytes": 176890,
     "width": 2560,
     "height": 1440,
-    "alt": "Three colleagues sort notes into columns on a wall."
+    "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
     "id": "picpeople04",
@@ -3255,14 +5338,14 @@
     "alt": "Three colleagues talk at a table with a laptop."
    },
    {
-    "id": "picpeople14",
+    "id": "picpeople19",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/somali.webp",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
-    "bytes": 595674,
+    "bytes": 666104,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues work through a page together."
+    "alt": "Two colleagues check a page beside a copier."
    },
    {
     "id": "picpeople24",
@@ -3295,6 +5378,16 @@
     "alt": "Two colleagues write a list together at a table."
    },
    {
+    "id": "picphoto08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
+    "type": "image/webp",
+    "bytes": 171860,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk at a table with a laptop and notebooks."
+   },
+   {
     "id": "picphoto04b",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
@@ -3305,25 +5398,25 @@
     "alt": "Two people talk over tea at a kitchen table during a home visit."
    },
    {
-    "id": "picphoto11b",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 173700,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues work through one page of a plan at a table."
+    "bytes": 610056,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One colleague explains a point while another listens."
    },
    {
-    "id": "audl01s03",
+    "id": "audl05s05",
     "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-01.mp3",
+    "src": "/learning-media/leadership-styles/coaching/audio.mp3",
     "type": "audio/mpeg",
-    "bytes": 207648,
-    "seconds": 17.304
+    "bytes": 3341421,
+    "seconds": 278.448
    },
    {
-    "id": "capl01s03",
+    "id": "capl05s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3357,590 +5450,430 @@
       "start": 15.75,
       "end": 16.89,
       "text": "minutes free that afternoon."
-     }
-    ]
-   },
-   {
-    "id": "audl01s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-02.mp3",
-    "type": "audio/mpeg",
-    "bytes": 336096,
-    "seconds": 28.008
-   },
-   {
-    "id": "capl01s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.385,
-      "end": 3.825,
+      "start": 17.66,
+      "end": 21.1,
       "text": "Twenty minutes is not much time, and the temptation to"
      },
      {
-      "start": 3.825,
-      "end": 6.405,
+      "start": 21.1,
+      "end": 23.68,
       "text": "just fix it for her must be strong. So what"
      },
      {
-      "start": 6.405,
-      "end": 8.245,
+      "start": 23.68,
+      "end": 25.52,
       "text": "is coaching, or developmental, leadership?"
      },
      {
-      "start": 8.995,
-      "end": 13.475,
+      "start": 26.27,
+      "end": 30.75,
       "text": "It treats everyday challenges as chances to learn. The leader"
      },
      {
-      "start": 13.475,
-      "end": 16.575,
+      "start": 30.75,
+      "end": 33.85,
       "text": "partners with each person to build long term skill and"
      },
      {
-      "start": 16.575,
-      "end": 19.415,
+      "start": 33.85,
+      "end": 36.69,
       "text": "judgment, and to connect their career goals with the mission."
      },
      {
-      "start": 20.435,
-      "end": 23.375,
+      "start": 37.71,
+      "end": 40.65,
       "text": "The core move is inquiry before instruction. When someone brings"
      },
      {
-      "start": 23.375,
-      "end": 26.035,
+      "start": 40.65,
+      "end": 43.31,
       "text": "a problem, the leader resists solving it for them, and"
      },
      {
-      "start": 26.035,
-      "end": 27.555,
+      "start": 43.31,
+      "end": 44.83,
       "text": "asks good questions instead."
-     }
-    ]
-   },
-   {
-    "id": "audl01s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-03.mp3",
-    "type": "audio/mpeg",
-    "bytes": 272736,
-    "seconds": 22.728
-   },
-   {
-    "id": "capl01s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.425,
-      "end": 3.185,
+      "start": 45.68,
+      "end": 48.44,
       "text": "Does that mean a coaching leader avoids giving hard feedback,"
      },
      {
-      "start": 3.185,
-      "end": 6.185,
+      "start": 48.44,
+      "end": 51.44,
       "text": "and keeps everything positive and encouraging all the time?"
      },
      {
-      "start": 6.875,
-      "end": 10.455,
+      "start": 52.13,
+      "end": 55.71,
       "text": "The opposite. The page is clear that a skilled coach"
      },
      {
-      "start": 10.455,
-      "end": 14.015,
+      "start": 55.71,
+      "end": 59.27,
       "text": "does not hold back difficult feedback to be nice, because"
      },
      {
-      "start": 14.015,
-      "end": 17.015,
+      "start": 59.27,
+      "end": 62.27,
       "text": "withholding it takes away the chance to grow. The leader"
      },
      {
-      "start": 17.015,
-      "end": 20.475,
+      "start": 62.27,
+      "end": 65.73,
       "text": "still holds accountability for performance and standards. They simply use"
      },
      {
-      "start": 20.475,
-      "end": 22.335,
+      "start": 65.73,
+      "end": 67.59,
       "text": "that authority mainly to help people develop."
-     }
-    ]
-   },
-   {
-    "id": "audl01s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-04.mp3",
-    "type": "audio/mpeg",
-    "bytes": 366912,
-    "seconds": 30.576
-   },
-   {
-    "id": "capl01s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.375,
-      "end": 2.875,
+      "start": 68.34,
+      "end": 70.84,
       "text": "What would I notice about a coaching leader in an"
      },
      {
-      "start": 2.875,
-      "end": 6.015,
+      "start": 70.84,
+      "end": 73.98,
       "text": "ordinary month? What makes their conversations feel different from a"
      },
      {
-      "start": 6.015,
-      "end": 6.775,
+      "start": 73.98,
+      "end": 74.74,
       "text": "regular check-in?"
      },
      {
-      "start": 7.305,
-      "end": 10.425,
+      "start": 75.27,
+      "end": 78.39,
       "text": "Regular one to one meetings that go beyond status to"
      },
      {
-      "start": 10.425,
-      "end": 15.105,
+      "start": 78.39,
+      "end": 83.07,
       "text": "skills, goals and lessons from setbacks. Specific, timely feedback tied"
      },
      {
-      "start": 15.105,
-      "end": 18.045,
+      "start": 83.07,
+      "end": 86.01,
       "text": "to real examples, both what is working and what to"
      },
      {
-      "start": 18.045,
-      "end": 21.085,
+      "start": 86.01,
+      "end": 89.05,
       "text": "grow. Stretch assignments, like leading a cross unit meeting or"
      },
      {
-      "start": 21.085,
-      "end": 24.785,
+      "start": 89.05,
+      "end": 92.75,
       "text": "drafting a policy brief, with support to debrief afterward. Questions"
      },
      {
-      "start": 24.785,
-      "end": 25.505,
+      "start": 92.75,
+      "end": 93.47,
       "text": "before advice."
      },
      {
-      "start": 25.985,
-      "end": 29.325,
+      "start": 93.95,
+      "end": 97.28999999999999,
       "text": "And real advocacy for where each person wants to be"
      },
      {
-      "start": 29.325,
-      "end": 30.185,
+      "start": 97.28999999999999,
+      "end": 98.15,
       "text": "in a few years."
-     }
-    ]
-   },
-   {
-    "id": "audl01s08",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-05.mp3",
-    "type": "audio/mpeg",
-    "bytes": 334080,
-    "seconds": 27.84
-   },
-   {
-    "id": "capl01s08",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.365,
-      "end": 3.545,
+      "start": 98.88,
+      "end": 102.06,
       "text": "Where does this approach pay off the most? It sounds"
      },
      {
-      "start": 3.545,
-      "end": 6.185,
+      "start": 102.06,
+      "end": 104.7,
       "text": "like a long term investment in people rather than a"
      },
      {
-      "start": 6.185,
-      "end": 6.625,
+      "start": 104.7,
+      "end": 105.14,
       "text": "quick fix."
      },
      {
-      "start": 7.535,
-      "end": 11.595,
+      "start": 106.05,
+      "end": 110.11,
       "text": "It is, and the returns compound. Coaching someone through a"
      },
      {
-      "start": 11.595,
-      "end": 15.355,
+      "start": 110.11,
+      "end": 113.87,
       "text": "task takes longer than doing it yourself, but once they"
      },
      {
-      "start": 15.355,
-      "end": 18.835,
+      "start": 113.87,
+      "end": 117.35,
       "text": "master it, the team's capacity grows for good. The page"
      },
      {
-      "start": 18.835,
-      "end": 22.095,
+      "start": 117.35,
+      "end": 120.61,
       "text": "notes that in public agencies facing retirements and tight hiring"
      },
      {
-      "start": 22.095,
-      "end": 24.975,
+      "start": 120.61,
+      "end": 123.49,
       "text": "budgets, coaching is one of the most cost effective ways"
      },
      {
-      "start": 24.975,
-      "end": 27.475,
+      "start": 123.49,
+      "end": 125.99,
       "text": "to grow leaders from within and keep valuable knowledge."
-     }
-    ]
-   },
-   {
-    "id": "audl01s09",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-06.mp3",
-    "type": "audio/mpeg",
-    "bytes": 357120,
-    "seconds": 29.76
-   },
-   {
-    "id": "capl01s09",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.335,
-      "end": 2.875,
+      "start": 126.66,
+      "end": 129.2,
       "text": "And the limits? I can think of moments when a"
      },
      {
-      "start": 2.875,
-      "end": 5.015,
+      "start": 129.2,
+      "end": 131.34,
       "text": "long coaching conversation is simply the wrong tool."
      },
      {
-      "start": 5.745,
-      "end": 8.285,
+      "start": 132.07,
+      "end": 134.61,
       "text": "In a crisis that needs a decision in ten minutes,"
      },
      {
-      "start": 8.905,
-      "end": 12.065,
+      "start": 135.23,
+      "end": 138.39,
       "text": "coaching is the wrong tool. A supervisor with twenty or"
      },
      {
-      "start": 12.065,
-      "end": 15.205,
+      "start": 138.39,
+      "end": 141.53,
       "text": "more direct reports and a crushing caseload cannot coach everyone"
      },
      {
-      "start": 15.205,
-      "end": 18.865,
+      "start": 141.53,
+      "end": 145.19,
       "text": "deeply without structural support. And coaching cannot fix an unwillingness"
      },
      {
-      "start": 18.865,
-      "end": 22.585,
+      "start": 145.19,
+      "end": 148.91,
       "text": "to meet basic job expectations, which calls for clear accountability."
      },
      {
-      "start": 23.405,
-      "end": 24.885,
+      "start": 149.73,
+      "end": 151.21,
       "text": "There's also an organizational risk."
      },
      {
-      "start": 25.225,
-      "end": 29.465,
+      "start": 151.55,
+      "end": 155.79,
       "text": "When coaching is optional, some units thrive while others stagnate."
-     }
-    ]
-   },
-   {
-    "id": "audl01s10",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-07.mp3",
-    "type": "audio/mpeg",
-    "bytes": 417312,
-    "seconds": 34.776
-   },
-   {
-    "id": "capl01s10",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.265,
-      "end": 3.285,
+      "start": 156.32,
+      "end": 159.34,
       "text": "The page calls coaching one of the most powerful levers"
      },
      {
-      "start": 3.285,
-      "end": 7.625,
+      "start": 159.34,
+      "end": 163.68,
       "text": "for workplace equity, if it is applied fairly. What makes"
      },
      {
-      "start": 7.625,
-      "end": 8.325,
+      "start": 163.68,
+      "end": 164.38,
       "text": "it so powerful?"
      },
      {
-      "start": 9.635,
-      "end": 13.195,
+      "start": 165.69,
+      "end": 169.25,
       "text": "Advancement often depends on unwritten rules, such as how to"
      },
      {
-      "start": 13.195,
-      "end": 15.595,
+      "start": 169.25,
+      "end": 171.65,
       "text": "frame a memo for executives or prepare for a promotional"
      },
      {
-      "start": 15.595,
-      "end": 19.735,
+      "start": 171.65,
+      "end": 175.79,
       "text": "interview. People without insider networks often never hear those rules."
      },
      {
-      "start": 20.215,
-      "end": 21.535,
+      "start": 176.27,
+      "end": 177.59,
       "text": "A good coach makes them explicit."
      },
      {
-      "start": 22.515,
-      "end": 25.755,
+      "start": 178.57,
+      "end": 181.81,
       "text": "Coaching also closes what researchers call the feedback gap, where"
      },
      {
-      "start": 25.755,
-      "end": 29.355,
+      "start": 181.81,
+      "end": 185.41,
       "text": "some supervisors give vague or overly cautious feedback to colleagues"
      },
      {
-      "start": 29.355,
-      "end": 33.195,
+      "start": 185.41,
+      "end": 189.25,
       "text": "of color, women or disabled staff, who are then blindsided"
      },
      {
-      "start": 33.195,
-      "end": 34.375,
+      "start": 189.25,
+      "end": 190.43,
       "text": "when they are passed over."
-     }
-    ]
-   },
-   {
-    "id": "audl01s11",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-08.mp3",
-    "type": "audio/mpeg",
-    "bytes": 338688,
-    "seconds": 28.224
-   },
-   {
-    "id": "capl01s11",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.375,
-      "end": 3.455,
+      "start": 191.18,
+      "end": 194.26,
       "text": "And the risks? I suspect much of it comes down"
      },
      {
-      "start": 3.455,
-      "end": 5.995,
+      "start": 194.26,
+      "end": 196.8,
       "text": "to who gets those twenty minutes, and who never does."
      },
      {
-      "start": 6.745,
-      "end": 11.465,
+      "start": 197.55,
+      "end": 202.27,
       "text": "Exactly. Busy managers ration their coaching, and without noticing they"
      },
      {
-      "start": 11.465,
-      "end": 14.085,
+      "start": 202.27,
+      "end": 204.89,
       "text": "tend to invest it in people they naturally click with."
      },
      {
-      "start": 14.405,
-      "end": 18.265,
+      "start": 205.21,
+      "end": 209.07,
       "text": "That widens gaps. A second, subtler risk is coaching people"
      },
      {
-      "start": 18.265,
-      "end": 22.045,
+      "start": 209.07,
+      "end": 212.85,
       "text": "to conform, for example pushing a quiet, analytical leader to"
      },
      {
-      "start": 22.045,
-      "end": 25.385,
+      "start": 212.85,
+      "end": 216.19,
       "text": "be louder, or asking a neurodivergent colleague to mask harmless"
      },
      {
-      "start": 25.385,
-      "end": 27.845,
+      "start": 216.19,
+      "end": 218.65,
       "text": "differences, instead of focusing on actual results."
-     }
-    ]
-   },
-   {
-    "id": "audl02s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-09.mp3",
-    "type": "audio/mpeg",
-    "bytes": 278784,
-    "seconds": 23.232
-   },
-   {
-    "id": "capl02s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.355,
-      "end": 3.235,
+      "start": 219.36,
+      "end": 222.24,
       "text": "So back to those twenty minutes before the partner meeting."
      },
      {
-      "start": 3.595,
-      "end": 6.015,
+      "start": 222.6,
+      "end": 225.02,
       "text": "Taking over the meeting would protect it, but it would"
      },
      {
-      "start": 6.015,
-      "end": 6.915,
+      "start": 225.02,
+      "end": 225.92000000000002,
       "text": "not help her grow."
      },
      {
-      "start": 7.605,
-      "end": 10.445,
+      "start": 226.61,
+      "end": 229.45,
       "text": "Spend the time asking questions: what would a good meeting"
      },
      {
-      "start": 10.445,
-      "end": 12.945,
+      "start": 229.45,
+      "end": 231.95,
       "text": "look like to her, what worries her most, and how"
      },
      {
-      "start": 12.945,
-      "end": 15.905,
+      "start": 231.95,
+      "end": 234.91,
       "text": "might she respond if the partner pushes back. Then agree"
      },
      {
-      "start": 15.905,
-      "end": 18.545,
+      "start": 234.91,
+      "end": 237.55,
       "text": "on one thing she will try, and a short conversation"
      },
      {
-      "start": 18.545,
-      "end": 21.165,
+      "start": 237.55,
+      "end": 240.17,
       "text": "afterward. The plan is hers, and the meeting becomes learning,"
      },
      {
-      "start": 21.165,
-      "end": 22.865,
+      "start": 240.17,
+      "end": 241.87,
       "text": "whatever happens in the room."
-     }
-    ]
-   },
-   {
-    "id": "audl02s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-10.mp3",
-    "type": "audio/mpeg",
-    "bytes": 306144,
-    "seconds": 25.512
-   },
-   {
-    "id": "capl02s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.355,
-      "end": 3.675,
+      "start": 242.58,
+      "end": 245.9,
       "text": "What does the page suggest so that coaching reaches everyone"
      },
      {
-      "start": 3.675,
-      "end": 5.915,
+      "start": 245.9,
+      "end": 248.14,
       "text": "on a team, and not only the people a leader"
      },
      {
-      "start": 5.915,
-      "end": 6.955,
+      "start": 248.14,
+      "end": 249.18,
       "text": "happens to click with?"
      },
      {
-      "start": 7.525,
-      "end": 12.105,
+      "start": 249.75,
+      "end": 254.33,
       "text": "Make structured career conversations an expectation for every supervisor with"
      },
      {
-      "start": 12.105,
-      "end": 15.185,
+      "start": 254.33,
+      "end": 257.41,
       "text": "every direct report, at least twice a year. Train coaches"
      },
      {
-      "start": 15.185,
-      "end": 19.145,
+      "start": 257.41,
+      "end": 261.37,
       "text": "to separate real performance standards from personal style preferences. And"
      },
      {
-      "start": 19.145,
-      "end": 22.465,
+      "start": 261.37,
+      "end": 264.69,
       "text": "track who receives coaching, stretch assignments and promotions across groups,"
      },
      {
-      "start": 22.465,
-      "end": 25.085,
+      "start": 264.69,
+      "end": 267.31,
       "text": "to make sure development reaches everyone fairly."
-     }
-    ]
-   },
-   {
-    "id": "audl02s07",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/coaching/slides/part-11.mp3",
-    "type": "audio/mpeg",
-    "bytes": 128448,
-    "seconds": 10.704
-   },
-   {
-    "id": "capl02s07",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.405,
-      "end": 3.705,
+      "start": 268.12,
+      "end": 271.42,
       "text": "Here is a question to carry with you. Coaching time"
      },
      {
-      "start": 3.705,
-      "end": 6.945,
+      "start": 271.42,
+      "end": 274.65999999999997,
       "text": "is a resource. Who on your team usually gets twenty"
      },
      {
-      "start": 6.945,
-      "end": 9.585,
+      "start": 274.65999999999997,
+      "end": 277.3,
       "text": "minutes like this from you, and who does not? Thank"
      },
      {
-      "start": 9.585,
-      "end": 10.125,
+      "start": 277.3,
+      "end": 277.84000000000003,
       "text": "you for listening."
      }
     ]

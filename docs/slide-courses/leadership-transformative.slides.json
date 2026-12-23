@@ -14,12 +14,19 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 22,
-  "values": [],
+  "nextNumber": 26,
+  "values": [
+   {
+    "id": "myrolechosen",
+    "name": "My role",
+    "type": "text",
+    "start": ""
+   }
+  ],
   "sections": [
    {
     "id": "lesson01sec",
-    "title": "Listen and look",
+    "title": "Welcome",
     "slides": [
      {
       "id": "l01s01sl",
@@ -105,14 +112,14 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Leadership that examines power and redesigns the systems that produce unequal results.\n\nThis style asks leaders to look closely at who is served well and who is not, and to treat the gap as a design problem they can fix. This page shows how to do that steadily and practically."
+       "script": "Hello, I’m Gary Banks. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division. In this short course, we’ll look at one leadership style, how it can advance equity, and where it can get in the way."
       }
      },
      {
       "id": "l01s02sl",
       "number": 2,
-      "title": "What it means for staff",
-      "design": "words-on-navy",
+      "title": "Two questions to keep with you",
+      "design": "two-halves",
       "background": "white",
       "objects": [
        {
@@ -130,48 +137,102 @@
        {
         "kind": "shape",
         "id": "l01s02x002",
-        "name": "Field",
+        "name": "Field 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 640,
+         "h": 476
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s02x003",
-        "name": "Words",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x004",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Staff see unfair rules named and changed; without practical tools, middle managers can feel blamed rather than equipped."
+            "text": "How does it advance equity?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s02b006",
+        "id": "l01s02b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -182,35 +243,33 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s02p004"
+            "panel": "l01s02p007"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l01s02x007",
-        "name": "Photograph",
+        "kind": "shape",
+        "id": "l01s02x010",
+        "name": "Second half, foot",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
         },
-        "media": "picphoto13b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l01s02p004",
-        "name": "What it means for staff",
+        "id": "l01s02p007",
+        "name": "Two questions to keep with you",
         "kind": "panel",
-        "heading": "What it means for staff",
+        "heading": "Two questions to keep with you",
         "area": {
          "x": 16,
          "y": 120,
@@ -220,7 +279,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s02x005",
+          "id": "l01s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -229,32 +288,6 @@
            "h": 452
           },
           "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "At a glance",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Leadership that examines power and redesigns the systems that produce unequal results."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Why it matters",
-              "strong": true
-             }
-            ]
-           },
            {
             "style": "body",
             "runs": [
@@ -270,15 +303,15 @@
        }
       ],
       "narration": {
-       "script": "Staff see unfair rules named and changed; without practical tools, middle managers can feel blamed rather than equipped."
+       "script": "This one is about transformative leadership. Keep two questions with you. How does it advance equity? And where can it get in the way? This is for your own awareness. Nothing is scored."
       }
      },
      {
       "id": "l01s03sl",
       "number": 3,
-      "title": "The room is tense",
+      "title": "Which role is closest to yours?",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -295,45 +328,384 @@
        {
         "kind": "text",
         "id": "l01s03x002",
-        "name": "Statement",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 136,
          "w": 1120,
-         "h": 91
+         "h": 46
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The data feels like an accusation"
+            "text": "Choose one. You don’t need a title to lead."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b003",
+        "name": "Executive leadership",
+        "box": {
+         "x": 80,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Executive leadership",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "executive"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b004",
+        "name": "Managers and directors",
+        "box": {
+         "x": 652,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Managers and directors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "managers"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b005",
+        "name": "Supervisors",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Supervisors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "supervisors"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b006",
+        "name": "Policy and program",
+        "box": {
+         "x": 652,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Policy and program",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "policy"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b007",
+        "name": "Licensing and investigations",
+        "box": {
+         "x": 80,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Licensing and investigations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "licensing"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b008",
+        "name": "Eligibility and public service",
+        "box": {
+         "x": 652,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Eligibility and public service",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "eligibility"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b009",
+        "name": "Data, research and evaluation",
+        "box": {
+         "x": 80,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Data, research and evaluation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "data"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b010",
+        "name": "Finance, contracts and grants",
+        "box": {
+         "x": 652,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Finance, contracts and grants",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "finance"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b011",
+        "name": "Enterprise services",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Enterprise services",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "enterprise"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b012",
+        "name": "Administrative and technical support",
+        "box": {
+         "x": 652,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Administrative and technical support",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "admin"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b013",
+        "name": "Technology partners",
+        "box": {
+         "x": 80,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Technology partners",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "technology"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b014",
+        "name": "Another role",
+        "box": {
+         "x": 652,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Another role",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "other"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Imagine new data showing that people whose first language is not English are approved for a support service at much lower rates than everyone else. When the numbers are shared, some managers feel the data is accusing them personally. The room is tense.",
-       "media": "audl01s03",
-       "captions": "capl01s03"
+       "script": "First, choose the role closest to yours. You don’t need a title to lead. Later on, I’ll show you this style in work like yours."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The style",
+    "slides": [
      {
-      "id": "l01s04sl",
+      "id": "l02s01sl",
       "number": 4,
-      "title": "Redesign the system",
-      "design": "words-on-navy",
+      "title": "What it is",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s04x001",
+        "id": "l02s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -345,13 +717,13 @@
        },
        {
         "kind": "shape",
-        "id": "l01s04x002",
-        "name": "Field",
+        "id": "l02s01x002",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -359,35 +731,89 @@
        },
        {
         "kind": "text",
-        "id": "l01s04x003",
-        "name": "Words",
+        "id": "l02s01x003",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Unequal outcomes are design flaws"
+            "text": "Look at who the system serves well",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Then redesign it",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s04b012",
+        "id": "l02s01b015",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -398,35 +824,19 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s04p009"
+            "panel": "l02s01p012"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s04p009",
-        "name": "Redesign the system (1 of 3)",
+        "id": "l02s01p012",
+        "name": "What it is (1 of 3)",
         "kind": "panel",
-        "heading": "Redesign the system (1 of 3)",
+        "heading": "What it is (1 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -436,7 +846,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x010",
+          "id": "l02s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -449,6 +859,14 @@
             "style": "body",
             "runs": [
              {
+              "text": "Leadership that examines power and redesigns the systems that produce unequal results."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
               "text": "Transformative—or equity-centered—leadership is distinct from transformational leadership in both scope and moral aim. While transformational leadership focuses on elevating organizational performance, innovation, and internal culture, transformative leadership explicitly interrogates power, privilege, structural inequity, and justice—both inside the institution and in the communities it serves. Rooted in the scholarship of Carolyn Shields and equity-focused public administration, this style treats the organization not as a neutral machine to be optimized, but as a social system that either reproduces historical disparities or actively dismantles them."
              }
             ]
@@ -457,22 +875,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b011",
+          "id": "l02s01b014",
           "name": "Next page",
           "box": {
-           "x": 732,
+           "x": 894,
            "y": 612,
-           "w": 500,
+           "w": 338,
            "h": 68
           },
-          "label": "Redesign the system, page 2",
+          "label": "What it is, page 2",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p006"
+              "panel": "l02s01p009"
              }
             ]
            }
@@ -481,10 +899,10 @@
         ]
        },
        {
-        "id": "l01s04p006",
-        "name": "Redesign the system (2 of 3)",
+        "id": "l02s01p009",
+        "name": "What it is (2 of 3)",
         "kind": "panel",
-        "heading": "Redesign the system (2 of 3)",
+        "heading": "What it is (2 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -494,7 +912,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x007",
+          "id": "l02s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -515,22 +933,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b008",
+          "id": "l02s01b011",
           "name": "Next page",
           "box": {
-           "x": 732,
+           "x": 894,
            "y": 612,
-           "w": 500,
+           "w": 338,
            "h": 68
           },
-          "label": "Redesign the system, page 3",
+          "label": "What it is, page 3",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p004"
+              "panel": "l02s01p007"
              }
             ]
            }
@@ -539,10 +957,10 @@
         ]
        },
        {
-        "id": "l01s04p004",
-        "name": "Redesign the system (3 of 3)",
+        "id": "l02s01p007",
+        "name": "What it is (3 of 3)",
         "kind": "panel",
-        "heading": "Redesign the system (3 of 3)",
+        "heading": "What it is (3 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -552,7 +970,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x005",
+          "id": "l02s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -575,207 +993,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: That tension is real, and I think it is one reason hard data sometimes stays in a drawer. So what kind of leadership does the page describe for a moment like this one?\n\nHost: Transformative leadership, also called equity centered leadership. It examines power and redesigns the systems that produce unequal results, both inside the organization and in the communities it serves. Its starting point is that rules and budgets which look neutral on paper can still produce unequal outcomes, and that those outcomes are design flaws leadership is responsible for fixing.",
-       "media": "audl01s04",
-       "captions": "capl01s04"
+       "script": "Transformative leadership looks at power. It asks who is served well, who isn’t, and what in our own rules is causing that. Then it redesigns the rule. It treats the gap as a design problem we can fix."
       }
      },
      {
-      "id": "l01s05sl",
+      "id": "l02s02sl",
       "number": 5,
-      "title": "Two names that sound alike",
-      "design": "title-and-text",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s05x003",
-        "name": "Words 1",
-        "box": {
-         "x": 80,
-         "y": 200,
-         "w": 1096,
-         "h": 129
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Transformational: performance and culture",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l01s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 511,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Transformative: fairness and power",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: The names are confusing, I have to admit. Transformative and transformational sound almost identical. How are they different from each other?\n\nHost: They are easy to mix up. Transformational leadership focuses on improving performance, innovation and culture. Transformative leadership focuses explicitly on fairness and power. It asks who is being served well, who is not, and why. The scholar Carolyn Shields is closely associated with it.",
-       "media": "audl01s05",
-       "captions": "capl01s05"
-      }
-     },
-     {
-      "id": "l01s06sl",
-      "number": 6,
       "title": "What you might notice",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l01s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "63% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l01s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s06x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "They look beneath averages."
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: What would I notice about a transformative leader in practice? I imagine it is more than speaking up about equity in meetings.\n\nHost: They look beneath averages. If satisfaction is high overall, they ask who sits in the group that is not being served well, and what barriers they meet. They design programs with the people affected, not only for them. They name barriers plainly, while focusing on redesign rather than blame. Equity priorities show up in real budgets and staffing. And success is measured by smaller gaps, not by the number of trainings held.",
-       "media": "audl01s06",
-       "captions": "capl01s06"
-      }
-     },
-     {
-      "id": "l01s07sl",
-      "number": 7,
-      "title": "Five things to look for",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s07x001",
+        "id": "l02s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -787,30 +1017,30 @@
        },
        {
         "kind": "text",
-        "id": "l01s07x002",
+        "id": "l02s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
          "y": 144,
          "w": 1120,
-         "h": 49
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observable behavioral markers in an organizational setting include:"
+            "text": "Five things to look for. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 34
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l01s07b005",
+        "id": "l02s02b005",
         "name": "Open Disaggregated data as a baseline",
         "box": {
          "x": 80,
@@ -825,7 +1055,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p003"
+            "panel": "l02s02p003"
            }
           ]
          }
@@ -833,7 +1063,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b008",
+        "id": "l02s02b008",
         "name": "Open Co-design with impacted communities",
         "box": {
          "x": 652,
@@ -848,7 +1078,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p006"
+            "panel": "l02s02p006"
            }
           ]
          }
@@ -856,7 +1086,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b011",
+        "id": "l02s02b011",
         "name": "Open Courageous naming of systemic barriers",
         "box": {
          "x": 80,
@@ -871,7 +1101,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p009"
+            "panel": "l02s02p009"
            }
           ]
          }
@@ -879,7 +1109,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b014",
+        "id": "l02s02b014",
         "name": "Open Budget and resource alignment",
         "box": {
          "x": 652,
@@ -894,7 +1124,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p012"
+            "panel": "l02s02p012"
            }
           ]
          }
@@ -902,7 +1132,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b017",
+        "id": "l02s02b017",
         "name": "Open Accountability for outcomes, not just intentions",
         "box": {
          "x": 80,
@@ -917,7 +1147,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p015"
+            "panel": "l02s02p015"
            }
           ]
          }
@@ -926,7 +1156,7 @@
       ],
       "panels": [
        {
-        "id": "l01s07p003",
+        "id": "l02s02p003",
         "name": "Disaggregated data as a baseline",
         "kind": "panel",
         "heading": "Disaggregated data as a baseline",
@@ -939,7 +1169,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x004",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -948,6 +1178,14 @@
            "h": 452
           },
           "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Observable behavioral markers in an organizational setting include:"
+             }
+            ]
+           },
            {
             "style": "body",
             "runs": [
@@ -962,7 +1200,7 @@
         ]
        },
        {
-        "id": "l01s07p006",
+        "id": "l02s02p006",
         "name": "Co-design with impacted communities",
         "kind": "panel",
         "heading": "Co-design with impacted communities",
@@ -975,7 +1213,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x007",
+          "id": "l02s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -998,7 +1236,7 @@
         ]
        },
        {
-        "id": "l01s07p009",
+        "id": "l02s02p009",
         "name": "Courageous naming of systemic barriers",
         "kind": "panel",
         "heading": "Courageous naming of systemic barriers",
@@ -1011,7 +1249,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x010",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1034,7 +1272,7 @@
         ]
        },
        {
-        "id": "l01s07p012",
+        "id": "l02s02p012",
         "name": "Budget and resource alignment",
         "kind": "panel",
         "heading": "Budget and resource alignment",
@@ -1047,7 +1285,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x013",
+          "id": "l02s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1070,7 +1308,7 @@
         ]
        },
        {
-        "id": "l01s07p015",
+        "id": "l02s02p015",
         "name": "Accountability for outcomes, not just intentions",
         "kind": "panel",
         "heading": "Accountability for outcomes, not just intentions",
@@ -1083,7 +1321,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x016",
+          "id": "l02s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1107,19 +1345,19 @@
        }
       ],
       "narration": {
-       "script": "Observable behavioral markers in an organizational setting include:"
+       "script": "Here are five things you might notice. Open each one, and think about where you’ve seen it."
       }
      },
      {
-      "id": "l01s08sl",
-      "number": 8,
-      "title": "Where it helps",
-      "design": "title-and-text",
-      "background": "navy",
+      "id": "l02s03sl",
+      "number": 6,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s08x001",
+        "id": "l02s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1130,35 +1368,128 @@
         "role": "title"
        },
        {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
         "kind": "text",
-        "id": "l01s08x002",
-        "name": "Statement",
+        "id": "l02s03x003",
+        "name": "Words",
         "box": {
          "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Better rules outlast any single initiative"
+            "text": "Staff see unfair rules named and changed; without practical tools, middle managers can feel blamed rather than equipped."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Staff see unfair rules named, and then changed. That builds trust. But if you name the problem and don’t give managers any tools, they can feel blamed. So bring the tools with you."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 7,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "It fixes the rule, so the fix lasts"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l01s08b008",
+        "id": "l02s04b009",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1170,16 +1501,32 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s08p005"
+            "panel": "l02s04p006"
            }
           ]
          }
         ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople13",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "63% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s08p005",
+        "id": "l02s04p006",
         "name": "Where it helps (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps (1 of 2)",
@@ -1192,7 +1539,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x006",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1222,7 +1569,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s08b007",
+          "id": "l02s04b008",
           "name": "Next page",
           "box": {
            "x": 822,
@@ -1237,7 +1584,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s08p003"
+              "panel": "l02s04p004"
              }
             ]
            }
@@ -1246,7 +1593,7 @@
         ]
        },
        {
-        "id": "l01s08p003",
+        "id": "l02s04p004",
         "name": "Where it helps (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps (2 of 2)",
@@ -1259,7 +1606,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x004",
+          "id": "l02s04x005",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1291,21 +1638,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Where is this style most valuable? Public service seems like the obvious answer, but I would love to hear why.\n\nHost: Because in human services, structural patterns shape who gets help and who falls through the cracks. Redesigning the underlying rules, such as eligibility steps, digital accessibility, language access and hiring criteria, produces improvements that outlast any single initiative. The page also mentions the curb cut effect: designing for people facing the most barriers often makes services easier for everyone.",
-       "media": "audl01s08",
-       "captions": "capl01s08"
+       "script": "This style is strongest where the rules themselves create the gap: who qualifies, which forms we use, which languages we offer. Fix the rule, and the improvement stays after the project ends."
       }
      },
      {
-      "id": "l01s09sl",
-      "number": 9,
+      "id": "l02s05sl",
+      "number": 8,
       "title": "Where it falls short",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s09x001",
+        "id": "l02s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1316,49 +1661,35 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s09x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s09x003",
-        "name": "Words",
+        "id": "l02s05x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Urgency alone leaves a leader isolated"
+            "text": "It takes years, and people need early wins"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l01s09b009",
+        "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1370,32 +1701,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s09p006"
+            "panel": "l02s05p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople23",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s09p006",
+        "id": "l02s05p005",
         "name": "Where it falls short (1 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (1 of 2)",
@@ -1408,7 +1723,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x007",
+          "id": "l02s05x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1438,7 +1753,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s09b008",
+          "id": "l02s05b007",
           "name": "Next page",
           "box": {
            "x": 758,
@@ -1453,7 +1768,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s09p004"
+              "panel": "l02s05p003"
              }
             ]
            }
@@ -1462,7 +1777,7 @@
         ]
        },
        {
-        "id": "l01s09p004",
+        "id": "l02s05p003",
         "name": "Where it falls short (2 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (2 of 2)",
@@ -1475,7 +1790,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x005",
+          "id": "l02s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1507,21 +1822,25 @@
        }
       ],
       "narration": {
-       "script": "Co-host: And yet this is hard work, and it does not always go well. Where does the page say transformative leadership tends to struggle?\n\nHost: Challenging long standing norms creates friction. A leader who relies on urgency alone, without building allies or giving managers practical tools, can become isolated. Redesign takes years, and without visible short term wins people lose patience. There is also a risk of focusing so much on the right words that people freeze, afraid of saying the wrong thing, and practical progress slows.",
-       "media": "audl01s09",
-       "captions": "capl01s09"
+       "script": "Where does it fall short? Changing a system takes time, and it creates friction. If people can’t see a practical win along the way, you can lose their patience and their support."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Equity",
+    "slides": [
      {
-      "id": "l01s10sl",
-      "number": 10,
-      "title": "Belonging and structure",
+      "id": "l03s01sl",
+      "number": 9,
+      "title": "How it can advance equity",
       "design": "title-and-text",
-      "background": "white",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s10x001",
+        "id": "l03s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1532,182 +1851,105 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s10x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 304
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s10x003",
-        "name": "Words 1",
+        "id": "l03s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 231,
+         "y": 282,
          "w": 1120,
-         "h": 67
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Inclusive: do people belong?",
-            "strong": true
+            "text": "It changes the rule, not only the conversation"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
+        "size": 72,
+        "align": "center"
        },
        {
-        "kind": "shape",
-        "id": "l01s10x004",
-        "name": "Band 2",
+        "kind": "button",
+        "id": "l03s01b005",
+        "name": "Learn more",
         "box": {
-         "x": 0,
-         "y": 416,
-         "w": 1280,
-         "h": 304
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
         },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l01s10x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 480,
-         "w": 1184,
-         "h": 177
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "Transformative: who has access and influence?",
-            "strong": true
+            "do": "show-panel",
+            "panel": "l03s01p003"
            }
           ]
          }
-        ],
-        "role": "second",
-        "size": 52
+        ]
        }
       ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: The page describes this style as the direct engine of systemic equity. How does it compare with inclusive leadership, which we often hear about in the same breath?\n\nHost: Inclusive leadership shapes whether people feel they belong from day to day. Transformative leadership changes the structures that decide who has access and influence. Together they are powerful. On its own, transformative work moves beyond awareness workshops to concrete changes, such as removing unnecessary degree requirements, redesigning promotion criteria and building accessibility into every public portal from the start.",
-       "media": "audl01s10",
-       "captions": "capl01s10"
-      }
-     },
-     {
-      "id": "l01s11sl",
-      "number": 11,
-      "title": "Equip people, do not blame them",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
+      "panels": [
        {
-        "kind": "title",
-        "id": "l01s11x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+        "id": "l03s01p003",
+        "name": "How it can advance equity",
+        "kind": "panel",
+        "heading": "How it can advance equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
         },
-        "role": "title"
-       },
-       {
-        "kind": "shape",
-        "id": "l01s11x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s11x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
+        "objects": [
          {
-          "style": "body",
-          "runs": [
+          "kind": "text",
+          "id": "l03s01x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
            {
-            "text": "Without tools, supervisors feel blamed"
+            "style": "body",
+            "runs": [
+             {
+              "text": "Transformative leadership is the direct operational engine of systemic equity, access and inclusion. While inclusive leadership focuses on how people experience belonging day to day, transformative leadership focuses on changing the structures, policies, and power flows that determine who has access, influence, and equitable outcomes."
+             }
+            ]
            }
-          ]
+          ],
+          "size": 34
          }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        ]
        }
       ],
-      "panels": [],
       "narration": {
-       "script": "Co-host: You mentioned managers feeling blamed. That seems to be the biggest practical risk for this style. How does the page address it?\n\nHost: Directly. If senior leaders set bold equity expectations without giving supervisors clear tools, realistic workloads and safe places to learn, supervisors feel blamed or overwhelmed, and they become quiet bottlenecks instead of partners. Equipping people is part of the work, not an extra.",
-       "media": "audl01s11",
-       "captions": "capl01s11"
+       "script": "How does it advance equity? Very directly. You take a result that is unequal, you trace it back to a step in the process, and you change that step. And you do it with the people who are affected."
       }
      },
      {
-      "id": "l01s12sl",
-      "number": 12,
-      "title": "How it affects staff and fair service",
+      "id": "l03s02sl",
+      "number": 10,
+      "title": "Ways it advances equity",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s12x001",
+        "id": "l03s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1719,7 +1961,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s12x002",
+        "id": "l03s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -1732,7 +1974,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Open each effect."
+            "text": "Open each one."
            }
           ]
          }
@@ -1742,12 +1984,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b005",
+        "id": "l03s02b005",
         "name": "Open Moving from interpersonal awareness to structural redesign",
         "box": {
          "x": 80,
          "y": 240,
-         "w": 548,
+         "w": 1120,
          "h": 96
         },
         "label": "Moving from interpersonal awareness to structural redesign",
@@ -1757,7 +1999,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p003"
+            "panel": "l03s02p003"
            }
           ]
          }
@@ -1765,12 +2007,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b008",
+        "id": "l03s02b008",
         "name": "Open Centering accessibility and disability justice",
         "box": {
-         "x": 652,
-         "y": 240,
-         "w": 548,
+         "x": 80,
+         "y": 356,
+         "w": 1120,
          "h": 96
         },
         "label": "Centering accessibility and disability justice",
@@ -1780,7 +2022,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p006"
+            "panel": "l03s02p006"
            }
           ]
          }
@@ -1788,12 +2030,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b011",
+        "id": "l03s02b011",
         "name": "Open Repairing community and workforce trust",
         "box": {
          "x": 80,
-         "y": 356,
-         "w": 548,
+         "y": 472,
+         "w": 1120,
          "h": 96
         },
         "label": "Repairing community and workforce trust",
@@ -1803,53 +2045,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p009"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b014",
-        "name": "Open Alienating middle management without practical tools",
-        "box": {
-         "x": 652,
-         "y": 356,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Alienating middle management without practical tools",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p012"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b017",
-        "name": "Open Ideological rigidity over pragmatic execution",
-        "box": {
-         "x": 80,
-         "y": 472,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Ideological rigidity over pragmatic execution",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p015"
+            "panel": "l03s02p009"
            }
           ]
          }
@@ -1858,7 +2054,7 @@
       ],
       "panels": [
        {
-        "id": "l01s12p003",
+        "id": "l03s02p003",
         "name": "Moving from interpersonal awareness to structural redesign",
         "kind": "panel",
         "heading": "Moving from interpersonal awareness to structural redesign",
@@ -1871,7 +2067,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x004",
+          "id": "l03s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1894,7 +2090,7 @@
         ]
        },
        {
-        "id": "l01s12p006",
+        "id": "l03s02p006",
         "name": "Centering accessibility and disability justice",
         "kind": "panel",
         "heading": "Centering accessibility and disability justice",
@@ -1907,7 +2103,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x007",
+          "id": "l03s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1930,7 +2126,7 @@
         ]
        },
        {
-        "id": "l01s12p009",
+        "id": "l03s02p009",
         "name": "Repairing community and workforce trust",
         "kind": "panel",
         "heading": "Repairing community and workforce trust",
@@ -1943,7 +2139,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x010",
+          "id": "l03s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1964,9 +2160,183 @@
           "size": 34
          }
         ]
+       }
+      ],
+      "narration": {
+       "script": "Here are the ways it helps. Open each one and take your time."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 11,
+      "title": "Where it can get in the way",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
        },
        {
-        "id": "l01s12p012",
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "People can feel blamed instead of equipped"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto11",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "94% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Where can it get in the way? When it turns into the right words and no practical help. Good people can freeze, afraid of saying it wrong. Keep it steady, keep it kind, and keep it practical."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 12,
+      "title": "What to watch for",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b005",
+        "name": "Open Alienating middle management without practical tools",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Alienating middle management without practical tools",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b008",
+        "name": "Open Ideological rigidity over pragmatic execution",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Ideological rigidity over pragmatic execution",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p006"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p003",
         "name": "Alienating middle management without practical tools",
         "kind": "panel",
         "heading": "Alienating middle management without practical tools",
@@ -1979,7 +2349,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x013",
+          "id": "l03s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2002,7 +2372,7 @@
         ]
        },
        {
-        "id": "l01s12p015",
+        "id": "l03s04p006",
         "name": "Ideological rigidity over pragmatic execution",
         "kind": "panel",
         "heading": "Ideological rigidity over pragmatic execution",
@@ -2015,7 +2385,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x016",
+          "id": "l03s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2039,25 +2409,25 @@
        }
       ],
       "narration": {
-       "script": "Transformative leadership is the direct operational engine of systemic equity, access and inclusion. While inclusive leadership focuses on how people experience belonging day to day, transformative leadership focuses on changing the structures, policies, and power flows that determine who has access, influence, and equitable outcomes."
+       "script": "And here’s what to watch for. Open each one. It’s better to see it early."
       }
      }
     ]
    },
    {
-    "id": "lesson02sec",
-    "title": "Your turn",
+    "id": "lesson04sec",
+    "title": "At work",
     "slides": [
      {
-      "id": "l02s01sl",
+      "id": "l04s01sl",
       "number": 13,
-      "title": "A moment at work",
+      "title": "In work like yours",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s01x001",
+        "id": "l04s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2069,7 +2439,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s01x002",
+        "id": "l04s01x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2083,7 +2453,1091 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x003",
+        "id": "l04s01x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 140,
+         "w": 464,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What this style can look like in your role"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b034",
+        "name": "Open the example for my role",
+        "box": {
+         "x": 80,
+         "y": 520,
+         "w": 440,
+         "h": 72
+        },
+        "label": "Open the example for my role",
+        "style": "primary",
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "executive"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p012"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "managers"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p014"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "supervisors"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p016"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "policy"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p018"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "licensing"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p020"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "eligibility"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p022"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "data"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p024"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "finance"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p026"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "enterprise"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p028"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "admin"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p030"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "technology"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p032"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "any": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": ""
+            },
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "other"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b035",
+        "name": "See all 11 roles",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 440,
+         "h": 72
+        },
+        "label": "See all 11 roles",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x036",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto02",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "57% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s01p009",
+        "name": "All 11 roles (1 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Executive leadership. A report shows one region waits longer for services. You ask which rule or budget choice creates the wait, and who can change it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Managers and directors. Two offices apply the same rule in different ways. You map where they part, and you change the step that produces the gap."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Supervisors. The same people keep getting the overtime nobody wants. You change how shifts are assigned instead of asking for more goodwill."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Policy and program. Your policy requires in-person proof. You ask who that screens out, and you draft another way to meet the same need."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b011",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p006",
+        "name": "All 11 roles (2 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Licensing and investigations. Small providers get more citations for paperwork. You look at whether the form itself is the barrier, and you recommend a fix."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Eligibility and public service. Applicants keep missing the same question. You report the pattern, so the form changes and not only the reminder call."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Data, research and evaluation. You break results down by language, disability and region. You show where in the process the gap begins, not only its size."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Finance, contracts and grants. A funding rule asks for reserves that small groups rarely have. You look for a safeguard that protects public money and lets them apply."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b008",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p004",
+        "name": "All 11 roles (3 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Enterprise services. A job posting asks for a degree the work doesn’t need. You help the hiring manager name the skills that matter instead."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Administrative and technical support. You see the same request sent back every week for one missing form. You bring the count to your supervisor with an idea for the step to change."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Technology partners. The help desk hears the same access complaint every month. You move the fix into the standard build, so it stops coming back."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p012",
+        "name": "Executive leadership",
+        "kind": "panel",
+        "heading": "Executive leadership",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A report shows one region waits longer for services. You ask which rule or budget choice creates the wait, and who can change it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p014",
+        "name": "Managers and directors",
+        "kind": "panel",
+        "heading": "Managers and directors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x015",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Two offices apply the same rule in different ways. You map where they part, and you change the step that produces the gap."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p016",
+        "name": "Supervisors",
+        "kind": "panel",
+        "heading": "Supervisors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x017",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The same people keep getting the overtime nobody wants. You change how shifts are assigned instead of asking for more goodwill."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p018",
+        "name": "Policy and program",
+        "kind": "panel",
+        "heading": "Policy and program",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your policy requires in-person proof. You ask who that screens out, and you draft another way to meet the same need."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p020",
+        "name": "Licensing and investigations",
+        "kind": "panel",
+        "heading": "Licensing and investigations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x021",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Small providers get more citations for paperwork. You look at whether the form itself is the barrier, and you recommend a fix."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p022",
+        "name": "Eligibility and public service",
+        "kind": "panel",
+        "heading": "Eligibility and public service",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x023",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Applicants keep missing the same question. You report the pattern, so the form changes and not only the reminder call."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p024",
+        "name": "Data, research and evaluation",
+        "kind": "panel",
+        "heading": "Data, research and evaluation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x025",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You break results down by language, disability and region. You show where in the process the gap begins, not only its size."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p026",
+        "name": "Finance, contracts and grants",
+        "kind": "panel",
+        "heading": "Finance, contracts and grants",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x027",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A funding rule asks for reserves that small groups rarely have. You look for a safeguard that protects public money and lets them apply."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p028",
+        "name": "Enterprise services",
+        "kind": "panel",
+        "heading": "Enterprise services",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x029",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A job posting asks for a degree the work doesn’t need. You help the hiring manager name the skills that matter instead."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p030",
+        "name": "Administrative and technical support",
+        "kind": "panel",
+        "heading": "Administrative and technical support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x031",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You see the same request sent back every week for one missing form. You bring the count to your supervisor with an idea for the step to change."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p032",
+        "name": "Technology partners",
+        "kind": "panel",
+        "heading": "Technology partners",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x033",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The help desk hears the same access complaint every month. You move the fix into the standard build, so it stops coming back."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now let’s bring it into your own work. Open the example for your role. Then ask yourself, where have I seen something like this?"
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 14,
+      "title": "An example: CLAS Standard 9",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto08",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Goals and accountability in how we operate"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p005",
+        "name": "An example: CLAS Standard 9",
+        "kind": "panel",
+        "heading": "An example: CLAS Standard 9",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "CLAS Standard 9: Goals, policies and management accountability in operations."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Take CLAS Standard 9. It asks us to build these goals into our policies and our operations, and to hold ourselves to them. So a transformative leader doesn’t stop at one translated letter. They change the approval step, so that every letter is checked for language access before it goes out."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Take CLAS Standard 9. It asks us to build these goals into our policies and our operations, and to hold ourselves to them. So a transformative leader doesn’t stop at one translated letter. They change the approval step, so that every letter is checked for language access before it goes out."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 15,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2107,7 +3561,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s01x004",
+        "id": "l04s03x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2115,10 +3569,10 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picphoto03b",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
+        "focus": "0% 50%",
         "alt": "Two people at work together."
        }
       ],
@@ -2128,15 +3582,15 @@
       }
      },
      {
-      "id": "l02s02sl",
-      "number": 14,
-      "title": "Your choice",
+      "id": "l04s04sl",
+      "number": 16,
+      "title": "What would you do?",
       "design": "practice",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s02x001",
+        "id": "l04s04x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2148,7 +3602,7 @@
        },
        {
         "kind": "question",
-        "id": "l02s02x005",
+        "id": "l04s04x005",
         "name": "Practice question",
         "box": {
          "x": 0,
@@ -2162,18 +3616,17 @@
          "prompt": "What do you do?",
          "choices": [
           {
-           "id": "l02s02q002",
+           "id": "l04s04q002",
            "text": "Share the data as a system problem, not individual blame, and work with managers to trace where in the process the gap appears and what to change.",
-           "fits": true,
            "feedback": "Naming the pattern, with practical tools, equips managers to redesign the process rather than defend themselves."
           },
           {
-           "id": "l02s02q003",
+           "id": "l04s04q003",
            "text": "Present the data, and ask each manager to explain their unit’s numbers.",
            "feedback": "Naming the gap matters, but asking people to defend numbers puts them on guard, and doesn’t show them what to change."
           },
           {
-           "id": "l02s02q004",
+           "id": "l04s04q004",
            "text": "Hold off on sharing the data until it has been studied further.",
            "feedback": "The delay protects comfort, not people. The gap continues while the data sits on a shelf."
           }
@@ -2183,19 +3636,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Data shows that people whose first language isn’t English are approved for a support service at much lower rates. Some managers feel the data is accusing them.\n\nWhat do you do?\n\nShare the data as a system problem, not individual blame, and work with managers to trace where in the process the gap appears and what to change.\n\nPresent the data, and ask each manager to explain their unit’s numbers.\n\nHold off on sharing the data until it has been studied further."
+       "script": "What would you do? There’s no score here, and nobody is judging you. Choose one, and I’ll tell you what I think."
       }
      },
      {
-      "id": "l02s03sl",
-      "number": 15,
+      "id": "l04s05sl",
+      "number": 17,
       "title": "How each choice lands",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s03x001",
+        "id": "l04s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2207,7 +3660,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s03x002",
+        "id": "l04s05x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2230,7 +3683,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b005",
+        "id": "l04s05b005",
         "name": "Open The first choice",
         "box": {
          "x": 80,
@@ -2245,7 +3698,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p003"
+            "panel": "l04s05p003"
            }
           ]
          }
@@ -2253,7 +3706,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b008",
+        "id": "l04s05b008",
         "name": "Open The second choice",
         "box": {
          "x": 80,
@@ -2268,7 +3721,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p006"
+            "panel": "l04s05p006"
            }
           ]
          }
@@ -2276,7 +3729,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b011",
+        "id": "l04s05b011",
         "name": "Open The third choice",
         "box": {
          "x": 80,
@@ -2291,7 +3744,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p009"
+            "panel": "l04s05p009"
            }
           ]
          }
@@ -2300,7 +3753,7 @@
       ],
       "panels": [
        {
-        "id": "l02s03p003",
+        "id": "l04s05p003",
         "name": "The first choice",
         "kind": "panel",
         "heading": "The first choice",
@@ -2313,7 +3766,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x004",
+          "id": "l04s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2352,7 +3805,7 @@
         ]
        },
        {
-        "id": "l02s03p006",
+        "id": "l04s05p006",
         "name": "The second choice",
         "kind": "panel",
         "heading": "The second choice",
@@ -2365,7 +3818,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x007",
+          "id": "l04s05x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2404,7 +3857,7 @@
         ]
        },
        {
-        "id": "l02s03p009",
+        "id": "l04s05p009",
         "name": "The third choice",
         "kind": "panel",
         "heading": "The third choice",
@@ -2417,7 +3870,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x010",
+          "id": "l04s05x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2457,100 +3910,25 @@
        }
       ],
       "narration": {
-       "script": "Open a choice to see what it does for staff and for the people you serve."
+       "script": "Every choice lands on someone. Open each one, and see what it does for your staff and for the people we serve."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Take it with you",
+    "slides": [
      {
-      "id": "l02s04sl",
-      "number": 16,
-      "title": "A stronger response",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s04x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l02s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto03b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Find where in the process the gap appears"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So back to the tense room and the approval data. What would a strong transformative response look like in that meeting?\n\nHost: Share the data as a system problem rather than individual blame, and work with the managers to trace where in the process the gap appears and what to change. That equips them instead of putting them on trial. Holding the data back until it has been studied further would protect comfort while the unequal approvals continue.",
-       "media": "audl02s04",
-       "captions": "capl02s04"
-      }
-     },
-     {
-      "id": "l02s05sl",
-      "number": 17,
+      "id": "l05s01sl",
+      "number": 18,
       "title": "What to do",
       "design": "title-and-text",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s05x001",
+        "id": "l05s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2561,115 +3939,92 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s05x003",
-        "name": "Words 1",
+        "id": "l05s01x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 198,
+         "y": 144,
          "w": 1120,
-         "h": 67
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Turn equity into tools people can use",
-            "strong": true
+            "text": "Three things to do. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 350,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 412,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Celebrate practical wins",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x006",
-        "name": "Foot",
-        "box": {
-         "x": 0,
-         "y": 588,
-         "w": 1280,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l02s05b012",
-        "name": "Learn more",
+        "id": "l05s01b005",
+        "name": "Open Translate equity into concrete operational workflows",
         "box": {
          "x": 80,
-         "y": 620,
-         "w": 360,
-         "h": 68
+         "y": 240,
+         "w": 1120,
+         "h": 96
         },
-        "label": "Learn more",
-        "style": "primary",
+        "label": "Translate equity into concrete operational workflows",
+        "style": "secondary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s05p009"
+            "panel": "l05s01p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b008",
+        "name": "Open Celebrate measurable, practical wins",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Celebrate measurable, practical wins",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b011",
+        "name": "Open Institutionalize governance",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Institutionalize governance",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p009"
            }
           ]
          }
@@ -2678,10 +4033,10 @@
       ],
       "panels": [
        {
-        "id": "l02s05p009",
-        "name": "What to do (1 of 2)",
+        "id": "l05s01p003",
+        "name": "Translate equity into concrete operational workflows",
         "kind": "panel",
-        "heading": "What to do (1 of 2)",
+        "heading": "Translate equity into concrete operational workflows",
         "area": {
          "x": 16,
          "y": 120,
@@ -2691,13 +4046,13 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x010",
+          "id": "l05s01x004",
           "name": "Words",
           "box": {
            "x": 48,
            "y": 216,
            "w": 1184,
-           "h": 376
+           "h": 452
           },
           "paragraphs": [
            {
@@ -2712,50 +4067,20 @@
             "style": "body",
             "runs": [
              {
-              "text": "Translate equity into concrete operational workflows. Give managers plain-language toolkits, structured interview guides, and accessibility checklists rather than abstract theory."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Celebrate measurable, practical wins. Highlight concrete improvements—such as faster accommodation turnaround times, broader applicant pools, or simplified client intake forms—to build broad internal momentum."
+              "text": "Give managers plain-language toolkits, structured interview guides, and accessibility checklists rather than abstract theory."
              }
             ]
            }
-          ]
-         },
-         {
-          "kind": "button",
-          "id": "l02s05b011",
-          "name": "Next page",
-          "box": {
-           "x": 870,
-           "y": 612,
-           "w": 362,
-           "h": 68
-          },
-          "label": "What to do, page 2",
-          "style": "primary",
-          "when": [
-           {
-            "then": [
-             {
-              "do": "show-panel",
-              "panel": "l02s05p007"
-             }
-            ]
-           }
-          ]
+          ],
+          "size": 34
          }
         ]
        },
        {
-        "id": "l02s05p007",
-        "name": "What to do (2 of 2)",
+        "id": "l05s01p006",
+        "name": "Celebrate measurable, practical wins",
         "kind": "panel",
-        "heading": "What to do (2 of 2)",
+        "heading": "Celebrate measurable, practical wins",
         "area": {
          "x": 16,
          "y": 120,
@@ -2765,7 +4090,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x008",
+          "id": "l05s01x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2778,31 +4103,66 @@
             "style": "body",
             "runs": [
              {
-              "text": "Institutionalize governance. Anchor equity metrics in agency strategic plans, budget reviews, and leadership evaluations so the work is owned by the institution, not carried on the shoulders of one champion."
+              "text": "Highlight concrete improvements—such as faster accommodation turnaround times, broader applicant pools, or simplified client intake forms—to build broad internal momentum."
              }
             ]
            }
-          ]
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p009",
+        "name": "Institutionalize governance",
+        "kind": "panel",
+        "heading": "Institutionalize governance",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Anchor equity metrics in agency strategic plans, budget reviews, and leadership evaluations so the work is owned by the institution, not carried on the shoulders of one champion."
+             }
+            ]
+           }
+          ],
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "Co-host: What else does the page suggest for leaders who want to work this way, especially without burning out themselves or the people around them?\n\nHost: Translate equity into concrete tools: plain language guides, structured interview questions and accessibility checklists. Celebrate practical wins, like faster accommodations or simpler intake forms, to build momentum. And anchor equity goals in strategic plans, budgets and leadership evaluations, so the work belongs to the institution and not to one champion.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
+       "script": "So what do we do about it? Here are three things. Open each one."
       }
      },
      {
-      "id": "l02s06sl",
-      "number": 18,
+      "id": "l05s02sl",
+      "number": 19,
       "title": "A question to carry with you",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s06x001",
+        "id": "l05s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2814,7 +4174,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s06x002",
+        "id": "l05s02x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2828,7 +4188,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s06x003",
+        "id": "l05s02x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2852,7 +4212,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s06x004",
+        "id": "l05s02x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2860,30 +4220,28 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto10c",
+        "media": "picphoto06c",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "focus": "8% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Here is a question to carry with you. When you name an unfair result, do people walk away equipped, or blamed? Thank you for listening.",
-       "media": "audl02s06",
-       "captions": "capl02s06"
+       "script": "Here’s a question to carry with you. When you name an unfair result, do people walk away equipped, or blamed?"
       }
      },
      {
-      "id": "l02s07sl",
-      "number": 19,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
+      "id": "l05s03sl",
+      "number": 20,
+      "title": "Tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s07x001",
+        "id": "l05s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2894,45 +4252,103 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s07x002",
-        "name": "Photograph",
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 321,
+         "w": 1120,
+         "h": 91
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Find the step where a gap begins"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Tomorrow, take one unequal result you already know about. Draw the steps that lead to it. Then ask one person who lives with it where it starts to go wrong."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 21,
+      "title": "My commitment",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
         "box": {
          "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "y": 0,
+         "w": 1280,
+         "h": 112
         },
-        "media": "picpeople01",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Two people at work together."
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one for this week. It’s only for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
        },
        {
         "kind": "shape",
-        "id": "l02s07x003",
-        "name": "Field",
+        "id": "l05s04x006",
+        "name": "Row 1",
         "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 153
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
-        "id": "l02s07x004",
-        "name": "Words",
+        "kind": "shape",
+        "id": "l05s04x007",
+        "name": "Commitment 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 216,
+         "w": 910,
+         "h": 130
         },
+        "shape": "rectangle",
+        "fill": "white",
         "paragraphs": [
          {
           "style": "body",
@@ -2943,26 +4359,445 @@
           ]
          }
         ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Choose commitment 1",
+        "box": {
+         "x": 972,
+         "y": 247,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 1",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x012",
+        "name": "Row 2",
+        "box": {
+         "x": 80,
+         "y": 373,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x013",
+        "name": "Commitment 2",
+        "box": {
+         "x": 80,
+         "y": 402,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll ask who one of our rules is hardest on."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b014",
+        "name": "Choose commitment 2",
+        "box": {
+         "x": 972,
+         "y": 416,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 2",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x018",
+        "name": "Row 3",
+        "box": {
+         "x": 80,
+         "y": 542,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x019",
+        "name": "Commitment 3",
+        "box": {
+         "x": 80,
+         "y": 571,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll bring a practical tool with the next hard finding I share."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b020",
+        "name": "Choose commitment 3",
+        "box": {
+         "x": 972,
+         "y": 585,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 3",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p003",
+        "name": "My commitment, choice 1",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This week, I’ll take one gap I know about, and map the step in the process where it might begin.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p009",
+        "name": "My commitment, choice 2",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x010",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll ask who one of our rules is hardest on.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x011",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p015",
+        "name": "My commitment, choice 3",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x016",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll bring a practical tool with the next hard finding I share.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x017",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Last thing. Choose one commitment for this week. Nobody will check it but you. Write it down, and put it where you’ll see it."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 22,
+      "title": "Listen to a conversation",
+      "design": "words-on-navy",
+      "background": "light",
+      "extra": true,
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 576,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s05x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 440,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Optional"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two people talk this style through"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About 5 minutes"
+           }
+          ]
+         }
+        ],
         "role": "body",
-        "size": 52,
+        "size": 44,
         "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l05s05x004",
+        "name": "Photograph",
+        "box": {
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "This week, I’ll take one gap I know about, and map the step in the process where it might begin."
+       "script": "Host: Imagine new data showing that people whose first language is not English are approved for a support service at much lower rates than everyone else. When the numbers are shared, some managers feel the data is accusing them personally. The room is tense.\n\nCo-host: That tension is real, and I think it is one reason hard data sometimes stays in a drawer. So what kind of leadership does the page describe for a moment like this one?\n\nHost: Transformative leadership, also called equity centered leadership. It examines power and redesigns the systems that produce unequal results, both inside the organization and in the communities it serves. Its starting point is that rules and budgets which look neutral on paper can still produce unequal outcomes, and that those outcomes are design flaws leadership is responsible for fixing.\n\nCo-host: The names are confusing, I have to admit. Transformative and transformational sound almost identical. How are they different from each other?\n\nHost: They are easy to mix up. Transformational leadership focuses on improving performance, innovation and culture. Transformative leadership focuses explicitly on fairness and power. It asks who is being served well, who is not, and why. The scholar Carolyn Shields is closely associated with it.\n\nCo-host: What would I notice about a transformative leader in practice? I imagine it is more than speaking up about equity in meetings.\n\nHost: They look beneath averages. If satisfaction is high overall, they ask who sits in the group that is not being served well, and what barriers they meet. They design programs with the people affected, not only for them. They name barriers plainly, while focusing on redesign rather than blame. Equity priorities show up in real budgets and staffing. And success is measured by smaller gaps, not by the number of trainings held.\n\nCo-host: Where is this style most valuable? Public service seems like the obvious answer, but I would love to hear why.\n\nHost: Because in human services, structural patterns shape who gets help and who falls through the cracks. Redesigning the underlying rules, such as eligibility steps, digital accessibility, language access and hiring criteria, produces improvements that outlast any single initiative. The page also mentions the curb cut effect: designing for people facing the most barriers often makes services easier for everyone.\n\nCo-host: And yet this is hard work, and it does not always go well. Where does the page say transformative leadership tends to struggle?\n\nHost: Challenging long standing norms creates friction. A leader who relies on urgency alone, without building allies or giving managers practical tools, can become isolated. Redesign takes years, and without visible short term wins people lose patience. There is also a risk of focusing so much on the right words that people freeze, afraid of saying the wrong thing, and practical progress slows.\n\nCo-host: The page describes this style as the direct engine of systemic equity. How does it compare with inclusive leadership, which we often hear about in the same breath?\n\nHost: Inclusive leadership shapes whether people feel they belong from day to day. Transformative leadership changes the structures that decide who has access and influence. Together they are powerful. On its own, transformative work moves beyond awareness workshops to concrete changes, such as removing unnecessary degree requirements, redesigning promotion criteria and building accessibility into every public portal from the start.\n\nCo-host: You mentioned managers feeling blamed. That seems to be the biggest practical risk for this style. How does the page address it?\n\nHost: Directly. If senior leaders set bold equity expectations without giving supervisors clear tools, realistic workloads and safe places to learn, supervisors feel blamed or overwhelmed, and they become quiet bottlenecks instead of partners. Equipping people is part of the work, not an extra.\n\nCo-host: So back to the tense room and the approval data. What would a strong transformative response look like in that meeting?\n\nHost: Share the data as a system problem rather than individual blame, and work with the managers to trace where in the process the gap appears and what to change. That equips them instead of putting them on trial. Holding the data back until it has been studied further would protect comfort while the unequal approvals continue.\n\nCo-host: What else does the page suggest for leaders who want to work this way, especially without burning out themselves or the people around them?\n\nHost: Translate equity into concrete tools: plain language guides, structured interview questions and accessibility checklists. Celebrate practical wins, like faster accommodations or simpler intake forms, to build momentum. And anchor equity goals in strategic plans, budgets and leadership evaluations, so the work belongs to the institution and not to one champion.\n\nHost: Here is a question to carry with you. When you name an unfair result, do people walk away equipped, or blamed? Thank you for listening.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
-      "id": "l02s08sl",
-      "number": 20,
-      "title": "You’ve reached the end",
+      "id": "l05s06sl",
+      "number": 23,
+      "title": "Thank you",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s08x001",
+        "id": "l05s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2974,7 +4809,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b002",
+        "id": "l05s06b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -2989,7 +4824,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s09sl"
+            "slide": "l05s07sl"
            }
           ]
          }
@@ -2997,7 +4832,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b003",
+        "id": "l05s06b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -3021,19 +4856,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. Open the Resources, or start again."
+       "script": "Thank you for being here. When we name an unfair result, people should leave better equipped than when they came in. Start with one step in one process. That’s real change."
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 21,
-      "title": "Resources",
+      "id": "l05s07sl",
+      "number": 24,
+      "title": "Resources (1 of 2)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l05s07x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -3045,13 +4880,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x002",
+        "id": "l05s07x002",
         "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 152
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3059,13 +4894,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x003",
+        "id": "l05s07x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 112,
+         "y": 134,
          "w": 1184,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3090,17 +4925,17 @@
          }
         ],
         "role": "body",
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "text",
-        "id": "l02s09x004",
+        "id": "l05s07x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 288,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
@@ -3122,17 +4957,17 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "shape",
-        "id": "l02s09x005",
+        "id": "l05s07x005",
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 416,
+         "y": 516,
          "w": 1280,
-         "h": 152
+         "h": 204
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3140,13 +4975,86 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x006",
+        "id": "l05s07x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 416,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leadership collection",
+            "href": "/learn/leadership#collection",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The opening course and all 16 styles."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nTransformative or equity-centered leadership: the full page. Everything in this course on one page.\n\nThe leadership collection. The opening course and all 16 styles."
+      }
+     },
+     {
+      "id": "l05s08sl",
+      "number": 25,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
          "w": 704,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3169,15 +5077,16 @@
           ]
          }
         ],
-        "size": "large"
+        "role": "body",
+        "size": 34
        },
        {
         "kind": "button",
-        "id": "l02s09b007",
+        "id": "l05s08b004",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3196,11 +5105,11 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b008",
+        "id": "l05s08b005",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3219,21 +5128,69 @@
        },
        {
         "kind": "text",
-        "id": "l02s09x009",
-        "name": "Resource 4",
+        "id": "l05s08x006",
+        "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 592,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
+            "text": "CLAS Standards course",
+            "href": "/learn/slides/clas-standards",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 15 standards, one at a time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
             "text": "Transformational leadership",
-            "href": "/learn/leadership/styles/transformational",
+            "href": "/learn/slides/leadership-transformational",
             "strong": true
            }
           ]
@@ -3247,12 +5204,12 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nTransformative or equity-centered leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nTransformational leadership. Often compared with this style."
+       "script": "Leadership styles guide. All 16 styles, to keep.\n\nCLAS Standards course. All 15 standards, one at a time.\n\nTransformational leadership. Often compared with this style."
       }
      }
     ]
@@ -3282,24 +5239,14 @@
     "alt": "Two colleagues go over a one-page draft at a desk."
    },
    {
-    "id": "picphoto13b",
+    "id": "picpeople08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
     "type": "image/webp",
-    "bytes": 176890,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member makes a call while a visitor points to a letter."
-   },
-   {
-    "id": "picpeople03",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
-    "type": "image/webp",
-    "bytes": 633870,
+    "bytes": 626238,
     "width": 3840,
     "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
+    "alt": "One person explains while another listens and takes notes."
    },
    {
     "id": "picpeople13",
@@ -3312,14 +5259,14 @@
     "alt": "Two colleagues talk by an elevator, one with a folder."
    },
    {
-    "id": "picpeople23",
+    "id": "picphoto11",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/french.webp",
+    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
     "type": "image/webp",
-    "bytes": 595646,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a leaflet together beside a rack of leaflets."
+    "bytes": 304576,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues review a printed chart at a table."
    },
    {
     "id": "picphoto02",
@@ -3352,35 +5299,35 @@
     "alt": "A call-taker with a headset explains the work to a colleague at a desk."
    },
    {
-    "id": "picphoto10c",
+    "id": "picphoto06c",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
+    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
     "type": "image/webp",
-    "bytes": 135194,
+    "bytes": 146136,
     "width": 2560,
     "height": 1440,
-    "alt": "A man in headphones and a colleague talk while he works at a laptop."
+    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
    },
    {
-    "id": "picpeople01",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/minnesota.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 651618,
+    "bytes": 610056,
     "width": 3840,
     "height": 2160,
-    "alt": "Three people talk over a map at a table."
+    "alt": "One colleague explains a point while another listens."
    },
    {
-    "id": "audl01s03",
+    "id": "audl05s05",
     "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-01.mp3",
+    "src": "/learning-media/leadership-styles/transformative/audio.mp3",
     "type": "audio/mpeg",
-    "bytes": 166464,
-    "seconds": 13.872
+    "bytes": 3496365,
+    "seconds": 291.36
    },
    {
-    "id": "capl01s03",
+    "id": "capl05s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3409,585 +5356,425 @@
       "start": 13.07,
       "end": 13.59,
       "text": "room is tense."
-     }
-    ]
-   },
-   {
-    "id": "audl01s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-02.mp3",
-    "type": "audio/mpeg",
-    "bytes": 390816,
-    "seconds": 32.568
-   },
-   {
-    "id": "capl01s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.235,
-      "end": 2.655,
+      "start": 14.06,
+      "end": 16.48,
       "text": "That tension is real, and I think it is one"
      },
      {
-      "start": 2.655,
-      "end": 5.695,
+      "start": 16.48,
+      "end": 19.52,
       "text": "reason hard data sometimes stays in a drawer. So what"
      },
      {
-      "start": 5.695,
-      "end": 7.895,
+      "start": 19.52,
+      "end": 21.72,
       "text": "kind of leadership does the page describe for a moment"
      },
      {
-      "start": 7.895,
-      "end": 8.755,
+      "start": 21.72,
+      "end": 22.58,
       "text": "like this one?"
      },
      {
-      "start": 9.695,
-      "end": 15.215,
+      "start": 23.52,
+      "end": 29.04,
       "text": "Transformative leadership, also called equity centered leadership. It examines power"
      },
      {
-      "start": 15.215,
-      "end": 19.135,
+      "start": 29.04,
+      "end": 32.96,
       "text": "and redesigns the systems that produce unequal results, both inside"
      },
      {
-      "start": 19.135,
-      "end": 22.835,
+      "start": 32.96,
+      "end": 36.66,
       "text": "the organization and in the communities it serves. Its starting"
      },
      {
-      "start": 22.835,
-      "end": 25.795,
+      "start": 36.66,
+      "end": 39.62,
       "text": "point is that rules and budgets which look neutral on"
      },
      {
-      "start": 25.795,
-      "end": 29.275,
+      "start": 39.62,
+      "end": 43.1,
       "text": "paper can still produce unequal outcomes, and that those outcomes"
      },
      {
-      "start": 29.275,
-      "end": 32.195,
+      "start": 43.1,
+      "end": 46.02,
       "text": "are design flaws leadership is responsible for fixing."
-     }
-    ]
-   },
-   {
-    "id": "audl01s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-03.mp3",
-    "type": "audio/mpeg",
-    "bytes": 332640,
-    "seconds": 27.72
-   },
-   {
-    "id": "capl01s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.35,
-      "end": 3.79,
+      "start": 46.72,
+      "end": 50.16,
       "text": "The names are confusing, I have to admit. Transformative and"
      },
      {
-      "start": 3.79,
-      "end": 7.25,
+      "start": 50.16,
+      "end": 53.62,
       "text": "transformational sound almost identical. How are they different from each"
      },
      {
-      "start": 7.25,
-      "end": 7.47,
+      "start": 53.62,
+      "end": 53.84,
       "text": "other?"
      },
      {
-      "start": 8.08,
-      "end": 12.5,
+      "start": 54.45,
+      "end": 58.87,
       "text": "They are easy to mix up. Transformational leadership focuses on"
      },
      {
-      "start": 12.5,
-      "end": 18.38,
+      "start": 58.87,
+      "end": 64.75,
       "text": "improving performance, innovation and culture. Transformative leadership focuses explicitly on"
      },
      {
-      "start": 18.38,
-      "end": 21.98,
+      "start": 64.75,
+      "end": 68.35,
       "text": "fairness and power. It asks who is being served well,"
      },
      {
-      "start": 22.54,
-      "end": 25.86,
+      "start": 68.91,
+      "end": 72.23,
       "text": "who is not, and why. The scholar Carolyn Shields is"
      },
      {
-      "start": 25.86,
-      "end": 27.42,
+      "start": 72.23,
+      "end": 73.78999999999999,
       "text": "closely associated with it."
-     }
-    ]
-   },
-   {
-    "id": "audl01s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-04.mp3",
-    "type": "audio/mpeg",
-    "bytes": 403488,
-    "seconds": 33.624
-   },
-   {
-    "id": "capl01s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.275,
-      "end": 3.635,
+      "start": 74.34,
+      "end": 77.7,
       "text": "What would I notice about a transformative leader in practice?"
      },
      {
-      "start": 4.615,
-      "end": 6.915,
+      "start": 78.68,
+      "end": 80.98,
       "text": "I imagine it is more than speaking up about equity"
      },
      {
-      "start": 6.915,
-      "end": 7.435,
+      "start": 80.98,
+      "end": 81.5,
       "text": "in meetings."
      },
      {
-      "start": 8.325,
-      "end": 12.725,
+      "start": 82.39,
+      "end": 86.78999999999999,
       "text": "They look beneath averages. If satisfaction is high overall, they"
      },
      {
-      "start": 12.725,
-      "end": 14.665,
+      "start": 86.78999999999999,
+      "end": 88.73,
       "text": "ask who sits in the group that is not being"
      },
      {
-      "start": 14.665,
-      "end": 18.185,
+      "start": 88.73,
+      "end": 92.25,
       "text": "served well, and what barriers they meet. They design programs"
      },
      {
-      "start": 18.185,
-      "end": 20.825,
+      "start": 92.25,
+      "end": 94.89,
       "text": "with the people affected, not only for them. They name"
      },
      {
-      "start": 20.825,
-      "end": 25.525,
+      "start": 94.89,
+      "end": 99.59,
       "text": "barriers plainly, while focusing on redesign rather than blame. Equity"
      },
      {
-      "start": 25.525,
-      "end": 27.925,
+      "start": 99.59,
+      "end": 101.99000000000001,
       "text": "priorities show up in real budgets and staffing."
      },
      {
-      "start": 28.445,
-      "end": 32.245,
+      "start": 102.50999999999999,
+      "end": 106.31,
       "text": "And success is measured by smaller gaps, not by the"
      },
      {
-      "start": 32.245,
-      "end": 33.265,
+      "start": 106.31,
+      "end": 107.33,
       "text": "number of trainings held."
-     }
-    ]
-   },
-   {
-    "id": "audl01s08",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-05.mp3",
-    "type": "audio/mpeg",
-    "bytes": 363168,
-    "seconds": 30.264
-   },
-   {
-    "id": "capl01s08",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.335,
-      "end": 4.755,
+      "start": 108,
+      "end": 112.42,
       "text": "Where is this style most valuable? Public service seems like"
      },
      {
-      "start": 4.755,
-      "end": 7.295,
+      "start": 112.42,
+      "end": 114.96000000000001,
       "text": "the obvious answer, but I would love to hear why."
      },
      {
-      "start": 7.905,
-      "end": 12.125,
+      "start": 115.57,
+      "end": 119.78999999999999,
       "text": "Because in human services, structural patterns shape who gets help"
      },
      {
-      "start": 12.125,
-      "end": 15.465,
+      "start": 119.78999999999999,
+      "end": 123.13,
       "text": "and who falls through the cracks. Redesigning the underlying rules,"
      },
      {
-      "start": 15.465,
-      "end": 19.565,
+      "start": 123.13,
+      "end": 127.23,
       "text": "such as eligibility steps, digital accessibility, language access and hiring"
      },
      {
-      "start": 19.565,
-      "end": 24.065,
+      "start": 127.23,
+      "end": 131.73,
       "text": "criteria, produces improvements that outlast any single initiative. The page"
      },
      {
-      "start": 24.065,
-      "end": 26.965,
+      "start": 131.73,
+      "end": 134.63,
       "text": "also mentions the curb cut effect: designing for people facing"
      },
      {
-      "start": 26.965,
-      "end": 29.925,
+      "start": 134.63,
+      "end": 137.59,
       "text": "the most barriers often makes services easier for everyone."
-     }
-    ]
-   },
-   {
-    "id": "audl01s09",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-06.mp3",
-    "type": "audio/mpeg",
-    "bytes": 379872,
-    "seconds": 31.656
-   },
-   {
-    "id": "capl01s09",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.335,
-      "end": 2.415,
+      "start": 138.26,
+      "end": 140.34,
       "text": "And yet this is hard work, and it does not"
      },
      {
-      "start": 2.415,
-      "end": 5.675,
+      "start": 140.34,
+      "end": 143.6,
       "text": "always go well. Where does the page say transformative leadership"
      },
      {
-      "start": 5.675,
-      "end": 6.575,
+      "start": 143.6,
+      "end": 144.5,
       "text": "tends to struggle?"
      },
      {
-      "start": 7.265,
-      "end": 12.065,
+      "start": 145.19,
+      "end": 149.99,
       "text": "Challenging long standing norms creates friction. A leader who relies"
      },
      {
-      "start": 12.065,
-      "end": 15.905,
+      "start": 149.99,
+      "end": 153.82999999999998,
       "text": "on urgency alone, without building allies or giving managers practical"
      },
      {
-      "start": 15.905,
-      "end": 21.105,
+      "start": 153.82999999999998,
+      "end": 159.03,
       "text": "tools, can become isolated. Redesign takes years, and without visible"
      },
      {
-      "start": 21.105,
-      "end": 23.125,
+      "start": 159.03,
+      "end": 161.05,
       "text": "short term wins people lose patience."
      },
      {
-      "start": 23.705,
-      "end": 26.345,
+      "start": 161.63,
+      "end": 164.27,
       "text": "There is also a risk of focusing so much on"
      },
      {
-      "start": 26.345,
-      "end": 28.985,
+      "start": 164.27,
+      "end": 166.91,
       "text": "the right words that people freeze, afraid of saying the"
      },
      {
-      "start": 28.985,
-      "end": 31.165,
+      "start": 166.91,
+      "end": 169.09,
       "text": "wrong thing, and practical progress slows."
-     }
-    ]
-   },
-   {
-    "id": "audl01s10",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-07.mp3",
-    "type": "audio/mpeg",
-    "bytes": 396576,
-    "seconds": 33.048
-   },
-   {
-    "id": "capl01s10",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.455,
-      "end": 3.935,
+      "start": 170,
+      "end": 173.48,
       "text": "The page describes this style as the direct engine of"
      },
      {
-      "start": 3.935,
-      "end": 7.575,
+      "start": 173.48,
+      "end": 177.12,
       "text": "systemic equity. How does it compare with inclusive leadership, which"
      },
      {
-      "start": 7.575,
-      "end": 9.155,
+      "start": 177.12,
+      "end": 178.7,
       "text": "we often hear about in the same breath?"
      },
      {
-      "start": 9.865,
-      "end": 13.465,
+      "start": 179.41,
+      "end": 183.01,
       "text": "Inclusive leadership shapes whether people feel they belong from day"
      },
      {
-      "start": 13.465,
-      "end": 17.005,
+      "start": 183.01,
+      "end": 186.55,
       "text": "to day. Transformative leadership changes the structures that decide who"
      },
      {
-      "start": 17.005,
-      "end": 20.565,
+      "start": 186.55,
+      "end": 190.11,
       "text": "has access and influence. Together they are powerful. On its"
      },
      {
-      "start": 20.565,
-      "end": 25.005,
+      "start": 190.11,
+      "end": 194.55,
       "text": "own, transformative work moves beyond awareness workshops to concrete changes,"
      },
      {
-      "start": 25.005,
-      "end": 29.985,
+      "start": 194.55,
+      "end": 199.53,
       "text": "such as removing unnecessary degree requirements, redesigning promotion criteria and"
      },
      {
-      "start": 29.985,
-      "end": 32.705,
+      "start": 199.53,
+      "end": 202.25,
       "text": "building accessibility into every public portal from the start."
-     }
-    ]
-   },
-   {
-    "id": "audl01s11",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-08.mp3",
-    "type": "audio/mpeg",
-    "bytes": 301536,
-    "seconds": 25.128
-   },
-   {
-    "id": "capl01s11",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.325,
-      "end": 3.825,
+      "start": 202.9,
+      "end": 206.4,
       "text": "You mentioned managers feeling blamed. That seems to be the"
      },
      {
-      "start": 3.825,
-      "end": 6.485,
+      "start": 206.4,
+      "end": 209.06,
       "text": "biggest practical risk for this style. How does the page"
      },
      {
-      "start": 6.485,
-      "end": 7.025,
+      "start": 209.06,
+      "end": 209.6,
       "text": "address it?"
      },
      {
-      "start": 7.575,
-      "end": 12.555,
+      "start": 210.15,
+      "end": 215.13,
       "text": "Directly. If senior leaders set bold equity expectations without giving"
      },
      {
-      "start": 12.555,
-      "end": 16.635,
+      "start": 215.13,
+      "end": 219.21,
       "text": "supervisors clear tools, realistic workloads and safe places to learn,"
      },
      {
-      "start": 16.995,
-      "end": 20.855,
+      "start": 219.57,
+      "end": 223.43,
       "text": "supervisors feel blamed or overwhelmed, and they become quiet bottlenecks"
      },
      {
-      "start": 20.855,
-      "end": 23.775,
+      "start": 223.43,
+      "end": 226.35,
       "text": "instead of partners. Equipping people is part of the work,"
      },
      {
-      "start": 24.095,
-      "end": 24.735,
+      "start": 226.67000000000002,
+      "end": 227.31,
       "text": "not an extra."
-     }
-    ]
-   },
-   {
-    "id": "audl02s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-09.mp3",
-    "type": "audio/mpeg",
-    "bytes": 313632,
-    "seconds": 26.136
-   },
-   {
-    "id": "capl02s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.365,
-      "end": 3.085,
+      "start": 228.04,
+      "end": 230.76,
       "text": "So back to the tense room and the approval data."
      },
      {
-      "start": 3.765,
-      "end": 6.125,
+      "start": 231.44,
+      "end": 233.8,
       "text": "What would a strong transformative response look like in that"
      },
      {
-      "start": 6.125,
-      "end": 6.385,
+      "start": 233.8,
+      "end": 234.06,
       "text": "meeting?"
      },
      {
-      "start": 7.055,
-      "end": 10.675,
+      "start": 234.73,
+      "end": 238.35,
       "text": "Share the data as a system problem rather than individual"
      },
      {
-      "start": 10.675,
-      "end": 13.835,
+      "start": 238.35,
+      "end": 241.51,
       "text": "blame, and work with the managers to trace where in"
      },
      {
-      "start": 13.835,
-      "end": 17.455,
+      "start": 241.51,
+      "end": 245.13,
       "text": "the process the gap appears and what to change. That"
      },
      {
-      "start": 17.455,
-      "end": 20.595,
+      "start": 245.13,
+      "end": 248.27,
       "text": "equips them instead of putting them on trial. Holding the"
      },
      {
-      "start": 20.595,
-      "end": 23.315,
+      "start": 248.27,
+      "end": 250.99,
       "text": "data back until it has been studied further would protect"
      },
      {
-      "start": 23.315,
-      "end": 25.675,
+      "start": 250.99,
+      "end": 253.35,
       "text": "comfort while the unequal approvals continue."
-     }
-    ]
-   },
-   {
-    "id": "audl02s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-10.mp3",
-    "type": "audio/mpeg",
-    "bytes": 354240,
-    "seconds": 29.52
-   },
-   {
-    "id": "capl02s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.435,
-      "end": 3.335,
+      "start": 254.22,
+      "end": 257.12,
       "text": "What else does the page suggest for leaders who want"
      },
      {
-      "start": 3.335,
-      "end": 6.555,
+      "start": 257.12,
+      "end": 260.34,
       "text": "to work this way, especially without burning out themselves or"
      },
      {
-      "start": 6.555,
-      "end": 7.295,
+      "start": 260.34,
+      "end": 261.08,
       "text": "the people around them?"
      },
      {
-      "start": 7.845,
-      "end": 12.605,
+      "start": 261.63,
+      "end": 266.39,
       "text": "Translate equity into concrete tools: plain language guides, structured interview"
      },
      {
-      "start": 12.605,
-      "end": 17.825,
+      "start": 266.39,
+      "end": 271.61,
       "text": "questions and accessibility checklists. Celebrate practical wins, like faster accommodations"
      },
      {
-      "start": 17.825,
-      "end": 22.025,
+      "start": 271.61,
+      "end": 275.81,
       "text": "or simpler intake forms, to build momentum. And anchor equity"
      },
      {
-      "start": 22.025,
-      "end": 26.525,
+      "start": 275.81,
+      "end": 280.31,
       "text": "goals in strategic plans, budgets and leadership evaluations, so the"
      },
      {
-      "start": 26.525,
-      "end": 29.085,
+      "start": 280.31,
+      "end": 282.87,
       "text": "work belongs to the institution and not to one champion."
-     }
-    ]
-   },
-   {
-    "id": "audl02s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/transformative/slides/part-11.mp3",
-    "type": "audio/mpeg",
-    "bytes": 96480,
-    "seconds": 8.04
-   },
-   {
-    "id": "capl02s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.405,
-      "end": 2.805,
+      "start": 283.68,
+      "end": 286.08,
       "text": "Here is a question to carry with you. When you"
      },
      {
-      "start": 2.805,
-      "end": 5.765,
+      "start": 286.08,
+      "end": 289.04,
       "text": "name an unfair result, do people walk away equipped, or"
      },
      {
-      "start": 5.765,
-      "end": 7.445,
+      "start": 289.04,
+      "end": 290.72,
       "text": "blamed? Thank you for listening."
      }
     ]

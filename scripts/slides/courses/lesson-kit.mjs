@@ -12,7 +12,7 @@ import { link, sentences, set, SlideCourse } from "./course-kit.mjs";
 import { viewOf } from "../toolkit/photos.mjs";
 
 const SIZE = 28, PANEL = box(16, 120, 1248, 584), INSIDE = 1184, NEXT = 68;
-const altFor = (p, w, h) => (viewOf(p, w, h).shown >= 0.9 ? undefined : ["A meeting room.", "A person at work.", "Two people at work together.", "Three people at work together."][viewOf(p, w, h).people] ?? "People at work together.");
+export const altFor = (p, w, h) => (viewOf(p, w, h).shown >= 0.9 ? undefined : ["A meeting room.", "A person at work.", "Two people at work together.", "Three people at work together."][viewOf(p, w, h).people] ?? "People at work together.");
 const wide = (label, size = 28) => Math.max(220, Math.ceil(textWidth(set(label), size, 700)) + 96);
 const head = text => ({ style: "body", runs: [{ text: set(text), strong: true }] });
 /** A paragraph of a panel. A source is { label, href }: its name, as a link. */

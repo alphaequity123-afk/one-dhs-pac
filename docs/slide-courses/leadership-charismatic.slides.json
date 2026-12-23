@@ -14,12 +14,19 @@
   },
   "look": "dhs-1",
   "resume": "offer",
-  "nextNumber": 22,
-  "values": [],
+  "nextNumber": 26,
+  "values": [
+   {
+    "id": "myrolechosen",
+    "name": "My role",
+    "type": "text",
+    "start": ""
+   }
+  ],
   "sections": [
    {
     "id": "lesson01sec",
-    "title": "Listen and look",
+    "title": "Welcome",
     "slides": [
      {
       "id": "l01s01sl",
@@ -105,14 +112,14 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Influence that comes from personal conviction, presence and story.\n\nThe ability to move a room is a real gift. This page is about turning that energy into work that lasts after the speech ends."
+       "script": "Hello, I’m Gary Banks. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division. In this short course, we’ll look at one leadership style, how it can advance equity, and where it can get in the way."
       }
      },
      {
       "id": "l01s02sl",
       "number": 2,
-      "title": "What it means for staff",
-      "design": "words-on-navy",
+      "title": "Two questions to keep with you",
+      "design": "two-halves",
       "background": "white",
       "objects": [
        {
@@ -130,48 +137,102 @@
        {
         "kind": "shape",
         "id": "l01s02x002",
-        "name": "Field",
+        "name": "Field 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 640,
+         "h": 476
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
+        "kind": "shape",
         "id": "l01s02x003",
-        "name": "Words",
+        "name": "Field 2",
+        "box": {
+         "x": 640,
+         "y": 112,
+         "w": 640,
+         "h": 476
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l01s02x004",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 286,
+         "w": 504,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Staff feel energy and pride; when the follow-through does not match the words, trust falls further than it rose."
+            "text": "How does it advance equity?",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 664,
+         "y": 262,
+         "w": 568,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Where can it get in the way?",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l01s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l01s02b006",
+        "id": "l01s02b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -182,35 +243,33 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s02p004"
+            "panel": "l01s02p007"
            }
           ]
          }
         ]
        },
        {
-        "kind": "picture",
-        "id": "l01s02x007",
-        "name": "Photograph",
+        "kind": "shape",
+        "id": "l01s02x010",
+        "name": "Second half, foot",
         "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "x": 640,
+         "y": 588,
+         "w": 640,
+         "h": 132
         },
-        "media": "picphoto14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 50%",
-        "alt": "Two people at work together."
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
        }
       ],
       "panels": [
        {
-        "id": "l01s02p004",
-        "name": "What it means for staff",
+        "id": "l01s02p007",
+        "name": "Two questions to keep with you",
         "kind": "panel",
-        "heading": "What it means for staff",
+        "heading": "Two questions to keep with you",
         "area": {
          "x": 16,
          "y": 120,
@@ -220,7 +279,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s02x005",
+          "id": "l01s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -229,32 +288,6 @@
            "h": 452
           },
           "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "At a glance",
-              "strong": true
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Influence that comes from personal conviction, presence and story."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Why it matters",
-              "strong": true
-             }
-            ]
-           },
            {
             "style": "body",
             "runs": [
@@ -270,15 +303,15 @@
        }
       ],
       "narration": {
-       "script": "Staff feel energy and pride; when the follow-through does not match the words, trust falls further than it rose."
+       "script": "This one is about charismatic leadership. Keep two questions with you. How does it advance equity? And where can it get in the way? This is for your own awareness. Nothing is scored."
       }
      },
      {
       "id": "l01s03sl",
       "number": 3,
-      "title": "The talk was three months ago",
+      "title": "Which role is closest to yours?",
       "design": "title-and-text",
-      "background": "navy",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
@@ -295,45 +328,384 @@
        {
         "kind": "text",
         "id": "l01s03x002",
-        "name": "Statement",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 321,
+         "y": 136,
          "w": 1120,
-         "h": 91
+         "h": 46
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Very little has changed"
+            "text": "Choose one. You don’t need a title to lead."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": "large"
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b003",
+        "name": "Executive leadership",
+        "box": {
+         "x": 80,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Executive leadership",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "executive"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b004",
+        "name": "Managers and directors",
+        "box": {
+         "x": 652,
+         "y": 200,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Managers and directors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "managers"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b005",
+        "name": "Supervisors",
+        "box": {
+         "x": 80,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Supervisors",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "supervisors"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b006",
+        "name": "Policy and program",
+        "box": {
+         "x": 652,
+         "y": 282,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Policy and program",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "policy"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b007",
+        "name": "Licensing and investigations",
+        "box": {
+         "x": 80,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Licensing and investigations",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "licensing"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b008",
+        "name": "Eligibility and public service",
+        "box": {
+         "x": 652,
+         "y": 364,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Eligibility and public service",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "eligibility"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b009",
+        "name": "Data, research and evaluation",
+        "box": {
+         "x": 80,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Data, research and evaluation",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "data"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b010",
+        "name": "Finance, contracts and grants",
+        "box": {
+         "x": 652,
+         "y": 446,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Finance, contracts and grants",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "finance"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b011",
+        "name": "Enterprise services",
+        "box": {
+         "x": 80,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Enterprise services",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "enterprise"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b012",
+        "name": "Administrative and technical support",
+        "box": {
+         "x": 652,
+         "y": 528,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Administrative and technical support",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "admin"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b013",
+        "name": "Technology partners",
+        "box": {
+         "x": 80,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Technology partners",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "technology"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l01s03b014",
+        "name": "Another role",
+        "box": {
+         "x": 652,
+         "y": 610,
+         "w": 548,
+         "h": 68
+        },
+        "label": "Another role",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "set-value",
+            "value": "myrolechosen",
+            "to": "other"
+           },
+           {
+            "do": "go-to",
+            "slide": "next"
+           }
+          ]
+         }
+        ]
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Imagine a leader who gives a genuinely inspiring talk to the whole division. The goal is bold: every notice people receive will be written in plain language by spring. The room is energized. Three months later, very little has changed, and staff are quietly skeptical.",
-       "media": "audl01s03",
-       "captions": "capl01s03"
+       "script": "First, choose the role closest to yours. You don’t need a title to lead. Later on, I’ll show you this style in work like yours."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson02sec",
+    "title": "The style",
+    "slides": [
      {
-      "id": "l01s04sl",
+      "id": "l02s01sl",
       "number": 4,
-      "title": "The leader is the spark",
+      "title": "What it is",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s04x001",
+        "id": "l02s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -344,11 +716,27 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s04x002",
-        "name": "Field",
+        "kind": "picture",
+        "id": "l02s01x002",
+        "name": "Photograph",
         "box": {
          "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l02s01x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
          "y": 112,
          "w": 600,
          "h": 608
@@ -359,10 +747,10 @@
        },
        {
         "kind": "text",
-        "id": "l01s04x003",
+        "id": "l02s01x004",
         "name": "Words",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 136,
          "w": 464,
          "h": 456
@@ -372,7 +760,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "The work feels urgent and meaningful"
+            "text": "Influence that comes from conviction and story"
            }
           ]
          }
@@ -383,10 +771,10 @@
        },
        {
         "kind": "button",
-        "id": "l01s04b012",
+        "id": "l02s01b013",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 736,
          "y": 612,
          "w": 360,
          "h": 68
@@ -398,35 +786,19 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s04p009"
+            "panel": "l02s01p010"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "69% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s04p009",
-        "name": "The leader is the spark (1 of 3)",
+        "id": "l02s01p010",
+        "name": "What it is (1 of 3)",
         "kind": "panel",
-        "heading": "The leader is the spark (1 of 3)",
+        "heading": "What it is (1 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -436,7 +808,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x010",
+          "id": "l02s01x011",
           "name": "Words",
           "box": {
            "x": 48,
@@ -449,6 +821,14 @@
             "style": "body",
             "runs": [
              {
+              "text": "Influence that comes from personal conviction, presence and story."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
               "text": "Charismatic leadership draws its primary force from the personal magnetism, emotional conviction, and persuasive presence of the individual leader. Unlike bureaucratic leadership (anchored in rules) or transactional leadership (anchored in formal incentives), charismatic authority is deeply personal. Followers align with the leader not merely because of their title, but because the leader articulates a compelling identity, radiates confidence, and makes people feel part of something urgent and extraordinary."
              }
             ]
@@ -457,22 +837,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b011",
+          "id": "l02s01b012",
           "name": "Next page",
           "box": {
-           "x": 707,
+           "x": 894,
            "y": 612,
-           "w": 525,
+           "w": 338,
            "h": 68
           },
-          "label": "The leader is the spark, page 2",
+          "label": "What it is, page 2",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p006"
+              "panel": "l02s01p007"
              }
             ]
            }
@@ -481,10 +861,10 @@
         ]
        },
        {
-        "id": "l01s04p006",
-        "name": "The leader is the spark (2 of 3)",
+        "id": "l02s01p007",
+        "name": "What it is (2 of 3)",
         "kind": "panel",
-        "heading": "The leader is the spark (2 of 3)",
+        "heading": "What it is (2 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -494,7 +874,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x007",
+          "id": "l02s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -515,22 +895,22 @@
          },
          {
           "kind": "button",
-          "id": "l01s04b008",
+          "id": "l02s01b009",
           "name": "Next page",
           "box": {
-           "x": 707,
+           "x": 894,
            "y": 612,
-           "w": 525,
+           "w": 338,
            "h": 68
           },
-          "label": "The leader is the spark, page 3",
+          "label": "What it is, page 3",
           "style": "primary",
           "when": [
            {
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s04p004"
+              "panel": "l02s01p005"
              }
             ]
            }
@@ -539,10 +919,10 @@
         ]
        },
        {
-        "id": "l01s04p004",
-        "name": "The leader is the spark (3 of 3)",
+        "id": "l02s01p005",
+        "name": "What it is (3 of 3)",
         "kind": "panel",
-        "heading": "The leader is the spark (3 of 3)",
+        "heading": "What it is (3 of 3)",
         "area": {
          "x": 16,
          "y": 120,
@@ -552,7 +932,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s04x005",
+          "id": "l02s01x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -575,161 +955,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: I think many of us have been in that room, and then lived through the three months that followed. So what does the page mean by charismatic leadership, and why does that gap matter so much?\n\nHost: Charismatic leadership draws its force from the leader’s personal conviction, presence and story. People follow not only because of a title, but because the leader makes the work feel urgent and meaningful. These leaders are meaning makers. They can take a complicated situation and turn it into a clear story about why the work matters.",
-       "media": "audl01s04",
-       "captions": "capl01s04"
+       "script": "Charismatic leadership works through conviction, presence and story. People follow because of how you make them feel about the work. That’s a real gift. And it’s a responsibility."
       }
      },
      {
-      "id": "l01s05sl",
+      "id": "l02s02sl",
       "number": 5,
-      "title": "Energy now, fragility later",
-      "design": "title-and-text",
-      "background": "navy",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s05x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "text",
-        "id": "l01s05x002",
-        "name": "Statement",
-        "box": {
-         "x": 80,
-         "y": 282,
-         "w": 1120,
-         "h": 169
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "If the leader moves on, the momentum often leaves too"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 72,
-        "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: That sounds like a real gift, honestly. Public service can feel routine, and someone who reminds people why they chose this work could make a big difference.\n\nHost: It can. The page also names the trade-off. Because the influence is tied to one person, trust and loyalty flow to that individual rather than to shared processes or the wider team. That creates a lot of energy in the short term, and real fragility over time. If the leader moves on, the momentum often leaves with them.",
-       "media": "audl01s05",
-       "captions": "capl01s05"
-      }
-     },
-     {
-      "id": "l01s06sl",
-      "number": 6,
       "title": "What you might notice",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s06x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l01s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople16",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "49% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l01s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s06x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Vivid stories"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Bold goals"
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: What would I notice about a charismatic leader in an ordinary month? I imagine it goes beyond big speeches at all staff meetings.\n\nHost: Vivid stories and memorable language instead of dry memos. A strong presence at town halls and in front of outside partners. Bold goals that challenge long accepted habits. A real ability to read the room, so people feel seen. And sometimes loyalty framed in personal terms, along the lines of, are you with me on this?",
-       "media": "audl01s06",
-       "captions": "capl01s06"
-      }
-     },
-     {
-      "id": "l01s07sl",
-      "number": 7,
-      "title": "Five things to look for",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s07x001",
+        "id": "l02s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -741,30 +979,30 @@
        },
        {
         "kind": "text",
-        "id": "l01s07x002",
+        "id": "l02s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
          "y": 144,
          "w": 1120,
-         "h": 49
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Observable behavioral markers in an organizational setting include:"
+            "text": "Five things to look for. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 34
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l01s07b005",
+        "id": "l02s02b005",
         "name": "Open Vivid storytelling and symbolic language",
         "box": {
          "x": 80,
@@ -779,7 +1017,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p003"
+            "panel": "l02s02p003"
            }
           ]
          }
@@ -787,7 +1025,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b008",
+        "id": "l02s02b008",
         "name": "Open High personal visibility and stage presence",
         "box": {
          "x": 652,
@@ -802,7 +1040,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p006"
+            "panel": "l02s02p006"
            }
           ]
          }
@@ -810,7 +1048,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b011",
+        "id": "l02s02b011",
         "name": "Open Unconventional, bold positioning",
         "box": {
          "x": 80,
@@ -825,7 +1063,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p009"
+            "panel": "l02s02p009"
            }
           ]
          }
@@ -833,7 +1071,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b014",
+        "id": "l02s02b014",
         "name": "Open Strong emotional attunement to the audience",
         "box": {
          "x": 652,
@@ -848,7 +1086,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p012"
+            "panel": "l02s02p012"
            }
           ]
          }
@@ -856,7 +1094,7 @@
        },
        {
         "kind": "button",
-        "id": "l01s07b017",
+        "id": "l02s02b017",
         "name": "Open Personalization of loyalty",
         "box": {
          "x": 80,
@@ -871,7 +1109,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s07p015"
+            "panel": "l02s02p015"
            }
           ]
          }
@@ -880,7 +1118,7 @@
       ],
       "panels": [
        {
-        "id": "l01s07p003",
+        "id": "l02s02p003",
         "name": "Vivid storytelling and symbolic language",
         "kind": "panel",
         "heading": "Vivid storytelling and symbolic language",
@@ -893,7 +1131,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x004",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -902,6 +1140,14 @@
            "h": 452
           },
           "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Observable behavioral markers in an organizational setting include:"
+             }
+            ]
+           },
            {
             "style": "body",
             "runs": [
@@ -916,7 +1162,7 @@
         ]
        },
        {
-        "id": "l01s07p006",
+        "id": "l02s02p006",
         "name": "High personal visibility and stage presence",
         "kind": "panel",
         "heading": "High personal visibility and stage presence",
@@ -929,7 +1175,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x007",
+          "id": "l02s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -952,7 +1198,7 @@
         ]
        },
        {
-        "id": "l01s07p009",
+        "id": "l02s02p009",
         "name": "Unconventional, bold positioning",
         "kind": "panel",
         "heading": "Unconventional, bold positioning",
@@ -965,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x010",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -988,7 +1234,7 @@
         ]
        },
        {
-        "id": "l01s07p012",
+        "id": "l02s02p012",
         "name": "Strong emotional attunement to the audience",
         "kind": "panel",
         "heading": "Strong emotional attunement to the audience",
@@ -1001,7 +1247,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x013",
+          "id": "l02s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1024,7 +1270,7 @@
         ]
        },
        {
-        "id": "l01s07p015",
+        "id": "l02s02p015",
         "name": "Personalization of loyalty",
         "kind": "panel",
         "heading": "Personalization of loyalty",
@@ -1037,7 +1283,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s07x016",
+          "id": "l02s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1061,19 +1307,19 @@
        }
       ],
       "narration": {
-       "script": "Observable behavioral markers in an organizational setting include:"
+       "script": "Here are five things you might notice. Open each one, and think about where you’ve seen it."
       }
      },
      {
-      "id": "l01s08sl",
-      "number": 8,
-      "title": "Where it helps",
-      "design": "title-and-text",
-      "background": "navy",
+      "id": "l02s03sl",
+      "number": 6,
+      "title": "What it means for staff",
+      "design": "words-on-navy",
+      "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s08x001",
+        "id": "l02s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1084,35 +1330,128 @@
         "role": "title"
        },
        {
+        "kind": "shape",
+        "id": "l02s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
         "kind": "text",
-        "id": "l01s08x002",
-        "name": "Statement",
+        "id": "l02s03x003",
+        "name": "Words",
         "box": {
          "x": 80,
-         "y": 321,
-         "w": 1120,
-         "h": 91
+         "y": 136,
+         "w": 464,
+         "h": 560
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "It is very good at breaking inertia."
+            "text": "Staff feel energy and pride; when the follow-through does not match the words, trust falls further than it rose."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 72,
-        "align": "center"
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l02s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople11",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "43% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "People feel energy, and they feel pride. But when the follow-through doesn’t match the words, trust falls further than it ever rose."
+      }
+     },
+     {
+      "id": "l02s04sl",
+      "number": 7,
+      "title": "Where it helps",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l02s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l02s04x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "When people have stopped believing change can come"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l01s08b008",
+        "id": "l02s04b009",
         "name": "Learn more",
         "box": {
-         "x": 460,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1124,16 +1463,32 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s08p005"
+            "panel": "l02s04p006"
            }
           ]
          }
         ]
+       },
+       {
+        "kind": "picture",
+        "id": "l02s04x010",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picpeople16",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "49% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l01s08p005",
+        "id": "l02s04p006",
         "name": "Where it helps (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps (1 of 2)",
@@ -1146,7 +1501,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x006",
+          "id": "l02s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1176,7 +1531,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s08b007",
+          "id": "l02s04b008",
           "name": "Next page",
           "box": {
            "x": 822,
@@ -1191,7 +1546,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s08p003"
+              "panel": "l02s04p004"
              }
             ]
            }
@@ -1200,7 +1555,7 @@
         ]
        },
        {
-        "id": "l01s08p003",
+        "id": "l02s04p004",
         "name": "Where it helps (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps (2 of 2)",
@@ -1213,7 +1568,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s08x004",
+          "id": "l02s04x005",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1245,21 +1600,19 @@
        }
       ],
       "narration": {
-       "script": "Co-host: Where does this style do its best work? It seems especially valuable when a team has grown tired or cynical.\n\nHost: It is very good at breaking inertia. In a large agency where people have heard that is how we have always done it many times, a careful memo rarely changes anything. A charismatic leader can reignite pride in the mission and persuade skeptical partners, legislators or community groups to back a new direction.",
-       "media": "audl01s08",
-       "captions": "capl01s08"
+       "script": "It helps when a place is stuck. A memo won’t move people who have stopped believing. Sometimes a person can."
       }
      },
      {
-      "id": "l01s09sl",
-      "number": 9,
+      "id": "l02s05sl",
+      "number": 8,
       "title": "Where it falls short",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s09x001",
+        "id": "l02s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1270,49 +1623,35 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s09x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s09x003",
-        "name": "Words",
+        "id": "l02s05x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The gap between inspiration and execution"
+            "text": "The speech is easier than the budget"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l01s09b009",
+        "id": "l02s05b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1324,32 +1663,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s09p006"
+            "panel": "l02s05p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l01s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople26",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l01s09p006",
+        "id": "l02s05p005",
         "name": "Where it falls short (1 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (1 of 2)",
@@ -1362,7 +1685,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x007",
+          "id": "l02s05x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1392,7 +1715,7 @@
          },
          {
           "kind": "button",
-          "id": "l01s09b008",
+          "id": "l02s05b007",
           "name": "Next page",
           "box": {
            "x": 758,
@@ -1407,7 +1730,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l01s09p004"
+              "panel": "l02s05p003"
              }
             ]
            }
@@ -1416,7 +1739,7 @@
         ]
        },
        {
-        "id": "l01s09p004",
+        "id": "l02s05p003",
         "name": "Where it falls short (2 of 2)",
         "kind": "panel",
         "heading": "Where it falls short (2 of 2)",
@@ -1429,7 +1752,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s09x005",
+          "id": "l02s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1461,21 +1784,25 @@
        }
       ],
       "narration": {
-       "script": "Co-host: And the opening story shows us the risk. Where does the page say this style tends to break down, even with good intentions?\n\nHost: In the gap between inspiration and execution. Exciting a room is far easier than building the budgets, systems, staffing and accountability that deliver the promise. Charismatic leaders can also attract people who agree with them, while the detail oriented colleagues who point out risks are sidelined. Over repeated cycles of big words and thin delivery, people become more cynical than they were before.",
-       "media": "audl01s09",
-       "captions": "capl01s09"
+       "script": "Where does it fall short? Inspiring people is easier than building the budget and the staffing behind it. And some people won’t tell you the risk, because they don’t want to spoil the moment."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson03sec",
+    "title": "Equity",
+    "slides": [
      {
-      "id": "l01s10sl",
-      "number": 10,
-      "title": "It can move equity to the center",
+      "id": "l03s01sl",
+      "number": 9,
+      "title": "How it can advance equity",
       "design": "title-and-text",
       "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s10x001",
+        "id": "l03s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1487,7 +1814,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s10x002",
+        "id": "l03s01x002",
         "name": "Statement",
         "box": {
          "x": 80,
@@ -1500,7 +1827,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "From a side project to the heart of the work"
+            "text": "It can put equity at the front of the agenda"
            }
           ]
          }
@@ -1508,114 +1835,83 @@
         "role": "body",
         "size": 72,
         "align": "center"
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: Let’s talk about fair service and staff. The page describes charismatic leadership’s effect on equity as high visibility and high volatility. What does that mean in practice?\n\nHost: On the positive side, a leader who speaks with real conviction about disability rights, racial equity and human dignity can move equity from a side project to the center of the organization. They can open doors with community partners and attract talented people who want to work for a visible champion of inclusion.",
-       "media": "audl01s10",
-       "captions": "capl01s10"
-      }
-     },
-     {
-      "id": "l01s11sl",
-      "number": 11,
-      "title": "Those who hoped most",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l01s11x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s11x002",
-        "name": "Field",
+        "kind": "button",
+        "id": "l03s01b005",
+        "name": "Learn more",
         "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 460,
+         "y": 612,
+         "w": 360,
+         "h": 68
         },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l01s11x003",
-        "name": "Words",
-        "box": {
-         "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
          {
-          "style": "body",
-          "runs": [
+          "then": [
            {
-            "text": "A promise without follow-through feels like betrayal"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Quieter leaders are overlooked"
+            "do": "show-panel",
+            "panel": "l03s01p003"
            }
           ]
          }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Three people at work together."
+        ]
        }
       ],
-      "panels": [],
+      "panels": [
+       {
+        "id": "l03s01p003",
+        "name": "How it can advance equity",
+        "kind": "panel",
+        "heading": "How it can advance equity",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l03s01x004",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Charismatic leadership has a high-visibility, high-volatility impact on equity, access and inclusion. It can put equity squarely on the organizational agenda overnight—or reduce it to hollow, leader-dependent theater."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
       "narration": {
-       "script": "Co-host: And the risk, I imagine, is what happens to hope when the follow-through does not arrive. That seems especially painful for the people who were counting on it most.\n\nHost: Exactly. When a stirring commitment is not backed by the unglamorous work of revising hiring criteria, funding captions and assistive technology, and holding managers accountable, the people who hoped most feel betrayed. There is also a quieter risk. Charismatic cultures can start to equate leadership with being outgoing and polished on stage, which overlooks quieter leaders, neurodivergent colleagues, people still learning English, and Deaf staff.",
-       "media": "audl01s11",
-       "captions": "capl01s11"
+       "script": "How does it advance equity? It gets attention. A leader who speaks with conviction can move equity from a side project to the front of the agenda, and bring partners to the table."
       }
      },
      {
-      "id": "l01s12sl",
-      "number": 12,
-      "title": "How it affects staff and fair service",
+      "id": "l03s02sl",
+      "number": 10,
+      "title": "Ways it advances equity",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l01s12x001",
+        "id": "l03s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1627,7 +1923,7 @@
        },
        {
         "kind": "text",
-        "id": "l01s12x002",
+        "id": "l03s02x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -1640,7 +1936,7 @@
           "style": "body",
           "runs": [
            {
-            "text": "Open each effect."
+            "text": "Open each one."
            }
           ]
          }
@@ -1650,12 +1946,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b005",
+        "id": "l03s02b005",
         "name": "Open Elevating equity to a high-priority moral mission",
         "box": {
          "x": 80,
          "y": 240,
-         "w": 548,
+         "w": 1120,
          "h": 96
         },
         "label": "Elevating equity to a high-priority moral mission",
@@ -1665,7 +1961,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p003"
+            "panel": "l03s02p003"
            }
           ]
          }
@@ -1673,12 +1969,12 @@
        },
        {
         "kind": "button",
-        "id": "l01s12b008",
+        "id": "l03s02b008",
         "name": "Open Building external coalitions and community visibility",
         "box": {
-         "x": 652,
-         "y": 240,
-         "w": 548,
+         "x": 80,
+         "y": 356,
+         "w": 1120,
          "h": 96
         },
         "label": "Building external coalitions and community visibility",
@@ -1688,76 +1984,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l01s12p006"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b011",
-        "name": "Open Performative rhetoric without structural follow-through",
-        "box": {
-         "x": 80,
-         "y": 356,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Performative rhetoric without structural follow-through",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p009"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b014",
-        "name": "Open Bias toward “charismatic” communication norms",
-        "box": {
-         "x": 652,
-         "y": 356,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Bias toward “charismatic” communication norms",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p012"
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "kind": "button",
-        "id": "l01s12b017",
-        "name": "Open Fragility and leader-dependent equity",
-        "box": {
-         "x": 80,
-         "y": 472,
-         "w": 548,
-         "h": 96
-        },
-        "label": "Fragility and leader-dependent equity",
-        "style": "secondary",
-        "when": [
-         {
-          "then": [
-           {
-            "do": "show-panel",
-            "panel": "l01s12p015"
+            "panel": "l03s02p006"
            }
           ]
          }
@@ -1766,7 +1993,7 @@
       ],
       "panels": [
        {
-        "id": "l01s12p003",
+        "id": "l03s02p003",
         "name": "Elevating equity to a high-priority moral mission",
         "kind": "panel",
         "heading": "Elevating equity to a high-priority moral mission",
@@ -1779,7 +2006,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x004",
+          "id": "l03s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1802,7 +2029,7 @@
         ]
        },
        {
-        "id": "l01s12p006",
+        "id": "l03s02p006",
         "name": "Building external coalitions and community visibility",
         "kind": "panel",
         "heading": "Building external coalitions and community visibility",
@@ -1815,7 +2042,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x007",
+          "id": "l03s02x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1836,9 +2063,206 @@
           "size": 34
          }
         ]
+       }
+      ],
+      "narration": {
+       "script": "Here are the ways it helps. Open each one and take your time."
+      }
+     },
+     {
+      "id": "l03s03sl",
+      "number": 11,
+      "title": "Where it can get in the way",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
        },
        {
-        "id": "l01s12p009",
+        "kind": "shape",
+        "id": "l03s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l03s03x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 464,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Presence is not the same as ability"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l03s03x004",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto14",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "50% 50%",
+        "alt": "Two people at work together."
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Where can it get in the way? When the promise isn’t kept, the people who hoped the most are hurt the most. And if we reward only big personalities, we miss the quiet leader, and the one who leads in another language."
+      }
+     },
+     {
+      "id": "l03s04sl",
+      "number": 12,
+      "title": "What to watch for",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l03s04x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l03s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 144,
+         "w": 1120,
+         "h": 48
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Open each one."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 36
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b005",
+        "name": "Open Performative rhetoric without structural follow-through",
+        "box": {
+         "x": 80,
+         "y": 240,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Performative rhetoric without structural follow-through",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b008",
+        "name": "Open Bias toward “charismatic” communication norms",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Bias toward “charismatic” communication norms",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l03s04b011",
+        "name": "Open Fragility and leader-dependent equity",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Fragility and leader-dependent equity",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l03s04p009"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l03s04p003",
         "name": "Performative rhetoric without structural follow-through",
         "kind": "panel",
         "heading": "Performative rhetoric without structural follow-through",
@@ -1851,7 +2275,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x010",
+          "id": "l03s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1874,7 +2298,7 @@
         ]
        },
        {
-        "id": "l01s12p012",
+        "id": "l03s04p006",
         "name": "Bias toward “charismatic” communication norms",
         "kind": "panel",
         "heading": "Bias toward “charismatic” communication norms",
@@ -1887,7 +2311,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x013",
+          "id": "l03s04x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1910,7 +2334,7 @@
         ]
        },
        {
-        "id": "l01s12p015",
+        "id": "l03s04p009",
         "name": "Fragility and leader-dependent equity",
         "kind": "panel",
         "heading": "Fragility and leader-dependent equity",
@@ -1923,7 +2347,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l01s12x016",
+          "id": "l03s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1947,25 +2371,25 @@
        }
       ],
       "narration": {
-       "script": "Charismatic leadership has a high-visibility, high-volatility impact on equity, access and inclusion. It can put equity squarely on the organizational agenda overnight—or reduce it to hollow, leader-dependent theater."
+       "script": "And here’s what to watch for. Open each one. It’s better to see it early."
       }
      }
     ]
    },
    {
-    "id": "lesson02sec",
-    "title": "Your turn",
+    "id": "lesson04sec",
+    "title": "At work",
     "slides": [
      {
-      "id": "l02s01sl",
+      "id": "l04s01sl",
       "number": 13,
-      "title": "A moment at work",
+      "title": "In work like yours",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s01x001",
+        "id": "l04s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -1977,7 +2401,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s01x002",
+        "id": "l04s01x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -1991,7 +2415,1091 @@
        },
        {
         "kind": "text",
-        "id": "l02s01x003",
+        "id": "l04s01x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 140,
+         "w": 464,
+         "h": 110
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "What this style can look like in your role"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 44
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b034",
+        "name": "Open the example for my role",
+        "box": {
+         "x": 80,
+         "y": 520,
+         "w": 440,
+         "h": 72
+        },
+        "label": "Open the example for my role",
+        "style": "primary",
+        "when": [
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "executive"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p012"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "managers"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p014"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "supervisors"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p016"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "policy"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p018"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "licensing"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p020"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "eligibility"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p022"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "data"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p024"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "finance"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p026"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "enterprise"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p028"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "admin"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p030"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "all": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "technology"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p032"
+           }
+          ]
+         },
+         {
+          "onlyIf": {
+           "any": [
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": ""
+            },
+            {
+             "value": "myrolechosen",
+             "is": "equal",
+             "to": "other"
+            }
+           ]
+          },
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l04s01b035",
+        "name": "See all 11 roles",
+        "box": {
+         "x": 80,
+         "y": 612,
+         "w": 440,
+         "h": 72
+        },
+        "label": "See all 11 roles",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s01p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "picture",
+        "id": "l04s01x036",
+        "name": "Photograph",
+        "box": {
+         "x": 600,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto05",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "Three people at work together."
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s01p009",
+        "name": "All 11 roles (1 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (1 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Executive leadership. You announce an access goal, and in the same speech you name the budget and the person responsible."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Managers and directors. Your team is excited after a big meeting. You ask the most careful person in the room what could go wrong."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Supervisors. You praise the quiet worker who fixed the problem as openly as you praise the one who presented it."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Policy and program. You turn a leader’s promise into a plan with dates, and you say what it will cost."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b011",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 2",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p006"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p006",
+        "name": "All 11 roles (2 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (2 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x007",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Licensing and investigations. You speak with passion about safety, and you let the evidence decide the finding."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Eligibility and public service. People trust your voice on the phone. You make sure what you promise is something we can deliver."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Data, research and evaluation. A strong story is moving the room. You add what the numbers show and what they don’t."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Finance, contracts and grants. A proposal is beautifully written. You score what it will do, and not how well it is told."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l04s01b008",
+          "name": "Next page",
+          "box": {
+           "x": 882,
+           "y": 612,
+           "w": 350,
+           "h": 68
+          },
+          "label": "All 11 roles, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l04s01p004"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p004",
+        "name": "All 11 roles (3 of 3)",
+        "kind": "panel",
+        "heading": "All 11 roles (3 of 3)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x005",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Enterprise services. You coach interview panels to look for results, not only for confidence."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Administrative and technical support. Your warm welcome sets the tone. You make sure the follow-up call happens too."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Technology partners. The demonstration looks great. You also show what isn’t accessible yet, and when it will be."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l04s01p012",
+        "name": "Executive leadership",
+        "kind": "panel",
+        "heading": "Executive leadership",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x013",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You announce an access goal, and in the same speech you name the budget and the person responsible."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p014",
+        "name": "Managers and directors",
+        "kind": "panel",
+        "heading": "Managers and directors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x015",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your team is excited after a big meeting. You ask the most careful person in the room what could go wrong."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p016",
+        "name": "Supervisors",
+        "kind": "panel",
+        "heading": "Supervisors",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x017",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You praise the quiet worker who fixed the problem as openly as you praise the one who presented it."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p018",
+        "name": "Policy and program",
+        "kind": "panel",
+        "heading": "Policy and program",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x019",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You turn a leader’s promise into a plan with dates, and you say what it will cost."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p020",
+        "name": "Licensing and investigations",
+        "kind": "panel",
+        "heading": "Licensing and investigations",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x021",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You speak with passion about safety, and you let the evidence decide the finding."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p022",
+        "name": "Eligibility and public service",
+        "kind": "panel",
+        "heading": "Eligibility and public service",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x023",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "People trust your voice on the phone. You make sure what you promise is something we can deliver."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p024",
+        "name": "Data, research and evaluation",
+        "kind": "panel",
+        "heading": "Data, research and evaluation",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x025",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A strong story is moving the room. You add what the numbers show and what they don’t."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p026",
+        "name": "Finance, contracts and grants",
+        "kind": "panel",
+        "heading": "Finance, contracts and grants",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x027",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "A proposal is beautifully written. You score what it will do, and not how well it is told."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p028",
+        "name": "Enterprise services",
+        "kind": "panel",
+        "heading": "Enterprise services",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x029",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "You coach interview panels to look for results, not only for confidence."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p030",
+        "name": "Administrative and technical support",
+        "kind": "panel",
+        "heading": "Administrative and technical support",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x031",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Your warm welcome sets the tone. You make sure the follow-up call happens too."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l04s01p032",
+        "name": "Technology partners",
+        "kind": "panel",
+        "heading": "Technology partners",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s01x033",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "The demonstration looks great. You also show what isn’t accessible yet, and when it will be."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Now let’s bring it into your own work. Open the example for your role. Then ask yourself, where have I seen something like this?"
+      }
+     },
+     {
+      "id": "l04s02sl",
+      "number": 14,
+      "title": "An example: CLAS Standard 15",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s02x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "picture",
+        "id": "l04s02x002",
+        "name": "Photograph",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 680,
+         "h": 608
+        },
+        "media": "picphoto01b",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s02x004",
+        "name": "Words",
+        "box": {
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Tell people how it is going"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 52,
+        "ruled": true
+       },
+       {
+        "kind": "button",
+        "id": "l04s02b007",
+        "name": "Learn more",
+        "box": {
+         "x": 736,
+         "y": 612,
+         "w": 360,
+         "h": 68
+        },
+        "label": "Learn more",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l04s02p005"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l04s02p005",
+        "name": "An example: CLAS Standard 15",
+        "kind": "panel",
+        "heading": "An example: CLAS Standard 15",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l04s02x006",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "CLAS Standard 15: Communication of progress to people and communities."
+             }
+            ]
+           },
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Take CLAS Standard 15. It asks us to tell people and communities how we’re doing on this work. A charismatic leader is good at the first announcement. The real test is the second one, when you come back and tell people honestly what happened."
+             }
+            ]
+           }
+          ],
+          "size": 34
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Take CLAS Standard 15. It asks us to tell people and communities how we’re doing on this work. A charismatic leader is good at the first announcement. The real test is the second one, when you come back and tell people honestly what happened."
+      }
+     },
+     {
+      "id": "l04s03sl",
+      "number": 15,
+      "title": "A moment at work",
+      "design": "words-on-navy",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l04s03x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l04s03x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 600,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l04s03x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2015,7 +3523,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s01x004",
+        "id": "l04s03x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2023,7 +3531,7 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto01b",
+        "media": "picphoto05c",
         "fit": "fill",
         "role": "picture",
         "focus": "100% 50%",
@@ -2036,15 +3544,15 @@
       }
      },
      {
-      "id": "l02s02sl",
-      "number": 14,
-      "title": "Your choice",
+      "id": "l04s04sl",
+      "number": 16,
+      "title": "What would you do?",
       "design": "practice",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s02x001",
+        "id": "l04s04x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2056,7 +3564,7 @@
        },
        {
         "kind": "question",
-        "id": "l02s02x005",
+        "id": "l04s04x005",
         "name": "Practice question",
         "box": {
          "x": 0,
@@ -2070,18 +3578,17 @@
          "prompt": "What do you do next?",
          "choices": [
           {
-           "id": "l02s02q002",
+           "id": "l04s04q002",
            "text": "Acknowledge the gap honestly, name what got in the way, and commit to one small, visible first step, with a date and someone responsible.",
-           "fits": true,
            "feedback": "Honesty about the gap rebuilds trust, and a concrete first step turns the vision into work people can see."
           },
           {
-           "id": "l02s02q003",
+           "id": "l04s04q003",
            "text": "Give another rousing talk to rebuild momentum.",
            "feedback": "Words without follow-through deepen the skepticism. Trust falls further than it rose."
           },
           {
-           "id": "l02s02q004",
+           "id": "l04s04q004",
            "text": "Ask managers to report progress on the plain-language goal at every meeting.",
            "feedback": "Accountability helps, but without resources or a plan, reporting becomes pressure rather than progress."
           }
@@ -2091,19 +3598,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You gave an inspiring talk to the division about making every notice plain language by spring. Three months later, little has changed, and staff are quietly skeptical.\n\nWhat do you do next?\n\nAcknowledge the gap honestly, name what got in the way, and commit to one small, visible first step, with a date and someone responsible.\n\nGive another rousing talk to rebuild momentum.\n\nAsk managers to report progress on the plain-language goal at every meeting."
+       "script": "What would you do? There’s no score here, and nobody is judging you. Choose one, and I’ll tell you what I think."
       }
      },
      {
-      "id": "l02s03sl",
-      "number": 15,
+      "id": "l04s05sl",
+      "number": 17,
       "title": "How each choice lands",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s03x001",
+        "id": "l04s05x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2115,7 +3622,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s03x002",
+        "id": "l04s05x002",
         "name": "What to do",
         "box": {
          "x": 80,
@@ -2138,7 +3645,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b005",
+        "id": "l04s05b005",
         "name": "Open The first choice",
         "box": {
          "x": 80,
@@ -2153,7 +3660,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p003"
+            "panel": "l04s05p003"
            }
           ]
          }
@@ -2161,7 +3668,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b008",
+        "id": "l04s05b008",
         "name": "Open The second choice",
         "box": {
          "x": 80,
@@ -2176,7 +3683,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p006"
+            "panel": "l04s05p006"
            }
           ]
          }
@@ -2184,7 +3691,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s03b011",
+        "id": "l04s05b011",
         "name": "Open The third choice",
         "box": {
          "x": 80,
@@ -2199,7 +3706,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s03p009"
+            "panel": "l04s05p009"
            }
           ]
          }
@@ -2208,7 +3715,7 @@
       ],
       "panels": [
        {
-        "id": "l02s03p003",
+        "id": "l04s05p003",
         "name": "The first choice",
         "kind": "panel",
         "heading": "The first choice",
@@ -2221,7 +3728,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x004",
+          "id": "l04s05x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2260,7 +3767,7 @@
         ]
        },
        {
-        "id": "l02s03p006",
+        "id": "l04s05p006",
         "name": "The second choice",
         "kind": "panel",
         "heading": "The second choice",
@@ -2273,7 +3780,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x007",
+          "id": "l04s05x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2312,7 +3819,7 @@
         ]
        },
        {
-        "id": "l02s03p009",
+        "id": "l04s05p009",
         "name": "The third choice",
         "kind": "panel",
         "heading": "The third choice",
@@ -2325,7 +3832,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s03x010",
+          "id": "l04s05x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2365,100 +3872,25 @@
        }
       ],
       "narration": {
-       "script": "Open a choice to see what it does for staff and for the people you serve."
+       "script": "Every choice lands on someone. Open each one, and see what it does for your staff and for the people we serve."
       }
-     },
+     }
+    ]
+   },
+   {
+    "id": "lesson05sec",
+    "title": "Take it with you",
+    "slides": [
      {
-      "id": "l02s04sl",
-      "number": 16,
-      "title": "A stronger response",
-      "design": "words-on-navy",
-      "background": "white",
-      "objects": [
-       {
-        "kind": "title",
-        "id": "l02s04x001",
-        "name": "Title",
-        "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
-        },
-        "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l02s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
-        "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
-        "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
-        },
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Admit the gap. Take one small, visible step."
-           }
-          ]
-         }
-        ],
-        "role": "body",
-        "size": 52,
-        "ruled": true
-       }
-      ],
-      "panels": [],
-      "narration": {
-       "script": "Co-host: So what should the leader from our opening do now, three months later, with a skeptical room? Another inspiring speech seems like the wrong move.\n\nHost: Acknowledge the gap honestly, name what got in the way, and commit to one small, visible first step, with a date and someone responsible. Honesty rebuilds trust, and a concrete step turns the vision into work people can see. Another rousing talk without follow through would deepen the skepticism.",
-       "media": "audl02s04",
-       "captions": "capl02s04"
-      }
-     },
-     {
-      "id": "l02s05sl",
-      "number": 17,
+      "id": "l05s01sl",
+      "number": 18,
       "title": "What to do",
       "design": "title-and-text",
-      "background": "white",
+      "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s05x001",
+        "id": "l05s01x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2469,115 +3901,92 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s05x002",
-        "name": "Band 1",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s05x003",
-        "name": "Words 1",
+        "id": "l05s01x002",
+        "name": "What to do",
         "box": {
          "x": 80,
-         "y": 167,
+         "y": 144,
          "w": 1120,
-         "h": 129
+         "h": 48
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Give every promise an owner, a plan and a measure",
-            "strong": true
+            "text": "Three things to do. Open each one."
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 350,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 412,
-         "w": 1184,
-         "h": 115
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Share the microphone early",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l02s05x006",
-        "name": "Foot",
-        "box": {
-         "x": 0,
-         "y": 588,
-         "w": 1280,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
+        "size": 36
        },
        {
         "kind": "button",
-        "id": "l02s05b012",
-        "name": "Learn more",
+        "id": "l05s01b005",
+        "name": "Open Bind every public commitment to an operational owner and metric",
         "box": {
          "x": 80,
-         "y": 620,
-         "w": 360,
-         "h": 68
+         "y": 240,
+         "w": 1120,
+         "h": 96
         },
-        "label": "Learn more",
-        "style": "primary",
+        "label": "Bind every public commitment to an operational owner and metric",
+        "style": "secondary",
         "when": [
          {
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s05p009"
+            "panel": "l05s01p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b008",
+        "name": "Open Audit promotion and recognition criteria",
+        "box": {
+         "x": 80,
+         "y": 356,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Audit promotion and recognition criteria",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p006"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "button",
+        "id": "l05s01b011",
+        "name": "Open Build distributed ownership early",
+        "box": {
+         "x": 80,
+         "y": 472,
+         "w": 1120,
+         "h": 96
+        },
+        "label": "Build distributed ownership early",
+        "style": "secondary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s01p009"
            }
           ]
          }
@@ -2586,10 +3995,10 @@
       ],
       "panels": [
        {
-        "id": "l02s05p009",
-        "name": "What to do (1 of 2)",
+        "id": "l05s01p003",
+        "name": "Bind every public commitment to an operational owner and metri",
         "kind": "panel",
-        "heading": "What to do (1 of 2)",
+        "heading": "Bind every public commitment to an operational owner and metri",
         "area": {
          "x": 16,
          "y": 120,
@@ -2599,13 +4008,13 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x010",
+          "id": "l05s01x004",
           "name": "Words",
           "box": {
            "x": 48,
            "y": 216,
            "w": 1184,
-           "h": 376
+           "h": 452
           },
           "paragraphs": [
            {
@@ -2620,50 +4029,20 @@
             "style": "body",
             "runs": [
              {
-              "text": "Bind every public commitment to an operational owner and metric. Never let a charismatic speech about equity stand alone; pair it immediately with a funded workplan, timeline, and measurable accountability."
-             }
-            ]
-           },
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Audit promotion and recognition criteria. Ensure leadership evaluation rubrics reward quiet competence, inclusive facilitation, and equitable outcomes—not just personal magnetism or stage presence."
+              "text": "Never let a charismatic speech about equity stand alone; pair it immediately with a funded workplan, timeline, and measurable accountability."
              }
             ]
            }
-          ]
-         },
-         {
-          "kind": "button",
-          "id": "l02s05b011",
-          "name": "Next page",
-          "box": {
-           "x": 870,
-           "y": 612,
-           "w": 362,
-           "h": 68
-          },
-          "label": "What to do, page 2",
-          "style": "primary",
-          "when": [
-           {
-            "then": [
-             {
-              "do": "show-panel",
-              "panel": "l02s05p007"
-             }
-            ]
-           }
-          ]
+          ],
+          "size": 34
          }
         ]
        },
        {
-        "id": "l02s05p007",
-        "name": "What to do (2 of 2)",
+        "id": "l05s01p006",
+        "name": "Audit promotion and recognition criteria",
         "kind": "panel",
-        "heading": "What to do (2 of 2)",
+        "heading": "Audit promotion and recognition criteria",
         "area": {
          "x": 16,
          "y": 120,
@@ -2673,7 +4052,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x008",
+          "id": "l05s01x007",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2686,31 +4065,66 @@
             "style": "body",
             "runs": [
              {
-              "text": "Build distributed ownership early. Require the charismatic leader to share the microphone with frontline staff, employee resource groups, and operational leaders so the mission belongs to the institution, not one personality."
+              "text": "Ensure leadership evaluation rubrics reward quiet competence, inclusive facilitation, and equitable outcomes—not just personal magnetism or stage presence."
              }
             ]
            }
-          ]
+          ],
+          "size": 34
+         }
+        ]
+       },
+       {
+        "id": "l05s01p009",
+        "name": "Build distributed ownership early",
+        "kind": "panel",
+        "heading": "Build distributed ownership early",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s01x010",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 452
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Require the charismatic leader to share the microphone with frontline staff, employee resource groups, and operational leaders so the mission belongs to the institution, not one personality."
+             }
+            ]
+           }
+          ],
+          "size": 34
          }
         ]
        }
       ],
       "narration": {
-       "script": "Co-host: That feels like advice that would help anyone with a big vision, not only people who think of themselves as charismatic. What else does the page suggest?\n\nHost: Tie every public commitment to a named owner, a funded plan and a way to measure it. Make sure leadership is recognized for quiet competence and fair results, not only stage presence. And share the microphone early, with front line staff and operational leaders, so the mission belongs to the organization rather than to one personality.\n\nCo-host: I like that framing a lot. The energy is a real gift, and the work is making sure that energy outlasts the person who brought it.",
-       "media": "audl02s05",
-       "captions": "capl02s05"
+       "script": "So what do we do about it? Here are three things. Open each one."
       }
      },
      {
-      "id": "l02s06sl",
-      "number": 18,
+      "id": "l05s02sl",
+      "number": 19,
       "title": "A question to carry with you",
       "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s06x001",
+        "id": "l05s02x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2722,7 +4136,7 @@
        },
        {
         "kind": "shape",
-        "id": "l02s06x002",
+        "id": "l05s02x002",
         "name": "Field",
         "box": {
          "x": 0,
@@ -2736,7 +4150,7 @@
        },
        {
         "kind": "text",
-        "id": "l02s06x003",
+        "id": "l05s02x003",
         "name": "Words",
         "box": {
          "x": 80,
@@ -2760,7 +4174,7 @@
        },
        {
         "kind": "picture",
-        "id": "l02s06x004",
+        "id": "l05s02x004",
         "name": "Photograph",
         "box": {
          "x": 600,
@@ -2768,30 +4182,28 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto13b",
+        "media": "picphoto09b",
         "fit": "fill",
         "role": "picture",
         "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "alt": "Three people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Host: Well said. Here is a question to carry with you. Where has your message run ahead of the support behind it, and what is one step that would close that gap? Thank you for listening.",
-       "media": "audl02s06",
-       "captions": "capl02s06"
+       "script": "Here’s a question to carry with you. Where has your message run ahead of the support behind it?"
       }
      },
      {
-      "id": "l02s07sl",
-      "number": 19,
-      "title": "Try this week",
-      "design": "words-on-navy",
-      "background": "white",
+      "id": "l05s03sl",
+      "number": 20,
+      "title": "Tomorrow",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s07x001",
+        "id": "l05s03x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2802,45 +4214,103 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s07x002",
-        "name": "Photograph",
+        "kind": "text",
+        "id": "l05s03x002",
+        "name": "Statement",
+        "box": {
+         "x": 80,
+         "y": 321,
+         "w": 1120,
+         "h": 91
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Go back to one promise"
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": 72,
+        "align": "center"
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "Tomorrow, go back to one promise you made. Tell people where it stands, even if it’s behind. Then give one next step, with a name and a date."
+      }
+     },
+     {
+      "id": "l05s04sl",
+      "number": 21,
+      "title": "My commitment",
+      "design": "title-and-text",
+      "background": "light",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s04x001",
+        "name": "Title",
         "box": {
          "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
+         "y": 0,
+         "w": 1280,
+         "h": 112
         },
-        "media": "picpeople04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "99% 50%",
-        "alt": "Two people at work together."
+        "role": "title"
+       },
+       {
+        "kind": "text",
+        "id": "l05s04x002",
+        "name": "What to do",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 1120,
+         "h": 46
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Choose one for this week. It’s only for you."
+           }
+          ]
+         }
+        ],
+        "role": "body",
+        "size": "large"
        },
        {
         "kind": "shape",
-        "id": "l02s07x003",
-        "name": "Field",
+        "id": "l05s04x006",
+        "name": "Row 1",
         "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 153
         },
         "shape": "rectangle",
         "fill": "white",
         "stroke": 1
        },
        {
-        "kind": "text",
-        "id": "l02s07x004",
-        "name": "Words",
+        "kind": "shape",
+        "id": "l05s04x007",
+        "name": "Commitment 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 216,
+         "w": 910,
+         "h": 130
         },
+        "shape": "rectangle",
+        "fill": "white",
         "paragraphs": [
          {
           "style": "body",
@@ -2851,26 +4321,445 @@
           ]
          }
         ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b008",
+        "name": "Choose commitment 1",
+        "box": {
+         "x": 972,
+         "y": 247,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 1",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p003"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x012",
+        "name": "Row 2",
+        "box": {
+         "x": 80,
+         "y": 373,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x013",
+        "name": "Commitment 2",
+        "box": {
+         "x": 80,
+         "y": 402,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll share the microphone with someone who did the work."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b014",
+        "name": "Choose commitment 2",
+        "box": {
+         "x": 972,
+         "y": 416,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 2",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p009"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x018",
+        "name": "Row 3",
+        "box": {
+         "x": 80,
+         "y": 542,
+         "w": 1120,
+         "h": 153
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s04x019",
+        "name": "Commitment 3",
+        "box": {
+         "x": 80,
+         "y": 571,
+         "w": 910,
+         "h": 96
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "I’ll ask someone careful what I’m not seeing."
+           }
+          ]
+         }
+        ],
+        "size": 30
+       },
+       {
+        "kind": "button",
+        "id": "l05s04b020",
+        "name": "Choose commitment 3",
+        "box": {
+         "x": 972,
+         "y": 585,
+         "w": 200,
+         "h": 68
+        },
+        "label": "Choose 3",
+        "style": "primary",
+        "when": [
+         {
+          "then": [
+           {
+            "do": "show-panel",
+            "panel": "l05s04p015"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "panels": [
+       {
+        "id": "l05s04p003",
+        "name": "My commitment, choice 1",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x004",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "This week, I’ll pick one promise I’ve made, share an honest update, and name one next step.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x005",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p009",
+        "name": "My commitment, choice 2",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x010",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll share the microphone with someone who did the work.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x011",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       },
+       {
+        "id": "l05s04p015",
+        "name": "My commitment, choice 3",
+        "kind": "panel",
+        "heading": "My commitment",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l05s04x016",
+          "name": "Commitment",
+          "box": {
+           "x": 48,
+           "y": 250,
+           "w": 1184,
+           "h": 260
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "I’ll ask someone careful what I’m not seeing.",
+              "strong": true
+             }
+            ]
+           }
+          ],
+          "size": 44
+         },
+         {
+          "kind": "text",
+          "id": "l05s04x017",
+          "name": "Keep it",
+          "box": {
+           "x": 48,
+           "y": 540,
+           "w": 1184,
+           "h": 110
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Write it down and put it where you’ll see it tomorrow. Then tell one person you trust."
+             }
+            ]
+           }
+          ],
+          "size": 30
+         }
+        ]
+       }
+      ],
+      "narration": {
+       "script": "Last thing. Choose one commitment for this week. Nobody will check it but you. Write it down, and put it where you’ll see it."
+      }
+     },
+     {
+      "id": "l05s05sl",
+      "number": 22,
+      "title": "Listen to a conversation",
+      "design": "words-on-navy",
+      "background": "light",
+      "extra": true,
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s05x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s05x002",
+        "name": "Field",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 576,
+         "h": 608
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "text",
+        "id": "l05s05x003",
+        "name": "Words",
+        "box": {
+         "x": 80,
+         "y": 136,
+         "w": 440,
+         "h": 560
+        },
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Optional"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Two people talk this style through"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About 5 minutes"
+           }
+          ]
+         }
+        ],
         "role": "body",
-        "size": 52,
+        "size": 44,
         "ruled": true
+       },
+       {
+        "kind": "picture",
+        "id": "l05s05x004",
+        "name": "Photograph",
+        "box": {
+         "x": 576,
+         "y": 112,
+         "w": 704,
+         "h": 608
+        },
+        "media": "picpeople25",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "This week, I’ll pick one promise I’ve made, share an honest update, and name one next step."
+       "script": "Host: Imagine a leader who gives a genuinely inspiring talk to the whole division. The goal is bold: every notice people receive will be written in plain language by spring. The room is energized. Three months later, very little has changed, and staff are quietly skeptical.\n\nCo-host: I think many of us have been in that room, and then lived through the three months that followed. So what does the page mean by charismatic leadership, and why does that gap matter so much?\n\nHost: Charismatic leadership draws its force from the leader’s personal conviction, presence and story. People follow not only because of a title, but because the leader makes the work feel urgent and meaningful. These leaders are meaning makers. They can take a complicated situation and turn it into a clear story about why the work matters.\n\nCo-host: That sounds like a real gift, honestly. Public service can feel routine, and someone who reminds people why they chose this work could make a big difference.\n\nHost: It can. The page also names the trade-off. Because the influence is tied to one person, trust and loyalty flow to that individual rather than to shared processes or the wider team. That creates a lot of energy in the short term, and real fragility over time. If the leader moves on, the momentum often leaves with them.\n\nCo-host: What would I notice about a charismatic leader in an ordinary month? I imagine it goes beyond big speeches at all staff meetings.\n\nHost: Vivid stories and memorable language instead of dry memos. A strong presence at town halls and in front of outside partners. Bold goals that challenge long accepted habits. A real ability to read the room, so people feel seen. And sometimes loyalty framed in personal terms, along the lines of, are you with me on this?\n\nCo-host: Where does this style do its best work? It seems especially valuable when a team has grown tired or cynical.\n\nHost: It is very good at breaking inertia. In a large agency where people have heard that is how we have always done it many times, a careful memo rarely changes anything. A charismatic leader can reignite pride in the mission and persuade skeptical partners, legislators or community groups to back a new direction.\n\nCo-host: And the opening story shows us the risk. Where does the page say this style tends to break down, even with good intentions?\n\nHost: In the gap between inspiration and execution. Exciting a room is far easier than building the budgets, systems, staffing and accountability that deliver the promise. Charismatic leaders can also attract people who agree with them, while the detail oriented colleagues who point out risks are sidelined. Over repeated cycles of big words and thin delivery, people become more cynical than they were before.\n\nCo-host: Let’s talk about fair service and staff. The page describes charismatic leadership’s effect on equity as high visibility and high volatility. What does that mean in practice?\n\nHost: On the positive side, a leader who speaks with real conviction about disability rights, racial equity and human dignity can move equity from a side project to the center of the organization. They can open doors with community partners and attract talented people who want to work for a visible champion of inclusion.\n\nCo-host: And the risk, I imagine, is what happens to hope when the follow-through does not arrive. That seems especially painful for the people who were counting on it most.\n\nHost: Exactly. When a stirring commitment is not backed by the unglamorous work of revising hiring criteria, funding captions and assistive technology, and holding managers accountable, the people who hoped most feel betrayed. There is also a quieter risk. Charismatic cultures can start to equate leadership with being outgoing and polished on stage, which overlooks quieter leaders, neurodivergent colleagues, people still learning English, and Deaf staff.\n\nCo-host: So what should the leader from our opening do now, three months later, with a skeptical room? Another inspiring speech seems like the wrong move.\n\nHost: Acknowledge the gap honestly, name what got in the way, and commit to one small, visible first step, with a date and someone responsible. Honesty rebuilds trust, and a concrete step turns the vision into work people can see. Another rousing talk without follow through would deepen the skepticism.\n\nCo-host: That feels like advice that would help anyone with a big vision, not only people who think of themselves as charismatic. What else does the page suggest?\n\nHost: Tie every public commitment to a named owner, a funded plan and a way to measure it. Make sure leadership is recognized for quiet competence and fair results, not only stage presence. And share the microphone early, with front line staff and operational leaders, so the mission belongs to the organization rather than to one personality.\n\nCo-host: I like that framing a lot. The energy is a real gift, and the work is making sure that energy outlasts the person who brought it.\n\nHost: Well said. Here is a question to carry with you. Where has your message run ahead of the support behind it, and what is one step that would close that gap? Thank you for listening.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
-      "id": "l02s08sl",
-      "number": 20,
-      "title": "You’ve reached the end",
+      "id": "l05s06sl",
+      "number": 23,
+      "title": "Thank you",
       "design": "title-and-text",
       "background": "light",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s08x001",
+        "id": "l05s06x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2882,7 +4771,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b002",
+        "id": "l05s06b002",
         "name": "Open Resources",
         "box": {
          "x": 80,
@@ -2897,7 +4786,7 @@
           "then": [
            {
             "do": "go-to",
-            "slide": "l02s09sl"
+            "slide": "l05s07sl"
            }
           ]
          }
@@ -2905,7 +4794,7 @@
        },
        {
         "kind": "button",
-        "id": "l02s08b003",
+        "id": "l05s06b003",
         "name": "Open Return to the first slide",
         "box": {
          "x": 80,
@@ -2929,19 +4818,19 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. Open the Resources, or start again."
+       "script": "Thank you for listening. Your voice can open a door. What you do next is what lets people walk through it."
       }
      },
      {
-      "id": "l02s09sl",
-      "number": 21,
-      "title": "Resources",
+      "id": "l05s07sl",
+      "number": 24,
+      "title": "Resources (1 of 2)",
       "design": "title-and-text",
       "background": "white",
       "objects": [
        {
         "kind": "title",
-        "id": "l02s09x001",
+        "id": "l05s07x001",
         "name": "Title",
         "box": {
          "x": 0,
@@ -2953,13 +4842,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x002",
+        "id": "l05s07x002",
         "name": "Row 1",
         "box": {
          "x": 0,
          "y": 112,
          "w": 1280,
-         "h": 152
+         "h": 202
         },
         "shape": "rectangle",
         "fill": "light",
@@ -2967,13 +4856,13 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x003",
+        "id": "l05s07x003",
         "name": "Resource 1",
         "box": {
          "x": 48,
-         "y": 112,
+         "y": 134,
          "w": 1184,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -2998,17 +4887,17 @@
          }
         ],
         "role": "body",
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "text",
-        "id": "l02s09x004",
+        "id": "l05s07x004",
         "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 288,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
@@ -3030,17 +4919,17 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        },
        {
         "kind": "shape",
-        "id": "l02s09x005",
+        "id": "l05s07x005",
         "name": "Row 3",
         "box": {
          "x": 0,
-         "y": 416,
+         "y": 516,
          "w": 1280,
-         "h": 152
+         "h": 204
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3048,13 +4937,86 @@
        },
        {
         "kind": "shape",
-        "id": "l02s09x006",
+        "id": "l05s07x006",
         "name": "Resource 3",
         "box": {
          "x": 48,
-         "y": 416,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The leadership collection",
+            "href": "/learn/leadership#collection",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The opening course and all 16 styles."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       }
+      ],
+      "panels": [],
+      "narration": {
+       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nCharismatic leadership: the full page. Everything in this course on one page.\n\nThe leadership collection. The opening course and all 16 styles."
+      }
+     },
+     {
+      "id": "l05s08sl",
+      "number": 25,
+      "title": "Resources (2 of 2)",
+      "design": "title-and-text",
+      "background": "white",
+      "objects": [
+       {
+        "kind": "title",
+        "id": "l05s08x001",
+        "name": "Title",
+        "box": {
+         "x": 0,
+         "y": 0,
+         "w": 1280,
+         "h": 112
+        },
+        "role": "title"
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x002",
+        "name": "Row 1",
+        "box": {
+         "x": 0,
+         "y": 112,
+         "w": 1280,
+         "h": 202
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x003",
+        "name": "Resource 1",
+        "box": {
+         "x": 48,
+         "y": 134,
          "w": 704,
-         "h": 152
+         "h": 158
         },
         "shape": "rectangle",
         "fill": "light",
@@ -3077,15 +5039,16 @@
           ]
          }
         ],
-        "size": "large"
+        "role": "body",
+        "size": 34
        },
        {
         "kind": "button",
-        "id": "l02s09b007",
+        "id": "l05s08b004",
         "name": "Leadership styles guide: Word",
         "box": {
          "x": 740,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3104,11 +5067,11 @@
        },
        {
         "kind": "button",
-        "id": "l02s09b008",
+        "id": "l05s08b005",
         "name": "Leadership styles guide: PDF",
         "box": {
          "x": 980,
-         "y": 458,
+         "y": 179,
          "w": 220,
          "h": 68
         },
@@ -3127,21 +5090,69 @@
        },
        {
         "kind": "text",
-        "id": "l02s09x009",
-        "name": "Resource 4",
+        "id": "l05s08x006",
+        "name": "Resource 2",
         "box": {
          "x": 80,
-         "y": 592,
+         "y": 360,
          "w": 1120,
-         "h": 104
+         "h": 110
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
+            "text": "CLAS Standards course",
+            "href": "/learn/slides/clas-standards",
+            "strong": true
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "All 15 standards, one at a time."
+           }
+          ]
+         }
+        ],
+        "size": 34
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x007",
+        "name": "Row 3",
+        "box": {
+         "x": 0,
+         "y": 516,
+         "w": 1280,
+         "h": 204
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s08x008",
+        "name": "Resource 3",
+        "box": {
+         "x": 48,
+         "y": 538,
+         "w": 1184,
+         "h": 158
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
             "text": "Transformational leadership",
-            "href": "/learn/leadership/styles/transformational",
+            "href": "/learn/slides/leadership-transformational",
             "strong": true
            }
           ]
@@ -3155,12 +5166,12 @@
           ]
          }
         ],
-        "size": "large"
+        "size": 34
        }
       ],
       "panels": [],
       "narration": {
-       "script": "DHS Equity Analysis Toolkit. Work through who a decision affects and how.\n\nCharismatic leadership: the full page. Everything in this course on one page.\n\nLeadership styles guide. All 16 styles, to keep.\n\nTransformational leadership. Often compared with this style."
+       "script": "Leadership styles guide. All 16 styles, to keep.\n\nCLAS Standards course. All 15 standards, one at a time.\n\nTransformational leadership. Often compared with this style."
       }
      }
     ]
@@ -3200,14 +5211,14 @@
     "alt": "Three colleagues lay a row of folders along a meeting table."
    },
    {
-    "id": "picpeople06",
+    "id": "picpeople11",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/hmong.webp",
+    "src": "/equity-toolkit-player/people/khmer.webp",
     "type": "image/webp",
-    "bytes": 750524,
+    "bytes": 693062,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues look at a planning notebook together."
+    "alt": "Two people look at a page together, and one of them holds a pen."
    },
    {
     "id": "picpeople16",
@@ -3218,16 +5229,6 @@
     "width": 3840,
     "height": 2160,
     "alt": "Two people read a page together."
-   },
-   {
-    "id": "picpeople26",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/guatemalan.webp",
-    "type": "image/webp",
-    "bytes": 752628,
-    "width": 3840,
-    "height": 2160,
-    "alt": "A visitor asks about a page at a front desk."
    },
    {
     "id": "picphoto05",
@@ -3260,35 +5261,35 @@
     "alt": "A man listens to a young woman who has a tablet in front of her."
    },
    {
-    "id": "picphoto13b",
+    "id": "picphoto09b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
     "type": "image/webp",
-    "bytes": 176890,
+    "bytes": 137162,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member makes a call while a visitor points to a letter."
+    "alt": "Three colleagues sort notes into columns on a wall."
    },
    {
-    "id": "picpeople04",
+    "id": "picpeople25",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/tribal-nations.webp",
+    "src": "/equity-toolkit-player/people/lebanese.webp",
     "type": "image/webp",
-    "bytes": 424860,
+    "bytes": 610056,
     "width": 3840,
     "height": 2160,
-    "alt": "Three colleagues talk at a table with a laptop."
+    "alt": "One colleague explains a point while another listens."
    },
    {
-    "id": "audl01s03",
+    "id": "audl05s05",
     "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-01.mp3",
+    "src": "/learning-media/leadership-styles/charismatic/audio.mp3",
     "type": "audio/mpeg",
-    "bytes": 174816,
-    "seconds": 14.568
+    "bytes": 3475053,
+    "seconds": 289.584
    },
    {
-    "id": "capl01s03",
+    "id": "capl05s05",
     "kind": "captions",
     "type": "text/vtt",
     "bytes": 0,
@@ -3317,610 +5318,450 @@
       "start": 12.69,
       "end": 14.05,
       "text": "and staff are quietly skeptical."
-     }
-    ]
-   },
-   {
-    "id": "audl01s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-02.mp3",
-    "type": "audio/mpeg",
-    "bytes": 367776,
-    "seconds": 30.648
-   },
-   {
-    "id": "capl01s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.485,
-      "end": 2.205,
+      "start": 15.02,
+      "end": 16.74,
       "text": "I think many of us have been in that room,"
      },
      {
-      "start": 2.205,
-      "end": 5.005,
+      "start": 16.74,
+      "end": 19.54,
       "text": "and then lived through the three months that followed. So"
      },
      {
-      "start": 5.005,
-      "end": 8.005,
+      "start": 19.54,
+      "end": 22.54,
       "text": "what does the page mean by charismatic leadership, and why"
      },
      {
-      "start": 8.005,
-      "end": 9.405,
+      "start": 22.54,
+      "end": 23.94,
       "text": "does that gap matter so much?"
      },
      {
-      "start": 10.995,
-      "end": 14.555,
+      "start": 25.53,
+      "end": 29.09,
       "text": "Charismatic leadership draws its force from the leader's personal conviction,"
      },
      {
-      "start": 14.555,
-      "end": 18.475,
+      "start": 29.09,
+      "end": 33.01,
       "text": "presence and story. People follow not only because of a"
      },
      {
-      "start": 18.475,
-      "end": 21.175,
+      "start": 33.01,
+      "end": 35.71,
       "text": "title, but because the leader makes the work feel urgent"
      },
      {
-      "start": 21.175,
-      "end": 25.875,
+      "start": 35.71,
+      "end": 40.41,
       "text": "and meaningful. These leaders are meaning makers. They can take"
      },
      {
-      "start": 25.875,
-      "end": 28.555,
+      "start": 40.41,
+      "end": 43.09,
       "text": "a complicated situation and turn it into a clear story"
      },
      {
-      "start": 28.555,
-      "end": 30.035,
+      "start": 43.09,
+      "end": 44.57,
       "text": "about why the work matters."
-     }
-    ]
-   },
-   {
-    "id": "audl01s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-03.mp3",
-    "type": "audio/mpeg",
-    "bytes": 309888,
-    "seconds": 25.824
-   },
-   {
-    "id": "capl01s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.595,
-      "end": 3.515,
+      "start": 45.76,
+      "end": 48.68,
       "text": "That sounds like a real gift, honestly. Public service can"
      },
      {
-      "start": 3.515,
-      "end": 5.875,
+      "start": 48.68,
+      "end": 51.04,
       "text": "feel routine, and someone who reminds people why they chose"
      },
      {
-      "start": 5.875,
-      "end": 7.675,
+      "start": 51.04,
+      "end": 52.84,
       "text": "this work could make a big difference."
      },
      {
-      "start": 8.405,
-      "end": 11.865,
+      "start": 53.57,
+      "end": 57.03,
       "text": "It can. The page also names the trade-off. Because the"
      },
      {
-      "start": 11.865,
-      "end": 15.125,
+      "start": 57.03,
+      "end": 60.29,
       "text": "influence is tied to one person, trust and loyalty flow"
      },
      {
-      "start": 15.125,
-      "end": 18.205,
+      "start": 60.29,
+      "end": 63.37,
       "text": "to that individual rather than to shared processes or the"
      },
      {
-      "start": 18.205,
-      "end": 20.705,
+      "start": 63.37,
+      "end": 65.87,
       "text": "wider team. That creates a lot of energy in the"
      },
      {
-      "start": 20.705,
-      "end": 23.425,
+      "start": 65.87,
+      "end": 68.59,
       "text": "short term, and real fragility over time. If the leader"
      },
      {
-      "start": 23.525,
-      "end": 25.445,
+      "start": 68.69,
+      "end": 70.61,
       "text": "moves on, the momentum often leaves with them."
-     }
-    ]
-   },
-   {
-    "id": "audl01s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-04.mp3",
-    "type": "audio/mpeg",
-    "bytes": 332064,
-    "seconds": 27.672
-   },
-   {
-    "id": "capl01s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.345,
-      "end": 2.985,
+      "start": 71.3,
+      "end": 73.94,
       "text": "What would I notice about a charismatic leader in an"
      },
      {
-      "start": 2.985,
-      "end": 6.285,
+      "start": 73.94,
+      "end": 77.24,
       "text": "ordinary month? I imagine it goes beyond big speeches at"
      },
      {
-      "start": 6.285,
-      "end": 6.925,
+      "start": 77.24,
+      "end": 77.88,
       "text": "all staff meetings."
      },
      {
-      "start": 7.755,
-      "end": 12.055,
+      "start": 78.71000000000001,
+      "end": 83.01,
       "text": "Vivid stories and memorable language instead of dry memos. A"
      },
      {
-      "start": 12.055,
-      "end": 14.475,
+      "start": 83.01,
+      "end": 85.43,
       "text": "strong presence at town halls and in front of outside"
      },
      {
-      "start": 14.475,
-      "end": 19.115,
+      "start": 85.43,
+      "end": 90.07,
       "text": "partners. Bold goals that challenge long accepted habits. A real"
      },
      {
-      "start": 19.115,
-      "end": 22.635,
+      "start": 90.07,
+      "end": 93.59,
       "text": "ability to read the room, so people feel seen. And"
      },
      {
-      "start": 22.635,
-      "end": 26.035,
+      "start": 93.59,
+      "end": 96.99000000000001,
       "text": "sometimes loyalty framed in personal terms, along the lines of,"
      },
      {
-      "start": 26.035,
-      "end": 27.335,
+      "start": 96.99000000000001,
+      "end": 98.28999999999999,
       "text": "are you with me on this?"
-     }
-    ]
-   },
-   {
-    "id": "audl01s08",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-05.mp3",
-    "type": "audio/mpeg",
-    "bytes": 296640,
-    "seconds": 24.72
-   },
-   {
-    "id": "capl01s08",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.315,
-      "end": 3.715,
+      "start": 98.92,
+      "end": 102.32,
       "text": "Where does this style do its best work? It seems"
      },
      {
-      "start": 3.715,
-      "end": 6.915,
+      "start": 102.32,
+      "end": 105.52000000000001,
       "text": "especially valuable when a team has grown tired or cynical."
      },
      {
-      "start": 7.645,
-      "end": 10.905,
+      "start": 106.25,
+      "end": 109.50999999999999,
       "text": "It is very good at breaking inertia. In a large"
      },
      {
-      "start": 10.905,
-      "end": 13.165,
+      "start": 109.50999999999999,
+      "end": 111.77000000000001,
       "text": "agency where people have heard that is how we have"
      },
      {
-      "start": 13.165,
-      "end": 16.405,
+      "start": 111.77000000000001,
+      "end": 115.00999999999999,
       "text": "always done it many times, a careful memo rarely changes"
      },
      {
-      "start": 16.405,
-      "end": 19.805,
+      "start": 115.00999999999999,
+      "end": 118.41,
       "text": "anything. A charismatic leader can reignite pride in the mission"
      },
      {
-      "start": 19.805,
-      "end": 23.665,
+      "start": 118.41,
+      "end": 122.27,
       "text": "and persuade skeptical partners, legislators or community groups to back"
      },
      {
-      "start": 23.665,
-      "end": 24.245,
+      "start": 122.27,
+      "end": 122.85,
       "text": "a new direction."
-     }
-    ]
-   },
-   {
-    "id": "audl01s09",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-06.mp3",
-    "type": "audio/mpeg",
-    "bytes": 367776,
-    "seconds": 30.648
-   },
-   {
-    "id": "capl01s09",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.445,
-      "end": 3.185,
+      "start": 123.74,
+      "end": 126.48,
       "text": "And the opening story shows us the risk. Where does"
      },
      {
-      "start": 3.185,
-      "end": 5.545,
+      "start": 126.48,
+      "end": 128.84,
       "text": "the page say this style tends to break down, even"
      },
      {
-      "start": 5.545,
-      "end": 6.185,
+      "start": 128.84,
+      "end": 129.48,
       "text": "with good intentions?"
      },
      {
-      "start": 7.055,
-      "end": 11.495,
+      "start": 130.35,
+      "end": 134.79,
       "text": "In the gap between inspiration and execution. Exciting a room"
      },
      {
-      "start": 11.495,
-      "end": 15.115,
+      "start": 134.79,
+      "end": 138.41,
       "text": "is far easier than building the budgets, systems, staffing and"
      },
      {
-      "start": 15.115,
-      "end": 18.915,
+      "start": 138.41,
+      "end": 142.21,
       "text": "accountability that deliver the promise. Charismatic leaders can also attract"
      },
      {
-      "start": 18.915,
-      "end": 22.295,
+      "start": 142.21,
+      "end": 145.59,
       "text": "people who agree with them, while the detail oriented colleagues"
      },
      {
-      "start": 22.295,
-      "end": 23.815,
+      "start": 145.59,
+      "end": 147.11,
       "text": "who point out risks are sidelined."
      },
      {
-      "start": 24.215,
-      "end": 28.275,
+      "start": 147.51,
+      "end": 151.57,
       "text": "Over repeated cycles of big words and thin delivery, people"
      },
      {
-      "start": 28.275,
-      "end": 30.215,
+      "start": 151.57,
+      "end": 153.51,
       "text": "become more cynical than they were before."
-     }
-    ]
-   },
-   {
-    "id": "audl01s10",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-07.mp3",
-    "type": "audio/mpeg",
-    "bytes": 308736,
-    "seconds": 25.728
-   },
-   {
-    "id": "capl01s10",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.425,
-      "end": 4.025,
+      "start": 154.36,
+      "end": 157.96,
       "text": "Let's talk about fair service and staff. The page describes"
      },
      {
-      "start": 4.025,
-      "end": 7.525,
+      "start": 157.96,
+      "end": 161.46,
       "text": "charismatic leadership's effect on equity as high visibility and high"
      },
      {
-      "start": 7.525,
-      "end": 9.445,
+      "start": 161.46,
+      "end": 163.38,
       "text": "volatility. What does that mean in practice?"
      },
      {
-      "start": 10.315,
-      "end": 12.935,
+      "start": 164.25,
+      "end": 166.87,
       "text": "On the positive side, a leader who speaks with real"
      },
      {
-      "start": 12.935,
-      "end": 16.475,
+      "start": 166.87,
+      "end": 170.41,
       "text": "conviction about disability rights, racial equity and human dignity can"
      },
      {
-      "start": 16.475,
-      "end": 19.135,
+      "start": 170.41,
+      "end": 173.07,
       "text": "move equity from a side project to the center of"
      },
      {
-      "start": 19.135,
-      "end": 22.295,
+      "start": 173.07,
+      "end": 176.23,
       "text": "the organization. They can open doors with community partners and"
      },
      {
-      "start": 22.295,
-      "end": 24.335,
+      "start": 176.23,
+      "end": 178.27,
       "text": "attract talented people who want to work for a visible"
      },
      {
-      "start": 24.335,
-      "end": 25.255,
+      "start": 178.27,
+      "end": 179.19,
       "text": "champion of inclusion."
-     }
-    ]
-   },
-   {
-    "id": "audl01s11",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-08.mp3",
-    "type": "audio/mpeg",
-    "bytes": 436320,
-    "seconds": 36.36
-   },
-   {
-    "id": "capl01s11",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.435,
-      "end": 3.595,
+      "start": 180.06,
+      "end": 183.22,
       "text": "And the risk, I imagine, is what happens to hope"
      },
      {
-      "start": 3.595,
-      "end": 7.095,
+      "start": 183.22,
+      "end": 186.72,
       "text": "when the follow-through does not arrive. That seems especially painful"
      },
      {
-      "start": 7.095,
-      "end": 8.795,
+      "start": 186.72,
+      "end": 188.42,
       "text": "for the people who were counting on it most."
      },
      {
-      "start": 9.605,
-      "end": 12.905,
+      "start": 189.23,
+      "end": 192.53,
       "text": "Exactly. When a stirring commitment is not backed by the"
      },
      {
-      "start": 12.905,
-      "end": 17.245,
+      "start": 192.53,
+      "end": 196.87,
       "text": "unglamorous work of revising hiring criteria, funding captions and assistive"
      },
      {
-      "start": 17.245,
-      "end": 21.045,
+      "start": 196.87,
+      "end": 200.67000000000002,
       "text": "technology, and holding managers accountable, the people who hoped most"
      },
      {
-      "start": 21.045,
-      "end": 23.465,
+      "start": 200.67000000000002,
+      "end": 203.09,
       "text": "feel betrayed. There is also a quieter risk."
      },
      {
-      "start": 23.885,
-      "end": 27.865,
+      "start": 203.51,
+      "end": 207.49,
       "text": "Charismatic cultures can start to equate leadership with being outgoing"
      },
      {
-      "start": 27.865,
-      "end": 32.905,
+      "start": 207.49,
+      "end": 212.53,
       "text": "and polished on stage, which overlooks quieter leaders, neurodivergent colleagues,"
      },
      {
-      "start": 33.605,
-      "end": 35.805,
+      "start": 213.23,
+      "end": 215.43,
       "text": "people still learning English, and Deaf staff."
-     }
-    ]
-   },
-   {
-    "id": "audl02s04",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-09.mp3",
-    "type": "audio/mpeg",
-    "bytes": 313920,
-    "seconds": 26.16
-   },
-   {
-    "id": "capl02s04",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.525,
-      "end": 3.065,
+      "start": 216.48,
+      "end": 219.02,
       "text": "So what should the leader from our opening do now,"
      },
      {
-      "start": 3.065,
-      "end": 7.085,
+      "start": 219.02,
+      "end": 223.04,
       "text": "three months later, with a skeptical room? Another inspiring speech"
      },
      {
-      "start": 7.085,
-      "end": 8.685,
+      "start": 223.04,
+      "end": 224.64,
       "text": "seems like the wrong move."
      },
      {
-      "start": 10.035,
-      "end": 12.875,
+      "start": 225.99,
+      "end": 228.82999999999998,
       "text": "Acknowledge the gap honestly, name what got in the way,"
      },
      {
-      "start": 13.175,
-      "end": 16.035,
+      "start": 229.13,
+      "end": 231.99,
       "text": "and commit to one small, visible first step, with a"
      },
      {
-      "start": 16.035,
-      "end": 19.915,
+      "start": 231.99,
+      "end": 235.87,
       "text": "date and someone responsible. Honesty rebuilds trust, and a concrete"
      },
      {
-      "start": 19.915,
-      "end": 23.015,
+      "start": 235.87,
+      "end": 238.97,
       "text": "step turns the vision into work people can see. Another"
      },
      {
-      "start": 23.015,
-      "end": 25.615,
+      "start": 238.97,
+      "end": 241.57,
       "text": "rousing talk without follow through would deepen the skepticism."
-     }
-    ]
-   },
-   {
-    "id": "audl02s05",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-10.mp3",
-    "type": "audio/mpeg",
-    "bytes": 428832,
-    "seconds": 35.736
-   },
-   {
-    "id": "capl02s05",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.525,
-      "end": 3.225,
+      "start": 242.62,
+      "end": 245.32,
       "text": "That feels like advice that would help anyone with a"
      },
      {
-      "start": 3.225,
-      "end": 5.705,
+      "start": 245.32,
+      "end": 247.8,
       "text": "big vision, not only people who think of themselves as"
      },
      {
-      "start": 5.705,
-      "end": 8.185,
+      "start": 247.8,
+      "end": 250.28,
       "text": "charismatic. What else does the page suggest?"
      },
      {
-      "start": 8.975,
-      "end": 12.195,
+      "start": 251.07,
+      "end": 254.29,
       "text": "Tie every public commitment to a named owner, a funded"
      },
      {
-      "start": 12.195,
-      "end": 14.975,
+      "start": 254.29,
+      "end": 257.07,
       "text": "plan and a way to measure it. Make sure leadership"
      },
      {
-      "start": 14.975,
-      "end": 18.475,
+      "start": 257.07,
+      "end": 260.57,
       "text": "is recognized for quiet competence and fair results, not only"
      },
      {
-      "start": 18.475,
-      "end": 21.715,
+      "start": 260.57,
+      "end": 263.81,
       "text": "stage presence. And share the microphone early, with front line"
      },
      {
-      "start": 21.715,
-      "end": 25.375,
+      "start": 263.81,
+      "end": 267.47,
       "text": "staff and operational leaders, so the mission belongs to the"
      },
      {
-      "start": 25.375,
-      "end": 27.755,
+      "start": 267.47,
+      "end": 269.85,
       "text": "organization rather than to one personality."
      },
      {
-      "start": 28.385,
-      "end": 31.065,
+      "start": 270.48,
+      "end": 273.15999999999997,
       "text": "I like that framing a lot. The energy is a"
      },
      {
-      "start": 31.065,
-      "end": 33.445,
+      "start": 273.15999999999997,
+      "end": 275.54,
       "text": "real gift, and the work is making sure that energy"
      },
      {
-      "start": 33.445,
-      "end": 35.185,
+      "start": 275.54,
+      "end": 277.28,
       "text": "outlasts the person who brought it."
-     }
-    ]
-   },
-   {
-    "id": "audl02s06",
-    "kind": "audio",
-    "src": "/learning-media/leadership-styles/charismatic/slides/part-11.mp3",
-    "type": "audio/mpeg",
-    "bytes": 140832,
-    "seconds": 11.736
-   },
-   {
-    "id": "capl02s06",
-    "kind": "captions",
-    "type": "text/vtt",
-    "bytes": 0,
-    "cues": [
+     },
      {
-      "start": 0.535,
-      "end": 3.555,
+      "start": 278.35,
+      "end": 281.37,
       "text": "Well said. Here is a question to carry with you."
      },
      {
-      "start": 4.175,
-      "end": 6.735,
+      "start": 281.99,
+      "end": 284.55,
       "text": "Where has your message run ahead of the support behind"
      },
      {
-      "start": 6.735,
-      "end": 9.215,
+      "start": 284.55,
+      "end": 287.03,
       "text": "it, and what is one step that would close that"
      },
      {
-      "start": 9.215,
-      "end": 11.075,
+      "start": 287.03,
+      "end": 288.89,
       "text": "gap? Thank you for listening."
      }
     ]

@@ -281,10 +281,10 @@ export class SlideCourse {
         if (shown) { times.set(shown, (times.get(shown) ?? 0) + 1); used.set(shown, picture); }
         const made = { id: d.id, number: ++number, title: spec.title, design: d.design, background: d.background, ...(spec.extra ? { extra: true } : {}), objects: d.objects, panels: d.panels.map(({ order, ...panel }) => (void order, panel)), narration: { script: spec.say } };
         if (spec.voice) {
-          const { src = spec.voice, cues } = spec.voice, data = readFileSync(join(root, "public", src)), seconds = Math.round(mp3Seconds(data) * 1000) / 1000, key = `${String(l + 1).padStart(2, "0")}s${String(i + 1).padStart(2, "0")}`;
+          const { src = spec.voice, cues, note } = spec.voice, data = readFileSync(join(root, "public", src)), seconds = Math.round(mp3Seconds(data) * 1000) / 1000, key = `${String(l + 1).padStart(2, "0")}s${String(i + 1).padStart(2, "0")}`;
           media.push({ id: `audl${key}`, kind: "audio", src, type: "audio/mpeg", bytes: data.length, seconds });
           media.push({ id: `capl${key}`, kind: "captions", type: "text/vtt", bytes: 0, cues: cues?.map(cue => ({ ...cue, end: Math.min(cue.end, seconds) })) ?? captionsFromScript(spec.say, seconds) });
-          Object.assign(made.narration, { media: `audl${key}`, captions: `capl${key}` });
+          Object.assign(made.narration, { media: `audl${key}`, captions: `capl${key}`, ...(note ? { note } : {}) });
         }
         const automatic = automaticOrder(made, id => used.get(id));
         // A slide with panels is read in the automatic order, which places each panel after the button that opens it.
@@ -298,7 +298,7 @@ export class SlideCourse {
     const cover = sections[0].slides[0].objects.find(o => o.kind === "picture");
     const file = { format: "slide-course", version: 1, course: {
       id: this.id, slug: this.slug, title: set(this.title), summary: set(this.summary), minutes, language: this.language,
-      cover: { media: cover.media, alt: cover.alt ?? used.get(cover.media).alt }, look: "dhs-1", resume: "offer", nextNumber: number + 1, values: [], sections, downloads: this.downloads, media,
+      cover: { media: cover.media, alt: cover.alt ?? used.get(cover.media).alt }, look: "dhs-1", resume: "offer", nextNumber: number + 1, values: this.values ?? [], sections, downloads: this.downloads, media,
     } };
     const checked = checkSlideFile(file);
     if (!checked.ok) throw new Error(`${checked.problems.length} problems:\n  ${checked.problems.slice(0, 30).join("\n  ")}`);
@@ -306,7 +306,7 @@ export class SlideCourse {
     writeFileSync(path, `${JSON.stringify(file, null, 1)}\n`);
 
     const slides = sections.flatMap(section => section.slides);
-    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.panels.map(panel => panel.narration?.script ?? panel.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []).join(" ")), ...s.panels.map(panel => panel.heading), ...s.objects.map(o => o.label ?? ""), ...s.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []), ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.map(choice => choice.feedback ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
+    const said = tidy(slides.flatMap(s => [s.title, s.narration.script, ...s.panels.map(panel => panel.narration?.script ?? panel.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []).join(" ")), ...s.panels.map(panel => panel.heading), ...s.objects.map(o => o.label ?? ""), ...s.objects.flatMap(o => o.paragraphs?.map(p => p.runs.map(run => run.text).join("")) ?? []), ...s.objects.flatMap(o => (o.kind === "question" ? (o.question.choices?.flatMap(choice => [choice.feedback ?? ""]).concat(o.question.prompt ?? "") ?? o.question.items.map(item => item.text)) : []))]).join(" "));
     const missing = expected.filter(text => !said.includes(tidy(set(text))));
     const found = runChecks(file.course), kinds = {};
     for (const item of found) kinds[item.kind] = (kinds[item.kind] ?? 0) + 1;
