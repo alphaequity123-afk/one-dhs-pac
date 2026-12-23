@@ -38,6 +38,13 @@ export const PREVIEW_POLICY = "default-src 'none'; script-src 'self'; style-src 
 export const FILE_POLICY = "default-src 'none'; sandbox";
 export const policyFor = (file: string) => file === "preview.html" ? PREVIEW_POLICY : PAGE_POLICY;
 
+/**
+ * Whose address is meant: its scheme, and the pages a frame of its window may show. Course Builder's own unless
+ * another program says otherwise (Slide Builder: slides/main/scheme.ts).
+ */
+export type Address = { scheme: string; frame(pathname: string): boolean };
+const OWN: Address = { scheme: SCHEME, frame: pathname => pathname === "/preview.html" };
+
 /** The pages the window itself may show: the builder's page, and during a self-check the page that check runs. */
 const TOP_PAGES = ["/", "/index.html"];
 /**
@@ -45,12 +52,12 @@ const TOP_PAGES = ["/", "/index.html"];
  * preview, or a file of this page's own making (blob:), and nothing else. No other address of the application is a
  * page: a file an author added is data, read by the builder's page, never shown as a page of its own.
  */
-export function mayShow(address: string, top: boolean, alsoTop: string[] = []): boolean {
-  if (!top && (address === "about:blank" || address === "about:srcdoc" || address.startsWith(`blob:${ORIGIN}/`))) return true;
+export function mayShow(address: string, top: boolean, alsoTop: string[] = [], at: Address = OWN): boolean {
+  if (!top && (address === "about:blank" || address === "about:srcdoc" || address.startsWith(`blob:${at.scheme}://app/`))) return true;
   let url: URL;
   try { url = new URL(address); } catch { return false; }
-  if (url.protocol !== `${SCHEME}:` || url.hostname !== "app" || url.port || url.username || url.password) return false;
-  return top ? [...TOP_PAGES, ...alsoTop].includes(url.pathname) : url.pathname === "/preview.html";
+  if (url.protocol !== `${at.scheme}:` || url.hostname !== "app" || url.port || url.username || url.password) return false;
+  return top ? [...TOP_PAGES, ...alsoTop].includes(url.pathname) : at.frame(url.pathname);
 }
 
 const TYPES: Record<string, string> = {
@@ -75,20 +82,32 @@ export type Located =
 const OWN_NAME = /^[a-z0-9][a-z0-9-]{0,79}\.[a-z0-9]{2,4}$/;
 const PART = /^[^<>:"/\\|?*\u0000-\u001f\u007f]+$/;
 
-/** What an address asks for, or why it is refused. Nothing on the disk is touched here. */
-export function locate(address: string, method = "GET"): Located {
+/**
+ * The parts of the path an address names, each checked, or why the address is refused; no parts at all for the
+ * address of the page itself. `scheme` is the program's own (Course Builder's unless another is given). Nothing on the
+ * disk is touched here.
+ */
+export function partsOf(address: string, method = "GET", scheme = SCHEME): { status: 400 | 404 | 405 } | string[] {
   if (method !== "GET" && method !== "HEAD") return { status: 405 };
   let url: URL;
   try { url = new URL(address); } catch { return { status: 400 }; }
-  if (url.protocol !== `${SCHEME}:` || url.hostname !== "app" || url.port || url.username || url.password) return { status: 404 };
+  if (url.protocol !== `${scheme}:` || url.hostname !== "app" || url.port || url.username || url.password) return { status: 404 };
   // The address as it was written: a slash, a backslash, a dot, an empty byte or a percent sign spelled in percent
   // signs is refused outright, so nothing can be hidden from this check by spelling it twice over.
   if (/%2f|%5c|%2e|%00|%25|\\/i.test(url.pathname)) return { status: 400 };
   let path: string;
   try { path = decodeURIComponent(url.pathname); } catch { return { status: 400 }; }
   const parts = path.split("/").slice(1);
-  if (parts.length === 1 && parts[0] === "") return { kind: "app", file: "index.html" };
+  if (parts.length === 1 && parts[0] === "") return [];
   if (parts.some(part => !part || part === "." || part === ".." || part.startsWith(".") || /[. ]$/.test(part) || !PART.test(part))) return { status: 400 };
+  return parts;
+}
+
+/** What an address asks for, or why it is refused. Nothing on the disk is touched here. */
+export function locate(address: string, method = "GET"): Located {
+  const parts = partsOf(address, method);
+  if (!Array.isArray(parts)) return parts;
+  if (!parts.length) return { kind: "app", file: "index.html" };
   // A file an author added: only a name the builder gives, with an ending a course can hold. Never a page, a script or a drawing that can hold script.
   if (parts[0] === "kept") return parts.length === 3 && COURSE_ID.test(parts[1]) && OWN_NAME.test(parts[2]) && keptType(parts[2]) ? { kind: "kept", course: parts[1], file: parts[2] } : { status: 404 };
   if (parts[0] === "chosen") return parts.length === 2 && /^[a-f0-9]{32}$/.test(parts[1]) ? { kind: "chosen", token: parts[1] } : { status: 404 };
@@ -105,7 +124,7 @@ export async function within(root: string, file: string): Promise<string | undef
   } catch { return undefined; }
 }
 
-const plain = (status: number, words: string) => new Response(words, { status, headers: { "content-type": "text/plain; charset=utf-8", "content-security-policy": "default-src 'none'", "x-content-type-options": "nosniff" } });
+export const plain = (status: number, words: string) => new Response(words, { status, headers: { "content-type": "text/plain; charset=utf-8", "content-security-policy": "default-src 'none'", "x-content-type-options": "nosniff" } });
 
 /** A file as a response, whole or the part a recording's player asks for. */
 export async function fileResponse(path: string, request: { method: string; headers: Headers }, name = path, policy = PAGE_POLICY, type = typeOf(name)): Promise<Response> {
