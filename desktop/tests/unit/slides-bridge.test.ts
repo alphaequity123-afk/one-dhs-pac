@@ -8,7 +8,7 @@ import type { SlideCourse } from "@/lib/slides/schema";
 import * as courseBuilder from "../../shared/bridge";
 import { SLIDES } from "../../slides/main/slide-store";
 import { CALLS, CHANNEL, CHUNK, EVENTS, FOLDER_NAME, GLOBAL, SCHEME, SLIDE_FILE, SLIDE_KEPT, slideFileOf, slideKeptAddress, type SlideAdded } from "../../slides/shared/bridge";
-import { scratch } from "./help";
+import { heldOnce, scratch } from "./help";
 import { joined, saidBy } from "./slides-joined";
 
 // Slide Builder's own bridge (slides/shared/bridge.ts). The page names a slide course by its id and a file by its
@@ -167,6 +167,28 @@ describe("changes that are not kept yet", () => {
     await page.slideAsideClear(first.id);
     await page.slideAsideClear(first.id);
     expect(readdirSync(`${root}-own-data`)).toEqual([]);
+  });
+
+  // The page hands over a copy at every change, takes it away once the course is kept, and waits for neither.
+  it("are put aside and taken away in the order they were asked for, on a disk that keeps the first of them waiting", async () => {
+    const root = folder(), slow = heldOnce(".slides.json"), { page } = joined(root, { fs: slow.fs }), first = course("Meeting a new colleague");
+    const started = await page.slideStart(first.text);
+    if (!started.started) throw new Error("not started");
+    const [one, two, three] = ["One", "Two", "Three"].map(title => changed(first.course, made => { made.title = title; }));
+    /** Puts a copy aside that has to wait for its place, and asks for more while it waits. */
+    const meanwhile = async <Result>(text: string, more: () => Promise<Result>) => {
+      const waits = slow.hold(), put = page.slideAsidePut(first.id, text, started.print);
+      await waits;
+      const [found] = await Promise.all([more(), put]);
+      return found;
+    };
+    // The course is kept while its copy is on the way: the copy goes, and does not come back.
+    await meanwhile(one, () => page.slideAsideClear(first.id));
+    expect(readdirSync(`${root}-own-data`)).toEqual([]);
+    // Of later copies the last one stays, and a copy that is asked for while one is on its way is that one.
+    await meanwhile(one, () => Promise.all([two, three].map(text => page.slideAsidePut(first.id, text, started.print))));
+    expect(await page.slideAsideGet(first.id)).toBe(three);
+    expect(await meanwhile(two, () => page.slideAsideGet(first.id))).toBe(two);
   });
 });
 

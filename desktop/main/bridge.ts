@@ -9,7 +9,8 @@
  */
 import { join, relative } from "node:path";
 import type { Aside, Bridge, FolderNote, FoundCopy, Granted } from "../shared/bridge";
-import { codeOf, namesIn, readIfThere, removeFile, writeAtomic, type Files } from "./atomic";
+import { asideFolder } from "./aside";
+import { codeOf, namesIn, type Files } from "./atomic";
 import { keptFolder, refusalFor, whyWords, type FolderDeps, type Program } from "./folder";
 import { COURSE_BUILDER } from "./move";
 import { COURSE_ID, PUBLISH_LIMIT, tooLong } from "./names";
@@ -45,7 +46,7 @@ const noteOf = (item: Unread): FolderNote => ({ part: item.part, file: item.file
 export function bridge(deps: Deps) {
   const kept = keptFolder(deps, PROGRAM);
   const { fs, grant, granted } = kept, courses = kept.open;
-  const asideName = (id: string) => join(deps.aside ?? "", `${id}.json`);
+  const asides = deps.aside ? asideFolder(deps.aside, ".json", fs) : undefined;
 
   const calls: { [Name in keyof Bridge]: (...args: unknown[]) => ReturnType<Bridge[Name]> } = {
     // The courses folder itself, and files written where the person chose (folder.ts). Course Builder is never told of another program's folders, so its trouble is never that one.
@@ -67,23 +68,21 @@ export function bridge(deps: Deps) {
       if (!await (await courses()).keepCopy(check.courseId(id), check.copyWhere(where), check.copyName(name))) throw new Refused("That copy is no longer there.");
     },
     asidePut: async (id, text) => {
-      if (!deps.aside) throw new Refused();
-      const name = asideName(check.courseId(id)), words = check.asideText(text);
-      await fs.mkdir(deps.aside, { recursive: true });
-      await writeAtomic(name, words, fs);
+      if (!asides) throw new Refused();
+      await asides.put(check.courseId(id), check.asideText(text));
     },
     asideList: async (): Promise<Aside[]> => {
-      if (!deps.aside) return [];
+      if (!asides || !deps.aside) return [];
       const found: Aside[] = [];
       for (const name of await namesIn(deps.aside, fs).catch(() => [])) {
         const id = name.endsWith(".json") ? name.slice(0, -5) : "";
         if (!COURSE_ID.test(id)) continue;
-        const bytes = await readIfThere(asideName(id), fs).catch(() => undefined);
+        const bytes = await asides.read(id);
         if (bytes) found.push({ id, text: bytes.toString("utf8") });
       }
       return found;
     },
-    asideClear: async id => { if (deps.aside) await removeFile(asideName(check.courseId(id)), fs); },
+    asideClear: async id => { const course = check.courseId(id); await asides?.clear(course); },
 
     chooseSave: async name => {
       const path = await deps.windows.save(check.saveName(name));

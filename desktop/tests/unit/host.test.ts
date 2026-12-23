@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { pieces, plain } from "../../renderer/host";
 import { CHUNK, FULL } from "../../shared/bridge";
-import { scratch } from "./help";
+import { heldOnce, scratch } from "./help";
 import { joined } from "./joined";
 
 // The builder's host in the desktop application: what the page does with the bridge.
@@ -170,5 +170,15 @@ describe("the host the builder is given", () => {
     expect(readdirSync(aside)).toEqual(["Someone's notes.txt"]);
     // Without a place to set courses aside, there is none: it is refused, never written into the courses folder.
     await expect(joined(folder()).host.aside!.put("course-a", "{}")).rejects.toThrow();
+  });
+
+  it("sets courses aside and clears them in the order it is asked, on a disk that keeps the first of them waiting", async () => {
+    const slow = heldOnce("course-a.json"), aside = join(folder(), "Courses not kept"), { host } = joined(folder(), { aside, fs: slow.fs });
+    /** Sets a course aside that has to wait for its place, and asks for more while it waits. */
+    const meanwhile = async (more: () => Promise<unknown>) => { const waits = slow.hold(), put = host.aside!.put("course-a", '"one"'); await waits; await Promise.all([more(), put]); };
+    await meanwhile(() => host.aside!.clear("course-a"));
+    expect(await host.aside!.list()).toEqual([]);
+    await meanwhile(() => Promise.all(['"two"', '"three"'].map(text => host.aside!.put("course-a", text))));
+    expect(await host.aside!.list()).toEqual([{ id: "course-a", text: '"three"' }]);
   });
 });

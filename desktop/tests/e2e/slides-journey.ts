@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { placeholderFor } from "../../../lib/slides/designs.ts";
 import type { SlideCourse } from "../../../lib/slides/schema.ts";
 import { zipFile, zipFiles } from "../../main/zip-read.ts";
 import { CALLS, GLOBAL } from "../../slides/shared/bridge.ts";
@@ -197,7 +198,7 @@ try {
     await kb.push("Add object");
     const on = () => slidesOf(course())[1].objects.find(object => object.kind === "picture")?.box;
     const from = await until(on, box => box !== undefined, "the picture is on the slide");
-    same(from, { x: 672, y: 184, w: 528, h: 480 }, "it fills the place the design keeps for it");
+    same(from, placeholderFor("text-and-picture", "picture")!.box, "it fills the place the design keeps for it");
     const shown = page().frameLocator(".sb-canvas-stage iframe").locator("#frame img");
     await until(() => shown.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth), width => width === 1600, "the canvas draws the author's picture");
     await kb.tabTo(/^Slide canvas: /, { back: true });

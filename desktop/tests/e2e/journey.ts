@@ -16,6 +16,8 @@ import {
 } from "./harness.ts";
 
 const work = mkdtempSync(join(tmpdir(), "course-builder-e2e-"));
+/** Where the courses are moved to. Its path is short: a folder is turned down when files in it could have paths longer than Windows programs open. */
+const elsewhere = mkdtempSync(join(tmpdir(), "e-"));
 const places: Places = { work, data: join(work, "application data"), courses: join(work, "Documents", "Course Builder") };
 mkdirSync(places.data, { recursive: true });
 // The application keeps courses in Documents/Course Builder. The run gives it a Documents folder of its own.
@@ -744,7 +746,6 @@ try {
   });
 
   // ---- Where courses are kept ------------------------------------------------------------------------------------------
-  const elsewhere = join(work, "Another place");
   await step("menu: File, Where courses are kept shows the folder, and nothing moves until it is asked for", async () => {
     await menu(app!, "File", "Where courses are kept");
     await page().locator("dialog[open] h2", { hasText: "Where courses are kept" }).waitFor();
@@ -757,7 +758,6 @@ try {
     await until(() => page().locator("dialog[open]").innerText(), words => words.includes("No folder was chosen. Your courses stay where they are."), "closing the folder window changes nothing");
     // A folder is chosen, and the application asks before it moves anything.
     // The chosen folder has other things in it, so the courses get a Course Builder folder of their own inside it.
-    mkdirSync(elsewhere, { recursive: true });
     writeFileSync(join(elsewhere, "Something else.txt"), "Not a course.");
     await answer(app!, { folder: elsewhere });
     await kb2.push("Move the courses to another place", { back: true });
@@ -1552,7 +1552,7 @@ try {
   }
   await watch.stop();
 }
-if (!failed && !process.env.KEEP_WORK) rmSync(work, { recursive: true, force: true });
+if (!failed && !process.env.KEEP_WORK) for (const folder of [work, elsewhere]) rmSync(folder, { recursive: true, force: true });
 const violations = axeResults.reduce((sum, one) => sum + one.violations, 0);
 console.log(`\naxe (wcag2a, wcag2aa, wcag21a, wcag21aa), ${axeResults.length} screens:`);
 for (const one of axeResults) console.log(`  ${one.violations} violations  ${one.screen}${one.rules.length ? `  (${one.rules.join(", ")})` : ""}`);

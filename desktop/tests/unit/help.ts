@@ -19,3 +19,16 @@ export const filesWith = (change: Partial<Files>): Files => ({ ...disk, ...chang
 
 /** No waiting between polite tries, so a test of giving up is quick. */
 export const NO_WAITS = [0, 0, 0];
+
+/**
+ * A disk that keeps one file waiting: after `hold`, the next time a file whose name ends so takes its place, another
+ * program has it open for a moment. What `hold` gives back is settled then: the file is written, and waits.
+ */
+export function heldOnce(ending: string) {
+  let held: (() => void) | undefined;
+  const rename: Files["rename"] = async (from, to) => {
+    if (held && String(to).endsWith(ending)) { held(); held = undefined; throw failure("EPERM"); }
+    await disk.rename(from, to);
+  };
+  return { fs: filesWith({ rename }), hold: () => new Promise<void>(resolve => { held = resolve; }) };
+}

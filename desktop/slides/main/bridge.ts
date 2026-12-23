@@ -12,7 +12,7 @@
 import { randomBytes } from "node:crypto";
 import { join } from "node:path";
 import type { FolderNote, Granted } from "../../shared/bridge";
-import { readIfThere, removeFile, writeAtomic } from "../../main/atomic";
+import { asideFolder } from "../../main/aside";
 import { keptFolder, refusalFor, troubleWords, whyWords, type FolderDeps, type Program } from "../../main/folder";
 import { COURSE_BUILDER } from "../../main/move";
 import { PUBLISH_LIMIT, tooLong } from "../../main/names";
@@ -64,11 +64,10 @@ export function bridge(deps: Deps) {
   const { fs, grant } = kept, courses = kept.open;
   const filesIn = (folder: SlideFolder) => slideFiles(folder, fs, deps.waits, deps.limits);
   const publishing = publisher({ app: deps.app, fs, waits: deps.waits, most: deps.most });
-  const asideName = (id: string) => join(deps.aside ?? "", `${id}.slides.json`);
+  const asides = deps.aside ? asideFolder(deps.aside, ".slides.json", fs) : undefined;
   /** The copy put aside for a course, when the file there is one the program put there for that course. */
   const aside = async (id: string): Promise<{ against: string; text: string } | undefined> => {
-    if (!deps.aside) return undefined;
-    const bytes = await readIfThere(asideName(id), fs).catch(() => undefined);
+    const bytes = await asides?.read(id);
     if (!bytes) return undefined;
     try { const value: unknown = JSON.parse(bytes.toString("utf8")); return isObject(value) && value.kind === "slides" && value.id === id && typeof value.against === "string" && typeof value.text === "string" ? { against: value.against, text: value.text } : undefined; } catch { return undefined; }
   };
@@ -131,11 +130,10 @@ export function bridge(deps: Deps) {
       const course = check.slideId(id), print = check.print(against);
       if (typeof file !== "string") throw new Refused(check.NOT_UNDERSTOOD);
       check.slideFile(file, course);
-      if (!deps.aside) throw new Refused(check.NOT_UNDERSTOOD);
-      await fs.mkdir(deps.aside, { recursive: true });
-      await writeAtomic(asideName(course), text({ kind: "slides", id: course, against: print, text: file }), fs);
+      if (!asides) throw new Refused(check.NOT_UNDERSTOOD);
+      await asides.put(course, text({ kind: "slides", id: course, against: print, text: file }));
     },
-    slideAsideClear: async id => { const course = check.slideId(id); if (deps.aside) await removeFile(asideName(course), fs); },
+    slideAsideClear: async id => { const course = check.slideId(id); await asides?.clear(course); },
 
     slideKeepVersion: async (id, how) => (await courses()).keepVersion(check.slideId(id), check.versionHow(how)),
     slideListVersions: async id => (await courses()).listVersions(check.slideId(id)),
