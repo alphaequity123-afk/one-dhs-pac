@@ -38,3 +38,21 @@ Feedback stores daily aggregate categories and page references for one year. It 
 To compare Ask releases, run `npm run quality:compare -- --baseline https://current-app --candidate https://test-app --output output/quality-evaluation.json`. This makes 34 synthetic Ask requests, one at a time, and uses the application's existing model and spending controls. Import the completed JSON on the owner dashboard. The fixed 17-case suite covers eleven families plus brief answers, cross-role use, missing schedule evidence, actual participation, behavioral outcomes and a topic change. Same-endpoint comparisons are calibration only. The report alternates request order, reports paired latency changes and a descriptive bootstrap interval, checks citation references, and requires human review. It never promotes code automatically.
 
 Owner findings record acceptance for work separately from verified resolution. Evidence changes can reopen dismissed findings; a still-present issue can reopen a resolved finding. Source counter changes alone do not override a dismissal. Publication, content edits and resource retirement use existing owner controls and retained revisions. Code changes continue through tests and versioned deployments.
+
+## Each month: ten questions, and what changed
+
+**1. Walk the ten questions.** `scripts/orchestrator/question-walk.mjs` types ten fixed test questions into search on both live applications, opens the page that should answer each one, and checks that the page finishes the question. It needs only Node, signs in nowhere, sends nothing to Ask and changes nothing. It looks at pages and waits, never at a person, and the questions are never taken from what anyone searched or asked.
+
+Before a release:
+
+    node scripts/orchestrator/question-walk.mjs --out output/walk-before
+
+After it is live:
+
+    node scripts/orchestrator/question-walk.mjs --out output/walk-after --before output/walk-before.json
+
+The report lists, for each application, how many of the ten finish, where search offers the page, what is missing and how long each step took. Keep the `.json` file: this month's "after" is next month's "before". Keep the same ten questions in `question-walk.json`, so the months can be compared.
+
+**2. Look at the feedback.** `/manage/quality` shows the last 30 days of "Help improve this page" totals. `/manage/inside-dsd` shows the ideas staff shared. Choose one or two pages to improve.
+
+**3. Tell staff what changed.** On `/manage/inside-dsd`, under "Publish a follow-up", write a title and one or two plain sentences: what people said, and what is different now. It appears at once under "You said, we heard" on Inside DSD (`/one-dsd/amplify/inside-dsd`), newest first, on both applications, because they share one database. The heading stays hidden until the first update is published. Write about the theme. Leave out anyone's own words, and any total under ten.

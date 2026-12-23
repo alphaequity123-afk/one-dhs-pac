@@ -1,0 +1,15 @@
+{
+  "about": "The ten fixed staff questions of the monthly question walk (scripts/orchestrator/question-walk.mjs). They are test questions, never taken from what anyone searched or asked. For each one: search is what the walk types, offers is the address search should list among its own pages or its first three results (a trailing * matches the start of an address), and open is the page that should finish the question (left out when it is the address search offered). shows lists what that page's HTML holds when it does. Keep the same ten from month to month, so one month can be compared with the next.",
+  "questions": [
+    { "id": "interpreter", "question": "How do I get an interpreter?", "search": "get an interpreter", "offers": "/support/right-person", "open": "/r/working-with-an-interpreter", "shows": ["id=\"next-step\"", "/lep/lep-resources/"] },
+    { "id": "plain-notice", "question": "How do I write a notice in plain language?", "search": "plain language notice", "offers": "/practice/plain-language", "shows": ["Rewrite it in plain language"] },
+    { "id": "somali-organizations", "question": "Which Somali organizations are in Hennepin County?", "search": "Somali organizations Hennepin County", "offers": "/community-outreach/organizations?community=somali", "open": "/r/community-somali", "shows": ["id=\"next-step\"", "csc-mn.org"] },
+    { "id": "cadi-dd", "question": "How do the CADI and DD waivers differ?", "search": "difference between CADI and DD waiver", "offers": "/r/community-access-for-disability-inclusion-waiver-policy-summary", "shows": ["id=\"next-step\"", "CADI and DD side by side"] },
+    { "id": "tribal-contact", "question": "Who do I contact about a Tribal Nation?", "search": "Tribal Nation contact", "offers": "/support/directory/tribal-relations", "open": "/r/community-tribal-nations", "shows": ["id=\"next-step\"", "/support/directory/tribal-relations"] },
+    { "id": "accommodation", "question": "How do I ask for an accommodation?", "search": "request an accommodation", "offers": "/support/directory/employee-accommodation", "open": "/r/dc-s83-requesting-a-reasonable-accommodation", "shows": ["id=\"next-step\"", "/support/directory/employee-accommodation"] },
+    { "id": "team-discussion", "question": "What can my team discuss in 20 minutes?", "search": "20 minute team discussion", "offers": "/learn/leadership/team-kits", "shows": ["Team discussion kits"] },
+    { "id": "march-9", "question": "What is observed on March 9?", "search": "March 9 observance", "offers": "/minnesota-communities/calendar?*", "shows": ["March 9"] },
+    { "id": "equity-analysis", "question": "Where do I start an equity analysis?", "search": "equity analysis", "offers": "/learn/equity-toolkit", "shows": ["DHS Equity Analysis Toolkit"] },
+    { "id": "interview-panel", "question": "How do I set up a fair interview panel?", "search": "interview panel", "offers": "/r/dc-l54-inclusive-interview-panels-and-structured-interv", "shows": ["interview panels"] }
+  ]
+}
