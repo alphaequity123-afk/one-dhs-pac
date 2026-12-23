@@ -6,6 +6,6 @@
     "types": ["node"],
     "paths": { "@/*": ["../*"] }
   },
-  "include": ["main/**/*.ts", "preload/**/*.ts", "renderer/**/*.ts", "renderer/**/*.tsx", "shared/**/*.ts", "tests/**/*.ts", "types.d.ts"],
+  "include": ["main/**/*.ts", "preload/**/*.ts", "renderer/**/*.ts", "renderer/**/*.tsx", "shared/**/*.ts", "slides/**/*.ts", "slides/**/*.tsx", "tests/**/*.ts", "types.d.ts"],
   "exclude": ["node_modules", "dist"]
 }

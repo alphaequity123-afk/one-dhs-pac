@@ -148,7 +148,6 @@ export function bridge(deps: Deps) {
     return next;
   };
   const asideName = (id: string) => join(deps.aside ?? "", `${id}.json`);
-  const notYet = async (): Promise<never> => { throw new Refused("Course Builder cannot keep slide courses yet."); };
 
   const calls: { [Name in keyof Bridge]: (...args: unknown[]) => ReturnType<Bridge[Name]> } = {
     list: async () => (await courses()).list(),
@@ -311,14 +310,6 @@ export function bridge(deps: Deps) {
     about: async () => deps.about,
     closeReady: async () => { deps.closeReady(); },
     closeHeld: async () => { deps.closeHeld?.(); },
-
-    // The slide builder's calls (shared/bridge.ts). Until the slide store is built, each one refuses in plain words.
-    slideList: notYet, slideUnread: notYet, slideStart: notYet, slideRemove: notYet, slideRestore: notYet, slideOpen: notYet, slidePut: notYet,
-    slideAsideGet: notYet, slideAsidePut: notYet, slideAsideClear: notYet,
-    slideKeepVersion: notYet, slideListVersions: notYet, slideGetVersion: notYet, slideRemoveVersion: notYet,
-    slidePublishedList: notYet, slidePublishedGet: notYet, slidePublish: notYet,
-    slideAddChosen: notYet, slideAddBegin: notYet, slideAddChunk: notYet, slideAddEnd: notYet, slideAddCancel: notYet,
-    slideFiles: notYet, slideFileRemove: notYet, slideCaptions: notYet, slideChooseSave: notYet, slideChoosePublish: notYet,
   };
   // Calls that are still at work are counted, so the application never quits in the middle of one (`idle`).
   let running = 0;
