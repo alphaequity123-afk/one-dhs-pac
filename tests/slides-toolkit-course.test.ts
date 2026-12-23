@@ -93,6 +93,12 @@ describe("the Equity Analysis Toolkit slide course", () => {
       }
     }
   });
+
+  it("puts no guess about the people in a photograph into its file name", () => {
+    // A package names each picture file by its id, so the id says no more than which picture it is.
+    const pictures = course.media.filter(item => item.kind === "picture").map(item => item.id);
+    expect(pictures.filter(id => !/^pic(?:cover|photo|people|sheet)\d\d[a-z]?$/.test(id))).toEqual([]);
+  });
 });
 
 describe("setting the storyboard's quotation marks", () => {

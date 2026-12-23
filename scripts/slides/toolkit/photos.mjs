@@ -14,8 +14,12 @@ const LARGE = { shape: 16 / 9, width: 3840, height: 2160 };
 const lesson = (n, alt, heads) => ({ id: `picphoto${n}`, src: `/equity-toolkit-player/photos/lesson-${n}-2560.webp`, alt, heads, ...LESSON });
 /** A second or third photograph of a lesson, made for one of its slides. */
 const second = (n, alt, heads, letter = "b") => ({ id: `picphoto${n}${letter}`, src: `/equity-toolkit-player/photos/lesson-${n}-${letter}.webp`, alt, heads, ...WIDE });
-/** A photograph from the course's people library: used for what the people in it are doing, never to stand for a group. */
-const people = (name, alt, heads) => ({ id: `picl${name.replaceAll("-", "")}`.slice(0, 16), src: `/equity-toolkit-player/people/${name}.webp`, alt, heads, ...LARGE });
+/**
+ * A photograph from the course's people library: used for what the people in it are doing, never to stand for a group.
+ * Its id is a number, because a package names the picture's file by it.
+ */
+let numbered = 0;
+const people = (name, alt, heads) => ({ id: `picpeople${String(++numbered).padStart(2, "0")}`, src: `/equity-toolkit-player/people/${name}.webp`, alt, heads, ...LARGE });
 
 export const COVER = { id: "piccover01", src: "/equity-toolkit-player/images/cover.webp", alt: "A woman leads a meeting at the head of a conference table. The whiteboard reads “Nothing about us without us.”", width: 3840, height: 1748, shape: 3840 / 1748, heads: [[0.02, 0.14, 0.4, 0.61], [0.2, 0.29, 0.4, 0.58], [0.3, 0.37, 0.4, 0.58], [0.475, 0.55, 0.21, 0.38], [0.665, 0.74, 0.39, 0.55], [0.75, 0.86, 0.45, 0.66], [0.88, 1, 0.4, 0.64]] };
 
