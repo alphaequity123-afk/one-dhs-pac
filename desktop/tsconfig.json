@@ -6,6 +6,6 @@
     "types": ["node"],
     "paths": { "@/*": ["../*"] }
   },
-  "include": ["main/**/*.ts", "preload/**/*.ts", "renderer/**/*.ts", "renderer/**/*.tsx", "shared/**/*.ts", "slides/**/*.ts", "slides/**/*.tsx", "tests/**/*.ts", "types.d.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["main/**/*.ts", "preload/**/*.ts", "renderer/**/*.ts", "renderer/**/*.tsx", "shared/**/*.ts", "tests/**/*.ts", "types.d.ts"],
+  "exclude": ["node_modules", "dist", "slides", "tests/unit/slides-*.ts", "tests/e2e/slides-*.ts"]
 }

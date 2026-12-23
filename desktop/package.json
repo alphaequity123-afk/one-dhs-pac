@@ -17,7 +17,15 @@
     "test:e2e": "node scripts/e2e.mjs",
     "test": "npm run test:unit && npm run test:e2e",
     "package": "node scripts/package.mjs",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "build:slide-builder": "node scripts/build.mjs slide-builder",
+    "start:slide-builder": "node scripts/start.mjs slide-builder",
+    "typecheck:slide-builder": "node scripts/typecheck.mjs slide-builder",
+    "test:unit:slide-builder": "node scripts/unit.mjs slide-builder",
+    "test:e2e:slide-builder": "node scripts/e2e.mjs slide-builder",
+    "test:slide-builder": "npm run test:unit:slide-builder && npm run test:e2e:slide-builder",
+    "package:slide-builder": "node scripts/package.mjs slide-builder",
+    "icons:slide-builder": "node scripts/icons.mjs slide-builder"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

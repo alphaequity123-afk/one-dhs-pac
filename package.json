@@ -33,6 +33,11 @@
     "desktop:start": "node desktop/scripts/run.mjs start",
     "desktop:test": "node desktop/scripts/run.mjs test",
     "desktop:typecheck": "node desktop/scripts/run.mjs typecheck",
+    "slide-builder:build": "node desktop/scripts/run.mjs build slide-builder",
+    "slide-builder:package": "node desktop/scripts/run.mjs package slide-builder",
+    "slide-builder:start": "node desktop/scripts/run.mjs start slide-builder",
+    "slide-builder:test": "node desktop/scripts/run.mjs test slide-builder",
+    "slide-builder:typecheck": "node desktop/scripts/run.mjs typecheck slide-builder",
     "media:check": "node scripts/media/check-releases.ts && node scripts/media/check-guide-videos.ts",
     "workforce:tag": "node --env-file-if-exists=.env.local scripts/workforce/tag.ts"
   },

@@ -1,0 +1,9 @@
+{
+  "name": "slide-builder-desktop",
+  "productName": "Slide Builder",
+  "version": "0.1.0",
+  "description": "Slide Builder: write a slide course on your own computer, and publish it as a web copy and a SCORM 1.2 file.",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs"
+}
