@@ -11,7 +11,7 @@ concurrency:
   group: slide-builder-on-windows
   cancel-in-progress: true
 env:
-  SOURCE: 550df77932c2212939761efabe04b743022e1b07
+  SOURCE: d1b58d2d1708b7a6be0117d00835c92d2c31bbbd
 jobs:
   install:
     name: Install, open, update, remove
@@ -79,6 +79,13 @@ jobs:
           node desktop/scripts/run.mjs unit slide-builder || failed=1
           node desktop/scripts/run.mjs unit course-builder || failed=1
           exit $failed
+      - name: Two recordings made by Windows itself
+        if: matrix.part == 'unit' && !cancelled()
+        shell: powershell
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File check\windows-recording.ps1 -From source\public\audio\organizational-culture\c1.mp3 -To "$env:RUNNER_TEMP\recordings"; exit $LASTEXITCODE
+      - name: Slide Builder takes the recordings Windows made
+        if: matrix.part == 'unit' && !cancelled()
+        run: node check/windows-recording.mts "$RUNNER_TEMP/recordings"
       - name: How large Windows makes a window
         if: matrix.part == 'window'
         working-directory: source/desktop
