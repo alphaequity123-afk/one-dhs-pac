@@ -23,9 +23,10 @@ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main > .shell:not(.page-ask):not(:has(.pac-band)) > :first-child:is(article, div, section) > :first-child:is(article, div, section, header) > :first-child:is(.crumbs, nav, h1, p) { margin-top: 0 !important; }
 /* The page header (components/page-band.tsx) reaches both edges of the window. Its width is worked out from the
    window, which includes the scroll bar where one takes up room, so it came out a few pixels too wide and the page
-   slid sideways. What passes the edge is cut off there, and on a narrow screen the title lines up with the text. */
+   slid sideways. What passes the edge is cut off there, and where the page is as wide as the window the title lines up with the
+   text. */
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main:has(.pac-band) { overflow-x: clip; }
-@media (max-width: 800px) {
+@media (max-width: 1180px) {
   html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .shell > .pac-band { margin-inline: calc(-1 * var(--shell-pad, 24px)); }
 }
 /* On course pages the folded sections had no room inside, so their arrow sat on the border. */
