@@ -1,4 +1,5 @@
 import { byUnit, currentUnit } from "../unit.ts";
+import { MENU } from "../menu.ts";
 
 /** "One DSD" or "One DHS". One shared set of compact pages; what differs between the two is chosen by byUnit below. */
 const { short, calendar } = currentUnit();
@@ -25,11 +26,8 @@ export type View = keyof typeof paths;
 export const views = Object.keys(paths) as View[];
 export const viewOf = (path: string) =>
   views.find((key) => paths[key] === path);
-export const navigation: [View, string][] = [
-  ["home", "Home"], ["learn", "Learn"], ["practice", "Practice"], ["work", "Act"],
-  ["areas", "Across DHS"], ["leadership", "Leadership"], ["workplace", "Workplace"],
-  ["communities", "Communities"], ["topics", "Topics A–Z"],
-];
+/** The main menu, shared with the rest of the application (lib/menu.ts). */
+export const navigation: [View, string][] = MENU.map(([key, label]) => [key, label]);
 export const recordings: readonly (readonly [label: string, href: string])[] = [
   // Only One DHS's guide has the demonstration videos.
   ...byUnit<[string, string][]>({ dsd: [], dhs: [["Watch the step-by-step demonstrations", "/user-guide#demonstrations-title"]] }),
@@ -216,7 +214,7 @@ export const hubs: Record<View, Hub> = {
       ],
       [
         ...byUnit<[string, string]>({
-          dsd: ["Disability Services Division", "Find division resources in One DHS."],
+          dsd: ["Disability Services Division", "Find division resources. Opens One DHS."],
           dhs: ["The DSD example", "Explore the Disability Services Division."],
         }),
         areaPages + "/dsd",
@@ -224,13 +222,13 @@ export const hubs: Record<View, Hub> = {
       ],
       [
         "Office of Indian Policy",
-        "Find guidance on relations with Tribal Nations.",
+        "Find guidance on relations with Tribal Nations." + byUnit({ dsd: " Opens One DHS.", dhs: "" }),
         areaPages + "/indian-policy",
         "conversation",
       ],
       [
         "Equity and Inclusion",
-        "Find policy and practice resources.",
+        "Find policy and practice resources." + byUnit({ dsd: " Opens One DHS.", dhs: "" }),
         areaPages + "/equity-inclusion",
         "plan",
       ],

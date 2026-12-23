@@ -9,7 +9,7 @@ import { currentUnit } from "@/lib/unit";
  */
 const DOORWAYS = [
   { need: "I have a question about my work", where: "Ask", href: "/ask", what: "Describe the situation in your own words. You'll get an answer with its sources, and a few good questions to explore next." },
-  { need: "I have a decision in front of me", where: "Act", href: "/work", what: "Start from the decision or choose your role, and find a practical first step and a way to check whether it helped." },
+  { need: "I have a decision in front of me", where: "Your work", href: "/work", what: "Start from the decision or choose your role, and find a practical first step and a way to check whether it helped." },
   { need: "I want to learn something new", where: "Learn", href: "/learn", what: "Search for a course, or explore by task, by role or by topic. Courses, learning paths and series are all in one place." },
   { need: "I lead a team, a meeting or a project", where: "Leadership", href: "/learn/leadership", what: "Explore sixteen leadership styles, open a 20-minute team discussion kit, or turn to Leading for equity for the harder moments." },
   { need: "I want to try a situation before it's real", where: "Practice", href: "/one-dsd/workplace/practice", what: "Choose a realistic situation, decide what you would do, and see what follows." },
@@ -24,7 +24,7 @@ const MAP = [
   { title: "Home", href: "/", what: "One card for each part of the program, with a new pick every Monday; the six goals we're working toward together; and shortcuts that start from a task." },
   { title: "Learn", href: "/learn", what: "Every course, learning path and series, with search and ways to explore by task, role or topic." },
   { title: "Practice", href: "/one-dsd/workplace/practice", what: "Realistic situations about services, partnerships and the workplace, plus practice guides for disability services." },
-  { title: "Act", href: "/work", what: "Start from a decision or your role. Plain-language practice, contracts and grants, hiring and belonging, and the division's program areas." },
+  { title: "Your work", href: "/work", what: "Start from a decision or your role. Plain-language practice, contracts and grants, hiring and belonging, and the division's program areas." },
   { title: "Across DHS", href: "/across-dhs", what: "A directory of DHS administrations, offices and divisions, with what each one does." },
   { title: "Leadership", href: "/learn/leadership", what: "The sixteen leadership styles, team discussion kits, simulations, and Leading for equity." },
   { title: "Workplace", href: "/one-dsd/workplace", what: "Speaking up, team learning, everyday practice and Amplify Equity." },

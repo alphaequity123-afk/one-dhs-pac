@@ -38,7 +38,7 @@ describe.runIf(dsd)("One DSD Essentials", () => {
         visible.indexOf("What are you working on?"),
       );
       expect([...visible.matchAll(/<p class="tile-section">([^<]+)<\/p>/g)].map(m => m[1]))
-        .toEqual(["Leadership", "Amplify Equity", "Communities", "Act", "Learn", "Workplace", "Practice", "Begin with equity"]);
+        .toEqual(["Leadership", "Amplify Equity", "Communities", "Your work", "Learn", "Workplace", "Practice", "Begin with equity"]);
       for (const view of views) {
         const page = render(view, { portable });
         expect(page).toContain('href="/" class="brand"');

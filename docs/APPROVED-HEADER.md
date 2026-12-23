@@ -11,3 +11,7 @@ The landing hero image follows the navigation immediately, with the introduction
 The shared One DHS banner and seven visible navigation links also apply to regular pages in the connected program, including Practice, Support, My work, communities and leadership resources. Division names remain part of the content where they describe the responsible program.
 
 Learning pathways retain their return context through related-page visits in the same browser tab. Only the validated pathway ID and optional job-family ID are stored in session storage, using the shared key `one-dhs-learning-trail-v1`; practice notes are not stored by this feature. Explicit pathway URLs take precedence. Opening the main Learn page starts a fresh selection and clears the remembered trail. A return link remains available in both application zones. Keep the two `use-learning-trail.ts` implementations and pathway registries aligned.
+
+## One main menu (December 2026)
+
+Every page of both applications shows the same nine places in the same order under the banner: Home, Learn, Practice, Your work, Across DHS, Leadership, Workplace, Communities and Topics A–Z. They stay in view at every width and wrap into even rows on narrow screens. The Menu button adds Library, Begin with equity, Culture Navigator, Audio library and Support. `lib/menu.ts` is the only list; the compact pages, the shared header and the community stories read it. The Equity Analysis Toolkit course keeps its own course header.

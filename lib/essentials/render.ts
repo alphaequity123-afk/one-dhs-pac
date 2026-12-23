@@ -1,3 +1,4 @@
+import { MORE_PLACES } from "../menu.ts";
 import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
 import { startDecision } from "./start-decision.ts";
@@ -209,7 +210,7 @@ export function render(view: View, options: Options = {}) {
   const catalog = directory
     ? `<section class="section" id="directory">
  <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
- ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
+ ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.' + (dsd ? " Each area’s page opens in One DHS." : "") + '</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
  <label for="filter">${view === "areas" ? "Find an area" : view === "topics" ? "Find a topic" : "Find a community"}</label><input id="filter" type="search" aria-describedby="filter-note" placeholder="${view === "areas" ? "Try housing" : view === "topics" ? "Try language access" : "Try Somali"}">
  <p class="note" id="filter-note">${privateText}</p><p role="status" id="matches"></p>
  <ul class="rows" id="entries">${rows(entries.sort(([a], [b]) => a.localeCompare(b)))}</ul></section>`
@@ -266,10 +267,7 @@ export function render(view: View, options: Options = {}) {
     "Menu",
     `<nav aria-label="Program"><ul class="results">${rows([
       ...navigation.map(([key, label]) => [label, paths[key]]),
-      ["Begin with equity", paths.start],
-      ["Navigator", "/culture-navigator"],
-      ["Audio library", "/audio-library"],
-      ["Support", "/support"],
+      ...MORE_PLACES,
     ])}</ul></nav>`,
   );
   const media = dialog(

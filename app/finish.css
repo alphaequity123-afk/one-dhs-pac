@@ -24,19 +24,26 @@ html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8
 /* A breadcrumb above a banner keeps a little air on both sides. */
 html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) main .shell:has(> .pac-band) > .crumbs:first-child { margin-block: 14px 12px !important; }
 
-/* Header: the Menu button never repeats a navigation row that is already showing.
-   One DHS: from 601px the whole navigation row is visible, so the Menu button is not shown.
-   One DSD: from 851px the row shows seven pages and Menu lists only the pages the row lacks, on the same left edge;
-   below 851px the row would lose pages, so it is hidden and Menu carries the whole list. */
-@media screen and (min-width: 601px) {
-  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header:not([data-unit="dsd"]) .utilities .menu-button { display: none !important; }
-}
-@media screen and (min-width: 851px) {
-  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header[data-unit="dsd"] .nav li.in-quick-row { display: none !important; }
-  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header[data-unit="dsd"] .nav ul { max-width: var(--r-site) !important; margin-inline: auto !important; padding-inline: 24px !important; gap: 0 16px !important; box-sizing: border-box !important; }
-}
+/* Header: one main menu on every page of both applications (lib/menu.ts), laid out as on the compact pages.
+   The nine places stay in view at every width, and the Menu button adds only the places the row does not list. */
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu ul { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; max-width: var(--r-site); margin: 0 auto; padding: 0 24px; list-style: none; box-sizing: border-box; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu li { display: flex; margin: 0; padding: 0; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu a { display: flex; align-items: center; min-height: 44px; padding: 4px 3px 2px; border-bottom: 4px solid transparent; color: #fff; font-size: .95rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu a:hover { border-bottom-color: #8dc6ea; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu a[aria-current] { border-bottom-color: #a2dc51; font-weight: 700; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .nav:not(.is-open) { display: none !important; }
+html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .nav ul { max-width: var(--r-site) !important; margin-inline: auto !important; padding-inline: 24px !important; box-sizing: border-box !important; }
 @media screen and (max-width: 850px) {
-  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header[data-unit="dsd"] .dsd-quick-nav { display: none !important; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu ul { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 .35rem; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu li { justify-content: center; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu a { justify-content: center; text-align: center; }
+}
+@media screen and (max-width: 600px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu ul { grid-template-columns: .88fr 1fr 1.22fr; padding: 0 12px; }
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu a { font-size: .9rem; }
+}
+@media screen and (max-width: 352px) {
+  html body:not(#f1):not(#f2):not(#f3):not(#f4):not(#f5):not(#f6):not(#f7):not(#f8):not(#f9) header.site-header .main-menu ul { grid-template-columns: 1fr 1fr; }
 }
 
 /* Field outlines that can be seen: at least 3:1 against the page (WCAG 1.4.11). The focus ring is unchanged. */
