@@ -9,8 +9,8 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picpeople08",
-   "alt": "A person at work."
+   "media": "picphoto05c",
+   "alt": "Two people at work together."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -38,11 +38,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picpeople08",
+        "media": "picphoto05c",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "96% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "title",
@@ -6856,14 +6856,14 @@
   ],
   "media": [
    {
-    "id": "picpeople08",
+    "id": "picphoto05c",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
     "type": "image/webp",
-    "bytes": 626238,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person explains while another listens and takes notes."
+    "bytes": 219444,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A man listens to a young woman who has a tablet in front of her."
    },
    {
     "id": "picphoto06c",

@@ -1,6 +1,6 @@
 /**
  * The 16 leadership style courses, each its own short slide course (program owner, December 23, 2026), narrated in the
- * owner's voice with the Toolkit's music under the welcome and the close. Every course answers two questions: how the
+ * owner's voice with the program's music at the opening, the start of each main part and the close. Every course answers two questions: how the
  * style can advance equity, and where it can get in the way.
  *
  * - The learner chooses a role first. The example in "Your turn" is the one for that role, and every other role's
