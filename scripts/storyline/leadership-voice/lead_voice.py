@@ -24,7 +24,7 @@ def chunk_audio(ch):
         d = np.load(path); return d["w"], float(d["score"]), float(d["wps"]), int(d["attempts"]), int(d["rate"])
     best = None
     for attempt in range(4):
-        seed = int(hashlib.sha256(f"gary:{ch}:{attempt}".encode()).hexdigest()[:8], 16)
+        seed = int(hashlib.sha256(f"voice:{ch}:{attempt}".encode()).hexdigest()[:8], 16)
         with torch.inference_mode():
             torch.manual_seed(seed)
             waves, rate = model.generate_voice_clone(text=ch, language="English", voice_clone_prompt=prompt,
