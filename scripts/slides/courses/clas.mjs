@@ -29,10 +29,10 @@ const expected = [], words = text => text.split(/\s+/).length;
 /** The first of these, and the second where the two are short enough to stand together. */
 const few = (items, room = 30) => (items[1] && words(items[0]) + words(items[1]) <= room ? items.slice(0, 2) : items.slice(0, 1));
 const short = (text, most = 2) => few(picks(text, { most, room: 30 }));
-const LOOKS = [["leaflet", "front desk"], ["04b", "12b"], ["talking", "13b"], ["reading", "leaflets"], ["12", "10b"], ["06b", "06c"], ["05", "figures"], ["listening", "07b"], ["13", "09b"]];
+const LOOKS = [["01b", "10"], ["04b", "12b"], ["13b", "05c"], ["08b", "02"], ["12", "07"], ["06b", "06"], ["05", "11"], ["03b", "06c"], ["13", "09b"]];
 
 course.lesson("Welcome");
-course.cover([title, ...modules[0].sections[0].paragraphs], [title], "", ["leaflet", "front desk", "12"]);
+course.cover([title, ...modules[0].sections[0].paragraphs], [title], "", ["13b", "01b", "12"]);
 expected.push(title);
 course.menu("The nine lessons", modules.map((m, i) => `Part ${i + 1}: ${m.title}`), modules.map((m, i) => [`${i + 1}. ${m.title}`, course.idOf(i + 2, 1)]));
 for (let i = 0; i < standards.length; i += 5) {

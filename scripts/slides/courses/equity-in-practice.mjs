@@ -65,8 +65,8 @@ const minutes = course.modules.reduce((n, m) => n + m.minutes, 0);
 slide(course.title, [course.title, course.eyebrow, `About ${minutes} minutes across ${course.modules.length} lessons · Start with the foundation module · Voluntary learning`, course.summary], (d, s, p) => {
   layouts.paperCover(d, s.title, at => c.photo(d, at, p, { alt: ["A meeting room.", "A person at work.", "Two people at work together.", "Three people at work together."][viewOf(p, at.w, at.h).people] ?? "People at work together.", name: "Cover picture" }), "For all DSD staff · Voluntary learning");
 }, pic("08", "12", "03", "07"));
-beside("What this course covers", [course.summary], ["The DHS Equity Policy", "How our work connects", "The Equity Analysis Toolkit", "Six ADSA equity goals"], pic("map", "three talk", "01"), { style: "list" });
-beside("Put this learning to use", [course.putToUse], ["Complete the foundation module", "Then choose three goal modules with your supervisor"], pic("calendar", "planner", "notebook"), { side: "right" });
+beside("What this course covers", [course.summary], ["The DHS Equity Policy", "How our work connects", "The Equity Analysis Toolkit", "Six ADSA equity goals"], pic("01", "08", "12"), { style: "list" });
+beside("Put this learning to use", [course.putToUse], ["Complete the foundation module", "Then choose three goal modules with your supervisor"], pic("13", "04", "11b"), { side: "right" });
 halves("What you’ll practice", course.practice, [{ fill: "navy", head: "Foundation", items: ["One practice case", "Two policy checks"] }, { fill: "light", head: "Each goal", items: ["One check", "One five-minute action"] }]);
 slide("Course outline", course.modules.flatMap(m => [`${m.label}: ${m.title} (${m.minutes} minutes)`, m.summary]), (d, s) => c.menu(d, s,
   ["Foundation", "1. Disparities", "2. Engagement", "3. Hiring", "4. Learning", "5. Contracts", "6. Communication"],
@@ -76,7 +76,7 @@ objectives(["What you’ll be able to do", ...foundation.objectives], ["Explain 
 
 const chairTopic = topic("Pull up a chair"), chair = chairTopic.paragraphs;
 thought("Pull up a chair", [chair[0]], ["Pull up a chair.", "A few minutes before you start."]);
-beside("The daily reality", [chair[1]], ["34 staff interviews", "“Equity can feel like an extra assignment”"], pic("03b", "listening", "05c", "01b"), { ladder: [52, 48, 44] });
+beside("The daily reality", [chair[1]], ["34 staff interviews", "“Equity can feel like an extra assignment”"], pic("03b", "05c", "01b"), { ladder: [52, 48, 44] });
 thought("A fair question", [chair[1]], ["Is this actually my job?", "Full caseloads. Tight deadlines. Shifting guidelines."]);
 halves("The plain truth", [chair[2]], [{ fill: "navy", head: "Your part", items: ["An equity lens is part of everyday work"] }, { fill: "light", head: "DHS’s part", items: ["Tools and training"] }]);
 thought("No special title needed", [chair[3]], ["Who does this help?", "Who might hit a roadblock? How will we check?"]);
@@ -85,11 +85,11 @@ bands("In short", chairTopic.points, ["Part of everyone’s daily work", "DHS (I
 const how = topic("How this course works");
 halves("How this course works", [how.intro], [{ fill: "navy", head: "Everyone", items: ["Takes the foundation module first"] }, { fill: "light", head: "Then", items: ["You and your supervisor pick three goals"] }]);
 bands("Your pathway", how.cards.flatMap(card => [card.title, card.body]), [["Foundation", "Policy, connections, Toolkit"], ["Goals 1 to 3", "Disparities, engagement, hiring"], ["Goals 4 to 6", "Learning, contracts, communication"], ["For you", "Foundation, then your three goals"]].map(([head, words], i) => ({ fill: FILLS[i], head, words })));
-beside("Decisions you make every week", how.after, ["Agreements, letters, rates, data, hiring", "The other goals still apply"], pic("notebook", "writing", "planner", "07"));
+beside("Decisions you make every week", how.after, ["Agreements, letters, rates, data, hiring", "The other goals still apply"], pic("07", "11b", "08b"));
 
 const why = topic("Why the DHS Equity Policy exists");
-beside("Why the policy exists", [why.title, why.paragraphs[0]], ["It applies to every DHS employee", "Partners take it on through agreements"], pic("documents", "page", "reading", "02"), { side: "right" });
-slide("What the policy sets out", [why.paragraphs[1], why.links[0].label], (d, s, p) => c.besidePhoto(d, s, p, ["Equity committees", "Workforce and contracts", "Community engagement", "CLAS Standards", link(why.links[0].label, why.links[0].href)], { fill: "light", alt: altFor(p, 704, 608), ladder: [40, 36, 32] }), pic("three laptop", "leaflet", "12"));
+beside("Why the policy exists", [why.title, why.paragraphs[0]], ["It applies to every DHS employee", "Partners take it on through agreements"], pic("02", "08b", "10"), { side: "right" });
+slide("What the policy sets out", [why.paragraphs[1], why.links[0].label], (d, s, p) => c.besidePhoto(d, s, p, ["Equity committees", "Workforce and contracts", "Community engagement", "CLAS Standards", link(why.links[0].label, why.links[0].href)], { fill: "light", alt: altFor(p, 704, 608), ladder: [40, 36, 32] }), pic("14", "12", "01"));
 bands("Part of daily work", [why.paragraphs[2], ...why.points], [{ fill: "navy", words: "Not a side assignment", bold: true }, { fill: "light", words: "DHS provides the toolkit, education and training" }]);
 const pc1 = topic("Policy check 1");
 quiz(pc1.title, [pc1.statement], "The Toolkit only applies to new statewide legislation and formal rule changes.", ["True", "False"], [full(pc1.wrong), full(pc1.right)], 2);
@@ -116,7 +116,7 @@ steps.tabs.forEach((tab, i) => slide(tab.label, [tab.heading, ...tab.body], (d, 
 }));
 
 const one = topic("Practice, part 1: reading the evidence");
-beside("Practice: reading the evidence", [one.title, one.situation[0]], ["Two lead agencies", "How soon do services start?"], pic("05", "figures", "05b"), { ladder: [52, 48, 44] });
+beside("Practice: reading the evidence", [one.title, one.situation[0]], ["Two lead agencies", "How soon do services start?"], pic("05", "11", "05b"), { ladder: [52, 48, 44] });
 halves("Within 90 days", one.situation.slice(1, 3), [{ fill: "navy", head: "75%", items: ["Metro agency: 36 of 48 people have providers"] }, { fill: "light", head: "50%", items: ["Greater Minnesota agency: 24 of 48"] }]);
 thought("The gap", [one.situation[3]], ["A 25-point gap.", "Numbers for practice. Look at data and engagement."]);
 quiz("Your choice, part 1", [one.prompt, ...one.options.map(o => o.text)], "What should the team do first?",
@@ -140,12 +140,12 @@ goOn("What comes next", [done0], "Take your team’s three goals.", [[`Next: Goa
 
 // ----- Lessons 2 to 7: one for each goal ------------------------------------------------------------------------
 const GOAL_PICTURES = [
-  [pic("05", "03", "02"), pic("03b", "05c", "figures", "01b"), pic("04b", "front desk", "documents", "07b")],
-  [pic("06", "08", "12"), pic("06b", "12b", "06c", "04b"), pic("06c", "talking", "listening", "07b")],
-  [pic("07", "12", "03"), pic("10b", "hallway", "explaining", "14b"), pic("10c", "card", "08b", "writing")],
-  [pic("09", "10", "04"), pic("05b", "09b", "calendar", "10b"), pic("09b", "notebook", "explaining", "05b")],
-  [pic("11", "02", "04"), pic("11b", "one page", "documents", "08b"), pic("08b", "two pages", "report", "11b")],
-  [pic("13", "09", "10"), pic("13b", "leaflets", "front desk", "reading"), pic("leaflet", "leaflets", "13b", "copier")],
+  [pic("05", "03", "02"), pic("01b", "03b", "05c"), pic("11", "10", "05")],
+  [pic("06", "08", "12"), pic("06b", "12b", "06c", "04b"), pic("06c", "06b", "12b")],
+  [pic("07", "12", "03"), pic("08b", "10b", "14b"), pic("10c", "14b", "10b")],
+  [pic("09", "10", "04"), pic("05b", "09b", "10b"), pic("09b", "05b", "09")],
+  [pic("11", "02", "04"), pic("11b", "08b", "02"), pic("08b", "11b", "02")],
+  [pic("13", "09", "10"), pic("13b", "05c", "01b"), pic("10c", "13b", "08b")],
 ];
 /** The few words for each goal's slides. */
 const SHORT = [

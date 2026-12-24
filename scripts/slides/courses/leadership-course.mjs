@@ -288,7 +288,7 @@ export function buildStart({ jobs } = {}) {
   course.photoTurn = 11;
 
   course.lesson("Welcome");
-  course.cover(said[`${START}/cover`].text.split("\n"), "Know your style and its effect on others.", "", ["listening", "06c"], voice("cover"));
+  course.cover(said[`${START}/cover`].text.split("\n"), "Know your style and its effect on others.", "", ["05c", "06c"], voice("cover"));
   course.idea("What you'll do", { say: words.objectives.say, lines: words.objectives.see, as: "over", voice: voice("objectives") });
 
   course.lesson("Why style matters");

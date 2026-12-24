@@ -28,7 +28,7 @@ const slug = process.argv[2];
 /** The lessons: chapter headings from the brief, grouped as they stand in it. A lesson's name is made of its chapters' own. */
 const COURSES = {
   "african-american": {
-    id: "blackminnesota", pictures: ["notes", "06b", "06", "12b", "listening"],
+    id: "blackminnesota", pictures: ["notes", "aa-meeting", "aa-many", "aa-home", "aa-intro"],
     lessons: [
       ["Origins, geography and migration", ["A Note on This Guide", "Origins and the Founding of a People", "The Geography of African America", "The Great Migration — Foundational Demographic Event"]],
       ["Family", ["Family"]],
@@ -46,7 +46,7 @@ const COURSES = {
     ],
   },
   khmer: {
-    id: "khmerminnesota", pictures: ["writing", "12b", "04b", "06c", "going over"],
+    id: "khmerminnesota", pictures: ["writing", "kh-desk"],
     lessons: [
       ["Origins, geography and the camps", ["A Note on This Guide", "Origins and the Founding of a People", "The Geography of the Khmer World", "Khmer Rouge, 1975–1979, and the Camps — Foundational Event"]],
       ["Family, Minnesota history and core concepts", ["Family", "Minnesota and Cambodian History", "Khmer — the heart of a people", "Core Concepts"]],

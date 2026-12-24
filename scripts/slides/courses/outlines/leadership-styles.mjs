@@ -4,7 +4,7 @@
  * the choice comes: after the risk to fair service, before the conversation gives its own answer.
  */
 export const STYLES = {
-  authoritarian: { id: "styleauthority", pictures: ["three talk", "05"], slides: [
+  authoritarian: { id: "styleauthority", pictures: ["07", "05"], slides: [
     [0, "The room goes quiet", ["What happens to someone who disagrees?"]],
     [2, "Authority for its own sake", ["Compliance becomes the goal"]],
     [4, "Firm is not the same", ["Directive: firm because the work needs it", "Authoritarian: firm to keep power"]],
@@ -19,7 +19,7 @@ export const STYLES = {
     [21, "What to do", ["Explain the reasons", "Ask one question before you respond"], "do"],
     [22, "A question to carry with you", ["When someone disagrees with you in front of others, what do you feel first?"]],
   ] },
-  directive: { id: "styledirective", pictures: ["05c", "07b"], slides: [
+  directive: { id: "styledirective", pictures: ["03b", "09"], slides: [
     [0, "The system is down", ["Today, by phone, and never at this scale"]],
     [2, "A clear goal, method and deadline", ["A tool for the moment, not a personality"]],
     [4, "Directive or authoritarian?", ["Step in decisively and explain why", "Step back once the moment has passed"]],
@@ -34,7 +34,7 @@ export const STYLES = {
     [21, "What to do", ["Explain the reason behind every directive"], "do"],
     [22, "A question to carry with you", ["Which of your directions this month were truly needed?"]],
   ] },
-  transactional: { id: "styletransaction", pictures: ["10b", "12b"], slides: [
+  transactional: { id: "styletransaction", pictures: ["10b", "11"], slides: [
     [0, "Her numbers are lower", ["She is arranging interpreters and accessible formats"]],
     [2, "A clear exchange", ["Clear goals, and recognition when they are met"]],
     [4, "Two parts to it", ["Reward: recognize what was delivered", "Exception: step in when something slips"]],
@@ -49,7 +49,7 @@ export const STYLES = {
     [20, "What to do", ["Balance speed with quality", "Pair the measures with purpose"], "do"],
     [21, "A question to carry with you", ["What important work on your team does not show up in any measure?"]],
   ] },
-  procedural: { id: "styleprocedural", pictures: ["notes", "10"], slides: [
+  procedural: { id: "styleprocedural", pictures: ["11b", "10"], slides: [
     [0, "The letter went to an old address", ["The rule says: back of the line"]],
     [2, "Rules, not preferences", ["Predictable and fair, no matter who holds the job"]],
     [4, "It begins with respect", ["The leader is bound by the rules like everyone else"]],
@@ -119,7 +119,7 @@ export const STYLES = {
     [18, "What to do", ["Fix access barriers now", "Ask what support would help most"], "do"],
     [19, "A question to carry with you", ["When do you assume someone is ready, and when do you ask them?"]],
   ] },
-  participative: { id: "styleparticipate", pictures: ["three talk", "14b"], slides: [
+  participative: { id: "styleparticipate", pictures: ["09b", "14b"], slides: [
     [0, "The same three people talk", ["Everyone else nods along or stays quiet"]],
     [2, "Input first, then a decision", ["The leader keeps the final call"]],
     [4, "What changes is ownership", ["“I was told to do this”", "“We built this”"]],
@@ -133,7 +133,7 @@ export const STYLES = {
     [18, "What to do", ["Keep civil rights off the voting table", "Recognize people for their advice"], "do"],
     [19, "A question to carry with you", ["Whose ideas tend to shape your decisions, and whose rarely reach you?"]],
   ] },
-  "laissez-faire": { id: "stylelaissez", pictures: ["12b", "05"], slides: [
+  "laissez-faire": { id: "stylelaissez", pictures: ["02b", "12"], slides: [
     [0, "Nobody knows how it happened", ["Newer and remote staff get the hardest cases"]],
     [2, "Letting things happen", ["Stepping back from the leadership role itself"]],
     [4, "What is missing?", ["Delegation: the goal, the limits, and where to get help", "Laissez-faire: none of these"], "behaviors"],
@@ -175,7 +175,7 @@ export const STYLES = {
     [18, "What to do", ["Name one lead and one approver for every phase"], "do"],
     [19, "A question to carry with you", ["What leadership work happens on your team that no one officially owns?"]],
   ] },
-  servant: { id: "styleservantlead", pictures: ["listening", "13b"], slides: [
+  servant: { id: "styleservantlead", pictures: ["05c", "13b"], slides: [
     [0, "The same workaround, again", ["The system is hard to use with a screen reader"]],
     [2, "The pyramid, upside down", ["The leader’s first job is to remove barriers"]],
     [4, "It is not being soft", ["It serves growth and mission, not short-term comfort"]],
@@ -189,7 +189,7 @@ export const STYLES = {
     [18, "What to do", ["Fix it so the next ten people never meet it"], "do"],
     [19, "A question to carry with you", ["Which barriers are you helping people work around that you could help remove?"]],
   ] },
-  coaching: { id: "stylecoaching", pictures: ["10b", "listening"], slides: [
+  coaching: { id: "stylecoaching", pictures: ["10b", "10c"], slides: [
     [0, "Twenty minutes before the big meeting", ["She has never run a meeting like this"]],
     [2, "Ask before you tell", ["Everyday challenges are chances to learn"]],
     [4, "It is not only being positive", ["Holding back hard feedback takes away the chance to grow"]],
@@ -203,7 +203,7 @@ export const STYLES = {
     [18, "What to do", ["Coach everyone, at least twice a year", "Track who gets stretch work"], "do"],
     [19, "A question to carry with you", ["Who on your team usually gets twenty minutes like this from you, and who does not?"]],
   ] },
-  ethical: { id: "styleethicallead", pictures: ["14", "notes"], slides: [
+  ethical: { id: "styleethicallead", pictures: ["14", "02"], slides: [
     [0, "A rule that feels fair", ["It applies to everyone, and it leaves one person out"]],
     [2, "Values that hold when it is hard", ["The moral person", "The moral manager"]],
     [4, "People can see the reasoning", ["Predictable leaders are trusted"]],

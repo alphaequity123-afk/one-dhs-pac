@@ -90,7 +90,7 @@ const cited = [], expected = [title, ...desc], taken = new Set();
 const own = (words, lesson) => { words = words.length > 104 ? `${words.slice(0, 104).replace(/[\s,;:—-]+\S*$/, "")}` : words; let entry = words, n = 2; if (taken.has(entry)) entry = `Lesson ${lesson}: ${words}`; while (taken.has(entry)) entry = `Lesson ${lesson}: ${words} (${n++})`; taken.add(entry); return entry.slice(0, 118); };
 
 course.lesson("Welcome");
-course.cover([title, ...desc], picks(desc.join(" "), { most: 1, room: 26 }), "", [...cover, "12", "leaflet"]);
+course.cover([title, ...desc], picks(desc.join(" "), { most: 1, room: 26 }), "", [...cover, "12", "01"]);
 if (lessons.length > 1) course.menu(lessons.length > 5 ? "The lessons" : "In this course", lessons.map((l, i) => `Lesson ${i + 1}: ${l.lesson}`), lessons.map((l, i) => [`${i + 1}. ${short(l.lesson)}`, course.idOf(i + 2, 1)]));
 
 /** A lesson's name on a button, which holds 80 letters: a longer one is called by its words before the colon. */
