@@ -22,11 +22,13 @@ Cues mark turning points only, never every slide. Moments vary in tempo and ener
 
 The program owner chose two themes (2026-12-24), both by Kevin MacLeod under Creative Commons Attribution 4.0:
 
-- **The default theme** (bright piano and guitar), for the community briefs, the trainings, and any new course unless
-  the owner says otherwise. The composer's own slower version of the same piece carries the story openings and the
-  moments to think.
-- **The second theme** (calmer, lower), for the Equity Analysis Toolkit and courses built on it, the leadership courses,
-  and the race and racism courses.
+- **The default theme** (bright piano and guitar) frames every course: the community briefs, the trainings, the
+  leadership courses, the race and racism courses and any new course. The composer's own slower version of the same
+  piece carries the story openings and the moments to think.
+- **The second theme** (calmer, lower) stays with the DHS Equity Analysis Toolkit alone, which keeps the music it has.
+
+Any other music in a course, such as a short cue between parts, is used only under a licence that allows it in courses
+shared with staff (Creative Commons Attribution 4.0 or public domain), and is credited by artist only.
 
 A course names its theme once and never switches inside a course, so each kind of cue keeps one meaning for the
 learner. The race and racism courses keep cues between parts only: no music before or under a painful story.
