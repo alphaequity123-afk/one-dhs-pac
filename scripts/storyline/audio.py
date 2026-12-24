@@ -57,11 +57,9 @@ def music_bed(music, start, seconds):
 
 
 # The program's audio standard (program owner, 2026-12-24): a short musical opening that falls under the voice and fades
-# away, no music under the teaching, short cues at turning points (a new lesson, a story opening, an action step), a
-# moment of soft music to think after a story's opening question, and the theme again at the close, ending on the
-# song's own closing chord. Where music and voice overlap the music sits 20 dB or more under the voice (W3C), and every
+# away, a short cue at the start of each main part of the course (a few in all, never at every slide, action step or
+# story), no music under the teaching, and the theme again at the close, ending on the song's own closing chord. Where music and voice overlap the music sits 20 dB or more under the voice (W3C), and every
 # change in level is gradual. Levels are in dB against -20 dBFS RMS; the narration is set to -18 LUFS.
-STORY = re.compile(r"^(think (about|of|back)|imagine|picture|remember (a|the) time|consider a time)\b", re.I)
 
 
 def piece(music_dir, theme, spec, start, seconds, level, fade, lowpass=None):
@@ -101,31 +99,6 @@ def before(voice, cue):
     return np.concatenate([cue, np.zeros(int(0.1 * RATE), dtype=np.float32), voice]), len(cue) / RATE + 0.1
 
 
-def split_point(voice, approx):
-    """The middle of the silence between two recorded paragraphs, nearest to approx seconds."""
-    z = np.abs(voice) < 1e-6; best, i = None, 0
-    while i < len(z):
-        if z[i]:
-            j = i
-            while j < len(z) and z[j]: j += 1
-            if j - i > 0.05 * RATE and (best is None or abs(j / RATE - approx) < abs(best[1] / RATE - approx)): best = (i, j)
-            i = j
-        else: i += 1
-    return (best[0] + best[1]) // 2 if best and abs(best[1] / RATE - approx) < 1.5 else int(approx * RATE)
-
-
-def story(voice, cut, cue, think):
-    """The cue tucks under the opening question, then soft music while the learner thinks, then the rest."""
-    first, rest = voice[:cut], voice[cut:]
-    lead_in = len(cue) - int(0.9 * RATE); seg = np.zeros(lead_in + len(first), dtype=np.float32)
-    tail = np.zeros(len(seg), dtype=np.float32); tail[: len(cue)] = cue; t = lead_in / RATE
-    seg += tail * envelope([(0, 0), (t - 0.25, 0), (t + 0.05, -22), (t + 0.9, -40), (t + 1.0, -90)], len(seg))
-    seg[lead_in:] += first
-    pause = [np.zeros(int(0.4 * RATE), dtype=np.float32), think, np.zeros(int(0.3 * RATE), dtype=np.float32)]
-    inserted = sum(len(x) for x in pause) / RATE
-    return np.concatenate([seg] + pause + [rest]), t, (cut / RATE, inserted)
-
-
 def stamp(t):
     h, rem = divmod(t, 3600); m, s = divmod(rem, 60)
     return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
@@ -162,18 +135,13 @@ def lines(text):
 
 
 def roles(plan, slides, wav):
-    """What each slide's audio carries: the opening, the closing, a cue before it, a story opening, or the words alone."""
-    heavy = plan.get("heavy", False)  # the race and racism courses: no music before or under a painful story
+    """What each slide's audio carries: the opening, the closing, a cue before a new part, or the words alone."""
     out = {}
     for n, s in enumerate(slides):
         if n == 0: out[s["id"]] = "opening"
         elif n == len(slides) - 1: out[s["id"]] = "closing"
         elif s["kind"] == "section": out[s["id"]] = "lesson"
-        elif s["kind"] in ("act", "form"): out[s["id"]] = "action"
-        else:
-            log = os.path.join(wav, voice_name(plan, s) + ".log.json")
-            chunks = json.load(open(log))["chunks"] if os.path.exists(log) else []
-            out[s["id"]] = "story" if (not heavy and len(chunks) > 1 and STORY.match(chunks[0]["text"].strip())) else None
+        else: out[s["id"]] = None
     return out
 
 
@@ -188,7 +156,7 @@ def main():
     theme = THEMES[plan.get("music", DEFAULT)]
     slides = [s for s in plan["slides"] if s["kind"] != "question"]
     role = roles(plan, slides, wav)
-    turn = {"lesson": 0, "action": 0, "story": 0}
+    turn = {"lesson": 0}
     pick = {}
     for s in slides:  # each cue takes the next bar in its list, in slide order, whichever slides are exported now
         r = role[s["id"]]
@@ -209,18 +177,10 @@ def main():
             samples, lead = opening(voice, theme, music_dir); music = [(0.3, lead - 0.2)]
         elif r == "closing":
             samples, lead = closing(voice, theme, music_dir); music = [(lead + v + 0.4, len(samples) / RATE - 0.5)]
-        elif r in ("lesson", "action"):
+        elif r == "lesson":
             spec = theme[r]
             samples, lead = before(voice, piece(music_dir, theme, spec, pick[s["id"]], spec["bar"] / spec["tempo"], -4, 0.9))
             music = [(0.0, lead - 0.2)]
-        elif r == "story":
-            spec, th = theme["story"], theme["think"]
-            cue = piece(music_dir, theme, spec, pick[s["id"]], spec["bar"] / spec["tempo"] + 0.9, -4, 0.5)
-            think = piece(music_dir, theme, th, th["start"], 7.0, -11, 2.5, lowpass=th["lowpass"])
-            k = int(0.6 * RATE); think[:k] *= np.linspace(0, 1, k)
-            cut = split_point(voice, log["chunks"][1]["start"] / TEMPO)
-            samples, lead, shift = story(voice, cut, cue, think)
-            music = [(0.0, lead - 0.2), (lead + cut / RATE + 0.4, lead + cut / RATE + 0.4 + len(think) / RATE)]
         else: samples, lead, music = voice, 0.0, []
         base = os.path.join(pack, "Narration", scene_folder(s["scene"]), slug(s["title"]))
         encode(samples, base + ".mp3", fade_in=r is None)

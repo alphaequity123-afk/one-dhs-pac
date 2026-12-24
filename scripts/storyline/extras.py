@@ -288,8 +288,8 @@ def build_sheet(plan, index, out):
         ["Practice questions.xlsx", "The seven practice questions with feedback for every answer, in Articulate’s import format. "
                                     "Practice questions.txt is the same set as a text file."],
         ["Narration", "One MP3 for each slide, read in the owner’s voice, with a captions file (.vtt) of the same name. "
-                      "The music follows the program’s audio standard: a short opening, brief cues at turning points, a moment of soft music "
-                      "to think, and the theme again at the close. The teaching itself has no music."],
+                      "The music follows the program’s audio standard: a short opening, a brief cue as each part begins, and the theme "
+                      "again at the close. The teaching itself has no music."],
         ["Resources", "The full brief (PDF) and the commitment card (Word), for the player’s Resources tab."],
         ["Fonts", "Google Sans Flex, regular and bold, with its open font licence."],
     ], [2.0, 4.7])
@@ -395,10 +395,10 @@ def build_sheet(plan, index, out):
             rows.append([s["title"], f"Narration\\{scene_folder(name)}\\{slug(s['title'])}.mp3"])
     table(d, ["Slide", "Audio file (captions: same name, .vtt)"], rows, [3.2, 3.5])
     para(d, "The music is already in each audio file; nothing needs adding in Storyline. The first slide opens with about "
-            "six seconds of music that falls well under the voice and fades away. Each lesson’s first slide and each "
-            "action step begin with a few seconds of music; a story that opens with a question has the music under its "
-            "first words and a few seconds of soft music to think before it goes on. The last slide brings the music "
-            "back under the closing words and ends on a final chord. The teaching has no music under it.")
+            "six seconds of music that falls well under the voice and fades away. The first slide of each part begins "
+            "with a few seconds of music. The last slide brings the music back under the closing words and ends on a "
+            "final chord. The teaching has no music under it. Each slide’s audio plays by itself when the slide opens: "
+            "learners never press a button to start the music.")
 
     d.add_heading("8. Reading order for screen readers", 1)
     para(d, "Storyline does not bring the reading order across from PowerPoint. On each slide open Home > Focus Order and set:")

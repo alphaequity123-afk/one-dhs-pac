@@ -182,7 +182,7 @@
   {
    "id": "a3",
    "scene": "Where we start",
-   "kind": "stats",
+   "kind": "photo",
    "title": "Knowing who a brief speaks about—and who it doesn't",
    "tag": "Learn",
    "topic": "Scope, Origins & The Great Migration",
@@ -193,23 +193,18 @@
     "side": "left"
    },
    "body": [
-    "This brief centers African Americans—descendants of enslaved Africans in the United States."
+    "This brief centers African Americans—descendants of enslaved Africans in the United States.",
+    "Their family stories often carry Southern roots, Great Migration journeys, and generations of Minnesota life.",
+    "Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, and other African diaspora neighbors."
    ],
-   "stats": [
-    {
-     "big": "42.9 million",
-     "small": "African Americans nationwide (12.6% of the U.S., median age 35; U.S. Census Bureau, July 2024)"
-    },
-    {
-     "big": "450,000+",
-     "small": "Black Minnesotans (~8% of our state; Minnesota Compass, March 2024)"
-    }
-   ],
-   "after": "Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, and other African diaspora neighbors.",
    "buttons": [
     {
      "label": "Learn more",
      "layer": "Learn more: four centuries"
+    },
+    {
+     "label": "See the numbers",
+     "layer": "The numbers"
     }
    ],
    "layers": [
@@ -229,9 +224,16 @@
        " Community partners' time is not unlimited. Before sending an engagement invite, be honest about who has authority to act on input, plan accessible ways to join, and commit to circling back with what actually changed."
       ]
      ]
+    },
+    {
+     "name": "The numbers",
+     "heading": "Who this brief centers",
+     "body": [
+      "One of the first habits of good cross-cultural work is precision. This brief centers African Americans—descendants of enslaved Africans in the United States, roughly 42.9 million people nationwide (12.6% of the U.S., median age 35; U.S. Census Bureau, July 2024) and part of the more than 450,000 Black Minnesotans (~8% of our state; Minnesota Compass, March 2024). Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, and other African diaspora neighbors so we never lump distinct histories into one box."
+     ]
     }
    ],
-   "narration": "One of the first habits of good cross-cultural work is precision. This brief centers African Americans—descendants of enslaved Africans in the United States, roughly 42.9 million people nationwide (12.6% of the U.S., median age 35; U.S. Census Bureau, July 2024) and part of the more than 450,000 Black Minnesotans (~8% of our state; Minnesota Compass, March 2024). Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, and other African diaspora neighbors so we never lump distinct histories into one box.",
+   "narration": "One of the first habits of good cross-cultural work is precision. This brief centers African Americans—descendants of enslaved Africans in the United States. Picture a family album: Southern roots, Great Migration journeys, and generations of Minnesota life. Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, and other African diaspora neighbors, so we never lump distinct histories into one box.",
    "keep": [
     "One of the first habits of good cross-cultural work is precision. This brief centers African Americans—descendants of enslaved Africans in the United States, roughly 42.9 million people nationwide (12.6% of the U.S., median age 35; U.S. Census Bureau, July 2024) and part of the more than 450,000 Black Minnesotans (~8% of our state; Minnesota Compass, March 2024). Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, and other African diaspora neighbors so we never lump distinct histories into one box."
    ]
@@ -400,6 +402,10 @@
     {
      "label": "Greetings and names",
      "layer": "Greetings and names"
+    },
+    {
+     "label": "Learn more",
+     "layer": "Learn more: faith"
     }
    ],
    "layers": [
@@ -416,9 +422,16 @@
        " Names carry family history, the 1960s–70s African name revival, faith, and creative heritage. If you're unsure how to pronounce a name, ask calmly, practice it, and never shorten it into a nickname without being asked."
       ]
      ]
+    },
+    {
+     "name": "Learn more: faith",
+     "heading": "Faith in community life",
+     "body": [
+      "Pilgrim Baptist Church was founded in Saint Paul in 1866 by Robert Thomas Hickman and fellow worshippers, and Black churches have long anchored civic life and mutual aid across Minnesota. Roughly 73% of Black Americans identify as Christian, while roughly 22% are religiously unaffiliated, alongside Muslim and African spiritual traditions. Never assume faith—simply leave room for it if the person brings it forward."
+     ]
     }
    ],
-   "narration": "Pilgrim Baptist Church was founded in Saint Paul in 1866 by Robert Thomas Hickman and fellow worshippers, and Black churches have long anchored civic life and mutual aid across Minnesota. Roughly 73% of Black Americans identify as Christian, while roughly 22% are religiously unaffiliated, alongside Muslim and African spiritual traditions. Never assume faith—simply leave room for it if the person brings it forward.",
+   "narration": "Pilgrim Baptist Church was founded in Saint Paul in 1866 by Robert Thomas Hickman and fellow worshippers, and Black churches have long anchored civic life and mutual aid across Minnesota. Faith runs deep for many families. Others hold no religion, or follow Muslim and African spiritual traditions. Never assume faith—simply leave room for it if the person brings it forward.",
    "keep": [
     "Pilgrim Baptist Church was founded in Saint Paul in 1866 by Robert Thomas Hickman and fellow worshippers, and Black churches have long anchored civic life and mutual aid across Minnesota. Roughly 73% of Black Americans identify as Christian, while roughly 22% are religiously unaffiliated, alongside Muslim and African spiritual traditions. Never assume faith—simply leave room for it if the person brings it forward."
    ]
@@ -443,13 +456,13 @@
    "cards": [
     {
      "title": "Education & Home Etiquette",
-     "text": "Roughly 30% of Black adults hold a bachelor's degree versus ~40% of white adults (Pew), alongside the proud legacy of HBCUs. When visiting a home, follow household cues on shoes, seating, hospitality, and courteous dress.",
+     "text": "Education carries deep family and community pride, with the proud legacy of HBCUs at its heart. When visiting a home, follow household cues on shoes, seating, hospitality, and courteous dress.",
      "photo": "9.jpg",
      "alt": "Black female professor and young Black college student smiling and reviewing an open notebook together at a sunlit wooden library table"
     },
     {
      "title": "Music, Sports & Letters",
-     "text": "From spirituals, jazz, gospel, and the Minneapolis Sound to slave narratives, the Harlem Renaissance, and sports leadership (NBA ~70%, NFL ~58%, MLB ~7%), Black creativity shapes American culture every day.",
+     "text": "From spirituals, jazz, gospel, and the Minneapolis Sound to slave narratives, the Harlem Renaissance, and leadership on the court and the field, Black creativity shapes American culture every day.",
      "photo": "10.jpg",
      "alt": "Black Minnesotan vocalist and acoustic guitarist performing warmly in an intimate Twin Cities community arts venue with smiling Black audience members"
     },
@@ -486,7 +499,7 @@
      ]
     }
    ],
-   "narration": "Seeing the full richness of community life.\nEducation & Home Etiquette. Roughly 30% of Black adults hold a bachelor's degree versus ~40% of white adults (Pew), alongside the proud legacy of HBCUs. When visiting a home, follow household cues on shoes, seating, hospitality, and courteous dress.\nMusic, Sports & Letters. From spirituals, jazz, gospel, and the Minneapolis Sound to slave narratives, the Harlem Renaissance, and sports leadership (NBA ~70%, NFL ~58%, MLB ~7%), Black creativity shapes American culture every day.\nLanguage & Storytelling. AAVE is a rule-governed dialect—never \"broken English.\" Call-and-response, humor, and thoughtful silence carry real meaning. The Minneapolis Spokesman & St. Paul Recorder (1934) and Penumbra Theatre (1977) remind us how fiercely communities protect their own story."
+   "narration": "Seeing the full richness of community life.\nEducation & Home Etiquette. Education carries deep family and community pride, with the proud legacy of HBCUs at its heart. When visiting a home, follow household cues on shoes, seating, hospitality, and courteous dress.\nMusic, Sports & Letters. From spirituals, jazz, gospel, and the Minneapolis Sound to slave narratives, the Harlem Renaissance, and leadership on the court and the field, Black creativity shapes American culture every day.\nLanguage & Storytelling. AAVE is a rule-governed dialect—never \"broken English.\" Call-and-response, humor, and thoughtful silence carry real meaning. The Minneapolis Spokesman & St. Paul Recorder (1934) and Penumbra Theatre (1977) remind us how fiercely communities protect their own story."
   },
   {
    "id": "b6",
@@ -504,7 +517,7 @@
    "kind": "section",
    "title": "Trust, Health & Everyday Agency Decisions",
    "lead": "Awareness only earns trust when it changes how we show up in clinics, case reviews, hiring rooms, and community partnerships—what our brief calls \"the 40%.\"",
-   "narration": "Trust, Health & Everyday Agency Decisions.\nAwareness only earns trust when it changes how we show up in clinics, case reviews, hiring rooms, and community partnerships—what our brief calls \"the 40%.\"\nLet's talk candidly about trust. When a Black Minnesotan walks into a clinic or a county office with caution, they aren't being \"difficult\"—they are carrying lived experience and living memory, from Tuskegee to having their pain dismissed. Our job isn't to ask for blind trust. Our job is to earn it through everyday choices: believing reported pain, respecting Minnesota's CROWN Act, refusing to lean on Black colleagues as unpaid trainers, and writing fair, factual records."
+   "narration": "Trust, Health & Everyday Agency Decisions.\nAwareness only earns trust when it changes how we show up in clinics, case reviews, hiring rooms, and community partnerships.\nLet's talk candidly about trust. When a Black Minnesotan walks into a clinic or a county office with caution, they aren't being \"difficult\"—they are carrying lived experience and living memory, from Tuskegee to having their pain dismissed. Our job isn't to ask for blind trust. Our job is to earn it through everyday choices: believing reported pain, respecting Minnesota's CROWN Act, refusing to lean on Black colleagues as unpaid trainers, and writing fair, factual records."
   },
   {
    "id": "c2",
@@ -514,13 +527,13 @@
    "cards": [
     {
      "title": "Health & Earning Medical Trust",
-     "text": "Higher rates of hypertension, diabetes, heart disease, and kidney failure (Black patients make up 1/3 of U.S. dialysis patients) sit alongside living memory of medical harm. Listen closely, believe reported pain, honor maternal health concerns, and never rush an encounter.",
+     "text": "Higher rates of hypertension, diabetes, heart disease, and kidney failure sit alongside living memory of medical harm. Listen closely, believe reported pain, honor maternal health concerns, and never rush an encounter.",
      "photo": "12.jpg",
      "alt": "Black female clinician listening empathetically to an older Black woman patient and her adult daughter in a bright Minnesota clinic consultation room"
     },
     {
      "title": "Black Hair, Dignity & Intersections",
-     "text": "Braids, locs, twists, and natural hair are protected under Minnesota's CROWN Act—never police them as \"unprofessional.\" Also recognize compounding stress from anti-Black racism (~2.5x police violence rate) and affirm Black LGBTQ colleagues and participants without assumptions.",
+     "text": "Braids, locs, twists, and natural hair are protected under Minnesota's CROWN Act—never police them as \"unprofessional.\" Also recognize compounding stress from anti-Black racism, including police violence, and affirm Black LGBTQ colleagues and participants without assumptions.",
      "photo": "13.jpg",
      "alt": "Three smiling African American women of different ages wearing cornrow braids, silver locs, and natural afro-textured hair in a warm sunlit studio"
     },
@@ -557,7 +570,7 @@
      ]
     }
    ],
-   "narration": "Health & Earning Medical Trust. Higher rates of hypertension, diabetes, heart disease, and kidney failure (Black patients make up 1/3 of U.S. dialysis patients) sit alongside living memory of medical harm. Listen closely, believe reported pain, honor maternal health concerns, and never rush an encounter.\nBlack Hair, Dignity & Intersections. Braids, locs, twists, and natural hair are protected under Minnesota's CROWN Act—never police them as \"unprofessional.\" Also recognize compounding stress from anti-Black racism (~2.5x police violence rate) and affirm Black LGBTQ colleagues and participants without assumptions.\nCivil Rights, Business & Diaspora. Real partnership shows up in contracts and respect: work with Black-owned businesses and community media, pay partners fairly for their expertise, and honor both solidarity and distinct histories across African American, African immigrant, and Afro-Caribbean communities."
+   "narration": "Health & Earning Medical Trust. Higher rates of hypertension, diabetes, heart disease, and kidney failure sit alongside living memory of medical harm. Listen closely, believe reported pain, honor maternal health concerns, and never rush an encounter.\nBlack Hair, Dignity & Intersections. Braids, locs, twists, and natural hair are protected under Minnesota's CROWN Act—never police them as \"unprofessional.\" Also recognize compounding stress from anti-Black racism, including police violence, and affirm Black LGBTQ colleagues and participants without assumptions.\nCivil Rights, Business & Diaspora. Real partnership shows up in contracts and respect: work with Black-owned businesses and community media, pay partners fairly for their expertise, and honor both solidarity and distinct histories across African American, African immigrant, and Afro-Caribbean communities."
   },
   {
    "id": "c3",

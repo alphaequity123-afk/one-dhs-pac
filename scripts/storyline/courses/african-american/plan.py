@@ -94,15 +94,21 @@ S({"id": "a2", "scene": SC1, "kind": "tabs", "title": "Five shared values that s
 b = B["p1"][3]
 scope = para(b, "One of the first habits")
 lm = [l.strip() for l in b.split("Learn more", 1)[1].strip().split("\n") if l.strip()]
-S({"id": "a3", "scene": SC1, "kind": "stats", "title": "Knowing who a brief speaks about—and who it doesn't", "tag": "Learn",
+# Storytelling, not statistics (program owner, 2026-12-24): the voice and the slide tell whose story this is; the
+# figures, with their sources, wait under Learn more for anyone who wants to go deeper.
+S({"id": "a3", "scene": SC1, "kind": "photo", "title": "Knowing who a brief speaks about—and who it doesn't", "tag": "Learn",
    "topic": "Scope, Origins & The Great Migration", "photo": photo(5, "left", b.split("\n")[0].strip()),
-   "body": ["This brief centers African Americans—descendants of enslaved Africans in the United States."],
-   "stats": [{"big": "42.9 million", "small": "African Americans nationwide (12.6% of the U.S., median age 35; U.S. Census Bureau, July 2024)"},
-             {"big": "450,000+", "small": "Black Minnesotans (~8% of our state; Minnesota Compass, March 2024)"}],
-   "after": "Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, and other African diaspora neighbors.",
-   "buttons": [{"label": "Learn more", "layer": "Learn more: four centuries"}],
-   "layers": [{"name": "Learn more: four centuries", "items": [l.split(":", 1) for l in lm]}],
-   "narration": scope, "keep": [scope]})
+   "body": ["This brief centers African Americans—descendants of enslaved Africans in the United States.",
+            "Their family stories often carry Southern roots, Great Migration journeys, and generations of Minnesota life.",
+            "Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, and other African diaspora neighbors."],
+   "buttons": [{"label": "Learn more", "layer": "Learn more: four centuries"}, {"label": "See the numbers", "layer": "The numbers"}],
+   "layers": [{"name": "Learn more: four centuries", "items": [l.split(":", 1) for l in lm]},
+              {"name": "The numbers", "heading": "Who this brief centers", "body": [scope]}],
+   "narration": "One of the first habits of good cross-cultural work is precision. This brief centers African Americans—"
+                "descendants of enslaved Africans in the United States. Picture a family album: Southern roots, Great Migration "
+                "journeys, and generations of Minnesota life. Separate One DSD briefs cover Somali, Ethiopian, Liberian, Nigerian, "
+                "and other African diaspora neighbors, so we never lump distinct histories into one box.",
+   "keep": [scope]})
 b = B["p1"][4]
 rondo = para(b, "Think about a place")
 touch = b.split("Shared cultural touchstones (remembering \"not one life\")", 1)[1].split("Dates to plan around")[0].strip()
@@ -143,30 +149,50 @@ S({"id": "b4", "scene": SC2, "kind": "photo", "title": "Small courtesies signal 
    "topic": "Faith Traditions, Greetings & Names", "photo": photo(8, "right", b.strip().split("\n")[-1].strip()),
    "body": ["Black churches have long anchored civic life and mutual aid across Minnesota—Pilgrim Baptist Church was founded in Saint Paul in 1866.",
             "Never assume faith—simply leave room for it if the person brings it forward."],
-   "buttons": [{"label": "Greetings and names", "layer": "Greetings and names"}],
-   "layers": [{"name": "Greetings and names", "heading": "Greetings and names", "items": greet}],
-   "narration": faith, "keep": [faith]})
+   "buttons": [{"label": "Greetings and names", "layer": "Greetings and names"}, {"label": "Learn more", "layer": "Learn more: faith"}],
+   "layers": [{"name": "Greetings and names", "heading": "Greetings and names", "items": greet},
+              {"name": "Learn more: faith", "heading": "Faith in community life", "body": [faith]}],
+   "narration": "Pilgrim Baptist Church was founded in Saint Paul in 1866 by Robert Thomas Hickman and fellow worshippers, and "
+                "Black churches have long anchored civic life and mutual aid across Minnesota. Faith runs deep for many families. "
+                "Others hold no religion, or follow Muslim and African spiritual traditions. Never assume faith—simply leave room "
+                "for it if the person brings it forward.",
+   "keep": [faith]})
 S({"kind": "question", "id": "m2", "scene": SC2})
 S({"kind": "question", "id": "m3", "scene": SC2})
 b = B["p2"][5]
 rich = re.findall(r"([^\n]+)\n\n([^\n]+)", b.split("\n", 2)[2])
+TOLD = {  # the same cards told as a story, without figures; the figures stay in Learn more
+    "Roughly 30% of Black adults hold a bachelor's degree versus ~40% of white adults (Pew), alongside the proud legacy of HBCUs.":
+        "Education carries deep family and community pride, with the proud legacy of HBCUs at its heart.",
+    ", and sports leadership (NBA ~70%, NFL ~58%, MLB ~7%), ": ", and leadership on the court and the field, ",
+}
+def told(x):
+    for a, b2 in TOLD.items(): x = x.replace(a, b2)
+    return x
+rich_told = [(t, told(x)) for t, x in rich]
 S({"id": "b5", "scene": SC2, "kind": "cards", "title": "Seeing the full richness of community life", "tag": "Learn",
    "topic": "Education, Communication & Cultural Vitality",
-   "cards": [{"title": t, "text": x, "photo": f"{i}.jpg", "alt": ALT[i]} for (t, x), i in zip(rich, [9, 10, 11])],
+   "cards": [{"title": t, "text": x, "photo": f"{i}.jpg", "alt": ALT[i]} for (t, x), i in zip(rich_told, [9, 10, 11])],
    "buttons": [{"label": "Learn more", "layer": "Learn more: community life"}],
    "layers": [{"name": "Learn more: community life", "heading": "Seeing the full richness of community life", "items": [[t, x] for t, x in rich]}],
-   "narration": "Seeing the full richness of community life.\n" + "\n".join(f"{t}. {x}" for t, x in rich)})
+   "narration": "Seeing the full richness of community life.\n" + "\n".join(f"{t}. {x}" for t, x in rich_told)})
 S(act("b6", "p2", SC2, 6))
 
 # ---------- part 3 ----------
 SC3 = "Trust and everyday decisions"
 S(opener("c1", "p3", SC3))
+# Spoken, the brief's section name "the 40%" sounds like a statistic; the voice leaves it out, the slide keeps it.
+slides[-1]["narration"] = slides[-1]["narration"].replace('—what our brief calls "the 40%."', ".")
+assert "40%" not in slides[-1]["narration"]
 trio = re.findall(r"([^\n]+)\n\n([^\n]+)", B["p3"][2])
+TOLD.update({" (Black patients make up 1/3 of U.S. dialysis patients)": "",
+             "compounding stress from anti-Black racism (~2.5x police violence rate)": "compounding stress from anti-Black racism, including police violence,"})
+trio_told = [(t, told(x)) for t, x in trio]
 S({"id": "c2", "scene": SC3, "kind": "cards", "title": "Trust is earned through everyday choices",
-   "cards": [{"title": t, "text": x, "photo": f"{i}.jpg", "alt": ALT[i]} for (t, x), i in zip(trio, [12, 13, 14])],
+   "cards": [{"title": t, "text": x, "photo": f"{i}.jpg", "alt": ALT[i]} for (t, x), i in zip(trio_told, [12, 13, 14])],
    "buttons": [{"label": "Learn more", "layer": "Learn more: everyday choices"}],
    "layers": [{"name": "Learn more: everyday choices", "heading": "Trust is earned through everyday choices", "items": [[t, x] for t, x in trio]}],
-   "narration": "\n".join(f"{t}. {x}" for t, x in trio)})
+   "narration": "\n".join(f"{t}. {x}" for t, x in trio_told)})
 G = DATA["AGENCY_GATES"]
 S({"id": "c3", "scene": SC3, "kind": "gates", "title": "Six everyday agency moments that make or break trust", "tag": "Learn & Act",
    "topic": "Where Policy Meets People (The 40%)", "intro": "Pick a part of our work below to compare what happens on autopilot versus what builds genuine trust.",

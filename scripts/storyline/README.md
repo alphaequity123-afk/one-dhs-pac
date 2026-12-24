@@ -10,7 +10,8 @@ Builds what Articulate Storyline 360 needs for one course, from `courses/<course
    (Articulate import format), the full brief PDF, the commitment card and the build sheet.
 4. `<voice venv>/python -I audio.py courses/<course> <wav folder> <music folder> <package>` turns the recorded
    narration into one MP3 and one captions file per slide, with the course's theme (plan `"music"`, see `themes.py`)
-   placed by the audio standard (`docs/audio-standard.md`): the opening, a cue before each lesson and each action step,
-   the story opening with a moment to think, and the close. The music folder holds the theme's recordings.
+   placed by the audio standard (`docs/audio-standard.md`): the opening, a short cue at the start of each main part,
+   and the close; no music under the teaching. The music folder holds the theme's recordings.
+5. `leadership_export.py <wav folder> <repo root>` does the same for the leadership courses' recordings.
 
 `speech.py` turns written text into what is read aloud (short forms, ranges, sources) and back for captions.
