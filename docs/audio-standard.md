@@ -27,8 +27,7 @@ The program owner chose two themes (2026-12-24), both by Kevin MacLeod under Cre
   piece carries the story openings and the moments to think.
 - **The second theme** (calmer, lower) stays with the DHS Equity Analysis Toolkit alone, which keeps the music it has.
 
-Any other music in a course, such as a short cue between parts, is used only under a licence that allows it in courses
-shared with staff (Creative Commons Attribution 4.0 or public domain), and is credited by artist only.
+No other music is used in any course (program owner's final decision, 2026-12-24).
 
 A course names its theme once and never switches inside a course, so each kind of cue keeps one meaning for the
 learner. The race and racism courses keep cues between parts only: no music before or under a painful story.

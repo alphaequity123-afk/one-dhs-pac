@@ -1,9 +1,11 @@
 """
 The program's two course themes (program owner's decision, 2026-12-24).
 
-Sunshine is the default. Smooth Lovin' is for the Equity Analysis Toolkit and courses built on it, the leadership
-courses, and the race and racism courses. A course names its theme once (plan "music": "sunshine" or "smooth") and
-never switches inside a course, so each kind of cue keeps one meaning for the learner.
+Sunshine frames every course: the community briefs, the trainings, the leadership courses, the race and racism courses
+(the African American and Black Minnesotans course included) and any new course. Smooth Lovin' stays with the DHS
+Equity Analysis Toolkit alone, which keeps the music it has; no other music is used (program owner's final decision,
+2026-12-24). A course names its theme once (plan "music": "sunshine") and never switches inside a course, so each kind
+of cue keeps one meaning for the learner.
 
 Credits name the artist only, never a song title (program owner, 2026-12-24); the licence asks for the creator, the
 licence and a link, which CREDIT and each theme's link give.
