@@ -98,7 +98,7 @@ describe("The Equity Analysis Toolkit course", () => {
     expect(start(downloads.items[0].href).slice(0, 2)).toBe("PK");
     expect(start(downloads.items[1].href)).toBe("%PDF");
     const credit = last.blocks.find(b => b.kind === "credit")!;
-    expect(credit.parts.map(p => p.text).join("")).toBe("Music: “Smooth Lovin” by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0.");
+    expect(credit.parts.map(p => p.text).join("")).toBe("Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0.");
   });
 });
 
