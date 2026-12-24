@@ -12,7 +12,6 @@ const WORDS = {
   previous: 'Previous',
   next: 'Next',
   finish: 'Finish',
-  slideOf: (n: number, total: number) => `Slide ${n} of ${total}`,
   slideControls: 'Slide controls',
   backTo: (title: string) => `Back to ${title}`,
   viewed: 'Viewed',
@@ -24,8 +23,8 @@ const WORDS = {
   beginNarration: 'Begin with narration',
   beginQuiet: 'Begin without sound',
   minutes: (n: number) => `About ${n} ${n === 1 ? 'minute' : 'minutes'}`,
-  welcomeBack: (n: number, title: string) => `Welcome back. Continue at slide ${n}, ${title}.`,
-  welcomeBackIn: (section: string, n: number, title: string) => `Welcome back. Continue in ${section}, at slide ${n}: ${title}.`,
+  welcomeBack: (title: string) => `Welcome back. Continue at ${title}.`,
+  welcomeBackIn: (section: string, title: string) => `Welcome back. Continue in ${section}, at ${title}.`,
   continue: 'Continue',
   startOver: 'Start from the beginning',
 

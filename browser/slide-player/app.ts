@@ -1155,9 +1155,8 @@ function startPlayer(): void {
   const frame = make('div', { class: 'frame' });
   const sectionName = make('p', { class: 'player-section', id: 'player-section' });
   const captionBand = make('div', { class: `caption-band size-${settings.captionSize}`, id: 'caption-band', hidden: true });
-  const counter = make('p', { class: 'slide-count', id: 'slide-count' });
   const progressLine = make('span', { class: 'section-progress', 'aria-hidden': 'true' }, make('span', {}));
-  const under = make('div', { class: 'under', hidden: true }, progressLine, sectionName, captionBand, counter);
+  const under = make('div', { class: 'under', hidden: true }, progressLine, sectionName, captionBand);
   area.append(frame, under);
 
   // Under the slide: the recording's controls where the slide has one, then Previous and Next.
@@ -1318,11 +1317,9 @@ function startPlayer(): void {
 
   function updateCounter(): void {
     const onSlide = screen === 'slide';
-    // A learner reads where they are in the lesson, not in the whole course: "Slide 3 of 16", with the lesson named.
+    // Under the slide the lesson is named. No slide numbers or counts are shown anywhere (owner decision 2026-12-23).
     const here = onSlide ? placeIn(current) : null;
     const sections = course.sections.length > 1;
-    counter.textContent = here ? (sections ? WORDS.slideOf(here.n, here.of) : WORDS.slideOf(current + 1, entries.length)) : '';
-    counter.hidden = !onSlide;
     sectionName.textContent = here && sections ? here.section.title : '';
     (progressLine.firstElementChild as HTMLElement).style.width = here ? `${(sections ? here.n / here.of : (current + 1) / entries.length) * 100}%` : '0';
     under.hidden = !onSlide;
@@ -1385,8 +1382,8 @@ function startPlayer(): void {
     if (savedAt >= 0) {
       const banner = make('div', { class: 'resume' },
         make('p', {}, course.sections.length > 1
-          ? WORDS.welcomeBackIn(placeIn(savedAt).section.title, placeIn(savedAt).n, entries[savedAt].slide.title)
-          : WORDS.welcomeBack(savedAt + 1, entries[savedAt].slide.title)),
+          ? WORDS.welcomeBackIn(placeIn(savedAt).section.title, entries[savedAt].slide.title)
+          : WORDS.welcomeBack(entries[savedAt].slide.title)),
         make('div', { class: 'button-row' },
           button(WORDS.continue, { class: 'button primary', 'data-start': 'continue' }),
           button(WORDS.startOver, { 'data-start': 'over' })));
@@ -1864,12 +1861,11 @@ function startPlayer(): void {
     const { body } = dialogs.get('contents')!;
     const nav = make('nav', { 'aria-label': WORDS.contents });
     for (const section of course.sections) {
-      nav.append(make('h3', {}, section.title), make('ol', { class: 'contents-list' }, ...section.slides.map((slide, n) => {
+      nav.append(make('h3', {}, section.title), make('ul', { class: 'contents-list' }, ...section.slides.map(slide => {
         const at = entries.findIndex(entry => entry.slide === slide);
         const here = screen === 'slide' && at === current;
-        // Numbered within the section, as the line under the slide counts them.
         return make('li', {}, make('button', { type: 'button', class: 'contents-item', 'data-contents': slide.id, 'aria-current': here ? 'page' : undefined },
-          make('span', { class: 'contents-number' }, `${course.sections.length > 1 ? n + 1 : at + 1}.`), ' ', make('span', {}, slide.title),
+          make('span', {}, slide.title),
           visit.viewed.has(slide.id) ? make('span', { class: 'viewed-mark' }, WORDS.viewed) : ''));
       })));
     }

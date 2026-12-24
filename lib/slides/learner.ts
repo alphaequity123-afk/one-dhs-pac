@@ -8,6 +8,7 @@
  * - Each slide carries its reading order, complete, and each narration its sentences and, where the timing is known,
  *   when each sentence starts.
  * - Each download says what its file is called once it is on the learner's computer.
+ * - No slide numbers or counts: titles and on-screen words pass through `unnumbered` (unnumbered.ts).
  *
  * Imports here are relative, so scripts can load this file with Node as it is.
  */
@@ -15,6 +16,7 @@ import { sentenceStarts, splitSentences } from "./captions.ts";
 import { type Design, designOf } from "./designs.ts";
 import { effectiveOrder } from "./reading-order.ts";
 import type { Cue, MediaItem, Narration, Panel, Section, Slide, SlideCourse } from "./schema.ts";
+import { unnumbered, unnumberedWords } from "./unnumbered.ts";
 
 export type LearnerMedia = Omit<MediaItem, "src" | "cues"> & { src: string; cues?: Cue[] };
 export type LearnerNarration = Omit<Narration, "sayAs"> & {
@@ -77,15 +79,15 @@ export function learnerCourse(course: SlideCourse, files: LearnerFiles): Learner
     const order = effectiveOrder(item, lookup);
     const learnerPanels = panels.map(({ narration: panelNarration, ...panel }) => {
       const said = narration(panelNarration);
-      return { ...panel, ...(said ? { narration: said } : {}) };
+      return { ...unnumberedWords(panel), ...(said ? { narration: said } : {}) };
     });
     const said = narration(spoken);
-    return { ...rest, panels: learnerPanels, ...(said ? { narration: said } : {}), order, titleBar: designOf(item.design).title };
+    return { ...unnumberedWords(rest), panels: learnerPanels, ...(said ? { narration: said } : {}), order, titleBar: designOf(item.design).title };
   };
 
   const sources = new Map(course.media.map(item => [item.id, item.src]));
   const downloads = course.downloads.map(entry => ({ ...entry, fileName: fileNameOf(entry.title, sources.get(entry.media)) }));
-  return { ...course, media, downloads, sections: course.sections.map(entry => ({ ...entry, slides: entry.slides.map(slide) })) };
+  return { ...course, media, downloads, sections: course.sections.map(entry => ({ ...entry, title: unnumbered(entry.title), slides: entry.slides.map(slide) })) };
 }
 
 /** Each slide in course order, with its section. */
