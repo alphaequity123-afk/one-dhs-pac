@@ -8,7 +8,7 @@ import { withoutGates } from "@/lib/rise/from-pack";
 import type { RiseNavCourse } from "@/lib/rise/page";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Rise course preview", robots: { index: false } };
+export const metadata = { title: "Course preview", robots: { index: false } };
 
 /**
  * A preview of the Rise-style course view for development and review only. A production build answers "not found"

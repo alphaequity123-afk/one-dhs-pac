@@ -22,9 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = os.path.join(HERE, "img", "dhs-logo.png")
 FONT = "Google Sans Flex"
 NAVY, LIME, INK, MUTED, ICE = "003865", "78BE21", "182C3A", "4A5E6D", "F5F7FA"
-MUSIC = ("Course music: “Smooth Lovin’” by Kevin MacLeod (incompetech.com). Licensed under Creative Commons: "
-         "By Attribution 4.0, creativecommons.org/licenses/by/4.0.")
-MUSIC_URL = "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700077"
+sys.path.insert(0, HERE)
+from themes import CREDIT, THEMES, DEFAULT  # noqa: E402
+MUSIC = CREDIT  # the artist only, never a song title (program owner, 2026-12-24)
 
 
 def slug(t):
@@ -288,7 +288,8 @@ def build_sheet(plan, index, out):
         ["Practice questions.xlsx", "The seven practice questions with feedback for every answer, in Articulate’s import format. "
                                     "Practice questions.txt is the same set as a text file."],
         ["Narration", "One MP3 for each slide, read in the owner’s voice, with a captions file (.vtt) of the same name. "
-                      "The first and last slides open and close with “Smooth Lovin’”, the same music as the Equity Analysis Toolkit."],
+                      "The music follows the program’s audio standard: a short opening, brief cues at turning points, a moment of soft music "
+                      "to think, and the theme again at the close. The teaching itself has no music."],
         ["Resources", "The full brief (PDF) and the commitment card (Word), for the player’s Resources tab."],
         ["Fonts", "Google Sans Flex, regular and bold, with its open font licence."],
     ], [2.0, 4.7])
@@ -393,9 +394,11 @@ def build_sheet(plan, index, out):
                 continue
             rows.append([s["title"], f"Narration\\{scene_folder(name)}\\{slug(s['title'])}.mp3"])
     table(d, ["Slide", "Audio file (captions: same name, .vtt)"], rows, [3.2, 3.5])
-    para(d, "The first slide’s audio opens with about six seconds of “Smooth Lovin’”, which falls well under the voice as "
-            "it begins and fades away a few seconds later; the teaching slides have no music. The last slide’s audio "
-            "brings the music back quietly under the closing words, lets it rise when they end, and fades it out.")
+    para(d, "The music is already in each audio file; nothing needs adding in Storyline. The first slide opens with about "
+            "six seconds of music that falls well under the voice and fades away. Each lesson’s first slide and each "
+            "action step begin with a few seconds of music; a story that opens with a question has the music under its "
+            "first words and a few seconds of soft music to think before it goes on. The last slide brings the music "
+            "back under the closing words and ends on a final chord. The teaching has no music under it.")
 
     d.add_heading("8. Reading order for screen readers", 1)
     para(d, "Storyline does not bring the reading order across from PowerPoint. On each slide open Home > Focus Order and set:")

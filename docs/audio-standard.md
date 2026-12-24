@@ -16,8 +16,26 @@ learning and never competes with it.
 | Next step or commitment | A lighter, forward cue | 2–3 seconds |
 | Close | The theme returns quietly under the closing words, rises when they end, and fades | 5–8 seconds |
 
-Cues mark turning points only, never every slide. One musical identity runs through every course ("Smooth Lovin'",
-Kevin MacLeod, CC BY 4.0, credited in each course); moments vary in tempo and energy, not in style.
+Cues mark turning points only, never every slide. Moments vary in tempo and energy, not in style.
+
+## The course themes
+
+The program owner chose two themes (2026-12-24), both by Kevin MacLeod under Creative Commons Attribution 4.0:
+
+- **The default theme** (bright piano and guitar), for the community briefs, the trainings, and any new course unless
+  the owner says otherwise. The composer's own slower version of the same piece carries the story openings and the
+  moments to think.
+- **The second theme** (calmer, lower), for the Equity Analysis Toolkit and courses built on it, the leadership courses,
+  and the race and racism courses.
+
+A course names its theme once and never switches inside a course, so each kind of cue keeps one meaning for the
+learner. The race and racism courses keep cues between parts only: no music before or under a painful story.
+`scripts/storyline/themes.py` holds both themes, the bars each cue uses (measured downbeats, used in turn so a learner
+rarely hears the same bar twice) and each song's own closing chord.
+
+**Credit the artist only, never a song title** (program owner, 2026-12-24): "Music by Kevin MacLeod (incompetech.com).
+Licensed under Creative Commons: By Attribution 4.0, creativecommons.org/licenses/by/4.0." The licence asks for the
+creator, the licence and a link, which this gives.
 
 ## Levels
 
@@ -26,7 +44,8 @@ Kevin MacLeod, CC BY 4.0, credited in each course); moments vary in tempo and en
 
 ## Access
 
-- Everything said is in the captions and the transcript; nothing depends on the music.
+- Everything said is in the captions and the transcript; nothing depends on the music. While music plays with no one
+  speaking (the opening, a cue, a moment to think, the closing chord), the captions show [Music].
 - Learners can pause or stop all sound (WCAG 1.4.2). Where the player allows it, music has its own on/off control,
   separate from the voice.
 

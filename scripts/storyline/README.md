@@ -8,7 +8,9 @@ Builds what Articulate Storyline 360 needs for one course, from `courses/<course
    `FIT` lines report anything that does not fit. Layers sit on their own slides after their base slide.
 3. `python3 -I extras.py courses/<course> <package> <out>.index.json` writes the practice questions
    (Articulate import format), the full brief PDF, the commitment card and the build sheet.
-4. `<voice venv>/python -I audio.py courses/<course> <wav folder> <music mp3> <package>` turns the recorded
-   narration into one MP3 and one captions file per slide, with "Smooth Lovin'" under the first and last slides.
+4. `<voice venv>/python -I audio.py courses/<course> <wav folder> <music folder> <package>` turns the recorded
+   narration into one MP3 and one captions file per slide, with the course's theme (plan `"music"`, see `themes.py`)
+   placed by the audio standard (`docs/audio-standard.md`): the opening, a cue before each lesson and each action step,
+   the story opening with a moment to think, and the close. The music folder holds the theme's recordings.
 
 `speech.py` turns written text into what is read aloud (short forms, ranges, sources) and back for captions.

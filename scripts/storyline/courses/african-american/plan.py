@@ -235,7 +235,7 @@ brief = [{"part": p, "sections": [{"title": s["title"], "body": s["body"].replac
                                   for s in DATA["REFERENCE_DRAWERS"][p]]} for p in ("p1", "p2", "p3")]
 part_names = {"p1": map_titles[0], "p2": map_titles[1], "p3": map_titles[2]}
 
-plan = {"course": TITLE, "sub": SUB, "slides": slides, "questions": questions,
+plan = {"course": TITLE, "sub": SUB, "music": "sunshine", "slides": slides, "questions": questions,
         "brief": [dict(b, name=part_names[b["part"]]) for b in brief],
         "card": {"ground_rule": rule.strip("“”"), "fields": fields, "toolkit": DATA["TOOLKIT_PARTS"], "areas": DATA["DHS_AREAS"],
                  "steps": [{"title": t, "text": x} for t, x in steps], "before": [{"title": t, "text": x} for t, x in bia]},
