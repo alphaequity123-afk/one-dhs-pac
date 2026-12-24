@@ -9,8 +9,8 @@
   "minutes": 25,
   "language": "en",
   "cover": {
-   "media": "picphoto07b",
-   "alt": "Two people at work together."
+   "media": "picrudesk",
+   "alt": "An older man in a work vest and flannel shirt talks with his hands at a desk."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -38,11 +38,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto07b",
+        "media": "picrudesk",
         "fit": "fill",
         "role": "picture",
-        "focus": "75% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "An older man in a work vest and flannel shirt talks with his hands at a desk."
        },
        {
         "kind": "title",
@@ -114,74 +114,44 @@
       "id": "l01s02sl",
       "number": 2,
       "title": "Meet Dale",
-      "design": "words-on-navy",
-      "background": "light",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l01s02x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s02x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 576,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s02x003",
-        "name": "Words",
+        "id": "l01s02x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 440,
-         "h": 560
+         "y": 496,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "“Video freezes at home. Phone calls work.”"
+            "text": "“Video freezes at home. Phone calls work.”",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s02x004",
-        "name": "Photograph",
-        "box": {
-         "x": 576,
-         "y": 112,
-         "w": 704,
-         "h": 608
-        },
-        "media": "picphoto06c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "2% 50%",
-        "alt": "A person at work."
+        "size": 72
        }
       ],
       "panels": [],
@@ -1121,7 +1091,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
+         "y": 264,
          "w": 320,
          "h": 36
         },
@@ -1143,7 +1113,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -1155,8 +1125,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 697,
+         "y": 412,
+         "w": 715,
          "h": 38
         },
         "paragraphs": [
@@ -1171,22 +1141,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l02s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 16%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -1198,8 +1152,8 @@
       "id": "l02s02sl",
       "number": 9,
       "title": "Not one region",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -1214,28 +1168,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l02s02x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s02x003",
-        "name": "Words",
+        "id": "l02s02x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 321,
+         "w": 1120,
+         "h": 91
         },
         "paragraphs": [
          {
@@ -1248,15 +1188,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1268,32 +1208,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "63% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p005",
         "name": "Not one region (1 of 2)",
         "kind": "panel",
         "heading": "Not one region (1 of 2)",
@@ -1306,7 +1230,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1361,7 +1285,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b007",
           "name": "Next page",
           "box": {
            "x": 816,
@@ -1376,7 +1300,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p003"
              }
             ]
            }
@@ -1385,7 +1309,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p003",
         "name": "Not one region (2 of 2)",
         "kind": "panel",
         "heading": "Not one region (2 of 2)",
@@ -1398,7 +1322,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1714,8 +1638,8 @@
       "id": "l02s04sl",
       "number": 11,
       "title": "What changed these towns",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -1730,44 +1654,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople23",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -1780,15 +1674,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b008",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1800,7 +1694,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p005"
            }
           ]
          }
@@ -1809,7 +1703,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p005",
         "name": "What changed these towns (1 of 2)",
         "kind": "panel",
         "heading": "What changed these towns (1 of 2)",
@@ -1822,7 +1716,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1869,7 +1763,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b007",
           "name": "Next page",
           "box": {
            "x": 640,
@@ -1884,7 +1778,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p003"
              }
             ]
            }
@@ -1893,7 +1787,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p003",
         "name": "What changed these towns (2 of 2)",
         "kind": "panel",
         "heading": "What changed these towns (2 of 2)",
@@ -1906,7 +1800,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2344,7 +2238,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
+         "y": 264,
          "w": 320,
          "h": 36
         },
@@ -2366,7 +2260,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -2378,8 +2272,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 563,
+         "y": 412,
+         "w": 581,
          "h": 38
         },
         "paragraphs": [
@@ -2394,22 +2288,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople01",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [],
@@ -2917,8 +2795,8 @@
       "id": "l03s03sl",
       "number": 15,
       "title": "Print and phone still matter",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -2933,28 +2811,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l03s03x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s03x003",
-        "name": "Words",
+        "id": "l03s03x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -2967,15 +2831,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l03s03b012",
+        "id": "l03s03b011",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2987,32 +2851,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s03p009"
+            "panel": "l03s03p008"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s03x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s03p009",
+        "id": "l03s03p008",
         "name": "Print and phone still matter (1 of 3)",
         "kind": "panel",
         "heading": "Print and phone still matter (1 of 3)",
@@ -3025,7 +2873,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s03x010",
+          "id": "l03s03x009",
           "name": "Words",
           "box": {
            "x": 48,
@@ -3072,7 +2920,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s03b011",
+          "id": "l03s03b010",
           "name": "Next page",
           "box": {
            "x": 637,
@@ -3087,7 +2935,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s03p006"
+              "panel": "l03s03p005"
              }
             ]
            }
@@ -3096,7 +2944,7 @@
         ]
        },
        {
-        "id": "l03s03p006",
+        "id": "l03s03p005",
         "name": "Print and phone still matter (2 of 3)",
         "kind": "panel",
         "heading": "Print and phone still matter (2 of 3)",
@@ -3109,7 +2957,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s03x007",
+          "id": "l03s03x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -3156,7 +3004,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s03b008",
+          "id": "l03s03b007",
           "name": "Next page",
           "box": {
            "x": 637,
@@ -3171,7 +3019,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s03p004"
+              "panel": "l03s03p003"
              }
             ]
            }
@@ -3180,7 +3028,7 @@
         ]
        },
        {
-        "id": "l03s03p004",
+        "id": "l03s03p003",
         "name": "Print and phone still matter (3 of 3)",
         "kind": "panel",
         "heading": "Print and phone still matter (3 of 3)",
@@ -3193,7 +3041,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s03x005",
+          "id": "l03s03x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -3249,8 +3097,8 @@
       "id": "l03s04sl",
       "number": 16,
       "title": "The missed visit",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -3265,44 +3113,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l03s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto03b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l03s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s04x004",
-        "name": "Words",
+        "id": "l03s04x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -3315,8 +3133,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -3705,7 +3523,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
+         "y": 264,
          "w": 320,
          "h": 36
         },
@@ -3727,7 +3545,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -3739,8 +3557,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 440,
+         "y": 412,
+         "w": 458,
          "h": 38
         },
         "paragraphs": [
@@ -3755,22 +3573,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l04s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto12b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [],
@@ -3782,7 +3584,7 @@
       "id": "l04s02sl",
       "number": 20,
       "title": "Who should be in the room",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -3800,12 +3602,12 @@
        {
         "kind": "shape",
         "id": "l04s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -3814,42 +3616,88 @@
        {
         "kind": "text",
         "id": "l04s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "A neighbor, a grandmother, or a coworker from the plant"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Ask who should be in the room"
+            "text": "A neighbor, a grandmother, or a coworker from the plant",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Ask who should be in the room",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l04s02b009",
+        "id": "l04s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -3860,32 +3708,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l04s02p006"
+            "panel": "l04s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople01",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l04s02p006",
+        "id": "l04s02p009",
         "name": "Who should be in the room (1 of 2)",
         "kind": "panel",
         "heading": "Who should be in the room (1 of 2)",
@@ -3898,7 +3730,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l04s02x007",
+          "id": "l04s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -3945,7 +3777,7 @@
          },
          {
           "kind": "button",
-          "id": "l04s02b008",
+          "id": "l04s02b011",
           "name": "Next page",
           "box": {
            "x": 648,
@@ -3960,7 +3792,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l04s02p004"
+              "panel": "l04s02p007"
              }
             ]
            }
@@ -3969,7 +3801,7 @@
         ]
        },
        {
-        "id": "l04s02p004",
+        "id": "l04s02p007",
         "name": "Who should be in the room (2 of 2)",
         "kind": "panel",
         "heading": "Who should be in the room (2 of 2)",
@@ -3982,7 +3814,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l04s02x005",
+          "id": "l04s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -4307,8 +4139,8 @@
       "id": "l04s04sl",
       "number": 22,
       "title": "The interpreter",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -4323,28 +4155,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l04s04x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l04s04x003",
-        "name": "Words",
+        "id": "l04s04x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -4357,24 +4175,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l04s04x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "43% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -4815,8 +4617,8 @@
       "id": "l04s07sl",
       "number": 25,
       "title": "It is not one economy",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -4831,28 +4633,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l04s07x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l04s07x003",
-        "name": "Words",
+        "id": "l04s07x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -4865,15 +4653,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l04s07b006",
+        "id": "l04s07b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4885,32 +4673,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l04s07p004"
+            "panel": "l04s07p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s07x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople16",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "49% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l04s07p004",
+        "id": "l04s07p003",
         "name": "It is not one economy",
         "kind": "panel",
         "heading": "It is not one economy",
@@ -4923,7 +4695,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l04s07x005",
+          "id": "l04s07x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -5469,7 +5241,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
+         "y": 264,
          "w": 320,
          "h": 36
         },
@@ -5491,7 +5263,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -5503,8 +5275,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 664,
+         "y": 412,
+         "w": 682,
          "h": 38
         },
         "paragraphs": [
@@ -5519,22 +5291,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l05s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople26",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 12%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -5546,7 +5302,7 @@
       "id": "l05s02sl",
       "number": 28,
       "title": "Ask how they get there",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -5562,30 +5318,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l05s02x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "64% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l05s02x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -5593,43 +5333,89 @@
        },
        {
         "kind": "text",
-        "id": "l05s02x004",
-        "name": "Words",
+        "id": "l05s02x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Specialists may be hours away."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Telehealth needs broadband"
+            "text": "Specialists may be hours away.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Telehealth needs broadband",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l05s02b010",
+        "id": "l05s02b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -5640,7 +5426,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s02p007"
+            "panel": "l05s02p009"
            }
           ]
          }
@@ -5649,7 +5435,7 @@
       ],
       "panels": [
        {
-        "id": "l05s02p007",
+        "id": "l05s02p009",
         "name": "Ask how they get there (1 of 2)",
         "kind": "panel",
         "heading": "Ask how they get there (1 of 2)",
@@ -5662,7 +5448,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x008",
+          "id": "l05s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -5700,7 +5486,7 @@
          },
          {
           "kind": "button",
-          "id": "l05s02b009",
+          "id": "l05s02b011",
           "name": "Next page",
           "box": {
            "x": 700,
@@ -5715,7 +5501,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l05s02p005"
+              "panel": "l05s02p007"
              }
             ]
            }
@@ -5724,7 +5510,7 @@
         ]
        },
        {
-        "id": "l05s02p005",
+        "id": "l05s02p007",
         "name": "Ask how they get there (2 of 2)",
         "kind": "panel",
         "heading": "Ask how they get there (2 of 2)",
@@ -5737,7 +5523,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x006",
+          "id": "l05s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -6076,8 +5862,8 @@
       "id": "l05s04sl",
       "number": 30,
       "title": "Where babies are born",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -6092,28 +5878,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s04x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s04x003",
-        "name": "Words",
+        "id": "l05s04x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -6126,15 +5898,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l05s04b006",
+        "id": "l05s04b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6146,32 +5918,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s04p004"
+            "panel": "l05s04p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s04x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l05s04p004",
+        "id": "l05s04p003",
         "name": "Where babies are born",
         "kind": "panel",
         "heading": "Where babies are born",
@@ -6184,7 +5940,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s04x005",
+          "id": "l05s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -6414,8 +6170,8 @@
       "id": "l06s02sl",
       "number": 32,
       "title": "Use a count with its date",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -6430,28 +6186,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s02x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s02x003",
-        "name": "Words",
+        "id": "l06s02x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -6464,15 +6206,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l06s02b012",
+        "id": "l06s02b011",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6484,32 +6226,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s02p009"
+            "panel": "l06s02p008"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s02x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l06s02p009",
+        "id": "l06s02p008",
         "name": "Use a count with its date (1 of 3)",
         "kind": "panel",
         "heading": "Use a count with its date (1 of 3)",
@@ -6522,7 +6248,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s02x010",
+          "id": "l06s02x009",
           "name": "Words",
           "box": {
            "x": 48,
@@ -6552,7 +6278,7 @@
          },
          {
           "kind": "button",
-          "id": "l06s02b011",
+          "id": "l06s02b010",
           "name": "Next page",
           "box": {
            "x": 680,
@@ -6567,7 +6293,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l06s02p006"
+              "panel": "l06s02p005"
              }
             ]
            }
@@ -6576,7 +6302,7 @@
         ]
        },
        {
-        "id": "l06s02p006",
+        "id": "l06s02p005",
         "name": "Use a count with its date (2 of 3)",
         "kind": "panel",
         "heading": "Use a count with its date (2 of 3)",
@@ -6589,7 +6315,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s02x007",
+          "id": "l06s02x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -6619,7 +6345,7 @@
          },
          {
           "kind": "button",
-          "id": "l06s02b008",
+          "id": "l06s02b007",
           "name": "Next page",
           "box": {
            "x": 680,
@@ -6634,7 +6360,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l06s02p004"
+              "panel": "l06s02p003"
              }
             ]
            }
@@ -6643,7 +6369,7 @@
         ]
        },
        {
-        "id": "l06s02p004",
+        "id": "l06s02p003",
         "name": "Use a count with its date (3 of 3)",
         "kind": "panel",
         "heading": "Use a count with its date (3 of 3)",
@@ -6656,7 +6382,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s02x005",
+          "id": "l06s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -6694,8 +6420,8 @@
       "id": "l06s03sl",
       "number": 33,
       "title": "What to open next",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -6710,28 +6436,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s03x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s03x003",
-        "name": "Words",
+        "id": "l06s03x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -6744,15 +6456,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l06s03b006",
+        "id": "l06s03b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6764,32 +6476,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s03p004"
+            "panel": "l06s03p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s03x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l06s03p004",
+        "id": "l06s03p003",
         "name": "What to open next",
         "kind": "panel",
         "heading": "What to open next",
@@ -6802,7 +6498,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s03x005",
+          "id": "l06s03x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -7341,164 +7037,14 @@
   ],
   "media": [
    {
-    "id": "picphoto07b",
+    "id": "picrudesk",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
+    "src": "/learning-media/communities/rural/ru-desk.webp",
     "type": "image/webp",
-    "bytes": 246750,
+    "bytes": 152770,
     "width": 2560,
     "height": 1440,
-    "alt": "Two people talk while they wait at a bus stop in winter."
-   },
-   {
-    "id": "picphoto06c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
-    "type": "image/webp",
-    "bytes": 146136,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
-   },
-   {
-    "id": "picpeople08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/bosnian.webp",
-    "type": "image/webp",
-    "bytes": 626238,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person explains while another listens and takes notes."
-   },
-   {
-    "id": "picpeople13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/liberian.webp",
-    "type": "image/webp",
-    "bytes": 560354,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues talk by an elevator, one with a folder."
-   },
-   {
-    "id": "picpeople23",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/french.webp",
-    "type": "image/webp",
-    "bytes": 595646,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a leaflet together beside a rack of leaflets."
-   },
-   {
-    "id": "picpeople01",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/minnesota.webp",
-    "type": "image/webp",
-    "bytes": 651618,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people talk over a map at a table."
-   },
-   {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
-   },
-   {
-    "id": "picphoto03b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-03-b.webp",
-    "type": "image/webp",
-    "bytes": 185302,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A call-taker with a headset explains the work to a colleague at a desk."
-   },
-   {
-    "id": "picphoto12b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
-    "type": "image/webp",
-    "bytes": 175806,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
-   },
-   {
-    "id": "picpeople11",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
-    "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
-   },
-   {
-    "id": "picpeople16",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/chinese.webp",
-    "type": "image/webp",
-    "bytes": 526402,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a page together."
-   },
-   {
-    "id": "picpeople26",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/guatemalan.webp",
-    "type": "image/webp",
-    "bytes": 752628,
-    "width": 3840,
-    "height": 2160,
-    "alt": "A visitor asks about a page at a front desk."
-   },
-   {
-    "id": "picphoto10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
-    "type": "image/webp",
-    "bytes": 168154,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review notes together at a desk."
-   },
-   {
-    "id": "picphoto05",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
-    "type": "image/webp",
-    "bytes": 202666,
-    "width": 2560,
-    "height": 1707,
-    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
-   },
-   {
-    "id": "picphoto05c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
-    "type": "image/webp",
-    "bytes": 219444,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man listens to a young woman who has a tablet in front of her."
-   },
-   {
-    "id": "picphoto09b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
-    "type": "image/webp",
-    "bytes": 137162,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues sort notes into columns on a wall."
+    "alt": "An older man in a work vest and flannel shirt talks with his hands while a staff member listens at her desk."
    },
    {
     "id": "audl01s01",

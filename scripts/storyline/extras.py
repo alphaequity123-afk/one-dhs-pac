@@ -393,8 +393,9 @@ def build_sheet(plan, index, out):
                 continue
             rows.append([s["title"], f"Narration\\{scene_folder(name)}\\{slug(s['title'])}.mp3"])
     table(d, ["Slide", "Audio file (captions: same name, .vtt)"], rows, [3.2, 3.5])
-    para(d, "The first slide’s audio opens with about four seconds of “Smooth Lovin’”, which drops under the voice, rises "
-            "briefly after the last words and fades out. The last slide’s audio does the same at the close.")
+    para(d, "The first slide’s audio opens with about six seconds of “Smooth Lovin’”, which falls well under the voice as "
+            "it begins and fades away a few seconds later; the teaching slides have no music. The last slide’s audio "
+            "brings the music back quietly under the closing words, lets it rise when they end, and fades it out.")
 
     d.add_heading("8. Reading order for screen readers", 1)
     para(d, "Storyline does not bring the reading order across from PowerPoint. On each slide open Home > Focus Order and set:")

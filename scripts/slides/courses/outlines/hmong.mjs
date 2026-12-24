@@ -1,5 +1,13 @@
 /** The plan of the Hmong Minnesotans course (see african-american.mjs for what each field means). */
-export const course = { id: "hmongminnesota", slug: "hmong-minnesotans", minutes: 30, pictures: ["notebook", "10b", "05c", "14", "listening"] };
+export const course = { id: "hmongminnesota", slug: "hmong-minnesotans", minutes: 30, pictures: [], community: "Hmong" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is of the community the course
+ * is about, in a setting that fits the slide (program owner, 2026-12-23). A slide not named here is drawn without one.
+ */
+export const shots = {
+  "Hmong Minnesotans": "hm-desk",
+};
 
 export const welcome = [
   { title: "Say the name", see: ["Hmong is pronounced mung."], as: "big",

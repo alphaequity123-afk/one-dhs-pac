@@ -1,5 +1,13 @@
 /** The plan of the Cambodian (Khmer) Minnesotans course (see african-american.mjs for what each field means). */
-export const course = { id: "khmerminnesota", slug: "cambodian-khmer-minnesotans", minutes: 25, pictures: ["writing", "12b", "04b", "06c", "going over"] };
+export const course = { id: "khmerminnesota", slug: "cambodian-khmer-minnesotans", minutes: 25, pictures: [], community: "Khmer" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is of the community the course
+ * is about, in a setting that fits the slide (program owner, 2026-12-23). A slide not named here is drawn without one.
+ */
+export const shots = {
+  "Cambodian (Khmer) Minnesotans": "kh-desk",
+};
 
 export const welcome = [
   { title: "Say the name", see: ["Khmer: kuh-MARE", "Then ask."], as: "big",

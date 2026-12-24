@@ -9,8 +9,8 @@
   "minutes": 65,
   "language": "en",
   "cover": {
-   "media": "picphoto12",
-   "alt": "Two people at work together."
+   "media": "picaafreeway",
+   "alt": "Two Black men stand on an overpass above a busy freeway, and the younger one points toward the city skyline."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -38,11 +38,11 @@
          "w": 560,
          "h": 720
         },
-        "media": "picphoto12",
+        "media": "picaafreeway",
         "fit": "fill",
         "role": "picture",
-        "focus": "3% 50%",
-        "alt": "Two people at work together."
+        "focus": "22% 50%",
+        "alt": "Two Black men stand on an overpass above a busy freeway, and the younger one points toward the city skyline."
        },
        {
         "kind": "title",
@@ -290,7 +290,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 24,
+         "y": 268,
          "w": 320,
          "h": 36
         },
@@ -312,27 +312,11 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 70,
+         "y": 314,
          "w": 1120,
          "h": 138
         },
         "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l02s01x003",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 234,
-         "w": 1280,
-         "h": 486
-        },
-        "media": "picphoto01",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 23%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [],
@@ -366,7 +350,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -380,7 +364,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -419,22 +403,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "55% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -1022,29 +990,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s08x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto14b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Three people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l02s08x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -1056,9 +1008,9 @@
         "id": "l02s08x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -1080,7 +1032,7 @@
         "id": "l02s08b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1284,7 +1236,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -1298,7 +1250,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -1337,22 +1289,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s10x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "39% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -1612,7 +1548,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -1626,7 +1562,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -1665,22 +1601,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s13x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople20",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "20% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -1854,29 +1774,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s15x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "35% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l02s15x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -1888,9 +1792,9 @@
         "id": "l02s15x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -1912,7 +1816,7 @@
         "id": "l02s15b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2116,7 +2020,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -2130,7 +2034,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -2177,22 +2081,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s17x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -2388,7 +2276,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -2402,7 +2290,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -2441,22 +2329,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s19x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto08b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "5% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -2982,29 +2854,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s23x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l02s23x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -3016,9 +2872,9 @@
         "id": "l02s23x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -3040,7 +2896,7 @@
         "id": "l02s23b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -3430,7 +3286,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -3444,7 +3300,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -3491,22 +3347,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s25x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "63% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -3964,7 +3804,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -3978,7 +3818,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -4017,22 +3857,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s27x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople23",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "61% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -4402,29 +4226,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s29x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l02s29x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -4436,9 +4244,9 @@
         "id": "l02s29x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -4468,7 +4276,7 @@
         "id": "l02s29b010",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -4956,7 +4764,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 24,
+         "y": 241,
          "w": 320,
          "h": 36
         },
@@ -4978,27 +4786,11 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 70,
+         "y": 287,
          "w": 1120,
          "h": 192
         },
         "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x003",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 288,
-         "w": 1280,
-         "h": 432
-        },
-        "media": "picphoto03b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -5032,7 +4824,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -5046,7 +4838,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -5085,22 +4877,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s02x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto06c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "89% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -5587,29 +5363,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l03s07x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l03s07x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -5621,9 +5381,9 @@
         "id": "l03s07x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 520
         },
         "paragraphs": [
@@ -6422,7 +6182,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -6436,7 +6196,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -6475,22 +6235,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s11x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople21",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "41% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -6764,7 +6508,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -6778,7 +6522,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -6817,22 +6561,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s13x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -7022,29 +6750,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l03s15x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto01b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l03s15x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -7056,9 +6768,9 @@
         "id": "l03s15x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -7080,7 +6792,7 @@
         "id": "l03s15b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -7284,7 +6996,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -7298,7 +7010,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -7337,22 +7049,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s17x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -7540,7 +7236,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -7554,7 +7250,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -7601,22 +7297,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s19x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "99% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -7806,29 +7486,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l03s21x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
         "kind": "shape",
         "id": "l03s21x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -7840,9 +7504,9 @@
         "id": "l03s21x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -7864,7 +7528,7 @@
         "id": "l03s21b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8236,7 +7900,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -8250,7 +7914,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -8289,22 +7953,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s26x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople24",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -8864,7 +8512,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -8878,7 +8526,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -8917,22 +8565,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s30x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -9278,29 +8910,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l03s32x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 208,
-         "w": 680,
-         "h": 512
-        },
-        "media": "picphoto04b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l03s32x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 208,
-         "w": 600,
+         "w": 1280,
          "h": 512
         },
         "shape": "rectangle",
@@ -9312,9 +8928,9 @@
         "id": "l03s32x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 232,
-         "w": 464,
+         "w": 1120,
          "h": 360
         },
         "paragraphs": [
@@ -9336,7 +8952,7 @@
         "id": "l03s32b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -9589,7 +9205,7 @@
         "box": {
          "x": 0,
          "y": 208,
-         "w": 600,
+         "w": 1280,
          "h": 512
         },
         "shape": "rectangle",
@@ -9603,7 +9219,7 @@
         "box": {
          "x": 80,
          "y": 232,
-         "w": 464,
+         "w": 1120,
          "h": 360
         },
         "paragraphs": [
@@ -9650,22 +9266,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s34x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 208,
-         "w": 680,
-         "h": 512
-        },
-        "media": "picphoto11b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -10225,7 +9825,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 24,
+         "y": 268,
          "w": 320,
          "h": 36
         },
@@ -10247,27 +9847,11 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 70,
+         "y": 314,
          "w": 1120,
          "h": 138
         },
         "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l04s01x003",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 234,
-         "w": 1280,
-         "h": 486
-        },
-        "media": "picpeople07",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -10301,7 +9885,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -10315,7 +9899,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -10354,22 +9938,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s02x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople12",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "54% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -10908,7 +10476,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -10922,7 +10490,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -10961,22 +10529,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s07x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -11448,7 +11000,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -11462,7 +11014,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -11501,22 +11053,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s09x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -11776,29 +11312,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l04s11x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l04s11x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -11810,9 +11330,9 @@
         "id": "l04s11x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -11834,7 +11354,7 @@
         "id": "l04s11b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -12090,7 +11610,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -12104,7 +11624,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -12143,22 +11663,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s14x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople05",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "52% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -12354,7 +11858,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -12368,7 +11872,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -12407,22 +11911,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s16x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople15",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -12668,29 +12156,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l04s19x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople26",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
         "kind": "shape",
         "id": "l04s19x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -12702,9 +12174,9 @@
         "id": "l04s19x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -12726,7 +12198,7 @@
         "id": "l04s19b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -12930,7 +12402,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -12944,7 +12416,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -12991,22 +12463,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s21x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -13202,7 +12658,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -13216,7 +12672,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -13255,22 +12711,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s23x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "7% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -13795,29 +13235,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l04s29x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto12b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "14% 50%",
-        "alt": "Three people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l04s29x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -13829,9 +13253,9 @@
         "id": "l04s29x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -13853,7 +13277,7 @@
         "id": "l04s29b013",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -14223,7 +13647,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -14237,7 +13661,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -14284,22 +13708,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s31x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -14593,7 +14001,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -14607,7 +14015,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -14646,22 +14054,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s33x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople18",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -14899,7 +14291,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 24,
+         "y": 268,
          "w": 320,
          "h": 36
         },
@@ -14921,27 +14313,11 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 70,
+         "y": 314,
          "w": 1120,
          "h": 138
         },
         "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l05s01x003",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 234,
-         "w": 1280,
-         "h": 486
-        },
-        "media": "picpeople23",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -15615,7 +14991,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -15629,7 +15005,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -15668,22 +15044,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s08x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -15873,29 +15233,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l05s10x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "69% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l05s10x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -15907,9 +15251,9 @@
         "id": "l05s10x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -15931,7 +15275,7 @@
         "id": "l05s10b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -16203,7 +15547,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -16217,7 +15561,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -16256,22 +15600,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s12x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople16",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "48% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -16459,7 +15787,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -16473,7 +15801,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -16512,22 +15840,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s14x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople26",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -16717,29 +16029,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l05s16x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Three people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l05s16x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -16751,9 +16047,9 @@
         "id": "l05s16x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 560
         },
         "paragraphs": [
@@ -17030,7 +16326,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -17044,7 +16340,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -17083,22 +16379,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s20x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -17294,7 +16574,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -17308,7 +16588,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -17347,22 +16627,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s22x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto13b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -17544,29 +16808,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l05s24x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
         "kind": "shape",
         "id": "l05s24x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -17578,9 +16826,9 @@
         "id": "l05s24x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -17602,7 +16850,7 @@
         "id": "l05s24b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -18108,7 +17356,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -18122,7 +17370,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -18161,22 +17409,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s28x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople19",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "31% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -18645,7 +17877,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -18659,7 +17891,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -18698,22 +17930,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s30x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "31% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -19120,7 +18336,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 24,
+         "y": 268,
          "w": 320,
          "h": 36
         },
@@ -19142,27 +18358,11 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 70,
+         "y": 314,
          "w": 1120,
          "h": 138
         },
         "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x003",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 234,
-         "w": 1280,
-         "h": 486
-        },
-        "media": "picphoto08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 5%",
-        "alt": "Three colleagues talk together by a bright window."
        }
       ],
       "panels": [],
@@ -19190,29 +18390,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s02x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto04b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l06s02x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -19224,9 +18408,9 @@
         "id": "l06s02x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -19256,7 +18440,7 @@
         "id": "l06s02b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -19814,7 +18998,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -19828,7 +19012,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -19867,22 +19051,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s07x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople07",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -20064,29 +19232,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s09x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople17",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
         "kind": "shape",
         "id": "l06s09x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -20098,9 +19250,9 @@
         "id": "l06s09x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -20122,7 +19274,7 @@
         "id": "l06s09b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -20334,7 +19486,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -20348,7 +19500,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -20387,22 +19539,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s11x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "64% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -20522,7 +19658,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -20536,7 +19672,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -20575,22 +19711,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s13x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "54% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -20780,29 +19900,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s15x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "6% 50%",
-        "alt": "Three people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l06s15x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -20814,9 +19918,9 @@
         "id": "l06s15x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -20838,7 +19942,7 @@
         "id": "l06s15b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -21101,7 +20205,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -21115,7 +20219,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -21154,22 +20258,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s19x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto14b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -21349,7 +20437,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -21363,7 +20451,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 520
         },
         "paragraphs": [
@@ -21379,22 +20467,6 @@
         "role": "body",
         "size": 52,
         "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s21x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "39% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -21621,29 +20693,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s23x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople20",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "20% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l06s23x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -21655,9 +20711,9 @@
         "id": "l06s23x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -21679,7 +20735,7 @@
         "id": "l06s23b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -21891,7 +20947,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -21905,7 +20961,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 520
         },
         "paragraphs": [
@@ -21921,22 +20977,6 @@
         "role": "body",
         "size": 44,
         "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s25x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "31% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -22430,7 +21470,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -22444,7 +21484,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -22483,22 +21523,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s31x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -22999,29 +22023,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s33x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto08b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l06s33x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -23033,9 +22041,9 @@
         "id": "l06s33x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -23065,7 +22073,7 @@
         "id": "l06s33b013",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -23697,7 +22705,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 24,
+         "y": 268,
          "w": 320,
          "h": 36
         },
@@ -23719,27 +22727,11 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 70,
+         "y": 314,
          "w": 1120,
          "h": 138
         },
         "role": "title"
-       },
-       {
-        "kind": "picture",
-        "id": "l07s01x003",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 234,
-         "w": 1280,
-         "h": 486
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 20%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [],
@@ -23773,7 +22765,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -23787,7 +22779,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -23826,22 +22818,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s02x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -24328,29 +23304,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l07s07x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picphoto11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l07s07x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -24362,9 +23322,9 @@
         "id": "l07s07x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -24386,7 +23346,7 @@
         "id": "l07s07b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -24582,7 +23542,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -24596,7 +23556,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -24635,22 +23595,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s09x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -24830,7 +23774,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -24844,7 +23788,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -24883,22 +23827,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s11x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "8% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -25072,29 +24000,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l07s13x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople01",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "14% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l07s13x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -25106,9 +24018,9 @@
         "id": "l07s13x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -25130,7 +24042,7 @@
         "id": "l07s13b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -25484,7 +24396,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -25498,7 +24410,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -25545,22 +24457,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s15x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "43% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -26056,7 +24952,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -26070,7 +24966,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -26109,22 +25005,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s18x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople21",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "39% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -26238,29 +25118,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l07s20x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l07s20x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -26272,9 +25136,9 @@
         "id": "l07s20x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -26296,7 +25160,7 @@
         "id": "l07s20b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -26492,7 +25356,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -26506,7 +25370,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -26545,22 +25409,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s22x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto01b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -26740,7 +25588,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -26754,7 +25602,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -26793,22 +25641,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s24x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -27387,29 +26219,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l07s31x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "99% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l07s31x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -27421,9 +26237,9 @@
         "id": "l07s31x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -27445,7 +26261,7 @@
         "id": "l07s31b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -27641,7 +26457,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -27655,7 +26471,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -27702,22 +26518,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s33x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
@@ -28065,7 +26865,7 @@
         "box": {
          "x": 0,
          "y": 152,
-         "w": 600,
+         "w": 1280,
          "h": 568
         },
         "shape": "rectangle",
@@ -28079,7 +26879,7 @@
         "box": {
          "x": 80,
          "y": 176,
-         "w": 464,
+         "w": 1120,
          "h": 416
         },
         "paragraphs": [
@@ -28126,22 +26926,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s36x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 152,
-         "w": 680,
-         "h": 568
-        },
-        "media": "picpeople24",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "41% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -29145,516 +27929,6 @@
   ],
   "media": [
    {
-    "id": "picphoto12",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
-    "type": "image/webp",
-    "bytes": 224768,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk around a table with a laptop."
-   },
-   {
-    "id": "picphoto01",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-01-2560.webp",
-    "type": "image/webp",
-    "bytes": 146540,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk through a proposal at a table with a laptop."
-   },
-   {
-    "id": "picphoto06",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
-    "type": "image/webp",
-    "bytes": 176934,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two people smile and talk in a community kitchen."
-   },
-   {
-    "id": "picphoto14b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
-    "type": "image/webp",
-    "bytes": 198474,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues laugh together as they leave a building in the snow."
-   },
-   {
-    "id": "picpeople10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/puerto-rican.webp",
-    "type": "image/webp",
-    "bytes": 660284,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a folder together."
-   },
-   {
-    "id": "picpeople20",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
-    "type": "image/webp",
-    "bytes": 724540,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people read a leaflet together."
-   },
-   {
-    "id": "picphoto13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
-    "type": "image/webp",
-    "bytes": 176948,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues plan next steps together at a table."
-   },
-   {
-    "id": "picphoto09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
-    "type": "image/webp",
-    "bytes": 139230,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work together at a laptop."
-   },
-   {
-    "id": "picphoto08b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
-    "type": "image/webp",
-    "bytes": 153050,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues go over a one-page draft at a desk."
-   },
-   {
-    "id": "picpeople03",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
-    "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
-   },
-   {
-    "id": "picpeople13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/liberian.webp",
-    "type": "image/webp",
-    "bytes": 560354,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues talk by an elevator, one with a folder."
-   },
-   {
-    "id": "picpeople23",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/french.webp",
-    "type": "image/webp",
-    "bytes": 595646,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a leaflet together beside a rack of leaflets."
-   },
-   {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
-   },
-   {
-    "id": "picphoto03b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-03-b.webp",
-    "type": "image/webp",
-    "bytes": 185302,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A call-taker with a headset explains the work to a colleague at a desk."
-   },
-   {
-    "id": "picphoto06c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
-    "type": "image/webp",
-    "bytes": 146136,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
-   },
-   {
-    "id": "picpeople11",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
-    "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
-   },
-   {
-    "id": "picpeople21",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/alaska-native.webp",
-    "type": "image/webp",
-    "bytes": 498472,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues go over a planning calendar together."
-   },
-   {
-    "id": "picphoto14",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
-    "type": "image/webp",
-    "bytes": 189242,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues lay a row of folders along a meeting table."
-   },
-   {
-    "id": "picphoto01b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
-    "type": "image/webp",
-    "bytes": 265448,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
-   },
-   {
-    "id": "picphoto09b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
-    "type": "image/webp",
-    "bytes": 137162,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues sort notes into columns on a wall."
-   },
-   {
-    "id": "picpeople04",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/tribal-nations.webp",
-    "type": "image/webp",
-    "bytes": 424860,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with a laptop."
-   },
-   {
-    "id": "picpeople14",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/somali.webp",
-    "type": "image/webp",
-    "bytes": 595674,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues work through a page together."
-   },
-   {
-    "id": "picpeople24",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/ecuadorian.webp",
-    "type": "image/webp",
-    "bytes": 510088,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people go over a page together at a desk."
-   },
-   {
-    "id": "picphoto04",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
-    "type": "image/webp",
-    "bytes": 109284,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues write a list together at a table."
-   },
-   {
-    "id": "picphoto04b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
-    "type": "image/webp",
-    "bytes": 208560,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk over tea at a kitchen table during a home visit."
-   },
-   {
-    "id": "picphoto11b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
-    "type": "image/webp",
-    "bytes": 173700,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues work through one page of a plan at a table."
-   },
-   {
-    "id": "picpeople07",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/thai.webp",
-    "type": "image/webp",
-    "bytes": 839548,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues check figures on a page with a calculator."
-   },
-   {
-    "id": "picpeople12",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/indian.webp",
-    "type": "image/webp",
-    "bytes": 507528,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague explains a point to another at a desk."
-   },
-   {
-    "id": "picphoto02b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
-    "type": "image/webp",
-    "bytes": 127964,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member speaks to a laptop in a room of empty chairs."
-   },
-   {
-    "id": "picphoto10b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
-    "type": "image/webp",
-    "bytes": 199232,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues talk over coffee by a library window."
-   },
-   {
-    "id": "picpeople05",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/mexican.webp",
-    "type": "image/webp",
-    "bytes": 765454,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues plan over a calendar."
-   },
-   {
-    "id": "picpeople15",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/african-american.webp",
-    "type": "image/webp",
-    "bytes": 591408,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person talks over a map while a colleague takes notes."
-   },
-   {
-    "id": "picpeople26",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/guatemalan.webp",
-    "type": "image/webp",
-    "bytes": 752628,
-    "width": 3840,
-    "height": 2160,
-    "alt": "A visitor asks about a page at a front desk."
-   },
-   {
-    "id": "picphoto05b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
-    "type": "image/webp",
-    "bytes": 222764,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues sort cards into groups on a big table."
-   },
-   {
-    "id": "picphoto12b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
-    "type": "image/webp",
-    "bytes": 175806,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
-   },
-   {
-    "id": "picpeople08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/bosnian.webp",
-    "type": "image/webp",
-    "bytes": 626238,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person explains while another listens and takes notes."
-   },
-   {
-    "id": "picpeople18",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/kenyan.webp",
-    "type": "image/webp",
-    "bytes": 684820,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person hands another a card across a desk."
-   },
-   {
-    "id": "picphoto10c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
-    "type": "image/webp",
-    "bytes": 135194,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man in headphones and a colleague talk while he works at a laptop."
-   },
-   {
-    "id": "picpeople06",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/hmong.webp",
-    "type": "image/webp",
-    "bytes": 750524,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues look at a planning notebook together."
-   },
-   {
-    "id": "picpeople16",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/chinese.webp",
-    "type": "image/webp",
-    "bytes": 526402,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a page together."
-   },
-   {
-    "id": "picphoto05",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
-    "type": "image/webp",
-    "bytes": 202666,
-    "width": 2560,
-    "height": 1707,
-    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
-   },
-   {
-    "id": "picphoto05c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
-    "type": "image/webp",
-    "bytes": 219444,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man listens to a young woman who has a tablet in front of her."
-   },
-   {
-    "id": "picphoto13b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
-    "type": "image/webp",
-    "bytes": 176890,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member makes a call while a visitor points to a letter."
-   },
-   {
-    "id": "picpeople09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/nigerian.webp",
-    "type": "image/webp",
-    "bytes": 709330,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues compare documents at a desk."
-   },
-   {
-    "id": "picpeople19",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/ukrainian.webp",
-    "type": "image/webp",
-    "bytes": 666104,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues check a page beside a copier."
-   },
-   {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
-   },
-   {
-    "id": "picpeople17",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/arabic-speaking.webp",
-    "type": "image/webp",
-    "bytes": 734788,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague shares a page with another."
-   },
-   {
-    "id": "picphoto10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
-    "type": "image/webp",
-    "bytes": 168154,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review notes together at a desk."
-   },
-   {
-    "id": "picphoto06b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
-    "type": "image/webp",
-    "bytes": 179800,
-    "width": 2560,
-    "height": 1440,
-    "alt": "An older woman talks with two people in a community room in the evening."
-   },
-   {
-    "id": "picphoto11",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
-    "type": "image/webp",
-    "bytes": 304576,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review a printed chart at a table."
-   },
-   {
-    "id": "picpeople01",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/minnesota.webp",
-    "type": "image/webp",
-    "bytes": 651618,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people talk over a map at a table."
-   },
-   {
     "id": "planningworddoc",
     "kind": "document",
     "src": "/equity-toolkit-player/downloads/Equity-Analysis-Planning-Sheet.docx",
@@ -29669,6 +27943,16 @@
     "type": "application/pdf",
     "bytes": 73062,
     "title": "Equity Analysis Planning Sheet"
+   },
+   {
+    "id": "picaafreeway",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-freeway.webp",
+    "type": "image/webp",
+    "bytes": 209612,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two Black men stand on an overpass above a busy freeway, and the younger one points toward the city skyline."
    }
   ]
  }

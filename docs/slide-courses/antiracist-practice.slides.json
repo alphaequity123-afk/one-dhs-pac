@@ -203,7 +203,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -217,7 +217,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -256,22 +256,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "54% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -688,7 +672,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -702,7 +686,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -741,22 +725,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s07x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "6% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
@@ -924,29 +892,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s09x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto14b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Three people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l02s09x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -958,9 +910,9 @@
         "id": "l02s09x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -982,7 +934,7 @@
         "id": "l02s09b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1178,7 +1130,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -1192,7 +1144,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 560
         },
         "paragraphs": [
@@ -1216,22 +1168,6 @@
         "role": "body",
         "size": 40,
         "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l02s11x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "40% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -1314,7 +1250,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -1328,7 +1264,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 560
         },
         "paragraphs": [
@@ -1344,22 +1280,6 @@
         "role": "body",
         "size": 48,
         "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l02s13x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople20",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "20% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -1714,7 +1634,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -1728,7 +1648,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -1775,22 +1695,6 @@
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s17x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
@@ -2389,29 +2293,13 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s22x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
-       },
-       {
         "kind": "shape",
         "id": "l02s22x003",
         "name": "Field",
         "box": {
-         "x": 680,
+         "x": 0,
          "y": 112,
-         "w": 600,
+         "w": 1280,
          "h": 608
         },
         "shape": "rectangle",
@@ -2423,9 +2311,9 @@
         "id": "l02s22x004",
         "name": "Words",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 136,
-         "w": 464,
+         "w": 1120,
          "h": 456
         },
         "paragraphs": [
@@ -2447,7 +2335,7 @@
         "id": "l02s22b007",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 80,
          "y": 612,
          "w": 360,
          "h": 68
@@ -2775,56 +2663,6 @@
     "alt": "Three colleagues talk through a proposal at a table with a laptop."
    },
    {
-    "id": "picphoto06",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
-    "type": "image/webp",
-    "bytes": 176934,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two people smile and talk in a community kitchen."
-   },
-   {
-    "id": "picphoto06b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
-    "type": "image/webp",
-    "bytes": 179800,
-    "width": 2560,
-    "height": 1440,
-    "alt": "An older woman talks with two people in a community room in the evening."
-   },
-   {
-    "id": "picphoto14b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
-    "type": "image/webp",
-    "bytes": 198474,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues laugh together as they leave a building in the snow."
-   },
-   {
-    "id": "picpeople10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/puerto-rican.webp",
-    "type": "image/webp",
-    "bytes": 660284,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a folder together."
-   },
-   {
-    "id": "picpeople20",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
-    "type": "image/webp",
-    "bytes": 724540,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people read a leaflet together."
-   },
-   {
     "id": "picphoto13",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
@@ -2835,16 +2673,6 @@
     "alt": "Two colleagues plan next steps together at a table."
    },
    {
-    "id": "picphoto09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
-    "type": "image/webp",
-    "bytes": 139230,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work together at a laptop."
-   },
-   {
     "id": "picphoto08b",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
@@ -2853,16 +2681,6 @@
     "width": 2560,
     "height": 1440,
     "alt": "Two colleagues go over a one-page draft at a desk."
-   },
-   {
-    "id": "picpeople03",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
-    "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
    },
    {
     "id": "planningworddoc",

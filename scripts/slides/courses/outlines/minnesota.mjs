@@ -1,5 +1,13 @@
 /** The plan of the Minnesota culture course (see african-american.mjs for what each field means). */
-export const course = { id: "minnesotacult", slug: "minnesota-culture", minutes: 25, pictures: ["map", "14b", "10b", "07b", "06"] };
+export const course = { id: "minnesotacult", slug: "minnesota-culture", minutes: 25, pictures: [], community: "Minnesotans of many backgrounds" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is of the community the course
+ * is about, in a setting that fits the slide (program owner, 2026-12-23). A slide not named here is drawn without one.
+ */
+export const shots = {
+  "Minnesota culture": "mn-desk",
+};
 
 export const welcome = [
   { title: "What this brief helps you do", see: ["Meet people well", "Check your own habits and your own workplace"], as: "pair",

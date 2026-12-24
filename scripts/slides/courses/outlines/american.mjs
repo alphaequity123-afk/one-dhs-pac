@@ -1,5 +1,13 @@
 /** The plan of the American culture course (see african-american.mjs for what each field means). */
-export const course = { id: "americancult", slug: "american-culture", minutes: 30, pictures: ["three talk", "14b", "05", "10b", "listening"] };
+export const course = { id: "americancult", slug: "american-culture", minutes: 30, pictures: [], community: "Americans of many backgrounds" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is of the community the course
+ * is about, in a setting that fits the slide (program owner, 2026-12-23). A slide not named here is drawn without one.
+ */
+export const shots = {
+  "American culture": "us-desk",
+};
 
 export const welcome = [
   { title: "What this brief helps you do", see: ["Meet people well", "See your own culture, too"], as: "pair",

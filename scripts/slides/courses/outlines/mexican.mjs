@@ -1,5 +1,13 @@
 /** The plan of the Mexican Minnesota course (see african-american.mjs for what each field means). */
-export const course = { id: "mexicanminnesota", slug: "mexican-minnesota", minutes: 30, pictures: ["calendar", "07b", "listening", "12b", "folder"] };
+export const course = { id: "mexicanminnesota", slug: "mexican-minnesota", minutes: 30, pictures: [], community: "Mexican" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is of the community the course
+ * is about, in a setting that fits the slide (program owner, 2026-12-23). A slide not named here is drawn without one.
+ */
+export const shots = {
+  "Mexican Minnesota": "mx-desk",
+};
 
 export const welcome = [
   { title: "Mexico is many peoples", see: ["A Spanish interpreter may still not work"], as: "big",

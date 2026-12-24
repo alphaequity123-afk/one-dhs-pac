@@ -1,5 +1,14 @@
 /** The plan of the Somali Minnesotans course (see african-american.mjs for what each field means). */
-export const course = { id: "somaliminnesota", slug: "somali-minnesotans", minutes: 30, pictures: ["page", "05c", "listening", "13b", "card"] };
+export const course = { id: "somaliminnesota", slug: "somali-minnesotans", minutes: 30, pictures: [], community: "Somali" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is of the community the course
+ * is about, in a setting that fits the slide (program owner, 2026-12-23). A slide not named here is drawn without one.
+ */
+export const shots = {
+  "Somali Minnesotans": "so-cover",
+  "Names that do not fit the form": "so-desk",
+};
 
 export const welcome = [
   { title: "What this brief helps you do", see: ["Meet people well", "Know what a form may land on"], as: "pair",
@@ -17,7 +26,7 @@ export const parts = [
     { title: "Pattern, not paranoia", see: ["A DHS badge is not automatically read as help"], as: "big", say: ["Public attacks on this community, and politics that treat Somali Minnesotans as a threat, are current structure, which is why a DHS badge is not automatically read as help."], more: ["1991, the state, and Minnesota politics", "1991, the state, and Minnesota politics|Pattern, not paranoia"] },
   ] },
   { name: "Names, languages and the form", opener: { title: "What does the form invent?", line: "Three-part names, more than one Somali, and time to answer." }, slides: [
-    { title: "Names that do not fit the form", see: ["Given name, father’s name, grandfather’s name", "A form that demands a last name will invent one"], as: "over", say: ["A common pattern is given name, father’s name, grandfather’s name, and there may be no “family surname” as the database understands it, while women do not necessarily take a husband’s name.", "A form that demands a last name will invent one, and that invented name then follows the person through MHCP, child welfare, and school, which makes it a gate."], more: ["Naming Conventions", "Naming Conventions|What the form invents"] },
+    { title: "Names that do not fit the form", see: ["Given name, father’s name, grandfather’s name", "A form that demands a last name will invent one"], as: "photo", say: ["A common pattern is given name, father’s name, grandfather’s name, and there may be no “family surname” as the database understands it, while women do not necessarily take a husband’s name.", "A form that demands a last name will invent one, and that invented name then follows the person through MHCP, child welfare, and school, which makes it a gate."], more: ["Naming Conventions", "Naming Conventions|What the form invents"] },
     { title: "The dialect is the door", see: ["Confirm the variety before you book.", "Maay is not Standard Somali"], as: "photo", say: ["An interpreter labeled “Somali” who does not speak Maay still will not work for that household, so confirm the variety before you book."], more: ["Communication", "Communication|Dialect is the door"] },
     { quiz: true, scene: "Booking an interpreter", situation: "A family in Worthington needs an interpreter for a planning meeting. The booking form has one choice: Somali.", question: "What do you do first?", answers: [
       { text: "Choose Somali and send the invitation.", feedback: "An interpreter labeled “Somali” who does not speak Maay still will not work for that household, so confirm the variety before you book." },

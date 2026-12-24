@@ -9,8 +9,8 @@
   "minutes": 45,
   "language": "en",
   "cover": {
-   "media": "picpeople15",
-   "alt": "A person at work."
+   "media": "picaacover",
+   "alt": "On the front steps of their house, a Black grandfather, two women and a little girl laugh together on a summer evening."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -38,11 +38,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picpeople15",
+        "media": "picaacover",
         "fit": "fill",
         "role": "picture",
-        "focus": "2% 50%",
-        "alt": "A person at work."
+        "focus": "49% 50%",
+        "alt": "On the front steps of their house, a Black grandfather, two women and a little girl laugh together on a summer evening."
        },
        {
         "kind": "title",
@@ -177,11 +177,11 @@
          "w": 704,
          "h": 608
         },
-        "media": "picphoto06b",
+        "media": "picaadenise",
         "fit": "fill",
         "role": "picture",
-        "focus": "3% 50%",
-        "alt": "Three people at work together."
+        "focus": "55% 50%",
+        "alt": "At a kitchen table, Denise, a Black woman who uses a wheelchair, talks with her aunt and holds a small recorder."
        }
       ],
       "panels": [],
@@ -1201,7 +1201,7 @@
         "box": {
          "x": 80,
          "y": 178,
-         "w": 981,
+         "w": 999,
          "h": 38
         },
         "paragraphs": [
@@ -1227,11 +1227,11 @@
          "w": 1280,
          "h": 468
         },
-        "media": "picphoto06c",
+        "media": "picaaalbum",
         "fit": "fill",
         "role": "picture",
         "focus": "50% 0%",
-        "alt": "Three people at work together."
+        "alt": "On a sofa at home, a Black grandmother and her granddaughter look at old family photographs."
        }
       ],
       "panels": [],
@@ -1486,11 +1486,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople05",
+        "media": "picaarecorder",
         "fit": "fill",
         "role": "picture",
-        "focus": "52% 50%",
-        "alt": "Two people at work together."
+        "focus": "58% 50%",
+        "alt": "In a living room, a young Black woman who uses a wheelchair listens to an older Black man tell a story."
        },
        {
         "kind": "shape",
@@ -2058,11 +2058,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople20",
+        "media": "picaamany",
         "fit": "fill",
         "role": "picture",
-        "focus": "20% 50%",
-        "alt": "Two people at work together."
+        "focus": "73% 50%",
+        "alt": "Black Minnesotans of different ages talk over coffee at a community center table."
        },
        {
         "kind": "shape",
@@ -3508,11 +3508,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto13",
+        "media": "picaaintro",
         "fit": "fill",
         "role": "picture",
-        "focus": "35% 50%",
-        "alt": "Two people at work together."
+        "focus": "100% 50%",
+        "alt": "At a conference table, Black colleagues listen as an introduction is read aloud."
        }
       ],
       "panels": [],
@@ -3889,11 +3889,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto09",
+        "media": "picaaform",
         "fit": "fill",
         "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
+        "focus": "68% 50%",
+        "alt": "At his kitchen table, a Black man looks up from a form he is filling in."
        }
       ],
       "panels": [
@@ -3992,7 +3992,7 @@
         "box": {
          "x": 80,
          "y": 178,
-         "w": 837,
+         "w": 855,
          "h": 38
         },
         "paragraphs": [
@@ -4018,11 +4018,11 @@
          "w": 1280,
          "h": 468
         },
-        "media": "picphoto06",
+        "media": "picaarondo",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 5%",
-        "alt": "Two people smile and talk in a community kitchen."
+        "focus": "50% 19%",
+        "alt": "On a tree-lined street, Black neighbors talk by a front porch."
        }
       ],
       "panels": [],
@@ -4346,11 +4346,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople03",
+        "media": "picaafreeway",
         "fit": "fill",
         "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
+        "focus": "8% 50%",
+        "alt": "On an overpass above a busy freeway, Black men look toward the city skyline."
        }
       ],
       "panels": [
@@ -4936,11 +4936,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople18",
+        "media": "picaakitchen",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "45% 50%",
+        "alt": "In her kitchen, a Black grandmother mixes batter while her grandson helps."
        }
       ],
       "panels": [
@@ -5997,11 +5997,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto02",
+        "media": "picaafestival",
         "fit": "fill",
         "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        "focus": "27% 50%",
+        "alt": "Black Minnesotans of all ages gather under white tents at a summer community festival."
        }
       ],
       "panels": [
@@ -6285,11 +6285,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picaamuseum",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "focus": "29% 50%",
+        "alt": "In a museum, a Black woman shows teenagers historic photographs on the wall."
        }
       ],
       "panels": [
@@ -6584,11 +6584,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto03b",
+        "media": "picaameeting",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
+        "focus": "100% 50%",
+        "alt": "In a community room, Black neighbors listen as a woman reads from a page."
        },
        {
         "kind": "shape",
@@ -7052,11 +7052,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto10c",
+        "media": "picaaporch",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "focus": "52% 50%",
+        "alt": "On her front porch, an older Black woman holds a mug and looks out at the street."
        }
       ],
       "panels": [
@@ -7155,7 +7155,7 @@
         "box": {
          "x": 80,
          "y": 178,
-         "w": 941,
+         "w": 959,
          "h": 38
         },
         "paragraphs": [
@@ -7181,11 +7181,11 @@
          "w": 1280,
          "h": 468
         },
-        "media": "picphoto12b",
+        "media": "picaadinner",
         "fit": "fill",
         "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Three people at work together."
+        "focus": "50% 50%",
+        "alt": "Members of a Black family share Sunday dinner while snow falls outside."
        }
       ],
       "panels": [],
@@ -7392,11 +7392,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople11",
+        "media": "picaachurch",
         "fit": "fill",
         "role": "picture",
-        "focus": "43% 50%",
-        "alt": "Two people at work together."
+        "focus": "95% 50%",
+        "alt": "In the aisle of a brick church, Black church members and their pastor talk together."
        }
       ],
       "panels": [
@@ -7647,11 +7647,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople21",
+        "media": "picaaaunt",
         "fit": "fill",
         "role": "picture",
-        "focus": "41% 50%",
-        "alt": "Two people at work together."
+        "focus": "48% 50%",
+        "alt": "On a neighborhood sidewalk, Black neighbors greet one another."
        },
        {
         "kind": "shape",
@@ -7863,11 +7863,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople26",
+        "media": "picaacousins",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "100% 50%",
+        "alt": "At a family reunion picnic in a park, Black relatives laugh and eat together."
        }
       ],
       "panels": [
@@ -8656,11 +8656,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto05",
+        "media": "picaarepast",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Three people at work together."
+        "focus": "100% 50%",
+        "alt": "In a church hall after a funeral, members of a Black family share a meal."
        },
        {
         "kind": "shape",
@@ -9994,8 +9994,8 @@
       "id": "l04s12sl",
       "number": 48,
       "title": "The invitation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -10010,28 +10010,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l04s12x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l04s12x003",
-        "name": "Words",
+        "id": "l04s12x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -10044,24 +10030,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l04s12x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -10438,11 +10408,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto13b",
+        "media": "picaasofa",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "focus": "34% 50%",
+        "alt": "In a living room lined with family photographs, a Black grandfather talks with his family."
        }
       ],
       "panels": [
@@ -10506,8 +10476,8 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
-         "w": 320,
+         "y": 264,
+         "w": 336,
          "h": 36
         },
         "paragraphs": [
@@ -10528,7 +10498,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -10540,8 +10510,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 531,
+         "y": 412,
+         "w": 549,
          "h": 38
         },
         "paragraphs": [
@@ -10556,22 +10526,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l05s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 16%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -10583,7 +10537,7 @@
       "id": "l05s02sl",
       "number": 53,
       "title": "Start with the greeting",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -10601,12 +10555,12 @@
        {
         "kind": "shape",
         "id": "l05s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -10615,42 +10569,88 @@
        {
         "kind": "text",
         "id": "l05s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Use a title and last name until the person invites you to do otherwise."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Let the other person set the greeting."
+            "text": "Use a title and last name until the person invites you to do otherwise.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Let the other person set the greeting.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l05s02b018",
+        "id": "l05s02b021",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -10661,32 +10661,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s02p015"
+            "panel": "l05s02p018"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s02x019",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l05s02p015",
+        "id": "l05s02p018",
         "name": "Start with the greeting (1 of 5)",
         "kind": "panel",
         "heading": "Start with the greeting (1 of 5)",
@@ -10699,7 +10683,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x016",
+          "id": "l05s02x019",
           "name": "Words",
           "box": {
            "x": 48,
@@ -10729,7 +10713,7 @@
          },
          {
           "kind": "button",
-          "id": "l05s02b017",
+          "id": "l05s02b020",
           "name": "Next page",
           "box": {
            "x": 704,
@@ -10744,7 +10728,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l05s02p012"
+              "panel": "l05s02p015"
              }
             ]
            }
@@ -10753,7 +10737,7 @@
         ]
        },
        {
-        "id": "l05s02p012",
+        "id": "l05s02p015",
         "name": "Start with the greeting (2 of 5)",
         "kind": "panel",
         "heading": "Start with the greeting (2 of 5)",
@@ -10766,7 +10750,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x013",
+          "id": "l05s02x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -10796,7 +10780,7 @@
          },
          {
           "kind": "button",
-          "id": "l05s02b014",
+          "id": "l05s02b017",
           "name": "Next page",
           "box": {
            "x": 704,
@@ -10811,7 +10795,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l05s02p009"
+              "panel": "l05s02p012"
              }
             ]
            }
@@ -10820,7 +10804,7 @@
         ]
        },
        {
-        "id": "l05s02p009",
+        "id": "l05s02p012",
         "name": "Start with the greeting (3 of 5)",
         "kind": "panel",
         "heading": "Start with the greeting (3 of 5)",
@@ -10833,7 +10817,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x010",
+          "id": "l05s02x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -10862,7 +10846,7 @@
          },
          {
           "kind": "button",
-          "id": "l05s02b011",
+          "id": "l05s02b014",
           "name": "Next page",
           "box": {
            "x": 703,
@@ -10877,7 +10861,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l05s02p006"
+              "panel": "l05s02p009"
              }
             ]
            }
@@ -10886,7 +10870,7 @@
         ]
        },
        {
-        "id": "l05s02p006",
+        "id": "l05s02p009",
         "name": "Start with the greeting (4 of 5)",
         "kind": "panel",
         "heading": "Start with the greeting (4 of 5)",
@@ -10899,7 +10883,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x007",
+          "id": "l05s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -10937,7 +10921,7 @@
          },
          {
           "kind": "button",
-          "id": "l05s02b008",
+          "id": "l05s02b011",
           "name": "Next page",
           "box": {
            "x": 704,
@@ -10952,7 +10936,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l05s02p004"
+              "panel": "l05s02p007"
              }
             ]
            }
@@ -10961,7 +10945,7 @@
         ]
        },
        {
-        "id": "l05s02p004",
+        "id": "l05s02p007",
         "name": "Start with the greeting (5 of 5)",
         "kind": "panel",
         "heading": "Start with the greeting (5 of 5)",
@@ -10974,7 +10958,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x005",
+          "id": "l05s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -11004,8 +10988,8 @@
       "id": "l05s03sl",
       "number": 54,
       "title": "What you may hear, what not to read into",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -11020,44 +11004,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l05s03x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
-        "kind": "shape",
-        "id": "l05s03x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s03x004",
-        "name": "Words",
+        "id": "l05s03x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -11070,15 +11024,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l05s03b010",
+        "id": "l05s03b008",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -11090,7 +11044,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s03p007"
+            "panel": "l05s03p005"
            }
           ]
          }
@@ -11099,7 +11053,7 @@
       ],
       "panels": [
        {
-        "id": "l05s03p007",
+        "id": "l05s03p005",
         "name": "What you may hear, what not to read into (1 of 2)",
         "kind": "panel",
         "heading": "What you may hear, what not to read into (1 of 2)",
@@ -11112,7 +11066,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s03x008",
+          "id": "l05s03x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -11142,7 +11096,7 @@
          },
          {
           "kind": "button",
-          "id": "l05s03b009",
+          "id": "l05s03b007",
           "name": "Next page",
           "box": {
            "x": 441,
@@ -11157,7 +11111,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l05s03p005"
+              "panel": "l05s03p003"
              }
             ]
            }
@@ -11166,7 +11120,7 @@
         ]
        },
        {
-        "id": "l05s03p005",
+        "id": "l05s03p003",
         "name": "What you may hear, what not to read into (2 of 2)",
         "kind": "panel",
         "heading": "What you may hear, what not to read into (2 of 2)",
@@ -11179,7 +11133,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s03x006",
+          "id": "l05s03x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -12487,11 +12441,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto04",
+        "media": "picaahome",
         "fit": "fill",
         "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
+        "focus": "66% 50%",
+        "alt": "At home in her armchair, an elderly Black woman is visited by a Black caseworker while her family looks on."
        }
       ],
       "panels": [
@@ -13296,8 +13250,8 @@
       "id": "l05s10sl",
       "number": 61,
       "title": "A name on the form",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -13312,28 +13266,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s10x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s10x003",
-        "name": "Words",
+        "id": "l05s10x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -13346,24 +13286,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l05s10x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto07b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "84% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -13818,7 +13742,7 @@
       "id": "l05s13sl",
       "number": 64,
       "title": "An example handoff",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -13836,12 +13760,12 @@
        {
         "kind": "shape",
         "id": "l05s13x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -13850,42 +13774,88 @@
        {
         "kind": "text",
         "id": "l05s13x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The need: a 7:15 wheelchair-accessible ride from the side entrance"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The follow-up: a call to Denise Friday by noon"
+            "text": "The need: a 7:15 wheelchair-accessible ride from the side entrance",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s13x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l05s13x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1167,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The follow-up: a call to Denise Friday by noon",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l05s13x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l05s13b006",
+        "id": "l05s13b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -13896,32 +13866,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s13p004"
+            "panel": "l05s13p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s13x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto11b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l05s13p004",
+        "id": "l05s13p007",
         "name": "An example handoff",
         "kind": "panel",
         "heading": "An example handoff",
@@ -13934,7 +13888,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s13x005",
+          "id": "l05s13x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -13980,7 +13934,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
+         "y": 264,
          "w": 320,
          "h": 36
         },
@@ -14002,7 +13956,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -14014,8 +13968,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 1075,
+         "y": 412,
+         "w": 1093,
          "h": 38
         },
         "paragraphs": [
@@ -14030,22 +13984,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople15",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -14275,8 +14213,8 @@
       "id": "l06s04sl",
       "number": 68,
       "title": "On stage in Saint Paul",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -14291,28 +14229,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s04x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s04x003",
-        "name": "Words",
+        "id": "l06s04x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -14325,15 +14249,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l06s04b006",
+        "id": "l06s04b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -14345,32 +14269,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s04p004"
+            "panel": "l06s04p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s04x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople17",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l06s04p004",
+        "id": "l06s04p003",
         "name": "On stage in Saint Paul",
         "kind": "panel",
         "heading": "On stage in Saint Paul",
@@ -14383,7 +14291,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s04x005",
+          "id": "l06s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -14839,7 +14747,7 @@
       "id": "l06s07sl",
       "number": 71,
       "title": "The cultural heartbeat",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -14857,12 +14765,12 @@
        {
         "kind": "shape",
         "id": "l06s07x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -14871,42 +14779,88 @@
        {
         "kind": "text",
         "id": "l06s07x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Black American music is one of the most globally influential cultural traditions"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Minneapolis was a major Black music center in the 1980s"
+            "text": "Black American music is one of the most globally influential cultural traditions",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l06s07x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l06s07x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Minneapolis was a major Black music center in the 1980s",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l06s07x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l06s07b021",
+        "id": "l06s07b024",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -14917,32 +14871,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s07p018"
+            "panel": "l06s07p021"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s07x022",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "64% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l06s07p018",
+        "id": "l06s07p021",
         "name": "The cultural heartbeat (1 of 6)",
         "kind": "panel",
         "heading": "The cultural heartbeat (1 of 6)",
@@ -14955,7 +14893,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s07x019",
+          "id": "l06s07x022",
           "name": "Words",
           "box": {
            "x": 48,
@@ -14985,7 +14923,7 @@
          },
          {
           "kind": "button",
-          "id": "l06s07b020",
+          "id": "l06s07b023",
           "name": "Next page",
           "box": {
            "x": 708,
@@ -15000,7 +14938,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l06s07p015"
+              "panel": "l06s07p018"
              }
             ]
            }
@@ -15009,7 +14947,7 @@
         ]
        },
        {
-        "id": "l06s07p015",
+        "id": "l06s07p018",
         "name": "The cultural heartbeat (2 of 6)",
         "kind": "panel",
         "heading": "The cultural heartbeat (2 of 6)",
@@ -15022,7 +14960,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s07x016",
+          "id": "l06s07x019",
           "name": "Words",
           "box": {
            "x": 48,
@@ -15052,7 +14990,7 @@
          },
          {
           "kind": "button",
-          "id": "l06s07b017",
+          "id": "l06s07b020",
           "name": "Next page",
           "box": {
            "x": 708,
@@ -15061,6 +14999,64 @@
            "h": 68
           },
           "label": "The cultural heartbeat, page 3",
+          "style": "primary",
+          "when": [
+           {
+            "then": [
+             {
+              "do": "show-panel",
+              "panel": "l06s07p015"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "l06s07p015",
+        "name": "The cultural heartbeat (3 of 6)",
+        "kind": "panel",
+        "heading": "The cultural heartbeat (3 of 6)",
+        "area": {
+         "x": 16,
+         "y": 120,
+         "w": 1248,
+         "h": 584
+        },
+        "objects": [
+         {
+          "kind": "text",
+          "id": "l06s07x016",
+          "name": "Words",
+          "box": {
+           "x": 48,
+           "y": 216,
+           "w": 1184,
+           "h": 376
+          },
+          "paragraphs": [
+           {
+            "style": "body",
+            "runs": [
+             {
+              "text": "Rhythm and blues came in the 1940s, with Ruth Brown, Big Mama Thornton, Ray Charles, and Sam Cooke. Doo-wop came in the 1950s, with The Drifters, The Coasters, and The Platters. Soul came in the 1960s, with Otis Redding, Aretha Franklin, James Brown, Marvin Gaye, Stevie Wonder, Curtis Mayfield, and Al Green. Motown came from 1960s Detroit, with The Supremes, The Temptations, Smokey Robinson, Stevie Wonder, Marvin Gaye, and the Jackson 5. Funk came in the late 1960s, with James Brown, Sly and the Family Stone, Parliament-Funkadelic, and Earth, Wind & Fire. Disco came in the 1970s, with Donna Summer, Gloria Gaynor, and Chic. Hip-hop / rap came from the South Bronx, 1973–, with DJ Kool Herc, Grandmaster Flash, Run-D.M.C., Public Enemy, N.W.A., Tupac, Notorious B.I.G., Jay-Z, Nas, Outkast, Kendrick Lamar, Drake, Cardi B, and Beyoncé."
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "button",
+          "id": "l06s07b017",
+          "name": "Next page",
+          "box": {
+           "x": 707,
+           "y": 612,
+           "w": 525,
+           "h": 68
+          },
+          "label": "The cultural heartbeat, page 4",
           "style": "primary",
           "when": [
            {
@@ -15077,9 +15073,9 @@
        },
        {
         "id": "l06s07p012",
-        "name": "The cultural heartbeat (3 of 6)",
+        "name": "The cultural heartbeat (4 of 6)",
         "kind": "panel",
-        "heading": "The cultural heartbeat (3 of 6)",
+        "heading": "The cultural heartbeat (4 of 6)",
         "area": {
          "x": 16,
          "y": 120,
@@ -15102,7 +15098,7 @@
             "style": "body",
             "runs": [
              {
-              "text": "Rhythm and blues came in the 1940s, with Ruth Brown, Big Mama Thornton, Ray Charles, and Sam Cooke. Doo-wop came in the 1950s, with The Drifters, The Coasters, and The Platters. Soul came in the 1960s, with Otis Redding, Aretha Franklin, James Brown, Marvin Gaye, Stevie Wonder, Curtis Mayfield, and Al Green. Motown came from 1960s Detroit, with The Supremes, The Temptations, Smokey Robinson, Stevie Wonder, Marvin Gaye, and the Jackson 5. Funk came in the late 1960s, with James Brown, Sly and the Family Stone, Parliament-Funkadelic, and Earth, Wind & Fire. Disco came in the 1970s, with Donna Summer, Gloria Gaynor, and Chic. Hip-hop / rap came from the South Bronx, 1973–, with DJ Kool Herc, Grandmaster Flash, Run-D.M.C., Public Enemy, N.W.A., Tupac, Notorious B.I.G., Jay-Z, Nas, Outkast, Kendrick Lamar, Drake, Cardi B, and Beyoncé."
+              "text": "Go-go came from 1970s Washington, D.C., with Chuck Brown. House came from late 1970s Chicago, with Frankie Knuckles. Techno came from 1980s Detroit, with Juan Atkins and Derrick May. New jack swing came in the late 1980s, with Teddy Riley and Bobby Brown. Neo-soul ran from the 1990s–2000s, with D’Angelo, Lauryn Hill, Erykah Badu, Maxwell, and Jill Scott. Trap came from 2000s Atlanta, with Gucci Mane, Future, Young Thug, Migos, and 21 Savage. Afrobeats and amapiano, 2010s–, are influences crossing back from African and South African scenes."
              }
             ]
            }
@@ -15113,12 +15109,12 @@
           "id": "l06s07b014",
           "name": "Next page",
           "box": {
-           "x": 707,
+           "x": 708,
            "y": 612,
-           "w": 525,
+           "w": 524,
            "h": 68
           },
-          "label": "The cultural heartbeat, page 4",
+          "label": "The cultural heartbeat, page 5",
           "style": "primary",
           "when": [
            {
@@ -15135,64 +15131,6 @@
        },
        {
         "id": "l06s07p009",
-        "name": "The cultural heartbeat (4 of 6)",
-        "kind": "panel",
-        "heading": "The cultural heartbeat (4 of 6)",
-        "area": {
-         "x": 16,
-         "y": 120,
-         "w": 1248,
-         "h": 584
-        },
-        "objects": [
-         {
-          "kind": "text",
-          "id": "l06s07x010",
-          "name": "Words",
-          "box": {
-           "x": 48,
-           "y": 216,
-           "w": 1184,
-           "h": 376
-          },
-          "paragraphs": [
-           {
-            "style": "body",
-            "runs": [
-             {
-              "text": "Go-go came from 1970s Washington, D.C., with Chuck Brown. House came from late 1970s Chicago, with Frankie Knuckles. Techno came from 1980s Detroit, with Juan Atkins and Derrick May. New jack swing came in the late 1980s, with Teddy Riley and Bobby Brown. Neo-soul ran from the 1990s–2000s, with D’Angelo, Lauryn Hill, Erykah Badu, Maxwell, and Jill Scott. Trap came from 2000s Atlanta, with Gucci Mane, Future, Young Thug, Migos, and 21 Savage. Afrobeats and amapiano, 2010s–, are influences crossing back from African and South African scenes."
-             }
-            ]
-           }
-          ]
-         },
-         {
-          "kind": "button",
-          "id": "l06s07b011",
-          "name": "Next page",
-          "box": {
-           "x": 708,
-           "y": 612,
-           "w": 524,
-           "h": 68
-          },
-          "label": "The cultural heartbeat, page 5",
-          "style": "primary",
-          "when": [
-           {
-            "then": [
-             {
-              "do": "show-panel",
-              "panel": "l06s07p006"
-             }
-            ]
-           }
-          ]
-         }
-        ]
-       },
-       {
-        "id": "l06s07p006",
         "name": "The cultural heartbeat (5 of 6)",
         "kind": "panel",
         "heading": "The cultural heartbeat (5 of 6)",
@@ -15205,7 +15143,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s07x007",
+          "id": "l06s07x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -15235,7 +15173,7 @@
          },
          {
           "kind": "button",
-          "id": "l06s07b008",
+          "id": "l06s07b011",
           "name": "Next page",
           "box": {
            "x": 708,
@@ -15250,7 +15188,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l06s07p004"
+              "panel": "l06s07p007"
              }
             ]
            }
@@ -15259,7 +15197,7 @@
         ]
        },
        {
-        "id": "l06s07p004",
+        "id": "l06s07p007",
         "name": "The cultural heartbeat (6 of 6)",
         "kind": "panel",
         "heading": "The cultural heartbeat (6 of 6)",
@@ -15272,7 +15210,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s07x005",
+          "id": "l06s07x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -16666,8 +16604,8 @@
       "id": "l06s10sl",
       "number": 74,
       "title": "After the listening session",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -16682,28 +16620,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s10x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s10x003",
-        "name": "Words",
+        "id": "l06s10x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -16716,24 +16640,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s10x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -17024,8 +16932,8 @@
       "id": "l06s13sl",
       "number": 77,
       "title": "Voice and storytelling: before you move on",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -17040,28 +16948,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s13x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s13x003",
-        "name": "Words",
+        "id": "l06s13x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -17074,15 +16968,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l06s13b006",
+        "id": "l06s13b005",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -17094,32 +16988,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s13p004"
+            "panel": "l06s13p003"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s13x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l06s13p004",
+        "id": "l06s13p003",
         "name": "Voice and storytelling: before you move on",
         "kind": "panel",
         "heading": "Voice and storytelling: before you move on",
@@ -17132,7 +17010,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s13x005",
+          "id": "l06s13x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -17178,7 +17056,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
+         "y": 264,
          "w": 320,
          "h": 36
         },
@@ -17200,7 +17078,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -17212,8 +17090,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 819,
+         "y": 412,
+         "w": 837,
          "h": 38
         },
         "paragraphs": [
@@ -17228,22 +17106,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l07s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto06b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [],
@@ -17627,7 +17489,7 @@
       "id": "l07s03sl",
       "number": 80,
       "title": "Trauma and strength",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -17643,30 +17505,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l07s03x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto14b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "98% 50%",
-        "alt": "Three people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l07s03x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -17674,43 +17520,89 @@
        },
        {
         "kind": "text",
-        "id": "l07s03x004",
-        "name": "Words",
+        "id": "l07s03x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Racial trauma is real, accumulating, and intergenerational."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Church, family, music and ancestral practices are strengths"
+            "text": "Racial trauma is real, accumulating, and intergenerational.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 40,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l07s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l07s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Church, family, music and ancestral practices are strengths",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l07s03x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l07s03b013",
+        "id": "l07s03b015",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -17721,7 +17613,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l07s03p010"
+            "panel": "l07s03p012"
            }
           ]
          }
@@ -17730,7 +17622,7 @@
       ],
       "panels": [
        {
-        "id": "l07s03p010",
+        "id": "l07s03p012",
         "name": "Trauma and strength (1 of 3)",
         "kind": "panel",
         "heading": "Trauma and strength (1 of 3)",
@@ -17743,7 +17635,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s03x011",
+          "id": "l07s03x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -17764,7 +17656,7 @@
          },
          {
           "kind": "button",
-          "id": "l07s03b012",
+          "id": "l07s03b014",
           "name": "Next page",
           "box": {
            "x": 726,
@@ -17779,7 +17671,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l07s03p007"
+              "panel": "l07s03p009"
              }
             ]
            }
@@ -17788,7 +17680,7 @@
         ]
        },
        {
-        "id": "l07s03p007",
+        "id": "l07s03p009",
         "name": "Trauma and strength (2 of 3)",
         "kind": "panel",
         "heading": "Trauma and strength (2 of 3)",
@@ -17801,7 +17693,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s03x008",
+          "id": "l07s03x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -17822,7 +17714,7 @@
          },
          {
           "kind": "button",
-          "id": "l07s03b009",
+          "id": "l07s03b011",
           "name": "Next page",
           "box": {
            "x": 726,
@@ -17837,7 +17729,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l07s03p005"
+              "panel": "l07s03p007"
              }
             ]
            }
@@ -17846,7 +17738,7 @@
         ]
        },
        {
-        "id": "l07s03p005",
+        "id": "l07s03p007",
         "name": "Trauma and strength (3 of 3)",
         "kind": "panel",
         "heading": "Trauma and strength (3 of 3)",
@@ -17859,7 +17751,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s03x006",
+          "id": "l07s03x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -17897,7 +17789,7 @@
       "id": "l07s04sl",
       "number": 81,
       "title": "The trust gap in health care",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -17915,12 +17807,12 @@
        {
         "kind": "shape",
         "id": "l07s04x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -17929,42 +17821,88 @@
        {
         "kind": "text",
         "id": "l07s04x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Believe reported pain."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Listen to symptoms, and build trust over time."
+            "text": "Believe reported pain.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l07s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l07s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Listen to symptoms, and build trust over time.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l07s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l07s04b012",
+        "id": "l07s04b015",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -17975,32 +17913,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l07s04p009"
+            "panel": "l07s04p012"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s04x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople05",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "52% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l07s04p009",
+        "id": "l07s04p012",
         "name": "The trust gap in health care (1 of 3)",
         "kind": "panel",
         "heading": "The trust gap in health care (1 of 3)",
@@ -18013,7 +17935,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s04x010",
+          "id": "l07s04x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -18043,7 +17965,7 @@
          },
          {
           "kind": "button",
-          "id": "l07s04b011",
+          "id": "l07s04b014",
           "name": "Next page",
           "box": {
            "x": 637,
@@ -18058,7 +17980,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l07s04p006"
+              "panel": "l07s04p009"
              }
             ]
            }
@@ -18067,7 +17989,7 @@
         ]
        },
        {
-        "id": "l07s04p006",
+        "id": "l07s04p009",
         "name": "The trust gap in health care (2 of 3)",
         "kind": "panel",
         "heading": "The trust gap in health care (2 of 3)",
@@ -18080,7 +18002,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s04x007",
+          "id": "l07s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -18118,7 +18040,7 @@
          },
          {
           "kind": "button",
-          "id": "l07s04b008",
+          "id": "l07s04b011",
           "name": "Next page",
           "box": {
            "x": 637,
@@ -18133,7 +18055,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l07s04p004"
+              "panel": "l07s04p007"
              }
             ]
            }
@@ -18142,7 +18064,7 @@
         ]
        },
        {
-        "id": "l07s04p004",
+        "id": "l07s04p007",
         "name": "The trust gap in health care (3 of 3)",
         "kind": "panel",
         "heading": "The trust gap in health care (3 of 3)",
@@ -18155,7 +18077,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s04x005",
+          "id": "l07s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -18512,8 +18434,8 @@
       "id": "l07s06sl",
       "number": 83,
       "title": "The waiver assessment",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -18528,44 +18450,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l07s06x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople15",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
-        "kind": "shape",
-        "id": "l07s06x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l07s06x004",
-        "name": "Words",
+        "id": "l07s06x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -18578,8 +18470,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -19717,7 +19609,7 @@
       "id": "l07s09sl",
       "number": 86,
       "title": "Civil rights is a living record",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -19735,12 +19627,12 @@
        {
         "kind": "shape",
         "id": "l07s09x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -19749,42 +19641,88 @@
        {
         "kind": "text",
         "id": "l07s09x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Knowledge of this history is basic literacy."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "A DHS badge is not automatically help."
+            "text": "Knowledge of this history is basic literacy.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l07s09x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l07s09x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A DHS badge is not automatically help.",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l07s09x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l07s09b012",
+        "id": "l07s09b015",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -19795,32 +19733,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l07s09p009"
+            "panel": "l07s09p012"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l07s09x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople20",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "20% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l07s09p009",
+        "id": "l07s09p012",
         "name": "Civil rights is a living record (1 of 3)",
         "kind": "panel",
         "heading": "Civil rights is a living record (1 of 3)",
@@ -19833,7 +19755,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s09x010",
+          "id": "l07s09x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -19863,7 +19785,7 @@
          },
          {
           "kind": "button",
-          "id": "l07s09b011",
+          "id": "l07s09b014",
           "name": "Next page",
           "box": {
            "x": 634,
@@ -19878,7 +19800,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l07s09p006"
+              "panel": "l07s09p009"
              }
             ]
            }
@@ -19887,7 +19809,7 @@
         ]
        },
        {
-        "id": "l07s09p006",
+        "id": "l07s09p009",
         "name": "Civil rights is a living record (2 of 3)",
         "kind": "panel",
         "heading": "Civil rights is a living record (2 of 3)",
@@ -19900,7 +19822,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s09x007",
+          "id": "l07s09x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -19930,7 +19852,7 @@
          },
          {
           "kind": "button",
-          "id": "l07s09b008",
+          "id": "l07s09b011",
           "name": "Next page",
           "box": {
            "x": 634,
@@ -19945,7 +19867,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l07s09p004"
+              "panel": "l07s09p007"
              }
             ]
            }
@@ -19954,7 +19876,7 @@
         ]
        },
        {
-        "id": "l07s09p004",
+        "id": "l07s09p007",
         "name": "Civil rights is a living record (3 of 3)",
         "kind": "panel",
         "heading": "Civil rights is a living record (3 of 3)",
@@ -19967,7 +19889,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l07s09x005",
+          "id": "l07s09x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -22272,314 +22194,214 @@
   ],
   "media": [
    {
-    "id": "picpeople15",
+    "id": "picaacover",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/african-american.webp",
+    "src": "/learning-media/communities/african-american/aa-cover.webp",
     "type": "image/webp",
-    "bytes": 591408,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person talks over a map while a colleague takes notes."
-   },
-   {
-    "id": "picphoto06b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
-    "type": "image/webp",
-    "bytes": 179800,
+    "bytes": 238676,
     "width": 2560,
     "height": 1440,
-    "alt": "An older woman talks with two people in a community room in the evening."
+    "alt": "A Black grandfather, two women and a little girl laugh together on the front steps of their house on a summer evening."
    },
    {
-    "id": "picphoto06c",
+    "id": "picaadenise",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
+    "src": "/learning-media/communities/african-american/aa-denise.webp",
     "type": "image/webp",
-    "bytes": 146136,
+    "bytes": 176756,
     "width": 2560,
     "height": 1440,
-    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
+    "alt": "A Black woman in a wheelchair holds a small recorder and talks with her aunt at a kitchen table."
    },
    {
-    "id": "picpeople05",
+    "id": "picaaalbum",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/mexican.webp",
+    "src": "/learning-media/communities/african-american/aa-album.webp",
     "type": "image/webp",
-    "bytes": 765454,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues plan over a calendar."
-   },
-   {
-    "id": "picpeople20",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
-    "type": "image/webp",
-    "bytes": 724540,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people read a leaflet together."
-   },
-   {
-    "id": "picphoto13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
-    "type": "image/webp",
-    "bytes": 176948,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues plan next steps together at a table."
-   },
-   {
-    "id": "picphoto09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
-    "type": "image/webp",
-    "bytes": 139230,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work together at a laptop."
-   },
-   {
-    "id": "picphoto06",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-2560.webp",
-    "type": "image/webp",
-    "bytes": 176934,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two people smile and talk in a community kitchen."
-   },
-   {
-    "id": "picpeople03",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
-    "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
-   },
-   {
-    "id": "picpeople18",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/kenyan.webp",
-    "type": "image/webp",
-    "bytes": 684820,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person hands another a card across a desk."
-   },
-   {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
-   },
-   {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
-   },
-   {
-    "id": "picphoto03b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-03-b.webp",
-    "type": "image/webp",
-    "bytes": 185302,
+    "bytes": 226196,
     "width": 2560,
     "height": 1440,
-    "alt": "A call-taker with a headset explains the work to a colleague at a desk."
+    "alt": "A Black grandmother shows her granddaughter old family photographs in an album."
    },
    {
-    "id": "picphoto10c",
+    "id": "picaarecorder",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
+    "src": "/learning-media/communities/african-american/aa-recorder.webp",
     "type": "image/webp",
-    "bytes": 135194,
+    "bytes": 160560,
     "width": 2560,
     "height": 1440,
-    "alt": "A man in headphones and a colleague talk while he works at a laptop."
+    "alt": "A young Black woman in a wheelchair listens as an older Black man tells a story, a small recorder on the table between them."
    },
    {
-    "id": "picphoto12b",
+    "id": "picaamany",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "src": "/learning-media/communities/african-american/aa-many.webp",
     "type": "image/webp",
-    "bytes": 175806,
+    "bytes": 155066,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
+    "alt": "Four Black Minnesotans of different ages and backgrounds talk over coffee at a community center table."
    },
    {
-    "id": "picpeople11",
+    "id": "picaaintro",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
+    "src": "/learning-media/communities/african-american/aa-intro.webp",
     "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
-   },
-   {
-    "id": "picpeople21",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/alaska-native.webp",
-    "type": "image/webp",
-    "bytes": 498472,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues go over a planning calendar together."
-   },
-   {
-    "id": "picpeople26",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/guatemalan.webp",
-    "type": "image/webp",
-    "bytes": 752628,
-    "width": 3840,
-    "height": 2160,
-    "alt": "A visitor asks about a page at a front desk."
-   },
-   {
-    "id": "picphoto05",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
-    "type": "image/webp",
-    "bytes": 202666,
-    "width": 2560,
-    "height": 1707,
-    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
-   },
-   {
-    "id": "picphoto05c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
-    "type": "image/webp",
-    "bytes": 219444,
+    "bytes": 88728,
     "width": 2560,
     "height": 1440,
-    "alt": "A man listens to a young woman who has a tablet in front of her."
+    "alt": "A Black man reads an introduction aloud at the head of a conference table as a Black colleague stands beside him and others listen."
    },
    {
-    "id": "picphoto13b",
+    "id": "picaaform",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
+    "src": "/learning-media/communities/african-american/aa-form.webp",
     "type": "image/webp",
-    "bytes": 176890,
+    "bytes": 123942,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member makes a call while a visitor points to a letter."
+    "alt": "A Black man at his kitchen table looks up thoughtfully from a form he is filling in, a coffee mug beside him."
    },
    {
-    "id": "picpeople08",
+    "id": "picaarondo",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "src": "/learning-media/communities/african-american/aa-rondo.webp",
     "type": "image/webp",
-    "bytes": 626238,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person explains while another listens and takes notes."
-   },
-   {
-    "id": "picpeople09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/nigerian.webp",
-    "type": "image/webp",
-    "bytes": 709330,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues compare documents at a desk."
-   },
-   {
-    "id": "picpeople14",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/somali.webp",
-    "type": "image/webp",
-    "bytes": 595674,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues work through a page together."
-   },
-   {
-    "id": "picphoto04",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
-    "type": "image/webp",
-    "bytes": 109284,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues write a list together at a table."
-   },
-   {
-    "id": "picphoto07b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
-    "type": "image/webp",
-    "bytes": 246750,
+    "bytes": 364658,
     "width": 2560,
     "height": 1440,
-    "alt": "Two people talk while they wait at a bus stop in winter."
+    "alt": "An older Black woman on her front steps talks with a young man holding a bicycle, as two small children stand on the tree-lined sidewalk."
    },
    {
-    "id": "picphoto11b",
+    "id": "picaafreeway",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
+    "src": "/learning-media/communities/african-american/aa-freeway.webp",
     "type": "image/webp",
-    "bytes": 173700,
+    "bytes": 209612,
     "width": 2560,
     "height": 1440,
-    "alt": "Two colleagues work through one page of a plan at a table."
+    "alt": "Two Black men stand on an overpass above a busy freeway, and the younger one points toward the city skyline."
    },
    {
-    "id": "picpeople17",
+    "id": "picaakitchen",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/arabic-speaking.webp",
+    "src": "/learning-media/communities/african-american/aa-kitchen.webp",
     "type": "image/webp",
-    "bytes": 734788,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague shares a page with another."
-   },
-   {
-    "id": "picphoto10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
-    "type": "image/webp",
-    "bytes": 168154,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review notes together at a desk."
-   },
-   {
-    "id": "picphoto02b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
-    "type": "image/webp",
-    "bytes": 127964,
+    "bytes": 137884,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member speaks to a laptop in a room of empty chairs."
+    "alt": "A Black grandmother mixes a big bowl of batter in her kitchen while her grandson watches and helps."
    },
    {
-    "id": "picphoto14b",
+    "id": "picaafestival",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "src": "/learning-media/communities/african-american/aa-festival.webp",
     "type": "image/webp",
-    "bytes": 198474,
+    "bytes": 273818,
     "width": 2560,
     "height": 1440,
-    "alt": "Three colleagues laugh together as they leave a building in the snow."
+    "alt": "A crowd of Black Minnesotans of all ages gathers under white tents at a summer community festival in a park."
+   },
+   {
+    "id": "picaamuseum",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-museum.webp",
+    "type": "image/webp",
+    "bytes": 113212,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A Black woman shows three teenagers historic photographs hanging on a museum wall."
+   },
+   {
+    "id": "picaameeting",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-meeting.webp",
+    "type": "image/webp",
+    "bytes": 168820,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A Black woman stands and reads from a page to a circle of Black neighbors seated in a community room."
+   },
+   {
+    "id": "picaaporch",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-porch.webp",
+    "type": "image/webp",
+    "bytes": 185664,
+    "width": 2560,
+    "height": 1440,
+    "alt": "An older Black woman sits on her front porch with a mug in her hands, looking out at the street."
+   },
+   {
+    "id": "picaadinner",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-dinner.webp",
+    "type": "image/webp",
+    "bytes": 229206,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A Black family shares Sunday dinner around the table while snow falls outside."
+   },
+   {
+    "id": "picaachurch",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-church.webp",
+    "type": "image/webp",
+    "bytes": 143774,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Black church members, a pastor in a collar and a mother holding her baby talk together in the aisle of a brick church."
+   },
+   {
+    "id": "picaaaunt",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-aunt.webp",
+    "type": "image/webp",
+    "bytes": 112278,
+    "width": 2560,
+    "height": 1440,
+    "alt": "An older Black woman reaches out to greet a young Black woman seated on a neighborhood sidewalk, as an older man stands beside them."
+   },
+   {
+    "id": "picaacousins",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-cousins.webp",
+    "type": "image/webp",
+    "bytes": 283856,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A family reunion picnic in a park: two Black women laugh arm in arm while relatives eat at tables behind them."
+   },
+   {
+    "id": "picaarepast",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-repast.webp",
+    "type": "image/webp",
+    "bytes": 135134,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A Black family in dark clothes shares a meal at long tables in a church hall after a funeral."
+   },
+   {
+    "id": "picaasofa",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-sofa.webp",
+    "type": "image/webp",
+    "bytes": 209036,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A Black grandfather in an armchair talks with his family on the sofa, in a living room lined with family photographs."
+   },
+   {
+    "id": "picaahome",
+    "kind": "picture",
+    "src": "/learning-media/communities/african-american/aa-home.webp",
+    "type": "image/webp",
+    "bytes": 180910,
+    "width": 2560,
+    "height": 1440,
+    "alt": "A Black caseworker leans in beside an elderly Black woman in her armchair at home while her family stands around them smiling."
    },
    {
     "id": "audl01s01",

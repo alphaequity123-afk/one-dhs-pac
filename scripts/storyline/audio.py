@@ -2,7 +2,7 @@
 
 Usage: <voice venv>/python -I audio.py <course folder> <wav folder> <music mp3> <package folder> [slide ids...]
 The voice is exported as approved before: atempo 0.90, loudnorm I=-18 TP=-1.5 LRA=11, 44.1 kHz mono 80 kbps.
-The first slide opens with the music under the welcome; the last slide closes with it. Files go to
+The first slide opens with a few seconds of music that fades away under the welcome; the last slide closes with it. Files go to
 <package>/Narration/<scene>/<slide title>.mp3 and .vtt.
 """
 import json, os, re, subprocess, sys
@@ -56,14 +56,22 @@ def music_bed(music, start, seconds):
 
 
 def mix(voice, kind, music):
+    """
+    The course's sound follows the program's audio standard (program owner, 2026-12-24): a short musical opening, the
+    voice coming in as the music fades away, no music under the teaching, and the theme returning at the close. Where
+    music and voice overlap, the music sits 20 dB or more under the voice (W3C), and every change in level is gradual.
+    Levels are in dB against the bed's own level (-20 dBFS RMS); the narration is set to -18 LUFS.
+    """
     v = len(voice) / RATE
     if kind == "cover":
-        lead = 4.0; end = lead + v; total = end + 5.8
-        env = [(0, -14), (2.0, 0), (3.5, 0), (5.0, -11), (end + 0.3, -11), (end + 1.8, -6), (end + 2.8, -6), (end + 5.8, -60), (total, -60)]
+        # About six seconds of music, falling under the voice as it starts and gone within a few seconds after.
+        lead = 6.0; total = lead + v + 0.6
+        env = [(0, -30), (1.5, -3), (4.5, -3), (lead, -25), (lead + 4.0, -25), (lead + 7.0, -60), (total, -60)]
         bed = music_bed(music, 0, total)
     else:
-        lead = 1.0; end = lead + v; total = end + 6.8
-        env = [(0, -24), (1.0, -11), (end + 0.3, -11), (end + 1.8, -6), (end + 2.8, -6), (end + 6.8, -60), (total, -60)]
+        # The theme comes back quietly under the closing words, rises when they end, and fades over about seven seconds.
+        lead = 1.0; end = lead + v; total = end + 7.5
+        env = [(0, -60), (lead, -25), (end + 0.3, -25), (end + 1.8, -3), (end + 3.8, -3), (end + 7.3, -60), (total, -60)]
         bed = music_bed(music, 30, total)
     n = int(total * RATE)
     out = bed[:n] * envelope(env, n)

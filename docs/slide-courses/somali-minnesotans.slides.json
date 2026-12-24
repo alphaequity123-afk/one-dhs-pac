@@ -9,8 +9,8 @@
   "minutes": 30,
   "language": "en",
   "cover": {
-   "media": "picpeople14",
-   "alt": "A person at work."
+   "media": "picsocover",
+   "alt": "Under autumn trees by a lake, Somali parents walk with their son, and the father carries their toddler on his shoulders."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -38,11 +38,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picpeople14",
+        "media": "picsocover",
         "fit": "fill",
         "role": "picture",
-        "focus": "8% 50%",
-        "alt": "A person at work."
+        "focus": "37% 50%",
+        "alt": "Under autumn trees by a lake, Somali parents walk with their son, and the father carries their toddler on his shoulders."
        },
        {
         "kind": "title",
@@ -114,74 +114,44 @@
       "id": "l01s02sl",
       "number": 2,
       "title": "Meet Yusuf",
-      "design": "words-on-navy",
-      "background": "light",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l01s02x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s02x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 576,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s02x003",
-        "name": "Words",
+        "id": "l01s02x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 440,
-         "h": 560
+         "y": 496,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "“My name appears three ways in these records.”"
+            "text": "“My name appears three ways in these records.”",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s02x004",
-        "name": "Photograph",
-        "box": {
-         "x": 576,
-         "y": 112,
-         "w": 704,
-         "h": 608
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "size": 72
        }
       ],
       "panels": [],
@@ -1179,7 +1149,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
+         "y": 264,
          "w": 320,
          "h": 36
         },
@@ -1201,7 +1171,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -1213,8 +1183,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 560,
+         "y": 412,
+         "w": 578,
          "h": 38
         },
         "paragraphs": [
@@ -1229,22 +1199,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l02s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople07",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -1873,8 +1827,8 @@
       "id": "l02s04sl",
       "number": 11,
       "title": "Many ways to name home",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -1889,44 +1843,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l02s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople22",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 321,
+         "w": 1120,
+         "h": 91
         },
         "paragraphs": [
          {
@@ -1939,15 +1863,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b008",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -1959,7 +1883,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p005"
            }
           ]
          }
@@ -1968,7 +1892,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p005",
         "name": "Many ways to name home (1 of 2)",
         "kind": "panel",
         "heading": "Many ways to name home (1 of 2)",
@@ -1981,7 +1905,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2028,7 +1952,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b007",
           "name": "Next page",
           "box": {
            "x": 659,
@@ -2043,7 +1967,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p003"
              }
             ]
            }
@@ -2052,7 +1976,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p003",
         "name": "Many ways to name home (2 of 2)",
         "kind": "panel",
         "heading": "Many ways to name home (2 of 2)",
@@ -2065,7 +1989,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2112,7 +2036,7 @@
       "id": "l02s05sl",
       "number": 12,
       "title": "Somali Minnesota",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -2130,12 +2054,12 @@
        {
         "kind": "shape",
         "id": "l02s05x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -2144,42 +2068,88 @@
        {
         "kind": "text",
         "id": "l02s05x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "The largest Somali community in the United States"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "About one in five lives outside the Twin Cities"
+            "text": "The largest Somali community in the United States",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1167,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "About one in five lives outside the Twin Cities",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s05x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s05b015",
+        "id": "l02s05b018",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -2190,32 +2160,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s05p012"
+            "panel": "l02s05p015"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s05x016",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "64% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s05p012",
+        "id": "l02s05p015",
         "name": "Somali Minnesota (1 of 4)",
         "kind": "panel",
         "heading": "Somali Minnesota (1 of 4)",
@@ -2228,7 +2182,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x013",
+          "id": "l02s05x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2258,7 +2212,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s05b014",
+          "id": "l02s05b017",
           "name": "Next page",
           "box": {
            "x": 772,
@@ -2273,7 +2227,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s05p009"
+              "panel": "l02s05p012"
              }
             ]
            }
@@ -2282,7 +2236,7 @@
         ]
        },
        {
-        "id": "l02s05p009",
+        "id": "l02s05p012",
         "name": "Somali Minnesota (2 of 4)",
         "kind": "panel",
         "heading": "Somali Minnesota (2 of 4)",
@@ -2295,7 +2249,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x010",
+          "id": "l02s05x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2325,7 +2279,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s05b011",
+          "id": "l02s05b014",
           "name": "Next page",
           "box": {
            "x": 772,
@@ -2340,7 +2294,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s05p006"
+              "panel": "l02s05p009"
              }
             ]
            }
@@ -2349,7 +2303,7 @@
         ]
        },
        {
-        "id": "l02s05p006",
+        "id": "l02s05p009",
         "name": "Somali Minnesota (3 of 4)",
         "kind": "panel",
         "heading": "Somali Minnesota (3 of 4)",
@@ -2362,7 +2316,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x007",
+          "id": "l02s05x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2392,7 +2346,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s05b008",
+          "id": "l02s05b011",
           "name": "Next page",
           "box": {
            "x": 771,
@@ -2407,7 +2361,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s05p004"
+              "panel": "l02s05p007"
              }
             ]
            }
@@ -2416,7 +2370,7 @@
         ]
        },
        {
-        "id": "l02s05p004",
+        "id": "l02s05p007",
         "name": "Somali Minnesota (4 of 4)",
         "kind": "panel",
         "heading": "Somali Minnesota (4 of 4)",
@@ -2429,7 +2383,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s05x005",
+          "id": "l02s05x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2674,8 +2628,8 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
-         "w": 320,
+         "y": 264,
+         "w": 414,
          "h": 36
         },
         "paragraphs": [
@@ -2696,7 +2650,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -2708,8 +2662,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 755,
+         "y": 412,
+         "w": 773,
          "h": 38
         },
         "paragraphs": [
@@ -2724,22 +2678,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 16%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -2751,7 +2689,7 @@
       "id": "l03s02sl",
       "number": 15,
       "title": "Names that do not fit the form",
-      "design": "title-and-text",
+      "design": "words-on-navy",
       "background": "white",
       "objects": [
        {
@@ -2767,14 +2705,30 @@
         "role": "title"
        },
        {
-        "kind": "shape",
+        "kind": "picture",
         "id": "l03s02x002",
-        "name": "Band 1",
+        "name": "Photograph",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 1280,
-         "h": 238
+         "w": 680,
+         "h": 608
+        },
+        "media": "picsodesk",
+        "fit": "fill",
+        "role": "picture",
+        "focus": "51% 50%",
+        "alt": "At a desk, a Somali man points to a line on a page as a Somali woman in a hijab reads it."
+       },
+       {
+        "kind": "shape",
+        "id": "l03s02x003",
+        "name": "Field",
+        "box": {
+         "x": 680,
+         "y": 112,
+         "w": 600,
+         "h": 608
         },
         "shape": "rectangle",
         "fill": "white",
@@ -2782,89 +2736,43 @@
        },
        {
         "kind": "text",
-        "id": "l03s02x003",
-        "name": "Words 1",
+        "id": "l03s02x004",
+        "name": "Words",
         "box": {
-         "x": 80,
-         "y": 167,
-         "w": 1120,
-         "h": 129
+         "x": 736,
+         "y": 136,
+         "w": 464,
+         "h": 456
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Given name, father’s name, grandfather’s name",
-            "strong": true
+            "text": "Given name, father’s name, grandfather’s name"
+           }
+          ]
+         },
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "A form that demands a last name will invent one"
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l03s02x004",
-        "name": "Band 2",
-        "box": {
-         "x": 0,
-         "y": 350,
-         "w": 1280,
-         "h": 238
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
-        "kind": "shape",
-        "id": "l03s02x005",
-        "name": "Words 2",
-        "box": {
-         "x": 48,
-         "y": 381,
-         "w": 1184,
-         "h": 177
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "paragraphs": [
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "A form that demands a last name will invent one",
-            "strong": true
-           }
-          ]
-         }
-        ],
-        "role": "second",
-        "size": 52
-       },
-       {
-        "kind": "shape",
-        "id": "l03s02x006",
-        "name": "Foot",
-        "box": {
-         "x": 0,
-         "y": 588,
-         "w": 1280,
-         "h": 132
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
+        "size": 48,
+        "ruled": true
        },
        {
         "kind": "button",
-        "id": "l03s02b012",
+        "id": "l03s02b010",
         "name": "Learn more",
         "box": {
-         "x": 80,
-         "y": 620,
+         "x": 736,
+         "y": 612,
          "w": 360,
          "h": 68
         },
@@ -2875,7 +2783,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s02p009"
+            "panel": "l03s02p007"
            }
           ]
          }
@@ -2884,7 +2792,7 @@
       ],
       "panels": [
        {
-        "id": "l03s02p009",
+        "id": "l03s02p007",
         "name": "Names that do not fit the form (1 of 2)",
         "kind": "panel",
         "heading": "Names that do not fit the form (1 of 2)",
@@ -2897,7 +2805,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s02x010",
+          "id": "l03s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2944,7 +2852,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s02b011",
+          "id": "l03s02b009",
           "name": "Next page",
           "box": {
            "x": 597,
@@ -2959,7 +2867,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s02p007"
+              "panel": "l03s02p005"
              }
             ]
            }
@@ -2968,7 +2876,7 @@
         ]
        },
        {
-        "id": "l03s02p007",
+        "id": "l03s02p005",
         "name": "Names that do not fit the form (2 of 2)",
         "kind": "panel",
         "heading": "Names that do not fit the form (2 of 2)",
@@ -2981,7 +2889,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s02x008",
+          "id": "l03s02x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -3019,7 +2927,7 @@
       "id": "l03s03sl",
       "number": 16,
       "title": "The dialect is the door",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -3037,12 +2945,12 @@
        {
         "kind": "shape",
         "id": "l03s03x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -3051,42 +2959,88 @@
        {
         "kind": "text",
         "id": "l03s03x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Confirm the variety before you book."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Maay is not Standard Somali"
+            "text": "Confirm the variety before you book.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s03x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s03x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Maay is not Standard Somali",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s03x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s03b009",
+        "id": "l03s03b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -3097,32 +3051,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s03p006"
+            "panel": "l03s03p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s03x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto06b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "6% 50%",
-        "alt": "Three people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s03p006",
+        "id": "l03s03p009",
         "name": "The dialect is the door (1 of 2)",
         "kind": "panel",
         "heading": "The dialect is the door (1 of 2)",
@@ -3135,7 +3073,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s03x007",
+          "id": "l03s03x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -3182,7 +3120,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s03b008",
+          "id": "l03s03b011",
           "name": "Next page",
           "box": {
            "x": 713,
@@ -3197,7 +3135,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s03p004"
+              "panel": "l03s03p007"
              }
             ]
            }
@@ -3206,7 +3144,7 @@
         ]
        },
        {
-        "id": "l03s03p004",
+        "id": "l03s03p007",
         "name": "The dialect is the door (2 of 2)",
         "kind": "panel",
         "heading": "The dialect is the door (2 of 2)",
@@ -3219,7 +3157,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s03x005",
+          "id": "l03s03x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -3265,8 +3203,8 @@
       "id": "l03s04sl",
       "number": 17,
       "title": "Booking an interpreter",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -3281,28 +3219,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l03s04x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l03s04x003",
-        "name": "Words",
+        "id": "l03s04x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 204,
+         "w": 1120,
+         "h": 325
         },
         "paragraphs": [
          {
@@ -3315,24 +3239,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l03s04x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -3859,8 +3767,8 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
-         "w": 320,
+         "y": 264,
+         "w": 326,
          "h": 36
         },
         "paragraphs": [
@@ -3881,7 +3789,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -3893,8 +3801,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 583,
+         "y": 412,
+         "w": 601,
          "h": 38
         },
         "paragraphs": [
@@ -3909,22 +3817,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l04s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picphoto13b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -3936,7 +3828,7 @@
       "id": "l04s02sl",
       "number": 21,
       "title": "Who is in the room",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -3954,12 +3846,12 @@
        {
         "kind": "shape",
         "id": "l04s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -3968,42 +3860,88 @@
        {
         "kind": "text",
         "id": "l04s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Ask who the person wants in the room."
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Hear from the person directly"
+            "text": "Ask who the person wants in the room.",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Hear from the person directly",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l04s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l04s02b009",
+        "id": "l04s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -4014,32 +3952,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l04s02p006"
+            "panel": "l04s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l04s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "40% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l04s02p006",
+        "id": "l04s02p009",
         "name": "Who is in the room (1 of 2)",
         "kind": "panel",
         "heading": "Who is in the room (1 of 2)",
@@ -4052,7 +3974,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l04s02x007",
+          "id": "l04s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -4099,7 +4021,7 @@
          },
          {
           "kind": "button",
-          "id": "l04s02b008",
+          "id": "l04s02b011",
           "name": "Next page",
           "box": {
            "x": 763,
@@ -4114,7 +4036,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l04s02p004"
+              "panel": "l04s02p007"
              }
             ]
            }
@@ -4123,7 +4045,7 @@
         ]
        },
        {
-        "id": "l04s02p004",
+        "id": "l04s02p007",
         "name": "Who is in the room (2 of 2)",
         "kind": "panel",
         "heading": "Who is in the room (2 of 2)",
@@ -4136,7 +4058,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l04s02x005",
+          "id": "l04s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -6414,7 +6336,7 @@
         "name": "Lesson label",
         "box": {
          "x": 80,
-         "y": 30,
+         "y": 264,
          "w": 320,
          "h": 36
         },
@@ -6436,7 +6358,7 @@
         "name": "Title",
         "box": {
          "x": 80,
-         "y": 80,
+         "y": 314,
          "w": 1120,
          "h": 84
         },
@@ -6448,8 +6370,8 @@
         "name": "Lesson line 1",
         "box": {
          "x": 80,
-         "y": 178,
-         "w": 377,
+         "y": 412,
+         "w": 395,
          "h": 38
         },
         "paragraphs": [
@@ -6464,22 +6386,6 @@
         ],
         "role": "subtitle",
         "size": 26
-       },
-       {
-        "kind": "picture",
-        "id": "l05s01x004",
-        "name": "Lesson picture",
-        "box": {
-         "x": 0,
-         "y": 252,
-         "w": 1280,
-         "h": 468
-        },
-        "media": "picpeople18",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 0%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [],
@@ -6491,8 +6397,8 @@
       "id": "l05s02sl",
       "number": 28,
       "title": "Believe the concern",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -6507,28 +6413,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s02x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s02x003",
-        "name": "Words",
+        "id": "l05s02x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -6541,15 +6433,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l05s02b009",
+        "id": "l05s02b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -6561,32 +6453,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s02p006"
+            "panel": "l05s02p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "35% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l05s02p006",
+        "id": "l05s02p005",
         "name": "Believe the concern (1 of 2)",
         "kind": "panel",
         "heading": "Believe the concern (1 of 2)",
@@ -6599,7 +6475,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x007",
+          "id": "l05s02x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -6654,7 +6530,7 @@
          },
          {
           "kind": "button",
-          "id": "l05s02b008",
+          "id": "l05s02b007",
           "name": "Next page",
           "box": {
            "x": 747,
@@ -6669,7 +6545,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l05s02p004"
+              "panel": "l05s02p003"
              }
             ]
            }
@@ -6678,7 +6554,7 @@
         ]
        },
        {
-        "id": "l05s02p004",
+        "id": "l05s02p003",
         "name": "Believe the concern (2 of 2)",
         "kind": "panel",
         "heading": "Believe the concern (2 of 2)",
@@ -6691,7 +6567,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s02x005",
+          "id": "l05s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -7064,8 +6940,8 @@
       "id": "l05s04sl",
       "number": 30,
       "title": "A mother’s concern",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -7080,44 +6956,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l05s04x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "42% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l05s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s04x004",
-        "name": "Words",
+        "id": "l05s04x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "x": 80,
+         "y": 166,
+         "w": 1120,
+         "h": 402
         },
         "paragraphs": [
          {
@@ -7130,8 +6976,8 @@
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -7202,8 +7048,8 @@
       "id": "l05s06sl",
       "number": 32,
       "title": "School in two languages",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -7218,28 +7064,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l05s06x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l05s06x003",
-        "name": "Words",
+        "id": "l05s06x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -7252,15 +7084,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l05s06b009",
+        "id": "l05s06b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -7272,32 +7104,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l05s06p006"
+            "panel": "l05s06p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l05s06x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "7% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l05s06p006",
+        "id": "l05s06p005",
         "name": "School in two languages (1 of 2)",
         "kind": "panel",
         "heading": "School in two languages (1 of 2)",
@@ -7310,7 +7126,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s06x007",
+          "id": "l05s06x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -7357,7 +7173,7 @@
          },
          {
           "kind": "button",
-          "id": "l05s06b008",
+          "id": "l05s06b007",
           "name": "Next page",
           "box": {
            "x": 683,
@@ -7372,7 +7188,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l05s06p004"
+              "panel": "l05s06p003"
              }
             ]
            }
@@ -7381,7 +7197,7 @@
         ]
        },
        {
-        "id": "l05s06p004",
+        "id": "l05s06p003",
         "name": "School in two languages (2 of 2)",
         "kind": "panel",
         "heading": "School in two languages (2 of 2)",
@@ -7394,7 +7210,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l05s06x005",
+          "id": "l05s06x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -8154,8 +7970,8 @@
       "id": "l06s02sl",
       "number": 35,
       "title": "Use a count with its date",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -8170,44 +7986,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
-        "id": "l06s02x002",
-        "name": "Photograph",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto12b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l06s02x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s02x004",
-        "name": "Words",
+        "id": "l06s02x002",
+        "name": "Statement",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -8220,15 +8006,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l06s02b010",
+        "id": "l06s02b008",
         "name": "Learn more",
         "box": {
-         "x": 736,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8240,7 +8026,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s02p007"
+            "panel": "l06s02p005"
            }
           ]
          }
@@ -8249,7 +8035,7 @@
       ],
       "panels": [
        {
-        "id": "l06s02p007",
+        "id": "l06s02p005",
         "name": "Use a count with its date (1 of 2)",
         "kind": "panel",
         "heading": "Use a count with its date (1 of 2)",
@@ -8262,7 +8048,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s02x008",
+          "id": "l06s02x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -8292,7 +8078,7 @@
          },
          {
           "kind": "button",
-          "id": "l06s02b009",
+          "id": "l06s02b007",
           "name": "Next page",
           "box": {
            "x": 680,
@@ -8307,7 +8093,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l06s02p005"
+              "panel": "l06s02p003"
              }
             ]
            }
@@ -8316,7 +8102,7 @@
         ]
        },
        {
-        "id": "l06s02p005",
+        "id": "l06s02p003",
         "name": "Use a count with its date (2 of 2)",
         "kind": "panel",
         "heading": "Use a count with its date (2 of 2)",
@@ -8329,7 +8115,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s02x006",
+          "id": "l06s02x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -8376,8 +8162,8 @@
       "id": "l06s03sl",
       "number": 36,
       "title": "Never one module",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
@@ -8392,28 +8178,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s03x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s03x003",
-        "name": "Words",
+        "id": "l06s03x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -8426,15 +8198,15 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 72,
+        "align": "center"
        },
        {
         "kind": "button",
-        "id": "l06s03b009",
+        "id": "l06s03b008",
         "name": "Learn more",
         "box": {
-         "x": 80,
+         "x": 460,
          "y": 612,
          "w": 360,
          "h": 68
@@ -8446,32 +8218,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l06s03p006"
+            "panel": "l06s03p005"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l06s03x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l06s03p006",
+        "id": "l06s03p005",
         "name": "Never one module (1 of 2)",
         "kind": "panel",
         "heading": "Never one module (1 of 2)",
@@ -8484,7 +8240,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s03x007",
+          "id": "l06s03x006",
           "name": "Words",
           "box": {
            "x": 48,
@@ -8539,7 +8295,7 @@
          },
          {
           "kind": "button",
-          "id": "l06s03b008",
+          "id": "l06s03b007",
           "name": "Next page",
           "box": {
            "x": 768,
@@ -8554,7 +8310,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l06s03p004"
+              "panel": "l06s03p003"
              }
             ]
            }
@@ -8563,7 +8319,7 @@
         ]
        },
        {
-        "id": "l06s03p004",
+        "id": "l06s03p003",
         "name": "Never one module (2 of 2)",
         "kind": "panel",
         "heading": "Never one module (2 of 2)",
@@ -8576,7 +8332,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l06s03x005",
+          "id": "l06s03x004",
           "name": "Words",
           "box": {
            "x": 48,
@@ -9064,164 +8820,24 @@
   ],
   "media": [
    {
-    "id": "picpeople14",
+    "id": "picsocover",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/somali.webp",
+    "src": "/learning-media/communities/somali/so-cover.webp",
     "type": "image/webp",
-    "bytes": 595674,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues work through a page together."
-   },
-   {
-    "id": "picphoto05c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
-    "type": "image/webp",
-    "bytes": 219444,
+    "bytes": 364682,
     "width": 2560,
     "height": 1440,
-    "alt": "A man listens to a young woman who has a tablet in front of her."
+    "alt": "A Somali family walks along a lakeside path under autumn trees: a mother in a hijab, a father carrying their toddler on his shoulders, and two older children."
    },
    {
-    "id": "picpeople07",
+    "id": "picsodesk",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/thai.webp",
+    "src": "/learning-media/communities/somali/so-desk.webp",
     "type": "image/webp",
-    "bytes": 839548,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues check figures on a page with a calculator."
-   },
-   {
-    "id": "picpeople22",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/oromo.webp",
-    "type": "image/webp",
-    "bytes": 590834,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues talk over a page at a desk."
-   },
-   {
-    "id": "picphoto10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
-    "type": "image/webp",
-    "bytes": 168154,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review notes together at a desk."
-   },
-   {
-    "id": "picpeople08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/bosnian.webp",
-    "type": "image/webp",
-    "bytes": 626238,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person explains while another listens and takes notes."
-   },
-   {
-    "id": "picphoto06b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
-    "type": "image/webp",
-    "bytes": 179800,
+    "bytes": 168866,
     "width": 2560,
     "height": 1440,
-    "alt": "An older woman talks with two people in a community room in the evening."
-   },
-   {
-    "id": "picphoto10b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
-    "type": "image/webp",
-    "bytes": 199232,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues talk over coffee by a library window."
-   },
-   {
-    "id": "picphoto13b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
-    "type": "image/webp",
-    "bytes": 176890,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member makes a call while a visitor points to a letter."
-   },
-   {
-    "id": "picpeople10",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/puerto-rican.webp",
-    "type": "image/webp",
-    "bytes": 660284,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a folder together."
-   },
-   {
-    "id": "picpeople18",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/kenyan.webp",
-    "type": "image/webp",
-    "bytes": 684820,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person hands another a card across a desk."
-   },
-   {
-    "id": "picphoto13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
-    "type": "image/webp",
-    "bytes": 176948,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues plan next steps together at a table."
-   },
-   {
-    "id": "picphoto09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
-    "type": "image/webp",
-    "bytes": 139230,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work together at a laptop."
-   },
-   {
-    "id": "picphoto05b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
-    "type": "image/webp",
-    "bytes": 222764,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues sort cards into groups on a big table."
-   },
-   {
-    "id": "picphoto12b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
-    "type": "image/webp",
-    "bytes": 175806,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
-   },
-   {
-    "id": "picpeople03",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
-    "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
+    "alt": "A Somali man points to a line on a page as a Somali woman in a green hijab reads it with him at a desk."
    },
    {
     "id": "audl01s01",

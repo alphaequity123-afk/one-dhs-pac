@@ -1,5 +1,13 @@
 /** The plan of the Rural and Greater Minnesota course (see african-american.mjs for what each field means). */
-export const course = { id: "ruralminnesota", slug: "rural-and-greater-minnesota", minutes: 25, pictures: ["07b", "06c", "map", "12b", "front desk"] };
+export const course = { id: "ruralminnesota", slug: "rural-and-greater-minnesota", minutes: 25, pictures: [], community: "rural Minnesota" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is of the community the course
+ * is about, in a setting that fits the slide (program owner, 2026-12-23). A slide not named here is drawn without one.
+ */
+export const shots = {
+  "Rural and Greater Minnesota (place, not a race)": "ru-desk",
+};
 
 export const welcome = [
   { title: "What this brief helps you do", see: ["Meet people well", "Plan for miles, ice and county hours"], as: "pair",

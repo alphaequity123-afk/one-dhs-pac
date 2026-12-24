@@ -9,8 +9,8 @@
   "minutes": 5,
   "language": "en",
   "cover": {
-   "media": "picphoto10",
-   "alt": "Two people at work together."
+   "media": "picnacenter",
+   "alt": "Dakota and Ojibwe families share a meal at a round table in a community center gym, where a young father holds his baby."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -38,11 +38,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto10",
+        "media": "picnacenter",
         "fit": "fill",
         "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
+        "focus": "100% 50%",
+        "alt": "Dakota and Ojibwe families share a meal at a round table in a community center gym, where a young father holds his baby."
        },
        {
         "kind": "title",
@@ -114,74 +114,44 @@
       "id": "l01s02sl",
       "number": 2,
       "title": "Meet Jamie",
-      "design": "words-on-navy",
-      "background": "light",
+      "design": "statement",
+      "background": "navy",
       "objects": [
        {
         "kind": "title",
         "id": "l01s02x001",
         "name": "Title",
         "box": {
-         "x": 0,
-         "y": 0,
-         "w": 1280,
-         "h": 112
+         "x": 80,
+         "y": 72,
+         "w": 1120,
+         "h": 96
         },
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l01s02x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 576,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "light",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l01s02x003",
-        "name": "Words",
+        "id": "l01s02x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 440,
-         "h": 560
+         "y": 418,
+         "w": 1096,
+         "h": 247
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "“A staff member asked me to speak for a whole community.”"
+            "text": "“A staff member asked me to speak for a whole community.”",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 44,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l01s02x004",
-        "name": "Photograph",
-        "box": {
-         "x": 576,
-         "y": 112,
-         "w": 704,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "58% 50%",
-        "alt": "Two people at work together."
+        "size": 72
        }
       ],
       "panels": [],
@@ -703,24 +673,14 @@
   "downloads": [],
   "media": [
    {
-    "id": "picphoto10",
+    "id": "picnacenter",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "src": "/learning-media/communities/native-american/na-center.webp",
     "type": "image/webp",
-    "bytes": 168154,
+    "bytes": 203560,
     "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review notes together at a desk."
-   },
-   {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
+    "height": 1440,
+    "alt": "Dakota and Ojibwe families of several generations share a meal and talk at round tables in a community center gym."
    },
    {
     "id": "audl01s01",

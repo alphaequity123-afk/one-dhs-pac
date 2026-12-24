@@ -98,7 +98,7 @@ export function lessonTitle(d, s, lesson, photo, alt) {
   // The lines under the title sit side by side: each as wide as its words where they all fit on one line, and in
   // equal columns where they do not.
   const lists = lines.map(text => paragraphs(lead(text)));
-  const natural = lists.map(l => Math.ceil(l[0].runs.reduce((sum, run) => sum + textWidth(run.text, 26, run.strong ? 700 : 400), 0)) + 10);
+  const natural = lists.map(l => Math.ceil(l[0].runs.reduce((sum, run) => sum + textWidth(run.text, 26, run.strong ? 700 : 400), 0)) + 28);
   const natW = natural.reduce((sum, w) => sum + w, 0);
   const gap = [64, 48].find(space => natW + space * (lines.length - 1) <= W);
   const fits = gap !== undefined;
@@ -109,17 +109,18 @@ export function lessonTitle(d, s, lesson, photo, alt) {
   // A second title line takes its room from the spaces round the words, not from the faces in the photograph.
   const [over, under, foot] = titleLines > 1 ? [22, 8, 26] : [28, 12, 36];
   const footH = over + 40 + under + titleH + (lines.length ? 14 + linesH : 0) + foot;
-  const top = 720 - footH;
+  // With no photograph that fits the lesson, its name stands alone on navy, in the middle of the slide.
+  const top = photo ? 720 - footH : Math.round((720 - footH) / 2);
   // The finished Toolkit course opens a lesson with its header, and the photograph under it.
-  if (!Draw.paper) placePhoto(d, box(0, 0, 1280, top), photo, { alt, name: "Lesson picture" });
-  let y = (Draw.paper ? 0 : top) + over;
-  d.text("Lesson label", box(X, y + 2, 320, 36), label, { size: 26 });
+  if (photo && !Draw.paper) placePhoto(d, box(0, 0, 1280, top), photo, { alt, name: "Lesson picture" });
+  let y = (photo && Draw.paper ? 0 : top) + over;
+  d.text("Lesson label", box(X, y + 2, Math.min(W, Math.max(320, Math.ceil(textWidth(label, 26, 400)) + 28)), 36), label, { size: 26 });
   if (lesson in STOP_OF) pathOnNavy(d, RIGHT, y, STOP_OF[lesson]);
   y += 40 + under;
   d.title(box(X, y, W, titleH));
   y += titleH + 14;
   lists.forEach((l, i) => d.text(`Lesson line ${i + 1}`, box(boxes[i].x, y, widths[i], linesH), l, { size: 26, role: i === 0 ? "subtitle" : undefined }));
-  if (Draw.paper) placePhoto(d, box(0, footH, 1280, top), photo, { alt, name: "Lesson picture" });
+  if (photo && Draw.paper) placePhoto(d, box(0, footH, 1280, top), photo, { alt, name: "Lesson picture" });
 }
 
 export function flipCards(d, s) {

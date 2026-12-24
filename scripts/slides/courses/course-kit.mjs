@@ -38,6 +38,8 @@ const tooLong = what => { throw new Error(`${what} has more words than its panel
 export const altFor = (p, w, h) => {
   const view = viewOf(p, w, h);
   if (view.shown >= 0.9) return undefined;
+  // A photograph with a description that holds for any part of it keeps that description.
+  if (p.short) return p.short;
   return ["A meeting room.", "A person at work.", "Two people at work together.", "Three people at work together."][view.people] ?? "People at work together.";
 };
 
@@ -109,7 +111,7 @@ export class SlideCourse {
   cover(say, line, label, pictures, voice) {
     this.slide(this.title, say, (d, s, p) => {
       // As the finished Toolkit course opens: the title, its lime rule and the way in on navy, the photograph beside them.
-      layouts.paperCover(d, set(this.title), at => c.photo(d, at, p, { alt: altFor(p, at.w, at.h), name: "Cover picture" }), set(line));
+      layouts.paperCover(d, set(this.title), at => c.photo(d, at, p, { at: p.cover?.at, alt: p.cover?.alt ?? altFor(p, at.w, at.h), name: "Cover picture" }), set(line));
       void label;
     }, { pictures: pictures.map(entry => (typeof entry === "string" ? pic(entry)[0] : entry)), voice });
   }
@@ -124,11 +126,13 @@ export class SlideCourse {
     }, { extra });
   }
   opener(title, say, label, lines, pictures) {
-    this.slide(title, say, (d, s, p) => layouts.lessonTitle(d, { ...s, on_screen: [label, ...set(lines)] }, 1, p, p.opens ?? altFor(p, 1280, 460)), { pictures: this.photos(pictures) });
+    this.slide(title, say, (d, s, p) => layouts.lessonTitle(d, { ...s, on_screen: [label, ...set(lines)] }, 1, p, p && (p.opens ?? altFor(p, 1280, 460))), { pictures: this.photos(pictures) });
   }
   /** Words read in one recording: a photograph, a line of them on the slide, and all of them as its text. */
   recorded(title, say, lines, pictures, voice) {
-    this.slide(title, say, [[44, 40, 36, 34, 32, 30, 28]].flatMap(ladder => [576, 720].map(w => (d, s, p) => c.besidePhoto(d, s, p, set(lines), { w, fill: "light", ladder, alt: altFor(p, 1280 - w, 608) }))), { pictures: this.photos(pictures), voice });
+    // With no photograph of the person, the words stand on their own.
+    const alone = (d, s) => c.statement(d, { ...s, on_screen: set(lines) }, { sizes: [72, 64, 56, 52, 48, 44, 40, 36] });
+    this.slide(title, say, [...[[44, 40, 36, 34, 32, 30, 28]].flatMap(ladder => [576, 720].map(w => (d, s, p) => { if (!p) throw new Error("no picture"); c.besidePhoto(d, s, p, set(lines), { w, fill: "light", ladder, alt: altFor(p, 1280 - w, 608) }); })), alone], { pictures: this.photos(pictures), voice });
   }
   statement(title, say, lines) {
     const big = (d, s) => c.statement(d, { ...s, on_screen: set(lines) }, { sizes: [112, 104, 96, 88, 80, 72, 64, 56, 52, 48, 44] });

@@ -1,5 +1,13 @@
 /** The plan of the European American Minnesota course (see african-american.mjs for what each field means). */
-export const course = { id: "euroamerican1", slug: "european-american-minnesota", minutes: 25, pictures: ["10", "11b", "14", "08b", "10b"] };
+export const course = { id: "euroamerican1", slug: "european-american-minnesota", minutes: 25, pictures: [], community: "European American" };
+
+/**
+ * The photograph for each slide that has one, by the slide's title. Every person in them is of the community the course
+ * is about, in a setting that fits the slide (program owner, 2026-12-23). A slide not named here is drawn without one.
+ */
+export const shots = {
+  "European American Minnesota": "ea-desk",
+};
 
 export const welcome = [
   { title: "What this brief helps you do", see: ["See these traditions as culture", "Defer to the family in front of you"], as: "pair",
