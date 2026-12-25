@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { bestBets, exactBet, quickEntries } from "@/lib/search/best-bets";
 import { HCBS_PAGES } from "@/lib/hcbs/pages";
-import { coursesBeforeLessons, libraryKeywordQuery, pinnedFirst } from "@/lib/kb/library-order";
+import { coursesBeforeLessons, groupParts, libraryKeywordQuery, pinnedFirst } from "@/lib/kb/library-order";
+import { calendarDate, SEARCH_CALENDAR_YEARS } from "@/lib/search/calendar-date";
+import { communityTitle } from "@/lib/community-outreach/communities";
+import { ORGANIZATIONS } from "@/lib/community-outreach/organizations";
+import bestBetData from "@/data/search/best-bets.json";
 import { keywordQuery } from "@/lib/kb/text";
 import { leadershipCourseMatches } from "@/components/leadership-search-results";
 import { absorbedBy } from "@/lib/leadership/deep";
@@ -37,7 +41,7 @@ describe("best bets for common searches", () => {
   });
 
   it("stays out of the way for other searches", () => {
-    for (const query of ["meetings", "community", "psychological safety", "plain language", "feedback across cultures", "bilingual"]) expect(hrefs(query), query).toEqual([]);
+    for (const query of ["meetings", "community", "psychological safety", "plain language", "feedback across cultures", "bilingual", "interview panel"]) expect(hrefs(query), query).toEqual([]);
     // "BI" counts only as an acronym in capitals or before "waiver" (data/search/acronyms.json).
     expect(hrefs("bi weekly report")).toEqual([]);
     expect(hrefs("BI waiver")).toContain("/hcbs");
@@ -72,8 +76,63 @@ describe("best bets for common searches", () => {
       const path = entry.href.split(/[?#]/)[0];
       const app = `app${path}/page.tsx`;
       const hub = ["/minnesota-communities", "/community-briefs", "/learn/leadership"].includes(path);
-      expect(existsSync(app) || hub, `${unit} ${entry.href}`).toBe(true);
+      const office = path.startsWith("/support/directory/") && existsSync(`data/reference-pages${path}.json`);
+      expect(existsSync(app) || existsSync(`app${path}/route.ts`) || hub || office, `${unit} ${entry.href}`).toBe(true);
     }
+  });
+
+  // The questions staff walked on 2026-12-22 whose tool or office search did not offer. Both applications read one list.
+  it.each([
+    ["get an interpreter", "/support/right-person"],
+    ["20 minute team discussion", "/learn/leadership/team-kits"],
+    ["equity analysis", "/learn/equity-toolkit"],
+    ["plain language notice", "/practice/plain-language"],
+    ["Somali organizations Hennepin County", "/community-outreach/organizations?community=somali"],
+    ["Tribal Nation contact", "/support/directory/tribal-relations"],
+    ["request an accommodation", "/support/directory/employee-accommodation"],
+    ["March 9 observance", "/minnesota-communities/calendar?year=2027&month=3&day=9"],
+  ])("offers the page for “%s” first in both applications", (query, href) => {
+    for (const unit of ["dsd", "dhs"] as const) expect(bestBets(query, unit, 3, "2026-12-23")[0]?.href, unit).toBe(href);
+  });
+
+  it("names offices and support pages by their own headings", () => {
+    for (const entry of bestBetData.bets.filter(b => b.href.startsWith("/support/directory/"))) {
+      expect(JSON.parse(readFileSync(`data/reference-pages${entry.href}.json`, "utf8")).title).toBe(entry.title);
+    }
+  });
+
+  it("opens the organization directory on a community only when the directory lists that community", () => {
+    for (const id of new Set(Object.values(bestBetData.communities))) {
+      expect(communityTitle(id), id).toBeTruthy();
+      expect(ORGANIZATIONS.some(org => org.communities.includes(id)), id).toBe(true);
+    }
+    expect(hrefs("community partners")[0]).toBe("/community-outreach/organizations");
+  });
+});
+
+describe("a date in a search", () => {
+  const at = (query: string, now = "2026-12-23") => calendarDate(query, now)?.href.split("?")[1] ?? null;
+  it("opens that day, the next time it comes round or in the year typed", () => {
+    expect(at("March 9 observance")).toBe("year=2027&month=3&day=9");
+    expect(at("what is observed on March 9, 2028?")).toBe("year=2028&month=3&day=9");
+    expect(at("9 March holiday")).toBe("year=2027&month=3&day=9");
+    expect(at("Dec. 25th")).toBe("year=2026&month=12&day=25");
+    expect(at("december 1")).toBe("year=2027&month=12&day=1");
+    expect(at("Feb 29")).toBe("year=2028&month=2&day=29");
+    expect(calendarDate("March 9", "2026-12-23")?.label).toBe("March 9, 2027");
+  });
+  it("opens a month when the search is about observances", () => {
+    expect(at("observances in March")).toBe("year=2027&month=3");
+    expect(at("holidays december")).toBe("year=2026&month=12");
+    expect(at("march")).toBeNull();
+  });
+  it("leaves ordinary words, impossible dates and years without a calendar alone", () => {
+    for (const query of ["step 1 may apply", "march on washington", "may 2 people attend", "decision making", "February 30", "March 9 2031", "September", "245D 12 august-like"]) expect(at(query), query).toBeNull();
+  });
+  it("uses the years the calendar page shows", () => {
+    // Read as text: the calendar module is server-only.
+    const years = readFileSync("lib/communities/cultural-calendar.ts", "utf8").match(/export const CALENDAR_YEARS: readonly number\[\] = \[([^\]]+)\]/)![1];
+    expect(SEARCH_CALENDAR_YEARS).toEqual(years.split(",").map(Number));
   });
 });
 
@@ -94,6 +153,13 @@ describe("the Library search", () => {
     const hit = (resourceId: string, parentId: string | null = null) => ({ resourceId, parentId });
     const ordered = coursesBeforeLessons([hit("other"), hit("lesson-1", "course"), hit("lesson-2", "course"), hit("course"), hit("lesson-x", "unlisted")]);
     expect(ordered.map(h => h.resourceId)).toEqual(["other", "course", "lesson-1", "lesson-2", "lesson-x"]);
+  });
+
+  it("lists a course once, at its best match, with its lessons under it", () => {
+    const hit = (resourceId: string, parentId: string | null = null) => ({ resourceId, parentId });
+    const groups = groupParts([hit("lesson-1", "course"), hit("other"), hit("lesson-2", "course"), hit("course"), hit("lesson-x", "unlisted"), hit("lesson-y", "unlisted")]);
+    expect(groups.map(g => [g.lead.resourceId, ...g.parts.map(p => p.resourceId)])).toEqual([["course", "lesson-1", "lesson-2"], ["other"], ["lesson-x", "lesson-y"]]);
+    expect(groupParts(Array.from({ length: 45 }, (_, i) => hit(String(i))))).toHaveLength(20);
   });
 });
 
