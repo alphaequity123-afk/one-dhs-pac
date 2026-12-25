@@ -1,10 +1,14 @@
 import policy from "../../data/editorial/external-link-repairs.json";
+import { unitId } from "../unit";
+
+/** The reviewed repairs this application applies. An entry marked with a unit is applied by that application only. */
+export const SOURCE_REPAIRS = policy.redirects.filter(entry => !entry.unit || entry.unit === unitId());
 
 function key(raw: string): string {
   try { const url = new URL(raw); url.hash = ""; return url.href.replace(/\/$/, ""); }
   catch { return raw; }
 }
-const redirects = new Map(policy.redirects.map(entry => [key(entry.from), entry.to]));
+const redirects = new Map(SOURCE_REPAIRS.map(entry => [key(entry.from), entry.to]));
 const unavailable = new Set(policy.unavailable.map(key));
 
 /** Reviewed destinations only. Unknown URLs and original publication wording stay intact. */

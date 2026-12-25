@@ -1,3 +1,4 @@
+import { MORE_PLACES } from "../menu.ts";
 import { briefGoals } from "./brief-goals.ts";
 import { application } from "./application.ts";
 import { startDecision } from "./start-decision.ts";
@@ -6,14 +7,17 @@ import { picksThisWeek } from "./featured.ts";
 import { goalsBand, goalsLine } from "./goals-band.ts";
 import { fitText, whereThisFits } from "../program/where-this-fits.ts";
 import { quickEntries } from "../search/best-bets.ts";
+import { byUnit, currentUnit } from "../unit.ts";
 
-/** The unit this build of the header Search serves. */
-const UNIT = "dsd";
+/** The application these pages are for. One DSD and One DHS share this page; what differs is chosen from here. */
+const unit = currentUnit();
+const UNIT = unit.id;
+const dsd = UNIT === "dsd";
 
 /** The approved landing picture. A phone is sent a 1200-pixel copy through the image resizer; larger screens choose a larger one. */
 const TEAM_PHOTO = "/images/home/people-access-culture-hero-team-4k.jpg";
 import {
-  agencyDirectory,
+  areaPages,
   hubs,
   navigation,
   paths,
@@ -68,7 +72,9 @@ export type Options = {
 };
 export const portablePath = (view: View) =>
   view === "home" ? "/" : "/" + view + ".html";
-const original = "https://dsd.peopleaccessculture.com";
+const original = byUnit({ dsd: "https://dsd.peopleaccessculture.com", dhs: "https://dhs.peopleaccessculture.com" });
+/** One DHS keeps its long Communities page in the Library. */
+const LIBRARY_COMMUNITIES = "/library?collection=minnesota-communities";
 const practice =
   () => `<section id="situations" class="section"><h2>Choose a situation</h2>
  <div class="practice-list">${WORKPLACE_PRACTICES.map(
@@ -100,8 +106,11 @@ export function render(view: View, options: Options = {}) {
           : safe(url),
     );
   };
-  const full = view === "areas" ? agencyDirectory : href(path + "?full=1");
-  const canonical = view === "areas" ? agencyDirectory : original + path;
+  // One DSD's directory of DHS areas opens One DHS, which has the detailed pages.
+  const elsewhere = dsd && view === "areas" ? areaPages : undefined;
+  const longPage = !dsd && view === "communities" ? LIBRARY_COMMUNITIES : undefined;
+  const full = elsewhere ?? href(longPage ?? path + "?full=1");
+  const canonical = elsewhere ?? original + (longPage ?? path);
   const link = (label: string, url: string) =>
     `<a href="${href(url)}">${esc(label)}</a>`;
   const dialog = (id: string, title: string, body: string) =>
@@ -151,7 +160,7 @@ export function render(view: View, options: Options = {}) {
     view === "topics" || view === "communities" || view === "areas";
   const officeLinks = AREAS.map((a) => [
     a.title,
-    agencyDirectory + "/" + a.id,
+    areaPages + "/" + a.id,
     a.id + " " + a.about,
   ]);
   const fiveValues =
@@ -187,7 +196,7 @@ export function render(view: View, options: Options = {}) {
     (data.length > 6 ? `<details class="more-rows"><summary>More things you can do</summary><ul class="rows">${render(data.slice(6))}</ul></details>` : "");
   // The landing page's cards: one per section, each with that section's pick for the week (lib/essentials/featured.ts).
   const sectionTiles = (offline: boolean | undefined) =>
-    picksThisWeek("dsd")
+    picksThisWeek(UNIT)
       .map(({ name, who, image, pick }) => {
         const picture = pick.image
           ? `alt="${esc(pick.alt ?? "")}" ${offline ? `src="${esc(pick.image)}"` : `src="${esc(posterUrl(pick.image, 640))}" srcset="${esc(resizedSet(pick.image, [640, 1200]))}"`}`
@@ -201,7 +210,7 @@ export function render(view: View, options: Options = {}) {
   const catalog = directory
     ? `<section class="section" id="directory">
  <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
- ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
+ ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.' + (dsd ? " Each area’s page opens in One DHS." : "") + '</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
  <label for="filter">${view === "areas" ? "Find an area" : view === "topics" ? "Find a topic" : "Find a community"}</label><input id="filter" type="search" aria-describedby="filter-note" placeholder="${view === "areas" ? "Try housing" : view === "topics" ? "Try language access" : "Try Somali"}">
  <p class="note" id="filter-note">${privateText}</p><p role="status" id="matches"></p>
  <ul class="rows" id="entries">${rows(entries.sort(([a], [b]) => a.localeCompare(b)))}</ul></section>`
@@ -230,7 +239,7 @@ export function render(view: View, options: Options = {}) {
             ["Read the introduction", "/program-introduction"],
             ["Find a planning tool", "/learn/tools"],
             ["Prepare for a conversation", "/culture-navigator"],
-            ["Check the Culture Calendar", "/calendar"],
+            [`Check the ${unit.calendar}`, "/calendar"],
             ["Find research and evidence", "/research-and-evidence"],
           ],
         )}</section>`
@@ -258,10 +267,7 @@ export function render(view: View, options: Options = {}) {
     "Menu",
     `<nav aria-label="Program"><ul class="results">${rows([
       ...navigation.map(([key, label]) => [label, paths[key]]),
-      ["Begin with equity", paths.start],
-      ["Navigator", "/culture-navigator"],
-      ["Audio library", "/audio-library"],
-      ["Support", "/support"],
+      ...MORE_PLACES,
     ])}</ul></nav>`,
   );
   const media = dialog(
@@ -291,7 +297,7 @@ export function render(view: View, options: Options = {}) {
       .join("") + rows(unique.filter(([, url]) => !betUrls.has(url)));
   const search = dialog(
     "search",
-    "Search One DSD",
+    `Search ${unit.short}`,
     `<label for="find">Find a topic, resource or tool</label><input type="search" id="find" autofocus aria-describedby="hint" placeholder="Try meetings or equity"><p class="note" id="hint">${privateText}</p><p role="status" id="result-count"></p><ul class="results" id="results">${quickRows}</ul><a href="${href(paths.library)}" id="more-search" data-library="${portable ? original : ""}/library">Search the full Library</a>`,
   );
   const saved = dialog(
@@ -306,20 +312,21 @@ export function render(view: View, options: Options = {}) {
       : hub.section === "One DSD Workplace"
         ? link(hub.section, paths.workplace)
         : esc(hub.section);
-  const inWorkplace = view === "inside" || view === "amplify";
+  // One DSD marks Workplace as the current section on the two pages under it.
+  const inWorkplace = dsd && (view === "inside" || view === "amplify");
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
- <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
+ <title>${dsd && view === "home" ? "" : esc(hub.title) + " · "}${unit.name}</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
  <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
- <body${portable ? " data-preview" : ""} data-program="dsd" data-view="${view}" data-path="${path}">
+ <body${dsd && portable ? " data-preview" : ""} data-program="${UNIT}" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
- <span><b>One DSD</b>People, Access and Culture</span></a>
+ <span><b>${unit.short}</b>People, Access and Culture</span></a>
  <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-haspopup="dialog">Watch and listen</a>
  <a class="tool ask-link" href="${href("/ask")}">Ask</a>
- <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">Search</a>
+ <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search ${unit.short}" aria-haspopup="dialog">Search</a>
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
   <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
@@ -333,18 +340,18 @@ export function render(view: View, options: Options = {}) {
 </div>
  </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}` : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a>${goalsLine(view, "dsd", href, esc)}</div>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a>${goalsLine(view, UNIT, href, esc)}</div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dsd", href, esc) : ""}${tasks}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
+ <div class="wrap content">${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, dsd, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, dsd, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand(UNIT, href, esc) : ""}${tasks}${briefGoals(view, dsd, href, esc)}${view !== "practice" && view !== "communities" ? application(view, dsd, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
  <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">Review in Ask</a>
  </section></div>
  </main>
- <footer><div class="wrap"><div class="footer-row"><strong>One DSD <span>People, Access and Culture</span></strong>
- ${link("Support", "/support")}${link("Accessibility", "/accessibility")}${portable ? "" : link("Your name and privacy", "/personal-settings")}<a href="${full}">Full page</a>
+ <footer><div class="wrap"><div class="footer-row"><strong>${unit.short} <span>People, Access and Culture</span></strong>
+ ${link("Support", "/support")}${link("Accessibility", "/accessibility")}${dsd && portable ? "" : link("Your name and privacy", "/personal-settings")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div></div></footer>
  ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
@@ -362,7 +369,10 @@ const guides: Partial<Record<View | "decision" | "assessment",string>> = {
   "topics": "<div class=\"guided-example\"><p class=\"guided-title\">Which part of the decision needs a closer look?</p><p>Here’s how I’d get started. Write down the decision in plain language. “We’re deciding what choices to put on the form, and what happens when someone selects each one.” That last part is easy to overlook. Next, consider who might be affected. Someone who needs time to arrange transportation. Someone waiting for a response from a family member. A staff person trying to make sure a request reaches the right colleague.</p><p class=\"prompt\">Try searching for “transportation” or “language access.” Which resource would help you check whether someone can use the service?</p></div>",
   "start": "<div class=\"guided-example\"><p class=\"guided-title\">What might the record leave out?</p><p>What evidence do we have? We could review a sample of records we’re authorized to use. Where the form says “declined,” do the notes tell the same story? How often is a return call mentioned? Can we tell whether it happened? And what can’t those records tell us? If somebody never heard back, they may have given up trying. We’d want to hear from people who’ve used the service, including people who didn’t finish the process. What happened from their point of view?</p><p class=\"prompt\">Think of a decision you are reviewing. What could you check in the record, and what would you need to ask the person?</p></div>",
   "assessment": "<div class=\"guided-example\"><p class=\"guided-title\">Who would you like involved?</p><p>Two people who share a history may want very different things from us. A brief can give us a better question. The person we’re talking with is the one who can answer it. For instance, “Would you like anyone else involved?” And if the answer is yes, “How would you like them to be involved?” Someone might want a sister there for the conversation. Someone else might prefer to talk things over privately and call us back.</p><p class=\"prompt\">Before inviting anyone into the assessment, ask the person how they would like that conversation to happen.</p></div>",
-  "decision": "<div class=\"guided-example\"><p class=\"guided-title\">Did the person decline, or could they not confirm?</p><p>Can we tell the difference between a scheduling conflict and a decision to decline a service? That’s a question a program team can investigate.</p><p class=\"prompt\">The caller chose Tuesday. What should the next colleague see if the Confirm button never worked?</p></div>"
+  "decision": byUnit({
+    dsd: "<div class=\"guided-example\"><p class=\"guided-title\">Did the person decline, or could they not confirm?</p><p>Can we tell the difference between a scheduling conflict and a decision to decline a service? That’s a question a program team can investigate.</p><p class=\"prompt\">The caller chose Tuesday. What should the next colleague see if the Confirm button never worked?</p></div>",
+    dhs: "<div class=\"guided-example\"><p class=\"guided-title\">What does the reader need next?</p><p>And if you’re writing the letter, try reading it as someone who’s waiting for that call. Does it say who will call, when to expect it, and what to do if the phone never rings?</p><p class=\"prompt\">Read the notice from a family’s point of view. Can they tell whom to contact and how to respond before Friday?</p></div>",
+  })
 };
 /**
  * Each hub's guided example (a short film or a written scenario) opens from one titled line rather than filling the

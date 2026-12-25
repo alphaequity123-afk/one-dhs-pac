@@ -22,6 +22,7 @@ import Charter from "@/app/program-foundation/page";
 import Structural from "@/app/equity-review/structural/page";
 import WorkingGroup from "@/app/equity-review/working-group-plan/page";
 import { siteMapGroups } from "@/lib/site-map";
+import { publicFile } from "../scripts/units/public.mjs";
 import { calendarIcs, publishedCalendar } from "@/lib/communities/cultural-calendar";
 
 afterEach(() => vi.unstubAllEnvs());
@@ -82,6 +83,9 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     // The earlier toolkit's files came back on 2026-12-21 only to carry the community stories (/learn/community-stories);
     // the toolkit address itself serves the player.
     expect(agency).not.toContain("/equity-analysis/");
+    // The stories are One DSD's: One DHS serves none of their files (scripts/units/public.mjs).
+    expect(publicFile("equity-analysis/index.html", "dhs")).toBeNull();
+    expect(publicFile("equity-analysis/index.html", "dsd")).not.toBeNull();
     expect(dhs).toContain("Department of Human Services Equity Policy");
     expect(dhs).toContain('href="/practice/analysis-toolkit"');
     expect(dhs).not.toContain('href="/practice/clas"');
@@ -97,18 +101,17 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     expect(dsd).toContain('href="/practice/clas"');
   });
 
-  it("serves the toolkit player without icons, with words on each control", async () => {
+  // Each application has its own version of the player's script, course data and style (scripts/units/public.mjs).
+  it.each(["dhs", "dsd"] as const)("serves the toolkit player on %s without icons, with words on each control", async unit => {
     // Owner rule, 2026-12-20: no icons in either application (the Ask question box controls are the one exception).
-    const file = (name: string) => readFileSync(`public/equity-toolkit-player/${name}`, "utf8");
+    const file = (name: string) => readFileSync(publicFile(`equity-toolkit-player/${name}`, unit)!, "utf8");
     const pictograph = /[\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf\u2900-\u297f\u2b00-\u2bff\u{1f000}-\u{1faff}]/u;
-    for (const unit of ["dhs", "dsd"] as const) {
-      as(unit);
-      const served = await (await toolkit()).text();
-      expect(served, unit).not.toContain("<svg");
-      expect(served, unit).not.toMatch(pictograph);
-    }
+    as(unit);
+    const served = await (await toolkit()).text();
+    expect(served).not.toContain("<svg");
+    expect(served).not.toMatch(pictograph);
     // rise.js, rise.css and course-data-rise.js are One DSD's Rise copy of the course (tests/rise-course.test.ts).
-    for (const name of ["index.html", "app.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js", "rise.js", "rise.css", "course-data-rise.js"]) {
+    for (const name of ["index.html", "app.js", "style.css", "course-data.js", "briefs.js", "readings.js", "topics.js", ...(unit === "dsd" ? ["rise.js", "rise.css", "course-data-rise.js"] : [])]) {
       expect(file(name), name).not.toContain("<svg");
       expect(file(name), name).not.toMatch(pictograph);
     }
@@ -129,7 +132,7 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     expect(app).toContain("<span>View full-size image</span></button>");
     // Short scenario-line recordings were dropped (owner, 2026-12-20); the words and speaker stay on the page.
     expect(app).not.toContain("listen-line");
-    expect(readFileSync("public/equity-toolkit-player/course-data.js", "utf8")).not.toContain('"id":"line-');
+    expect(file("course-data.js")).not.toContain('"id":"line-');
     expect(app).toContain("An introduction to this brief");
     expect(app).not.toMatch(/Gary|Banks/);
     const style = file("style.css");

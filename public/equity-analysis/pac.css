@@ -25,6 +25,8 @@
   flex: none; width: 4.25rem; height: 4.25rem; padding: 0; border-radius: 50%;
   border: 1px solid #ffffff70; justify-content: center; text-decoration: none; font-size: 1rem;
 }
+/* Help was navy on navy, so its button looked empty. */
+.pac #help-tab:not([aria-current]):not(:hover) { color: white; }
 .pac .pac-utils a:first-child, .pac .pac-utils a:hover, .pac #help-tab[aria-current] { color: var(--navy); background: white; }
 .pac .top nav { display: block; width: 100%; margin: 0; border-top: 1px solid #ffffff2e; }
 .pac-tabs { flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
@@ -98,7 +100,7 @@
   .pac-brand b { font-size: 1rem; }
   .pac-brand img { width: clamp(6rem,29vw,8rem); padding: .4rem; }
   .pac-utils { gap: .4rem; }
-  .pac .pac-utils a, .pac #help-tab { width: 2.85rem; height: 2.85rem; font-size: .84rem; }
+  .pac .pac-utils a, .pac #help-tab { width: 3.5rem; height: 3.5rem; font-size: .84rem; }
   .pac .pac-utils .pac-work { display: none; }
   .pac-hero h1 { font-size: clamp(2.05rem,8.8vw,2.6rem); }
   .pac-intro p { font-size: 1.05rem; }

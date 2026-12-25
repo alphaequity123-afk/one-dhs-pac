@@ -3,7 +3,6 @@ import { databaseConfigured, sql } from "@/lib/db";
 import { publishedCommunities } from "@/lib/communities/briefs";
 import type { InsideUpdate } from "@/lib/inside-dsd";
 import { LEARNING_PATHS } from "@/lib/learning/paths";
-import { unitId } from "@/lib/unit";
 import { views } from "@/lib/essentials/content";
 import { render } from "@/lib/essentials/render";
 
@@ -15,7 +14,7 @@ export async function GET(
 ) {
   const { view: slug } = await context.params;
   const view = views.find((key) => key === slug);
-  if (process.env.PAC_ESSENTIALS === "off" || !view || unitId() !== "dsd")
+  if (process.env.PAC_ESSENTIALS === "off" || !view)
     return new Response("Not found", { status: 404 });
   let updates: InsideUpdate[] = [];
   if (view === "inside" && databaseConfigured()) {

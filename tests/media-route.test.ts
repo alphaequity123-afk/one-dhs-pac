@@ -40,7 +40,15 @@ describe("course media route", () => {
     expect(response.status).toBe(416);
     expect(response.headers.get("content-range")).toBe("bytes */2725313031");
   });
+  it("looks for an audio-only welcome in the shared Google bucket on One DHS", async () => {
+    vi.stubEnv("PAC_UNIT", "dhs");
+    vi.stubEnv("GOOGLE_DSD_WELCOME_BUCKET", "welcome-only");
+    const fetcher = googleVideo(new Response("clip", { status: 206, headers: { "content-range": "bytes 0-3/100" } }));
+    await get(["one-dsd-welcome", "v1", "audio.mp3"]);
+    expect(fetcher.mock.calls[1][0]).toContain("/b/course-media/");
+  });
   it("refuses the retired welcome video and keeps any audio-only welcome in its dedicated Google bucket", async () => {
+    vi.stubEnv("PAC_UNIT", "dsd");
     vi.stubEnv("GOOGLE_DSD_WELCOME_BUCKET", "welcome-only");
     const fetcher = vi.fn().mockResolvedValueOnce(Response.json({ access_token: "test-token" }))
       .mockResolvedValueOnce(new Response("clip", { status: 206, headers: { "content-range": "bytes 0-3/100" } }));

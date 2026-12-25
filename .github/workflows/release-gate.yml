@@ -6,9 +6,9 @@ name: Release gate
 
 on:
   pull_request:
-    branches: [release/one-dsd-2027, release/one-dhs-2027]
+    branches: ["release/**"]
   push:
-    branches: [release/one-dsd-2027, release/one-dhs-2027]
+    branches: ["release/**"]
   workflow_dispatch:
 
 permissions:
@@ -19,13 +19,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # One branch builds both applications (docs/ONE-CODEBASE.md, section 7), so every change is checked as each of them.
   gate:
+    strategy:
+      fail-fast: false
+      matrix:
+        unit: [dsd, dhs]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       NEXT_TELEMETRY_DISABLED: "1"
-      # Which application the change is for, from the branch it targets.
-      PAC_UNIT: ${{ contains(github.base_ref || github.ref_name, 'one-dsd') && 'dsd' || 'dhs' }}
+      PAC_UNIT: ${{ matrix.unit }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

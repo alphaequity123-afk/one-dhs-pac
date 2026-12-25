@@ -1,0 +1,125 @@
+{
+  "about": "Pairs of courses on nearly the same subject, with one line on which to choose. components/course-choice.tsx shows the pair on both courses. Both courses stay as they are. tests/course-choice.test.tsx checks that every course is in the Library under this title.",
+  "pairs": [
+    [
+      {
+        "slug": "language-access-as-a-design",
+        "title": "Language Access as a Design",
+        "choose": "when you want to look at who one form, phone line or lobby was built for"
+      },
+      {
+        "slug": "language-access-plan",
+        "title": "A Language Access Plan You Can Walk",
+        "choose": "when you are writing your unit’s plan"
+      }
+    ],
+    [
+      {
+        "slug": "teams-in-minimization",
+        "title": "Teams in Minimization",
+        "choose": "if you run the meeting"
+      },
+      {
+        "slug": "from-noticing-to-shifting",
+        "title": "From Noticing to Shifting",
+        "choose": "when you are ready to change one piece of work"
+      }
+    ],
+    [
+      {
+        "slug": "community-intersectionality-disability",
+        "title": "Intersectionality, community and disability",
+        "choose": "for the idea and the research"
+      },
+      {
+        "slug": "dsd-racism-whole-person",
+        "title": "Race, disability and the whole person",
+        "choose": "to practice the conversation"
+      }
+    ],
+    [
+      {
+        "slug": "acceptance-in-dhs-work",
+        "title": "Acceptance in DHS Work",
+        "choose": "as a starting point"
+      },
+      {
+        "slug": "from-noticing-to-shifting",
+        "title": "From Noticing to Shifting",
+        "choose": "when you want to change how the work is done"
+      }
+    ],
+    [
+      {
+        "slug": "div-a11-white-supremacy-culture",
+        "title": "White Supremacy Culture: Examine Workplace Norms",
+        "choose": "to try the framework on one process"
+      },
+      {
+        "slug": "cpn-03-okun-framework-reflective-tool",
+        "title": "Tema Okun's Framework as a Reflective Tool",
+        "choose": "for where it came from and what its critics say"
+      }
+    ],
+    [
+      {
+        "slug": "cn-what-a-navigator-does",
+        "title": "What a Cultural Navigator Does",
+        "choose": "as a starting point"
+      },
+      {
+        "slug": "cn-building-a-navigator-role",
+        "title": "Building a Cultural Navigator Role",
+        "choose": "if you are planning, funding or supervising the job"
+      }
+    ],
+    [
+      {
+        "slug": "equity-centered-leadership",
+        "title": "Equity-Centered Leadership",
+        "choose": "for one decision you will make this week"
+      },
+      {
+        "slug": "culture-without-theater",
+        "title": "Culture Without Theater",
+        "choose": "when people are being asked to represent or explain their culture"
+      }
+    ],
+    [
+      {
+        "slug": "leadership-development-participation-before-decision",
+        "title": "Make participation possible before the decision closes",
+        "choose": "for a meeting or a document"
+      },
+      {
+        "slug": "leadership-development-engage-before-design",
+        "title": "Invite community influence while choices are open",
+        "choose": "when you are designing a program"
+      }
+    ],
+    [
+      {
+        "slug": "div-f05-implicit-bias-iat",
+        "title": "Checking Assumptions in Everyday Decisions",
+        "choose": "as a starting point"
+      },
+      {
+        "slug": "sf-unconscious-bias-everyday-decisions",
+        "title": "Sound Judgment in Everyday Decisions",
+        "choose": "to turn it into a team routine"
+      }
+    ],
+    [
+      {
+        "slug": "intercultural-conflict-styles",
+        "title": "Intercultural Conflict Styles at a DHS Desk",
+        "choose": "for a short course on service conversations"
+      },
+      {
+        "slug": "dc-i72-intercultural-conflict-styles",
+        "title": "Intercultural conflict styles",
+        "choose": "for the full model"
+      }
+    ]
+  ]
+}

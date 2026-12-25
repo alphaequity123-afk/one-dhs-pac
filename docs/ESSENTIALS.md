@@ -1,27 +1,33 @@
-# One DSD Essentials
+# Essentials: the compact pages
 
-The compact edition runs with `PAC_UNIT=dsd` at build time and runtime. It is based on the Railway DSD release `d6b604251631fe8f0b92b8b2bf06ececc9a645d5`. Production routing and data have not been changed.
+Both applications have a compact edition, built from one set of files (`lib/essentials/`). `PAC_UNIT` (`dsd` or `dhs`), at build time and runtime, decides which application's pages are shown (docs/ONE-CODEBASE.md, section 7). One DSD's was based on the Railway release `d6b604251631fe8f0b92b8b2bf06ececc9a645d5` and One DHS's on `de7b8d337012250913506561d7ff9ed6db921f07`.
 
-## What changes
+## What changes on One DHS
+
+A direct visit to Home, Begin with equity, Across DHS, Your work, Communities, Leadership, Learn, Workplace, Topics A–Z, Inside DSD, Amplify Equity, Library or Everyday practice returns a small HTML document. The full version stays available under **Full page** or by adding `?full=1` on existing paths. The compact directory at `/community-briefs` links back to the Minnesota communities collection in the Library. Existing filtered searches, course links, lessons, downloads, role selections, content management and API requests keep their original handlers. The original welcome remains at `/welcome`. The department demonstrations remain at `/user-guide#demonstrations-title`. Direct Home visits open the compact page without a welcome interstitial.
+
+## What changes on One DSD
 
 Both the private preview and this release open **One DSD People, Access and Culture** at the root. The homepage follows One DHS with Your work, Across DHS, Learn and Begin with equity, then the task list and Ask. Workplace leads to Amplify Equity, the employee engagement space, and Inside DSD. Inside DSD keeps its direct link and idea form. The preview also keeps the earlier home.html link and recognizes saved links from its first version.
 
 Home, Your work, Across DHS, Learn, Leadership, Workplace, Communities, Topics A–Z, Begin with equity, Inside DSD, Amplify Equity, Library and Everyday practice each have a compact page. The department directory at /across-dhs uses the same 15 entries as One DHS. Detailed area pages and its Full page link open One DHS. The existing One DSD /areas redirect is unchanged. The full version stays available under **Full page** or by adding `?full=1`. Existing filtered searches, course links, lessons, downloads, role selections, content management and API requests keep their original handlers. The original welcome and walkthrough remain at `/welcome` and `/walkthrough`. Direct Home visits now open the compact page without a welcome interstitial.
 
-The topic index, community directory, job families and all ten practice scenarios come from the application. The original catalog and public media stay in the package. Practice choices stay on the open page. Only selected bookmarks are saved locally. The existing tab-scoped learning pathway is respected. Suggested questions open the full Ask editor as drafts.
+## On both
+
+The 15 areas, five equity values, topic index, community directory, job families and all ten practice scenarios come from the application. The original catalog and public media stay in the package. Practice choices stay on the open page. Only selected bookmarks are saved locally. The existing tab-scoped learning pathway is respected. Suggested questions open the full Ask editor as drafts.
 
 Inside DSD uses the original content visibility rules, published updates and same-origin idea endpoint. The private review build does not connect to the database. It lets a reviewer copy an idea and open the live submission form. It never submits an idea automatically. The live site handles detailed resources and Ask in that preview.
 
 ## Build and verify
 
-Use separate clean worktrees for the base commit and this branch with Node 24. Install from the lockfile with `npm ci`. In both worktrees run `npm run kb:build` and `PAC_UNIT=dsd npm run build`. The branch also supports the following checks.
+Use separate clean worktrees for the base commit and this branch with Node 24. Install from the lockfile with `npm ci`. In both worktrees run `npm run kb:build` and `PAC_UNIT=dsd npm run build` or `PAC_UNIT=dhs npm run build`. Give the checks below the same `PAC_UNIT`.
 
 ```sh
 npm run typecheck
 npm test
 node scripts/essentials/runtime.mjs
 node scripts/essentials/smoke.ts
-node scripts/essentials/compare.mjs ../before
+node scripts/essentials/compare.mjs ../before   # a build of the same application
 node scripts/essentials/preview.ts
 ```
 

@@ -9,10 +9,13 @@ import { browserSources, compileBrowser, compileSource, typecheckBrowser } from 
  */
 describe("browser scripts in TypeScript", () => {
   const sources = browserSources();
-  const served = sources.map(({ output }) => "/" + relative("public", relative(process.cwd(), output)).replaceAll("\\", "/"));
+  const files = sources.map(({ output }) => relative(process.cwd(), output).replaceAll("\\", "/"));
+  // One DHS's own version of a script is compiled into public-dhs/ and served at the same address (scripts/units/public.mjs).
+  const served = files.map(file => file.replace(/^public(?:-dhs)?/, ""));
 
   it("serves every script at the address the pages load", () => {
-    expect(served.sort()).toEqual([
+    expect(files.filter(file => file.startsWith("public-dhs/"))).toEqual(["public-dhs/equity-toolkit-player/app.js"]);
+    expect([...served].sort()).toEqual([
       "/ask-voice/capture-worklet.js",
       "/ask-voice/playback-worklet.js",
       "/equity-analysis/community.js",
@@ -26,6 +29,7 @@ describe("browser scripts in TypeScript", () => {
       "/equity-analysis/safety.js",
       "/equity-analysis/stories.js",
       "/equity-analysis/workspace.js",
+      "/equity-toolkit-player/app.js",
       "/equity-toolkit-player/app.js",
       "/equity-toolkit-player/rise.js",
       "/essentials/app.js",
@@ -66,9 +70,9 @@ describe("browser scripts in TypeScript", () => {
 
   it("keeps the compiled files out of the repository", () => {
     const ignored = readFileSync(".gitignore", "utf8").split("\n");
-    for (const path of served) {
-      expect(ignored, path).toContain("public" + path);
-      expect(existsSync("public" + path), path).toBe(true);
+    for (const file of files) {
+      expect(ignored, file).toContain(file);
+      expect(existsSync(file), file).toBe(true);
     }
   });
 });
