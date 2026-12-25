@@ -30,6 +30,13 @@ export const SLIDE_COURSES = {
     description: "Follow one ordinary notice from start to finish, and see how the National CLAS Standards help people understand it and act on it.",
     links: [["Curriculum", "/learn/clas/curriculum"]],
   },
+  empathy: {
+    folder: "ethnocultural-empathy",
+    title: "Ethnocultural Empathy",
+    path: "/learn/ethnocultural-empathy",
+    description: "Understand, and care about, experiences that are not your own, and practise what that sounds like at work.",
+    links: [],
+  },
 } satisfies Record<string, SlideCourse>;
 
 export async function slideCoursePage(course: SlideCourse): Promise<Response> {

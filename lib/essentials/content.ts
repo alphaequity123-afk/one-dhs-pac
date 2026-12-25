@@ -29,6 +29,7 @@ export const recordings = [
   ["Cultural Humility course", "/learn/cultural-humility"],
   ["DHS Equity Analysis Toolkit course", "/learn/equity-toolkit/course"],
   ["National CLAS Standards course", "/learn/clas/course"],
+  ["Ethnocultural Empathy course", "/learn/ethnocultural-empathy"],
   ["Assertive communication", "/trainings/assertive-communication"],
   ["Cultural humility", "/trainings/cultural-humility"],
   ["Psychological safety", "/trainings/psychological-safety"],
@@ -258,6 +259,7 @@ export const hubs: Record<View, Hub> = {
       ["Cultural Humility", "Ask what an experience means to someone, and check your assumptions.", "/learn/cultural-humility", "listen"],
       ["DHS Equity Analysis Toolkit", "Follow one DHS team through the six steps, then use them yourself.", "/learn/equity-toolkit/course", "team"],
       ["National CLAS Standards", "Follow one ordinary notice, and help it work for the people it is for.", "/learn/clas/course", "meeting"],
+      ["Ethnocultural Empathy", "Understand experiences that are not your own, and respond well when a colleague shares one.", "/learn/ethnocultural-empathy", "meeting"],
       role,
       [
         "Learn by task",

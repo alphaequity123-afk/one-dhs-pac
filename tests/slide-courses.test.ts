@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET as clas } from "@/app/learn/clas/course/route";
+import { GET as empathy } from "@/app/learn/ethnocultural-empathy/route";
 import { GET as humility } from "@/app/learn/cultural-humility/route";
 import { GET as toolkitCourse } from "@/app/learn/equity-toolkit/course/route";
 import { GET as toolkit } from "@/app/learn/equity-toolkit/route";
@@ -135,4 +136,43 @@ describe.each(["dsd", "dhs"])("the Toolkit on %s", unit => {
     expect(opened("#lesson-6")).toBe("/learn/equity-toolkit/course#lesson-6");
     for (const stays of ["#analysis-3", "#briefs", "#brief/hmong"]) expect(opened(stays), stays).toBeUndefined();
   });
+});
+
+/** Ethnocultural Empathy, made in Slide Builder as the CLAS course was. */
+describe("the Ethnocultural Empathy slides", () => {
+  const id = "ethnocultural-empathy";
+  const course = JSON.parse(source(id).split("\n")[0].replace(/^window\.COURSE=/, "").replace(/;$/, ""));
+  const photos = strings(course.slides.map((s: any) => s.photo), "src"), sounds = course.slides.flatMap((s: any) => s.audio ? [s.audio] : []);
+
+  it("has every slide, and every recording and picture it names", () => {
+    expect(course.title).toBe("Ethnocultural Empathy");
+    expect(course.parts).toHaveLength(5);
+    expect(course.slides).toHaveLength(26);
+    expect(sounds).toHaveLength(26);
+    for (const file of [...photos, ...strings(sounds, "src")]) {
+      expect(file.startsWith(`/slide-courses/${id}/media/`), file).toBe(true);
+      expect(existsSync("public" + file), file).toBe(true);
+    }
+  });
+
+  it("keeps every picture in 4K", () => {
+    for (const photo of new Set(photos)) expect(jpegWidth("public" + photo), photo).toBeGreaterThanOrEqual(3840);
+  });
+
+  it("has narration as long as its captions say, with no broken characters", () => {
+    for (const a of sounds) {
+      expect(Math.abs(mp3Seconds("public" + a.src) - a.seconds), a.src).toBeLessThan(1);
+      expect(a.cues.at(-1).e, a.src).toBeLessThanOrEqual(a.seconds + 0.5);
+    }
+    expect(source(id)).not.toContain("\uFFFD");
+  });
+
+  it("uses the owner's wording, scores nobody, and names its source", () => {
+    expect(source(id)).not.toMatch(/senior manager|division director|equity director|supervisor/i);
+    expect(source(id)).not.toMatch(/\bAI\b|One DSD|One DHS|peopleaccessculture\.com/);
+    expect(source(id)).not.toMatch(/your score|unconscious bias/i);
+    expect(strings(course.slides.map((s: any) => s.links ?? []), "href")).toContain("https://doi.org/10.1037/0022-0167.50.2.221");
+  });
+
+  it.each(UNITS)("names %s in its own header and links back to it", (unit, name, other) => namesItsApplication(empathy, "Ethnocultural Empathy", unit, name, other));
 });
