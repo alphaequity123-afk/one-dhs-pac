@@ -46,4 +46,16 @@ describe("Library collection navigation", () => {
     expect(mocks.browse).not.toHaveBeenCalled();
     expect(mocks.searchLibrary).toHaveBeenCalledWith("access & meetings", "community-organizations", false);
   });
+  it("lists a course once, with its first matching lessons under it and the rest one step away", async () => {
+    const lesson = (n: number) => ({ passageId: 10 + n, resourceId: `lesson-${n}`, parentId: "course", parentTitle: "Plain language basics", slug: `basics--${n}`, title: `Lesson ${n}`, kind: "lesson", content: "Lesson text", tier: null });
+    mocks.searchLibrary.mockResolvedValue([lesson(1), { passageId: 2, resourceId: "course", parentId: null, parentTitle: null, slug: "basics", title: "Plain language basics", kind: "course", content: "Course text", tier: null }, lesson(2), lesson(3), lesson(4), lesson(5)]);
+    const html = await render({ q: "plain language" });
+    expect(html).toContain("Showing 1 top match,");
+    expect(html.match(/<strong>/g)).toHaveLength(1);
+    expect(html.indexOf('href="/r/basics"')).toBeLessThan(html.indexOf('href="/r/basics--1"'));
+    expect(html).toContain('role="group" aria-label="Matches inside Plain language basics"');
+    expect(html).toContain("<summary>Show 2 more in Plain language basics</summary>");
+    expect(html.indexOf('href="/r/basics--3"')).toBeLessThan(html.indexOf("<summary>"));
+    expect(html.indexOf('href="/r/basics--4"')).toBeGreaterThan(html.indexOf("<summary>"));
+  });
 });
