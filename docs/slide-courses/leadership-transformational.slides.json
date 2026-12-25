@@ -112,7 +112,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at transformational leadership, how it can advance equity, and where it can get in the way. DHS work changes often, and how we lead that change decides whether people grow with it or simply wear out."
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at transformational leadership, how it can advance equity, and where it can get in the way. DHS work changes often, and how we lead that change decides whether people grow with it or simply wear out.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
       }
      },
      {
@@ -467,7 +469,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff."
+       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
       }
      },
      {
@@ -607,7 +611,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Over the next few minutes, we will look at what transformational leadership is and how it shows up. We will see how it can move equity forward, and the blind spot it can hide. Then you will try it in an example from your own role."
+       "script": "Over the next few minutes, we will look at what transformational leadership is and how it shows up. We will see how it can move equity forward, and the blind spot it can hide. Then you will try it in an example from your own role.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
       }
      }
     ]
@@ -968,14 +974,16 @@
        }
       ],
       "narration": {
-       "script": "Transformational leadership lifts both the work and the people doing it. It rests on four habits. Leaders live the values they talk about. They connect daily work to a meaningful purpose. They invite people to question old ways. And they develop each person as an individual. It can look like charisma, but the center is different. The focus is the shared mission and the people carrying it, not the leader."
+       "script": "Transformational leadership lifts both the work and the people doing it. It rests on four habits. Leaders live the values they talk about. They connect daily work to a meaningful purpose. They invite people to question old ways. And they develop each person as an individual. It can look like charisma, but the center is different. The focus is the shared mission and the people carrying it, not the leader.",
+       "media": "audl02s01",
+       "captions": "capl02s01"
       }
      },
      {
       "id": "l02s02sl",
       "number": 5,
       "title": "Signs you would see",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -993,12 +1001,12 @@
        {
         "kind": "shape",
         "id": "l02s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1007,42 +1015,88 @@
        {
         "kind": "text",
         "id": "l02s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Calendar and budget match the stated values"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Asks if a process still serves clients"
+            "text": "Calendar and budget match the stated values",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Asks if a process still serves clients",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1053,32 +1107,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p009",
         "name": "Signs you would see (1 of 2)",
         "kind": "panel",
         "heading": "Signs you would see (1 of 2)",
@@ -1091,7 +1129,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1136,7 +1174,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b011",
           "name": "Next page",
           "box": {
            "x": 742,
@@ -1151,7 +1189,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p007"
              }
             ]
            }
@@ -1160,7 +1198,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p007",
         "name": "Signs you would see (2 of 2)",
         "kind": "panel",
         "heading": "Signs you would see (2 of 2)",
@@ -1173,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1204,7 +1242,9 @@
        }
       ],
       "narration": {
-       "script": "Two signs stand out. First, words and actions line up. The leader’s calendar, budget choices and daily decisions reflect the mission they talk about. Second, they question habits on purpose. They ask whether a process still serves clients well, or whether we only do it out of habit. And they reward staff who bring forward honest critiques, even uncomfortable ones."
+       "script": "Two signs stand out. First, words and actions line up. The leader’s calendar, budget choices and daily decisions reflect the mission they talk about. Second, they question habits on purpose. They ask whether a process still serves clients well, or whether we only do it out of habit. And they reward staff who bring forward honest critiques, even uncomfortable ones.",
+       "media": "audl02s02",
+       "captions": "capl02s02"
       }
      },
      {
@@ -1381,14 +1421,16 @@
        }
       ],
       "narration": {
-       "script": "Staff often experience this style as growth. They see why their work matters, they get real mentoring, and they take on meaningful work. The bar is high, and so is the support. The other side is pace. Without limits, the people who care most can wear out from constant change. Some quietly carry too much out of loyalty to the mission."
+       "script": "Staff often experience this style as growth. They see why their work matters, they get real mentoring, and they take on meaningful work. The bar is high, and so is the support. The other side is pace. Without limits, the people who care most can wear out from constant change. Some quietly carry too much out of loyalty to the mission.",
+       "media": "audl02s03",
+       "captions": "capl02s03"
       }
      },
      {
       "id": "l02s04sl",
       "number": 7,
       "title": "Where it helps most",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1404,30 +1446,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto13b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1435,43 +1461,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 167,
+         "w": 1096,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Big shifts where compliance alone falls short"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Bridging strategy and culture"
+            "text": "Big shifts where compliance alone falls short",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Bridging strategy and culture",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1482,7 +1554,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -1491,7 +1563,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p009",
         "name": "Where it helps most (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (1 of 2)",
@@ -1504,7 +1576,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1534,7 +1606,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b011",
           "name": "Next page",
           "box": {
            "x": 743,
@@ -1549,7 +1621,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p007"
              }
             ]
            }
@@ -1558,7 +1630,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p007",
         "name": "Where it helps most (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (2 of 2)",
@@ -1571,7 +1643,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1603,7 +1675,9 @@
        }
       ],
       "narration": {
-       "script": "Research consistently backs this style for long-term effectiveness. It shines during major shifts and culture change, where following rules alone cannot produce excellence. Use it on purpose when a team needs to move from siloed, rule-bound work to connected, person-centered service. Clear purpose and real coaching help people let go of old habits and build new ways of working together."
+       "script": "Research consistently backs this style for long-term effectiveness. It shines during major shifts and culture change, where following rules alone cannot produce excellence. Use it on purpose when a team needs to move from siloed, rule-bound work to connected, person-centered service. Clear purpose and real coaching help people let go of old habits and build new ways of working together.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
       }
      },
      {
@@ -1869,7 +1943,9 @@
        }
       ],
       "narration": {
-       "script": "Big-picture leaders can overlook the plain basics. Think accurate timekeeping, routine audits, clear procedures and realistic workload limits. When transformation becomes a permanent emergency, even committed staff burn out. Public service adds another risk. People who lived through several rebrands that never changed their caseloads may meet the next one with cynicism. And loyal high performers may carry too much, then suddenly leave."
+       "script": "Big-picture leaders can overlook the plain basics. Think accurate timekeeping, routine audits, clear procedures and realistic workload limits. When transformation becomes a permanent emergency, even committed staff burn out. Public service adds another risk. People who lived through several rebrands that never changed their caseloads may meet the next one with cynicism. And loyal high performers may carry too much, then suddenly leave.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
       }
      }
     ]
@@ -1882,7 +1958,7 @@
       "id": "l03s01sl",
       "number": 9,
       "title": "How it advances equity",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1900,12 +1976,12 @@
        {
         "kind": "shape",
         "id": "l03s01x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1914,42 +1990,88 @@
        {
         "kind": "text",
         "id": "l03s01x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1096,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Equity as part of excellence, not a checklist"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Fair mentoring builds a diverse bench"
+            "text": "Equity as part of excellence, not a checklist",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Fair mentoring builds a diverse bench",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s01b015",
+        "id": "l03s01b018",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1960,32 +2082,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s01p012"
+            "panel": "l03s01p015"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x016",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l03s01p012",
+        "id": "l03s01p015",
         "name": "How it advances equity (1 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (1 of 4)",
@@ -1998,7 +2104,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x013",
+          "id": "l03s01x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2028,7 +2134,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b014",
+          "id": "l03s01b017",
           "name": "Next page",
           "box": {
            "x": 697,
@@ -2043,7 +2149,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p009"
+              "panel": "l03s01p012"
              }
             ]
            }
@@ -2052,7 +2158,7 @@
         ]
        },
        {
-        "id": "l03s01p009",
+        "id": "l03s01p012",
         "name": "How it advances equity (2 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (2 of 4)",
@@ -2065,7 +2171,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x010",
+          "id": "l03s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2095,7 +2201,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b011",
+          "id": "l03s01b014",
           "name": "Next page",
           "box": {
            "x": 697,
@@ -2110,7 +2216,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p006"
+              "panel": "l03s01p009"
              }
             ]
            }
@@ -2119,7 +2225,7 @@
         ]
        },
        {
-        "id": "l03s01p006",
+        "id": "l03s01p009",
         "name": "How it advances equity (3 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (3 of 4)",
@@ -2132,7 +2238,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x007",
+          "id": "l03s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2162,7 +2268,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b008",
+          "id": "l03s01b011",
           "name": "Next page",
           "box": {
            "x": 695,
@@ -2177,7 +2283,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p004"
+              "panel": "l03s01p007"
              }
             ]
            }
@@ -2186,7 +2292,7 @@
         ]
        },
        {
-        "id": "l03s01p004",
+        "id": "l03s01p007",
         "name": "How it advances equity (4 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (4 of 4)",
@@ -2199,7 +2305,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x005",
+          "id": "l03s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2231,7 +2337,9 @@
        }
       ],
       "narration": {
-       "script": "This style gives equity a strong platform. It ties daily work to purpose. So staff come to see accessibility and fair service as part of excellent work, not a checklist. Its habit of questioning old ways opens the door to rethink hiring rules, credential demands, forms and meeting habits. And when mentoring and stretch work reach everyone, it builds a diverse leadership bench."
+       "script": "This style gives equity a strong platform. It ties daily work to purpose. So staff come to see accessibility and fair service as part of excellent work, not a checklist. Its habit of questioning old ways opens the door to rethink hiring rules, credential demands, forms and meeting habits. And when mentoring and stretch work reach everyone, it builds a diverse leadership bench.",
+       "media": "audl03s01",
+       "captions": "capl03s01"
       }
      },
      {
@@ -2483,7 +2591,9 @@
        }
       ],
       "narration": {
-       "script": "There is one key blind spot. This style improves the organization, but it does not automatically look at power. A leader can rally everyone around a vision without asking whose voices are missing. One team language can cover real gaps by race, disability or income. And without checking, leaders may mentor people who share their background or style. Gaps can widen while the leader believes they are developing everyone."
+       "script": "There is one key blind spot. This style improves the organization, but it does not automatically look at power. A leader can rally everyone around a vision without asking whose voices are missing. One team language can cover real gaps by race, disability or income. And without checking, leaders may mentor people who share their background or style. Gaps can widen while the leader believes they are developing everyone.",
+       "media": "audl03s02",
+       "captions": "capl03s02"
       }
      },
      {
@@ -2768,7 +2878,9 @@
        }
       ],
       "narration": {
-       "script": "Three moves keep this style honest. First, anchor the vision in real numbers. Pair purpose with data that shows where gaps exist in hiring, promotion, retention and service results. Second, check who gets developed. Look at who receives stretch work, visibility and mentoring across different groups, including disabled staff. Third, pace change so people can sustain it. Sequence new efforts realistically, and retire old work before adding new."
+       "script": "Three moves keep this style honest. First, anchor the vision in real numbers. Pair purpose with data that shows where gaps exist in hiring, promotion, retention and service results. Second, check who gets developed. Look at who receives stretch work, visibility and mentoring across different groups, including disabled staff. Third, pace change so people can sustain it. Sequence new efforts realistically, and retire old work before adding new.",
+       "media": "audl03s03",
+       "captions": "capl03s03"
       }
      },
      {
@@ -2871,7 +2983,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "CLAS Standard three calls for a workforce equipped and supported to respond to population needs. Transformational leadership supports it directly. Mentoring, coaching and stretch work build that capacity. The risk is uneven care. If growth goes mostly to people like the leader, the workforce becomes less diverse and less ready. Checking who gets those chances keeps the link strong."
+       "script": "CLAS Standard three calls for a workforce equipped and supported to respond to population needs. Transformational leadership supports it directly. Mentoring, coaching and stretch work build that capacity. The risk is uneven care. If growth goes mostly to people like the leader, the workforce becomes less diverse and less ready. Checking who gets those chances keeps the link strong.",
+       "media": "audl03s04",
+       "captions": "capl03s04"
       }
      }
     ]
@@ -3142,7 +3256,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there."
+       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there.",
+       "media": "audl04s01",
+       "captions": "capl04s01"
       }
      },
      {
@@ -3191,7 +3307,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Tomorrow, pick one colleague you have not checked in with lately. Ask what they want to grow into, and what kind of stretch work would help. Then think about who got the last few chances you gave. Development that is fair on purpose builds a stronger bench."
+       "script": "Tomorrow, pick one colleague you have not checked in with lately. Ask what they want to grow into, and what kind of stretch work would help. Then think about who got the last few chances you gave. Development that is fair on purpose builds a stronger bench.",
+       "media": "audl04s02",
+       "captions": "capl04s02"
       }
      },
      {
@@ -3600,7 +3718,9 @@
        }
       ],
       "narration": {
-       "script": "Here are three ways to put this into action. Pick the one you will keep this week. Small is fine. One honest step, taken on purpose, is how lasting change starts.\n\nChoose one thing you will do this week.\n\nI will look at who got my last three stretch assignments.\n\nI will retire one old task before my team takes on a new one.\n\nI will connect my next team update to one real outcome for people served."
+       "script": "Here are three ways to put this into action. Pick the one you will keep this week. Small is fine. One honest step, taken on purpose, is how lasting change starts.\n\nChoose one thing you will do this week.\n\nI will look at who got my last three stretch assignments.\n\nI will retire one old task before my team takes on a new one.\n\nI will connect my next team update to one real outcome for people served.",
+       "media": "audl04s03",
+       "captions": "capl04s03"
       }
      },
      {
@@ -3679,7 +3799,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here is one idea to carry with you. A strong vision lifts everyone only when it looks honestly at who is being left out. Purpose, growth and fair support belong together. And pace matters, because people carry every change we make. Thank you for giving this your time, and for the people you help grow."
+       "script": "Here is one idea to carry with you. A strong vision lifts everyone only when it looks honestly at who is being left out. Purpose, growth and fair support belong together. And pace matters, because people carry every change we make. Thank you for giving this your time, and for the people you help grow.",
+       "media": "audl04s04",
+       "captions": "capl04s04"
       }
      },
      {
@@ -3773,7 +3895,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning."
+       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning.",
+       "media": "audl04s05",
+       "captions": "capl04s05"
       }
      },
      {
@@ -4595,7 +4719,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -4609,7 +4733,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -4631,21 +4755,23 @@
         "id": "l05s02x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto03",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "83% 50%",
+        "focus": "67% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your team has a new standard for making documents accessible, and you are asked to explain why it matters at a team meeting. Some coworkers see it as one more rule on a busy plate. You have about five minutes, and you want people to care, not just comply."
+       "script": "Your team has a new standard for making documents accessible, and you are asked to explain why it matters at a team meeting. Some coworkers see it as one more rule on a busy plate. You have about five minutes, and you want people to care, not just comply.",
+       "media": "audl05s02",
+       "captions": "capl05s02"
       }
      },
      {
@@ -5221,16 +5347,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
-        "focus": "3% 50%",
-        "alt": "Two people at work together."
+        "focus": "11% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You greet visitors at a DHS office. The welcome steps and signs are in English only, and many visitors who speak other languages look lost. The process has been the same for years. You have ideas to make it easier, and your supervisor welcomes suggestions."
+       "script": "You greet visitors at a DHS office. The welcome steps and signs are in English only, and many visitors who speak other languages look lost. The process has been the same for years. You have ideas to make it easier, and your supervisor welcomes suggestions.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
@@ -5806,16 +5934,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto04b",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "56% 50%",
+        "focus": "71% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Leaders ask you and your team to build a new dashboard for a major change effort, due in three weeks. The vision is exciting. Your team still owes its regular reports, and two analysts are already working late. Leaders want the dashboard to show progress for every community served."
+       "script": "Leaders ask you and your team to build a new dashboard for a major change effort, due in three weeks. The vision is exciting. Your team still owes its regular reports, and two analysts are already working late. Leaders want the dashboard to show progress for every community served.",
+       "media": "audl05s08",
+       "captions": "capl05s08"
       }
      },
      {
@@ -6391,16 +6521,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto07b",
+        "media": "picphoto13b",
         "fit": "fill",
         "role": "picture",
-        "focus": "74% 50%",
+        "focus": "89% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You work on a call line. Your team often says that every caller gets the same treatment. You notice that callers using a relay service often get dropped when they are transferred, and they have to start over. No one has raised it at team meetings."
+       "script": "You work on a call line. Your team often says that every caller gets the same treatment. You notice that callers using a relay service often get dropped when they are transferred, and they have to start over. No one has raised it at team meetings.",
+       "media": "audl05s11",
+       "captions": "capl05s11"
       }
      },
      {
@@ -6935,7 +7067,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -6949,7 +7081,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -6971,21 +7103,23 @@
         "id": "l05s14x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto11b",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "52% 50%",
+        "focus": "15% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You coordinate a leadership development program for the agency. Each year, managers nominate the participants. Looking back, most came from a few units and shared similar backgrounds. Few disabled staff have taken part. Nominations for next year open next month."
+       "script": "You coordinate a leadership development program for the agency. Each year, managers nominate the participants. Looking back, most came from a few units and shared similar backgrounds. Few disabled staff have taken part. Nominations for next year open next month.",
+       "media": "audl05s14",
+       "captions": "capl05s14"
       }
      },
      {
@@ -7561,16 +7695,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople02",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "23% 50%",
+        "focus": "0% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are shaping the vision for a new agency strategic plan. A draft theme rallies everyone around excellent service as one united agency. It is inspiring and easy to remember. It does not mention the communities that now experience worse outcomes or longer waits."
+       "script": "You are shaping the vision for a new agency strategic plan. A draft theme rallies everyone around excellent service as one united agency. It is inspiring and easy to remember. It does not mention the communities that now experience worse outcomes or longer waits.",
+       "media": "audl05s17",
+       "captions": "capl05s17"
       }
      },
      {
@@ -8155,7 +8291,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You manage contracts for a program that wants to reach more communities. The standard request for proposals asks for five years of state contract history. Small, culturally specific organizations say this keeps them out. No one on your team remembers why the requirement was added."
+       "script": "You manage contracts for a program that wants to reach more communities. The standard request for proposals asks for five years of state contract history. Small, culturally specific organizations say this keeps them out. No one on your team remembers why the requirement was added.",
+       "media": "audl05s20",
+       "captions": "capl05s20"
       }
      },
      {
@@ -8731,16 +8869,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople12",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "96% 50%",
+        "focus": "14% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Three new licensors join your unit, and you are asked to help them get started. One shares your background and asks lots of questions. The other two are quieter and come from different kinds of work. Your time is limited, and you want all three to grow."
+       "script": "Three new licensors join your unit, and you are asked to help them get started. One shares your background and asks lots of questions. The other two are quieter and come from different kinds of work. Your time is limited, and you want all three to grow.",
+       "media": "audl05s23",
+       "captions": "capl05s23"
       }
      },
      {
@@ -9316,16 +9456,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople17",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "6% 50%",
+        "focus": "87% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Senior leaders launch a new effort to make services more person-centered, and your unit is asked to lead part of it. Your staff already carry a backlog. Several have lived through earlier changes that did little for their caseloads, and you hear sighs when you bring it up."
+       "script": "Senior leaders launch a new effort to make services more person-centered, and your unit is asked to lead part of it. Your staff already carry a backlog. Several have lived through earlier changes that did little for their caseloads, and you hear sighs when you bring it up.",
+       "media": "audl05s26",
+       "captions": "capl05s26"
       }
      },
      {
@@ -9901,16 +10043,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople22",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
-        "focus": "6% 50%",
+        "focus": "23% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You lead an update to a long application form. Staff say people with lower reading levels and people who use screen readers struggle with it. Some parts exist only because they always have. Leaders want a better version by spring, and your team has other work too."
+       "script": "You lead an update to a long application form. Staff say people with lower reading levels and people who use screen readers struggle with it. Some parts exist only because they always have. Leaders want a better version by spring, and your team has other work too.",
+       "media": "audl05s29",
+       "captions": "capl05s29"
       }
      },
      {
@@ -10486,16 +10630,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto10",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
-        "focus": "58% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your weekly team meeting moves fast, and the same three or four voices shape most decisions. A caseworker who joins remotely and uses captions rarely gets a word in. A newer team member seldom speaks. You want the whole team to own its decisions together."
+       "script": "Your weekly team meeting moves fast, and the same three or four voices shape most decisions. A caseworker who joins remotely and uses captions rarely gets a word in. A newer team member seldom speaks. You want the whole team to own its decisions together.",
+       "media": "audl05s32",
+       "captions": "capl05s32"
       }
      },
      {
@@ -11013,8 +11159,8 @@
       "id": "l06s01sl",
       "number": 54,
       "title": "Hear it in conversation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "extra": true,
       "objects": [
        {
@@ -11030,28 +11176,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s01x003",
-        "name": "Words",
+        "id": "l06s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -11064,24 +11196,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11138,14 +11254,34 @@
     "alt": "Two colleagues work through one page of a plan at a table."
    },
    {
-    "id": "picphoto05c",
+    "id": "picphoto14b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
     "type": "image/webp",
-    "bytes": 219444,
+    "bytes": 198474,
     "width": 2560,
     "height": 1440,
-    "alt": "A man listens to a young woman who has a tablet in front of her."
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "picpeople26",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/guatemalan.webp",
+    "type": "image/webp",
+    "bytes": 752628,
+    "width": 3840,
+    "height": 2160,
+    "alt": "A visitor asks about a page at a front desk."
+   },
+   {
+    "id": "picphoto05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
+    "type": "image/webp",
+    "bytes": 202666,
+    "width": 2560,
+    "height": 1707,
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
     "id": "picphoto13b",
@@ -11158,64 +11294,24 @@
     "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
-    "id": "picpeople09",
+    "id": "picpeople19",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/nigerian.webp",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
-    "bytes": 709330,
+    "bytes": 666104,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues compare documents at a desk."
+    "alt": "Two colleagues check a page beside a copier."
    },
    {
-    "id": "picphoto03",
+    "id": "picpeople03",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-03-trimmed.webp",
+    "src": "/equity-toolkit-player/people/american.webp",
     "type": "image/webp",
-    "bytes": 252106,
-    "width": 2504,
-    "height": 1707,
-    "alt": "Three colleagues plan an analysis around a laptop."
-   },
-   {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
-   },
-   {
-    "id": "picphoto04b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
-    "type": "image/webp",
-    "bytes": 208560,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk over tea at a kitchen table during a home visit."
-   },
-   {
-    "id": "picphoto07b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
-    "type": "image/webp",
-    "bytes": 246750,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk while they wait at a bus stop in winter."
-   },
-   {
-    "id": "picpeople02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/ethiopian.webp",
-    "type": "image/webp",
-    "bytes": 515014,
+    "bytes": 633870,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues compare two pages at a desk."
+    "alt": "Three colleagues talk at a table with notebooks."
    },
    {
     "id": "picpeople07",
@@ -11228,54 +11324,1277 @@
     "alt": "Two colleagues check figures on a page with a calculator."
    },
    {
-    "id": "picpeople12",
+    "id": "picpeople10",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/indian.webp",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
     "type": "image/webp",
-    "bytes": 507528,
+    "bytes": 660284,
     "width": 3840,
     "height": 2160,
-    "alt": "One colleague explains a point to another at a desk."
+    "alt": "Two people read a folder together."
    },
    {
-    "id": "picpeople17",
+    "id": "picpeople05",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/arabic-speaking.webp",
+    "src": "/equity-toolkit-player/people/mexican.webp",
     "type": "image/webp",
-    "bytes": 734788,
+    "bytes": 765454,
     "width": 3840,
     "height": 2160,
-    "alt": "One colleague shares a page with another."
+    "alt": "Two colleagues plan over a calendar."
    },
    {
-    "id": "picpeople22",
+    "id": "picpeople02",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/oromo.webp",
+    "src": "/equity-toolkit-player/people/ethiopian.webp",
     "type": "image/webp",
-    "bytes": 590834,
+    "bytes": 515014,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues talk over a page at a desk."
+    "alt": "Two colleagues compare two pages at a desk."
    },
    {
-    "id": "picphoto10",
+    "id": "picpeople08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
     "type": "image/webp",
-    "bytes": 168154,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review notes together at a desk."
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
    },
    {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/cover.mp3",
+    "type": "audio/mpeg",
+    "bytes": 323963,
+    "seconds": 32.392
+   },
+   {
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 6,
+      "end": 7.344,
+      "text": "Hello, and welcome."
+     },
+     {
+      "start": 7.344,
+      "end": 12.893,
+      "text": "I'm the Equity and Inclusion Operations\nConsultant here at DHS, working in the"
+     },
+     {
+      "start": 12.893,
+      "end": 14.983,
+      "text": "Disability Services Division."
+     },
+     {
+      "start": 15.789,
+      "end": 20.403,
+      "text": "In this short course, we'll look at\ntransformational leadership, how it can"
+     },
+     {
+      "start": 20.403,
+      "end": 23.333,
+      "text": "advance equity, and where it can get in\nthe way."
+     },
+     {
+      "start": 23.656,
+      "end": 29.068,
+      "text": "DHS work changes often, and how we lead\nthat change decides whether people grow"
+     },
+     {
+      "start": 29.068,
+      "end": 30.942,
+      "text": "with it or simply wear out."
+     }
+    ]
+   },
+   {
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/role.mp3",
+    "type": "audio/mpeg",
+    "bytes": 129090,
+    "seconds": 12.904
+   },
+   {
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.877,
+      "text": "Before we begin, choose the role closest\nto your work."
+     },
+     {
+      "start": 3.877,
+      "end": 7.108,
+      "text": "The example later in this course will fit\nit."
+     },
+     {
+      "start": 7.422,
+      "end": 12.039,
+      "text": "If you lead without a title, or your role\nis not listed, choose All staff."
+     }
+    ]
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/objectives.mp3",
+    "type": "audio/mpeg",
+    "bytes": 151294,
+    "seconds": 15.125
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.494,
+      "text": "Over the next few minutes, we will look at\nwhat transformational leadership is and"
+     },
+     {
+      "start": 5.494,
+      "end": 6.579,
+      "text": "how it shows up."
+     },
+     {
+      "start": 6.889,
+      "end": 11.175,
+      "text": "We will see how it can move equity\nforward, and the blind spot it can hide."
+     },
+     {
+      "start": 11.175,
+      "end": 14.261,
+      "text": "Then you will try it in an example from\nyour own role."
+     }
+    ]
+   },
+   {
+    "id": "audl02s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/brief.mp3",
+    "type": "audio/mpeg",
+    "bytes": 310641,
+    "seconds": 31.06
+   },
+   {
+    "id": "capl02s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 7.412,
+      "text": "Transformational leadership lifts both the\nwork and the people doing it."
+     },
+     {
+      "start": 7.412,
+      "end": 8.94,
+      "text": "It rests on four habits."
+     },
+     {
+      "start": 8.94,
+      "end": 11.487,
+      "text": "Leaders live the values they talk about."
+     },
+     {
+      "start": 11.487,
+      "end": 14.543,
+      "text": "They connect daily work to a meaningful\npurpose."
+     },
+     {
+      "start": 14.872,
+      "end": 17.823,
+      "text": "They invite people to question old ways."
+     },
+     {
+      "start": 17.823,
+      "end": 21.217,
+      "text": "And they develop each person as an\nindividual."
+     },
+     {
+      "start": 21.217,
+      "end": 25.275,
+      "text": "It can look like charisma, but the center\nis different."
+     },
+     {
+      "start": 25.583,
+      "end": 30.199,
+      "text": "The focus is the shared mission and the\npeople carrying it, not the leader."
+     }
+    ]
+   },
+   {
+    "id": "audl02s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/notice.mp3",
+    "type": "audio/mpeg",
+    "bytes": 260486,
+    "seconds": 26.044
+   },
+   {
+    "id": "capl02s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.443,
+      "text": "Two signs stand out."
+     },
+     {
+      "start": 1.443,
+      "end": 3.825,
+      "text": "First, words and actions line up."
+     },
+     {
+      "start": 3.825,
+      "end": 9.797,
+      "text": "The leader's calendar, budget choices and\ndaily decisions reflect the mission they"
+     },
+     {
+      "start": 9.797,
+      "end": 10.608,
+      "text": "talk about."
+     },
+     {
+      "start": 10.608,
+      "end": 13.495,
+      "text": "Second, they question habits on purpose."
+     },
+     {
+      "start": 13.822,
+      "end": 19.236,
+      "text": "They ask whether a process still serves\nclients well, or whether we only do it out"
+     },
+     {
+      "start": 19.236,
+      "end": 19.837,
+      "text": "of habit."
+     },
+     {
+      "start": 19.837,
+      "end": 25.199,
+      "text": "And they reward staff who bring forward\nhonest critiques, even uncomfortable ones."
+     }
+    ]
+   },
+   {
+    "id": "audl02s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 247163,
+    "seconds": 24.712
+   },
+   {
+    "id": "capl02s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.33,
+      "text": "Staff often experience this style as\ngrowth."
+     },
+     {
+      "start": 3.33,
+      "end": 8.979,
+      "text": "They see why their work matters, they get\nreal mentoring, and they take on"
+     },
+     {
+      "start": 8.979,
+      "end": 10.217,
+      "text": "meaningful work."
+     },
+     {
+      "start": 10.217,
+      "end": 13.169,
+      "text": "The bar is high, and so is the support."
+     },
+     {
+      "start": 13.467,
+      "end": 14.999,
+      "text": "The other side is pace."
+     },
+     {
+      "start": 14.999,
+      "end": 19.997,
+      "text": "Without limits, the people who care most\ncan wear out from constant change."
+     },
+     {
+      "start": 19.997,
+      "end": 23.861,
+      "text": "Some quietly carry too much out of loyalty\nto the mission."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/helps.mp3",
+    "type": "audio/mpeg",
+    "bytes": 265449,
+    "seconds": 26.54
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.005,
+      "text": "Research consistently backs this style for\nlong-term effectiveness."
+     },
+     {
+      "start": 4.005,
+      "end": 9.064,
+      "text": "It shines during major shifts and culture\nchange, where following rules alone cannot"
+     },
+     {
+      "start": 9.064,
+      "end": 10.222,
+      "text": "produce excellence."
+     },
+     {
+      "start": 10.533,
+      "end": 15.6,
+      "text": "Use it on purpose when a team needs to\nmove from siloed, rule-bound work to"
+     },
+     {
+      "start": 15.6,
+      "end": 17.996,
+      "text": "connected, person-centered service."
+     },
+     {
+      "start": 18.311,
+      "end": 23.884,
+      "text": "Clear purpose and real coaching help\npeople let go of old habits and build new"
+     },
+     {
+      "start": 23.884,
+      "end": 25.693,
+      "text": "ways of working together."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/fallsShort.mp3",
+    "type": "audio/mpeg",
+    "bytes": 300192,
+    "seconds": 30.015
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.344,
+      "text": "Big-picture leaders can overlook the plain\nbasics."
+     },
+     {
+      "start": 3.344,
+      "end": 8.337,
+      "text": "Think accurate timekeeping, routine\naudits, clear procedures and realistic"
+     },
+     {
+      "start": 8.337,
+      "end": 9.431,
+      "text": "workload limits."
+     },
+     {
+      "start": 9.431,
+      "end": 14.849,
+      "text": "When transformation becomes a permanent\nemergency, even committed staff burn out."
+     },
+     {
+      "start": 15.156,
+      "end": 17.226,
+      "text": "Public service adds another risk."
+     },
+     {
+      "start": 17.226,
+      "end": 22.271,
+      "text": "People who lived through several rebrands\nthat never changed their caseloads may"
+     },
+     {
+      "start": 22.271,
+      "end": 24.315,
+      "text": "meet the next one with cynicism."
+     },
+     {
+      "start": 24.622,
+      "end": 29.149,
+      "text": "And loyal high performers may carry too\nmuch, then suddenly leave."
+     }
+    ]
+   },
+   {
+    "id": "audl03s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/advances.mp3",
+    "type": "audio/mpeg",
+    "bytes": 303588,
+    "seconds": 30.354
+   },
+   {
+    "id": "capl03s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 5.887,
+      "text": "This style gives equity a strong platform."
+     },
+     {
+      "start": 5.887,
+      "end": 8.072,
+      "text": "It ties daily work to purpose."
+     },
+     {
+      "start": 8.072,
+      "end": 13.802,
+      "text": "So staff come to see accessibility and\nfair service as part of excellent work,"
+     },
+     {
+      "start": 13.802,
+      "end": 14.993,
+      "text": "not a checklist."
+     },
+     {
+      "start": 15.316,
+      "end": 20.455,
+      "text": "Its habit of questioning old ways opens\nthe door to rethink hiring rules,"
+     },
+     {
+      "start": 20.455,
+      "end": 23.595,
+      "text": "credential demands, forms and meeting\nhabits."
+     },
+     {
+      "start": 23.894,
+      "end": 29.103,
+      "text": "And when mentoring and stretch work reach\neveryone, it builds a diverse leadership"
+     },
+     {
+      "start": 29.103,
+      "end": 29.489,
+      "text": "bench."
+     }
+    ]
+   },
+   {
+    "id": "audl03s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/getsInWay.mp3",
+    "type": "audio/mpeg",
+    "bytes": 293139,
+    "seconds": 29.309
+   },
+   {
+    "id": "capl03s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.036,
+      "text": "There is one key blind spot."
+     },
+     {
+      "start": 2.036,
+      "end": 7.997,
+      "text": "This style improves the organization, but\nit does not automatically look at power."
+     },
+     {
+      "start": 8.311,
+      "end": 13.494,
+      "text": "A leader can rally everyone around a\nvision without asking whose voices are"
+     },
+     {
+      "start": 13.494,
+      "end": 14.054,
+      "text": "missing."
+     },
+     {
+      "start": 14.054,
+      "end": 18.703,
+      "text": "One team language can cover real gaps by\nrace, disability or income."
+     },
+     {
+      "start": 19.022,
+      "end": 23.786,
+      "text": "And without checking, leaders may mentor\npeople who share their background or"
+     },
+     {
+      "start": 23.786,
+      "end": 24.162,
+      "text": "style."
+     },
+     {
+      "start": 24.162,
+      "end": 28.445,
+      "text": "Gaps can widen while the leader believes\nthey are developing everyone."
+     }
+    ]
+   },
+   {
+    "id": "audl03s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/whatToDo.mp3",
+    "type": "audio/mpeg",
+    "bytes": 357139,
+    "seconds": 35.709
+   },
+   {
+    "id": "capl03s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.8,
+      "text": "Three moves keep this style honest."
+     },
+     {
+      "start": 2.8,
+      "end": 6.08,
+      "text": "First, anchor the vision in real numbers."
+     },
+     {
+      "start": 6.08,
+      "end": 12.689,
+      "text": "Pair purpose with data that shows where\ngaps exist in hiring, promotion, retention"
+     },
+     {
+      "start": 12.689,
+      "end": 14.321,
+      "text": "and service results."
+     },
+     {
+      "start": 14.622,
+      "end": 17.118,
+      "text": "Second, check who gets developed."
+     },
+     {
+      "start": 17.118,
+      "end": 22.895,
+      "text": "Look at who receives stretch work,\nvisibility and mentoring across different"
+     },
+     {
+      "start": 22.895,
+      "end": 25.436,
+      "text": "groups, including disabled staff."
+     },
+     {
+      "start": 25.436,
+      "end": 28.764,
+      "text": "Third, pace change so people can sustain\nit."
+     },
+     {
+      "start": 29.067,
+      "end": 34.832,
+      "text": "Sequence new efforts realistically, and\nretire old work before adding new."
+     }
+    ]
+   },
+   {
+    "id": "audl03s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/clas.mp3",
+    "type": "audio/mpeg",
+    "bytes": 264927,
+    "seconds": 26.488
+   },
+   {
+    "id": "capl03s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.22,
+      "text": "CLAS Standard three calls for a workforce\nequipped and supported to respond to"
+     },
+     {
+      "start": 5.22,
+      "end": 6.373,
+      "text": "population needs."
+     },
+     {
+      "start": 6.373,
+      "end": 9.626,
+      "text": "Transformational leadership supports it\ndirectly."
+     },
+     {
+      "start": 9.626,
+      "end": 13.41,
+      "text": "Mentoring, coaching and stretch work build\nthat capacity."
+     },
+     {
+      "start": 13.733,
+      "end": 15.349,
+      "text": "The risk is uneven care."
+     },
+     {
+      "start": 15.349,
+      "end": 20.985,
+      "text": "If growth goes mostly to people like the\nleader, the workforce becomes less diverse"
+     },
+     {
+      "start": 20.985,
+      "end": 22.016,
+      "text": "and less ready."
+     },
+     {
+      "start": 22.016,
+      "end": 25.652,
+      "text": "Checking who gets those chances keeps the\nlink strong."
+     }
+    ]
+   },
+   {
+    "id": "audl04s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/example.mp3",
+    "type": "audio/mpeg",
+    "bytes": 95653,
+    "seconds": 9.561
+   },
+   {
+    "id": "capl04s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.262,
+      "text": "Now it's your turn."
+     },
+     {
+      "start": 1.262,
+      "end": 3.919,
+      "text": "Open the example for the role you chose."
+     },
+     {
+      "start": 3.919,
+      "end": 8.701,
+      "text": "You can also choose another role, to see\nhow the same ideas apply there."
+     }
+    ]
+   },
+   {
+    "id": "audl04s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/tomorrow.mp3",
+    "type": "audio/mpeg",
+    "bytes": 199882,
+    "seconds": 19.984
+   },
+   {
+    "id": "capl04s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 6.654,
+      "text": "Tomorrow, pick one colleague you have not\nchecked in with lately."
+     },
+     {
+      "start": 6.654,
+      "end": 11.011,
+      "text": "Ask what they want to grow into, and what\nkind of stretch work would help."
+     },
+     {
+      "start": 11.316,
+      "end": 15.061,
+      "text": "Then think about who got the last few\nchances you gave."
+     },
+     {
+      "start": 15.061,
+      "end": 19.146,
+      "text": "Development that is fair on purpose builds\na stronger bench."
+     }
+    ]
+   },
+   {
+    "id": "audl04s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/commit.mp3",
+    "type": "audio/mpeg",
+    "bytes": 110804,
+    "seconds": 11.076
+   },
+   {
+    "id": "capl04s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.828,
+      "text": "Here are three ways to put this into\naction."
+     },
+     {
+      "start": 2.828,
+      "end": 5.207,
+      "text": "Pick the one you will keep this week."
+     },
+     {
+      "start": 5.207,
+      "end": 6.107,
+      "text": "Small is fine."
+     },
+     {
+      "start": 6.107,
+      "end": 10.221,
+      "text": "One honest step, taken on purpose, is how\nlasting change starts."
+     }
+    ]
+   },
+   {
+    "id": "audl04s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/closing.mp3",
+    "type": "audio/mpeg",
+    "bytes": 285041,
+    "seconds": 28.5
+   },
+   {
+    "id": "capl04s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 1,
+      "end": 3.368,
+      "text": "Here is one idea to carry with you."
+     },
+     {
+      "start": 3.368,
+      "end": 8.775,
+      "text": "A strong vision lifts everyone only when\nit looks honestly at who is being left"
+     },
+     {
+      "start": 8.775,
+      "end": 9.052,
+      "text": "out."
+     },
+     {
+      "start": 9.052,
+      "end": 12.368,
+      "text": "Purpose, growth and fair support belong\ntogether."
+     },
+     {
+      "start": 12.689,
+      "end": 16.919,
+      "text": "And pace matters, because people carry\nevery change we make."
+     },
+     {
+      "start": 16.919,
+      "end": 21.853,
+      "text": "Thank you for giving this your time, and\nfor the people you help grow."
+     }
+    ]
+   },
+   {
+    "id": "audl04s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/end.mp3",
+    "type": "audio/mpeg",
+    "bytes": 93825,
+    "seconds": 9.378
+   },
+   {
+    "id": "capl04s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.536,
+      "text": "You've reached the end."
+     },
+     {
+      "start": 1.536,
+      "end": 6.845,
+      "text": "You can hear two colleagues talk about\nthis style, open the Resources, or start"
+     },
+     {
+      "start": 6.845,
+      "end": 8.547,
+      "text": "again from the beginning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-all-staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 171670,
+    "seconds": 17.162
+   },
+   {
+    "id": "capl05s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.189,
+      "text": "Your team has a new standard for making\ndocuments accessible, and you are asked to"
+     },
+     {
+      "start": 5.189,
+      "end": 7.815,
+      "text": "explain why it matters at a team meeting."
+     },
+     {
+      "start": 8.133,
+      "end": 11.622,
+      "text": "Some coworkers see it as one more rule on\na busy plate."
+     },
+     {
+      "start": 11.622,
+      "end": 16.317,
+      "text": "You have about five minutes, and you want\npeople to care, not just comply."
+     }
+    ]
+   },
+   {
+    "id": "audl05s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-admin-support.mp3",
+    "type": "audio/mpeg",
+    "bytes": 179767,
+    "seconds": 17.972
+   },
+   {
+    "id": "capl05s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.302,
+      "text": "You greet visitors at a DHS office."
+     },
+     {
+      "start": 2.302,
+      "end": 7.736,
+      "text": "The welcome steps and signs are in English\nonly, and many visitors who speak other"
+     },
+     {
+      "start": 7.736,
+      "end": 9.078,
+      "text": "languages look lost."
+     },
+     {
+      "start": 9.378,
+      "end": 12.071,
+      "text": "The process has been the same for years."
+     },
+     {
+      "start": 12.071,
+      "end": 17.121,
+      "text": "You have ideas to make it easier, and your\nsupervisor welcomes suggestions."
+     }
+    ]
+   },
+   {
+    "id": "audl05s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-data-research.mp3",
+    "type": "audio/mpeg",
+    "bytes": 194657,
+    "seconds": 19.461
+   },
+   {
+    "id": "capl05s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.434,
+      "text": "Leaders ask you and your team to build a\nnew dashboard for a major change effort,"
+     },
+     {
+      "start": 5.434,
+      "end": 6.725,
+      "text": "due in three weeks."
+     },
+     {
+      "start": 6.725,
+      "end": 8.256,
+      "text": "The vision is exciting."
+     },
+     {
+      "start": 8.578,
+      "end": 14.013,
+      "text": "Your team still owes its regular reports,\nand two analysts are already working late."
+     },
+     {
+      "start": 14.013,
+      "end": 18.606,
+      "text": "Leaders want the dashboard to show\nprogress for every community served."
+     }
+    ]
+   },
+   {
+    "id": "audl05s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-eligibility-public.mp3",
+    "type": "audio/mpeg",
+    "bytes": 177939,
+    "seconds": 17.789
+   },
+   {
+    "id": "capl05s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.67,
+      "text": "You work on a call line."
+     },
+     {
+      "start": 1.67,
+      "end": 6.054,
+      "text": "Your team often says that every caller\ngets the same treatment."
+     },
+     {
+      "start": 6.356,
+      "end": 11.557,
+      "text": "You notice that callers using a relay\nservice often get dropped when they are"
+     },
+     {
+      "start": 11.557,
+      "end": 14.363,
+      "text": "transferred, and they have to start over."
+     },
+     {
+      "start": 14.363,
+      "end": 16.92,
+      "text": "No one has raised it at team meetings."
+     }
+    ]
+   },
+   {
+    "id": "audl05s14",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-enterprise-services.mp3",
+    "type": "audio/mpeg",
+    "bytes": 213465,
+    "seconds": 21.342
+   },
+   {
+    "id": "capl05s14",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.52,
+      "text": "You coordinate a leadership development\nprogram for the agency."
+     },
+     {
+      "start": 4.52,
+      "end": 7.821,
+      "text": "Each year, managers nominate the\nparticipants."
+     },
+     {
+      "start": 7.821,
+      "end": 12.987,
+      "text": "Looking back, most came from a few units\nand shared similar backgrounds."
+     },
+     {
+      "start": 13.289,
+      "end": 16.555,
+      "text": "Few disabled staff have taken part."
+     },
+     {
+      "start": 16.555,
+      "end": 20.475,
+      "text": "Nominations for next year open next month."
+     }
+    ]
+   },
+   {
+    "id": "audl05s17",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-executive.mp3",
+    "type": "audio/mpeg",
+    "bytes": 181335,
+    "seconds": 18.129
+   },
+   {
+    "id": "capl05s17",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.947,
+      "text": "You are shaping the vision for a new\nagency strategic plan."
+     },
+     {
+      "start": 3.947,
+      "end": 9.099,
+      "text": "A draft theme rallies everyone around\nexcellent service as one united agency."
+     },
+     {
+      "start": 9.099,
+      "end": 11.574,
+      "text": "It is inspiring and easy to remember."
+     },
+     {
+      "start": 11.867,
+      "end": 16.904,
+      "text": "It does not mention the communities that\nnow experience worse outcomes or longer"
+     },
+     {
+      "start": 16.904,
+      "end": 17.287,
+      "text": "waits."
+     }
+    ]
+   },
+   {
+    "id": "audl05s20",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-finance-contracts.mp3",
+    "type": "audio/mpeg",
+    "bytes": 200927,
+    "seconds": 20.088
+   },
+   {
+    "id": "capl05s20",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.386,
+      "text": "You manage contracts for a program that\nwants to reach more communities."
+     },
+     {
+      "start": 4.386,
+      "end": 9.321,
+      "text": "The standard request for proposals asks\nfor five years of state contract history."
+     },
+     {
+      "start": 9.644,
+      "end": 14.646,
+      "text": "Small, culturally specific organizations\nsay this keeps them out."
+     },
+     {
+      "start": 14.646,
+      "end": 19.264,
+      "text": "No one on your team remembers why the\nrequirement was added."
+     }
+    ]
+   },
+   {
+    "id": "audl05s23",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-licensing-integrity.mp3",
+    "type": "audio/mpeg",
+    "bytes": 212682,
+    "seconds": 21.264
+   },
+   {
+    "id": "capl05s23",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 7.299,
+      "text": "Three new licensors join your unit, and\nyou are asked to help them get started."
+     },
+     {
+      "start": 7.299,
+      "end": 12.289,
+      "text": "One shares your background and asks lots\nof questions."
+     },
+     {
+      "start": 12.578,
+      "end": 16.853,
+      "text": "The other two are quieter and come from\ndifferent kinds of work."
+     },
+     {
+      "start": 16.853,
+      "end": 20.393,
+      "text": "Your time is limited, and you want all\nthree to grow."
+     }
+    ]
+   },
+   {
+    "id": "audl05s26",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-managers.mp3",
+    "type": "audio/mpeg",
+    "bytes": 176894,
+    "seconds": 17.685
+   },
+   {
+    "id": "capl05s26",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.101,
+      "text": "Senior leaders launch a new effort to make\nservices more person-centered, and your"
+     },
+     {
+      "start": 5.101,
+      "end": 7.18,
+      "text": "unit is asked to lead part of it."
+     },
+     {
+      "start": 7.18,
+      "end": 9.346,
+      "text": "Your staff already carry a backlog."
+     },
+     {
+      "start": 9.644,
+      "end": 14.649,
+      "text": "Several have lived through earlier changes\nthat did little for their caseloads, and"
+     },
+     {
+      "start": 14.649,
+      "end": 16.846,
+      "text": "you hear sighs when you bring it up."
+     }
+    ]
+   },
+   {
+    "id": "audl05s29",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-policy-program.mp3",
+    "type": "audio/mpeg",
+    "bytes": 174282,
+    "seconds": 17.424
+   },
+   {
+    "id": "capl05s29",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.716,
+      "text": "You lead an update to a long application\nform."
+     },
+     {
+      "start": 2.716,
+      "end": 7.784,
+      "text": "Staff say people with lower reading levels\nand people who use screen readers struggle"
+     },
+     {
+      "start": 7.784,
+      "end": 8.267,
+      "text": "with it."
+     },
+     {
+      "start": 8.578,
+      "end": 11.681,
+      "text": "Some parts exist only because they always\nhave."
+     },
+     {
+      "start": 11.681,
+      "end": 16.566,
+      "text": "Leaders want a better version by spring,\nand your team has other work too."
+     }
+    ]
+   },
+   {
+    "id": "audl05s32",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/transformational/example-supervisors.mp3",
+    "type": "audio/mpeg",
+    "bytes": 181335,
+    "seconds": 18.129
+   },
+   {
+    "id": "capl05s32",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.759,
+      "text": "Your weekly team meeting moves fast, and\nthe same three or four voices shape most"
+     },
+     {
+      "start": 5.759,
+      "end": 6.479,
+      "text": "decisions."
+     },
+     {
+      "start": 6.479,
+      "end": 11.549,
+      "text": "A caseworker who joins remotely and uses\ncaptions rarely gets a word in."
+     },
+     {
+      "start": 11.867,
+      "end": 13.961,
+      "text": "A newer team member seldom speaks."
+     },
+     {
+      "start": 13.961,
+      "end": 17.287,
+      "text": "You want the whole team to own its\ndecisions together."
+     }
+    ]
    },
    {
     "id": "audl06s01",

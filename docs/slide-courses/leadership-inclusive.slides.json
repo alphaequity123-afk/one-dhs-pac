@@ -112,7 +112,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at inclusive leadership, how it can advance equity, and where it can get in the way. Inclusive leadership matters at DHS because we serve people best when every colleague can speak up, be heard and shape the work."
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at inclusive leadership, how it can advance equity, and where it can get in the way. Inclusive leadership matters at DHS because we serve people best when every colleague can speak up, be heard and shape the work.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
       }
      },
      {
@@ -609,7 +611,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "By the end, you will be able to describe inclusive leadership in plain words. You will practice noticing who is quiet, who is missing and whose ideas get lost. And you will choose one small habit to start this week."
+       "script": "By the end, you will be able to describe inclusive leadership in plain words. You will practice noticing who is quiet, who is missing and whose ideas get lost. And you will choose one small habit to start this week.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
       }
      }
     ]
@@ -970,14 +974,16 @@
        }
       ],
       "narration": {
-       "script": "Inclusive leadership is a daily practice. It makes sure everyone is invited in, can take part fully and can influence the result. That includes people of every identity, background, disability and viewpoint. It goes further than hearing whoever speaks up. An inclusive leader notices who is missing, who is quiet and whose ideas get discounted. Then they change how the group works, so every voice carries real weight."
+       "script": "Inclusive leadership is a daily practice. It makes sure everyone is invited in, can take part fully and can influence the result. That includes people of every identity, background, disability and viewpoint. It goes further than hearing whoever speaks up. An inclusive leader notices who is missing, who is quiet and whose ideas get discounted. Then they change how the group works, so every voice carries real weight.",
+       "media": "audl02s01",
+       "captions": "capl02s01"
       }
      },
      {
       "id": "l02s02sl",
       "number": 5,
       "title": "Who gets heard and credited",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -995,12 +1001,12 @@
        {
         "kind": "shape",
         "id": "l02s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1009,42 +1015,88 @@
        {
         "kind": "text",
         "id": "l02s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1096,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Returns credit to the person who said it first"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Makes agendas, captions and written input the default"
+            "text": "Returns credit to the person who said it first",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 48,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1184,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Makes agendas, captions and written input the default",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1055,32 +1107,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "43% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p009",
         "name": "Who gets heard and credited (1 of 2)",
         "kind": "panel",
         "heading": "Who gets heard and credited (1 of 2)",
@@ -1093,7 +1129,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1130,7 +1166,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b011",
           "name": "Next page",
           "box": {
            "x": 614,
@@ -1145,7 +1181,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p007"
              }
             ]
            }
@@ -1154,7 +1190,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p007",
         "name": "Who gets heard and credited (2 of 2)",
         "kind": "panel",
         "heading": "Who gets heard and credited (2 of 2)",
@@ -1167,7 +1203,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1206,7 +1242,9 @@
        }
       ],
       "narration": {
-       "script": "Watch how an inclusive leader runs a meeting. They notice interruptions. They bring credit back to the person who first raised an idea. They invite quieter or remote people in, without putting anyone on the spot. They also make access the default. Agendas go out ahead of time. Captions are on. And people can contribute out loud, in the chat or in writing afterward."
+       "script": "Watch how an inclusive leader runs a meeting. They notice interruptions. They bring credit back to the person who first raised an idea. They invite quieter or remote people in, without putting anyone on the spot. They also make access the default. Agendas go out ahead of time. Captions are on. And people can contribute out loud, in the chat or in writing afterward.",
+       "media": "audl02s02",
+       "captions": "capl02s02"
       }
      },
      {
@@ -1383,14 +1421,16 @@
        }
       ],
       "narration": {
-       "script": "When this style is working, staff feel they belong. They can contribute their best work without having to fit one narrow mold. Different communication styles, cultures and working rhythms are welcome. Staff also notice the limits. A friendly team is valuable. But if pay, promotion or service gaps stay the same, warmth alone will not feel like fairness."
+       "script": "When this style is working, staff feel they belong. They can contribute their best work without having to fit one narrow mold. Different communication styles, cultures and working rhythms are welcome. Staff also notice the limits. A friendly team is valuable. But if pay, promotion or service gaps stay the same, warmth alone will not feel like fairness.",
+       "media": "audl02s03",
+       "captions": "capl02s03"
       }
      },
      {
       "id": "l02s04sl",
       "number": 7,
       "title": "Where it helps most",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1406,30 +1446,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople21",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "41% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1437,43 +1461,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Makes diverse teams work well together"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Team habits carry over to how we serve"
+            "text": "Makes diverse teams work well together",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Team habits carry over to how we serve",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1484,7 +1554,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -1493,7 +1563,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p009",
         "name": "Where it helps most (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (1 of 2)",
@@ -1506,7 +1576,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1536,7 +1606,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b011",
           "name": "Next page",
           "box": {
            "x": 743,
@@ -1551,7 +1621,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p007"
              }
             ]
            }
@@ -1560,7 +1630,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p007",
         "name": "Where it helps most (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (2 of 2)",
@@ -1573,7 +1643,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1605,7 +1675,9 @@
        }
       ],
       "narration": {
-       "script": "Inclusive leadership is what makes diversity pay off. Research shows diverse teams solve complex problems better only when leadership is inclusive. Without it, differences can turn into misunderstanding and turnover. With it, teams catch blind spots early and find more creative answers. Use it on purpose in human services. Teams that practice accessible communication and cultural humility with each other carry those habits to clients, families and partners."
+       "script": "Inclusive leadership is what makes diversity pay off. Research shows diverse teams solve complex problems better only when leadership is inclusive. Without it, differences can turn into misunderstanding and turnover. With it, teams catch blind spots early and find more creative answers. Use it on purpose in human services. Teams that practice accessible communication and cultural humility with each other carry those habits to clients, families and partners.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
       }
      },
      {
@@ -1871,7 +1943,9 @@
        }
       ],
       "narration": {
-       "script": "The most common slip is confusing inclusion with keeping everyone happy. Real inclusion means people feel safe enough to disagree openly and work through tension. When a leader avoids conflict, hard decisions stall and accountability softens. The biggest risk is tokenism. Inviting staff to share ideas, then ignoring them when budgets and policies are set, leaves people deeply disillusioned. Inclusion without real influence erodes trust faster than silence."
+       "script": "The most common slip is confusing inclusion with keeping everyone happy. Real inclusion means people feel safe enough to disagree openly and work through tension. When a leader avoids conflict, hard decisions stall and accountability softens. The biggest risk is tokenism. Inviting staff to share ideas, then ignoring them when budgets and policies are set, leaves people deeply disillusioned. Inclusion without real influence erodes trust faster than silence.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
       }
      }
     ]
@@ -1884,7 +1958,7 @@
       "id": "l03s01sl",
       "number": 9,
       "title": "How it advances equity",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1902,12 +1976,12 @@
        {
         "kind": "shape",
         "id": "l03s01x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1916,42 +1990,88 @@
        {
         "kind": "text",
         "id": "l03s01x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Helps new hires stay and thrive"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Makes access an everyday habit"
+            "text": "Helps new hires stay and thrive",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Makes access an everyday habit",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s01b015",
+        "id": "l03s01b018",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1962,32 +2082,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s01p012"
+            "panel": "l03s01p015"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x016",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s01p012",
+        "id": "l03s01p015",
         "name": "How it advances equity (1 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (1 of 4)",
@@ -2000,7 +2104,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x013",
+          "id": "l03s01x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2030,7 +2134,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b014",
+          "id": "l03s01b017",
           "name": "Next page",
           "box": {
            "x": 697,
@@ -2045,7 +2149,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p009"
+              "panel": "l03s01p012"
              }
             ]
            }
@@ -2054,7 +2158,7 @@
         ]
        },
        {
-        "id": "l03s01p009",
+        "id": "l03s01p012",
         "name": "How it advances equity (2 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (2 of 4)",
@@ -2067,7 +2171,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x010",
+          "id": "l03s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2097,7 +2201,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b011",
+          "id": "l03s01b014",
           "name": "Next page",
           "box": {
            "x": 697,
@@ -2112,7 +2216,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p006"
+              "panel": "l03s01p009"
              }
             ]
            }
@@ -2121,7 +2225,7 @@
         ]
        },
        {
-        "id": "l03s01p006",
+        "id": "l03s01p009",
         "name": "How it advances equity (3 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (3 of 4)",
@@ -2134,7 +2238,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x007",
+          "id": "l03s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2164,7 +2268,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b008",
+          "id": "l03s01b011",
           "name": "Next page",
           "box": {
            "x": 695,
@@ -2179,7 +2283,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p004"
+              "panel": "l03s01p007"
              }
             ]
            }
@@ -2188,7 +2292,7 @@
         ]
        },
        {
-        "id": "l03s01p004",
+        "id": "l03s01p007",
         "name": "How it advances equity (4 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (4 of 4)",
@@ -2201,7 +2305,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x005",
+          "id": "l03s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2233,7 +2337,9 @@
        }
       ],
       "narration": {
-       "script": "Inclusive leadership is how people live equity day to day. It helps new hires from underrepresented communities feel they belong from the first day, so they stay. It moves accessibility out of the compliance corner and into routine habits, like accessible documents, live captions and pre-reads. Staff with disabilities no longer have to keep asking for basic access. And it catches small unfair moments before they grow into career gaps."
+       "script": "Inclusive leadership is how people live equity day to day. It helps new hires from underrepresented communities feel they belong from the first day, so they stay. It moves accessibility out of the compliance corner and into routine habits, like accessible documents, live captions and pre-reads. Staff with disabilities no longer have to keep asking for basic access. And it catches small unfair moments before they grow into career gaps.",
+       "media": "audl03s01",
+       "captions": "capl03s01"
       }
      },
      {
@@ -2485,7 +2591,9 @@
        }
       ],
       "narration": {
-       "script": "Two traps are common. The first is stopping at warmth. A welcoming team matters, but on its own it cannot fix biased promotion rules or unequal pay. The second is leaning on underrepresented staff to educate everyone. Asking the same colleague for the disability perspective again and again is an unfair burden. Inclusive leaders do their own homework. They draw on formal community partnerships and research instead."
+       "script": "Two traps are common. The first is stopping at warmth. A welcoming team matters, but on its own it cannot fix biased promotion rules or unequal pay. The second is leaning on underrepresented staff to educate everyone. Asking the same colleague for the disability perspective again and again is an unfair burden. Inclusive leaders do their own homework. They draw on formal community partnerships and research instead.",
+       "media": "audl03s02",
+       "captions": "capl03s02"
       }
      },
      {
@@ -2770,7 +2878,9 @@
        }
       ],
       "narration": {
-       "script": "To make this style last, build it into how the work gets done. First, pair daily belonging with structural reform and clear accountability. Transformative and transactional leadership can help with that. Second, make inclusive habits routine, like accessible meeting steps, round-robin input and objective hiring rubrics. Then inclusion happens even on busy days. Third, measure belonging alongside representation, and check it across every group and unit."
+       "script": "To make this style last, build it into how the work gets done. First, pair daily belonging with structural reform and clear accountability. Transformative and transactional leadership can help with that. Second, make inclusive habits routine, like accessible meeting steps, round-robin input and objective hiring rubrics. Then inclusion happens even on busy days. Third, measure belonging alongside representation, and check it across every group and unit.",
+       "media": "audl03s03",
+       "captions": "capl03s03"
       }
      },
      {
@@ -2873,7 +2983,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Standard three of the CLAS Standards is about a workforce equipped and supported to respond to population needs. Inclusive leadership supports this every day. Hiring a diverse workforce is only the start. People stay when they feel they belong and can influence the work. And teams that practice respectful, accessible habits with each other carry them to the people we serve."
+       "script": "Standard three of the CLAS Standards is about a workforce equipped and supported to respond to population needs. Inclusive leadership supports this every day. Hiring a diverse workforce is only the start. People stay when they feel they belong and can influence the work. And teams that practice respectful, accessible habits with each other carry them to the people we serve.",
+       "media": "audl03s04",
+       "captions": "capl03s04"
       }
      }
     ]
@@ -3195,7 +3307,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here is one small step for tomorrow. In your next meeting, notice who has not spoken yet. Invite them in gently, perhaps with a question they can answer in the chat or afterward. Then notice what changes. Small moments like this are where people decide whether they belong."
+       "script": "Here is one small step for tomorrow. In your next meeting, notice who has not spoken yet. Invite them in gently, perhaps with a question they can answer in the chat or afterward. Then notice what changes. Small moments like this are where people decide whether they belong.",
+       "media": "audl04s02",
+       "captions": "capl04s02"
       }
      },
      {
@@ -3604,7 +3718,9 @@
        }
       ],
       "narration": {
-       "script": "Look over these three commitments. Each one takes only a few minutes. Pick the one you will keep this week, the one that fits a real meeting or decision ahead of you. Then set a reminder, so it actually happens.\n\nChoose one thing you will do this week.\n\nI will send my next meeting agenda two days in advance.\n\nI will credit the original speaker when someone repeats their idea.\n\nI will ask who is missing before my next team decision."
+       "script": "Look over these three commitments. Each one takes only a few minutes. Pick the one you will keep this week, the one that fits a real meeting or decision ahead of you. Then set a reminder, so it actually happens.\n\nChoose one thing you will do this week.\n\nI will send my next meeting agenda two days in advance.\n\nI will credit the original speaker when someone repeats their idea.\n\nI will ask who is missing before my next team decision.",
+       "media": "audl04s03",
+       "captions": "capl04s03"
       }
      },
      {
@@ -3683,7 +3799,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Inclusion lives in small moments. Who is asked. Who is heard. Who gets the credit. If you carry one idea from today, let it be this. Notice who is missing, and then make room. You do not need a title to do that. Each of us shapes whether people feel they belong at DHS. Thank you for your time, and for making room for others."
+       "script": "Inclusion lives in small moments. Who is asked. Who is heard. Who gets the credit. If you carry one idea from today, let it be this. Notice who is missing, and then make room. You do not need a title to do that. Each of us shapes whether people feel they belong at DHS. Thank you for your time, and for making room for others.",
+       "media": "audl04s04",
+       "captions": "capl04s04"
       }
      },
      {
@@ -4601,7 +4719,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -4615,7 +4733,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -4637,21 +4755,23 @@
         "id": "l05s02x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto13b",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "89% 50%",
+        "focus": "67% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are in a team meeting when a colleague on the phone line suggests a useful idea. No one responds. Ten minutes later, someone in the room says almost the same idea and gets praised for it. The meeting moves on quickly."
+       "script": "You are in a team meeting when a colleague on the phone line suggests a useful idea. No one responds. Ten minutes later, someone in the room says almost the same idea and gets praised for it. The meeting moves on quickly.",
+       "media": "audl05s02",
+       "captions": "capl05s02"
       }
      },
      {
@@ -5227,16 +5347,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople04",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
-        "focus": "49% 50%",
+        "focus": "11% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You prepare the documents for a large monthly staff meeting. A colleague who uses a screen reader often cannot read the charts and tables. Another coworker suggests asking that colleague to check every document before it goes out."
+       "script": "You prepare the documents for a large monthly staff meeting. A colleague who uses a screen reader often cannot read the charts and tables. Another coworker suggests asking that colleague to check every document before it goes out.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
@@ -5812,16 +5934,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople09",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
+        "focus": "71% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You analyze the results of an employee engagement survey. Overall belonging looks steady. Leaders ask for a quick summary for their next meeting. You know the overall number could hide real differences between groups and units, and the breakdown will take more time."
+       "script": "You analyze the results of an employee engagement survey. Overall belonging looks steady. Leaders ask for a quick summary for their next meeting. You know the overall number could hide real differences between groups and units, and the breakdown will take more time.",
+       "media": "audl05s08",
+       "captions": "capl05s08"
       }
      },
      {
@@ -6397,16 +6521,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople14",
+        "media": "picphoto13b",
         "fit": "fill",
         "role": "picture",
-        "focus": "10% 50%",
-        "alt": "A person at work."
+        "focus": "89% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your team learns new procedures in quick standing huddles, with no written steps. A colleague who is hard of hearing often misses details, and others who process information best in writing ask the same questions later. The huddles are friendly, and nobody has complained."
+       "script": "Your team learns new procedures in quick standing huddles, with no written steps. A colleague who is hard of hearing often misses details, and others who process information best in writing ask the same questions later. The huddles are friendly, and nobody has complained.",
+       "media": "audl05s11",
+       "captions": "capl05s11"
       }
      },
      {
@@ -6941,7 +7067,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -6955,7 +7081,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -6977,21 +7103,23 @@
         "id": "l05s14x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picpeople20",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "84% 50%",
-        "alt": "Two people at work together."
+        "focus": "15% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You coordinate onboarding for new staff across several teams. Exit surveys show that some new hires from underrepresented communities leave within two years. Many say they never felt part of the team. Leaders ask you to strengthen onboarding before the next hiring wave."
+       "script": "You coordinate onboarding for new staff across several teams. Exit surveys show that some new hires from underrepresented communities leave within two years. Many say they never felt part of the team. Leaders ask you to strengthen onboarding before the next hiring wave.",
+       "media": "audl05s14",
+       "captions": "capl05s14"
       }
      },
      {
@@ -7567,16 +7695,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople24",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "16% 50%",
+        "focus": "0% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Staff from underrepresented communities have shared thoughtful recommendations in your listening sessions. Final budget decisions are now close, and none of the recommendations has funding yet. Some participants are starting to ask what will happen to their ideas."
+       "script": "Staff from underrepresented communities have shared thoughtful recommendations in your listening sessions. Final budget decisions are now close, and none of the recommendations has funding yet. Some participants are starting to ask what will happen to their ideas.",
+       "media": "audl05s17",
+       "captions": "capl05s17"
       }
      },
      {
@@ -8152,16 +8282,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto12",
+        "media": "picpeople07",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
+        "focus": "83% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You run an information session for organizations applying for a grant. Most applicants are large, established agencies. Smaller, culturally specific groups say the session moves fast, uses a lot of jargon and leaves little room for questions. This year’s session is next month."
+       "script": "You run an information session for organizations applying for a grant. Most applicants are large, established agencies. Smaller, culturally specific groups say the session moves fast, uses a lot of jargon and leaves little room for questions. This year’s session is next month.",
+       "media": "audl05s20",
+       "captions": "capl05s20"
       }
      },
      {
@@ -8737,16 +8869,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto03",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "83% 50%",
-        "alt": "Two people at work together."
+        "focus": "14% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are in a team case review when a newer investigator raises a concern that challenges how senior colleagues read the evidence. The room goes quiet. Someone says it would be simpler to keep the original finding and move on, since the agenda is full."
+       "script": "You are in a team case review when a newer investigator raises a concern that challenges how senior colleagues read the evidence. The room goes quiet. Someone says it would be simpler to keep the original finding and move on, since the agenda is full.",
+       "media": "audl05s23",
+       "captions": "capl05s23"
       }
      },
      {
@@ -9322,16 +9456,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "3% 50%",
-        "alt": "Two people at work together."
+        "focus": "87% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A high-profile project on your team needs a lead, and it would be a real stretch opportunity. The same two staff members usually get these chances, partly because they are often in informal planning talks with you. Several others have the skills but have never been asked."
+       "script": "A high-profile project on your team needs a lead, and it would be a real stretch opportunity. The same two staff members usually get these chances, partly because they are often in informal planning talks with you. Several others have the skills but have never been asked.",
+       "media": "audl05s26",
+       "captions": "capl05s26"
       }
      },
      {
@@ -9907,16 +10043,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto04b",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
-        "focus": "56% 50%",
+        "focus": "23% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are updating guidance for a program that serves people with disabilities. Each time a draft is ready, you ask the same colleague, who has a disability, to review it for the disability perspective. They always say yes, but you sense the requests are piling up."
+       "script": "You are updating guidance for a program that serves people with disabilities. Each time a draft is ready, you ask the same colleague, who has a disability, to review it for the disability perspective. They always say yes, but you sense the requests are piling up.",
+       "media": "audl05s29",
+       "captions": "capl05s29"
       }
      },
      {
@@ -10492,16 +10630,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto07b",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
-        "focus": "74% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You sit on a hiring panel with two colleagues. After a strong interview, one panelist says the candidate does not seem like a good culture fit. The other panelist nods. The candidate’s answers match the job criteria well, and the panel is about to rate them."
+       "script": "You sit on a hiring panel with two colleagues. After a strong interview, one panelist says the candidate does not seem like a good culture fit. The other panelist nods. The candidate’s answers match the job criteria well, and the panel is about to rate them.",
+       "media": "audl05s32",
+       "captions": "capl05s32"
       }
      },
      {
@@ -11019,8 +11159,8 @@
       "id": "l06s01sl",
       "number": 54,
       "title": "Hear it in conversation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "extra": true,
       "objects": [
        {
@@ -11036,28 +11176,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s01x003",
-        "name": "Words",
+        "id": "l06s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -11070,24 +11196,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto11b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11144,34 +11254,34 @@
     "alt": "Two colleagues review notes together at a desk."
    },
    {
-    "id": "picpeople11",
+    "id": "picphoto14b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
     "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
-   },
-   {
-    "id": "picpeople21",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/alaska-native.webp",
-    "type": "image/webp",
-    "bytes": 498472,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues go over a planning calendar together."
-   },
-   {
-    "id": "picphoto14",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
-    "type": "image/webp",
-    "bytes": 189242,
+    "bytes": 198474,
     "width": 2560,
     "height": 1440,
-    "alt": "Three colleagues lay a row of folders along a meeting table."
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "picpeople26",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/guatemalan.webp",
+    "type": "image/webp",
+    "bytes": 752628,
+    "width": 3840,
+    "height": 2160,
+    "alt": "A visitor asks about a page at a front desk."
+   },
+   {
+    "id": "picphoto05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
+    "type": "image/webp",
+    "bytes": 202666,
+    "width": 2560,
+    "height": 1707,
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
     "id": "picphoto13b",
@@ -11184,114 +11294,125 @@
     "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
-    "id": "picpeople04",
+    "id": "picpeople19",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/tribal-nations.webp",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
-    "bytes": 424860,
+    "bytes": 666104,
     "width": 3840,
     "height": 2160,
-    "alt": "Three colleagues talk at a table with a laptop."
+    "alt": "Two colleagues check a page beside a copier."
    },
    {
-    "id": "picpeople09",
+    "id": "picpeople03",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/nigerian.webp",
+    "src": "/equity-toolkit-player/people/american.webp",
     "type": "image/webp",
-    "bytes": 709330,
+    "bytes": 633870,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues compare documents at a desk."
+    "alt": "Three colleagues talk at a table with notebooks."
    },
    {
-    "id": "picpeople14",
+    "id": "picpeople07",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/somali.webp",
+    "src": "/equity-toolkit-player/people/thai.webp",
     "type": "image/webp",
-    "bytes": 595674,
+    "bytes": 839548,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues work through a page together."
+    "alt": "Two colleagues check figures on a page with a calculator."
    },
    {
-    "id": "picpeople20",
+    "id": "picpeople10",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
     "type": "image/webp",
-    "bytes": 724540,
+    "bytes": 660284,
     "width": 3840,
     "height": 2160,
-    "alt": "Three people read a leaflet together."
+    "alt": "Two people read a folder together."
    },
    {
-    "id": "picpeople24",
+    "id": "picpeople05",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/ecuadorian.webp",
+    "src": "/equity-toolkit-player/people/mexican.webp",
     "type": "image/webp",
-    "bytes": 510088,
+    "bytes": 765454,
     "width": 3840,
     "height": 2160,
-    "alt": "Two people go over a page together at a desk."
+    "alt": "Two colleagues plan over a calendar."
    },
    {
-    "id": "picphoto12",
+    "id": "picpeople02",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "src": "/equity-toolkit-player/people/ethiopian.webp",
     "type": "image/webp",
-    "bytes": 224768,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk around a table with a laptop."
+    "bytes": 515014,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare two pages at a desk."
    },
    {
-    "id": "picphoto03",
+    "id": "picpeople08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-03-trimmed.webp",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
     "type": "image/webp",
-    "bytes": 252106,
-    "width": 2504,
-    "height": 1707,
-    "alt": "Three colleagues plan an analysis around a laptop."
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
    },
    {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/cover.mp3",
+    "type": "audio/mpeg",
+    "bytes": 335457,
+    "seconds": 33.541
    },
    {
-    "id": "picphoto04b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
-    "type": "image/webp",
-    "bytes": 208560,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk over tea at a kitchen table during a home visit."
-   },
-   {
-    "id": "picphoto07b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
-    "type": "image/webp",
-    "bytes": 246750,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk while they wait at a bus stop in winter."
-   },
-   {
-    "id": "picphoto11b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
-    "type": "image/webp",
-    "bytes": 173700,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues work through one page of a plan at a table."
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 6,
+      "end": 7.344,
+      "text": "Hello, and welcome."
+     },
+     {
+      "start": 7.344,
+      "end": 12.893,
+      "text": "I'm the Equity and Inclusion Operations\nConsultant here at DHS, working in the"
+     },
+     {
+      "start": 12.893,
+      "end": 14.983,
+      "text": "Disability Services Division."
+     },
+     {
+      "start": 15.789,
+      "end": 20.664,
+      "text": "In this short course, we'll look at\ninclusive leadership, how it can advance"
+     },
+     {
+      "start": 20.664,
+      "end": 23.264,
+      "text": "equity, and where it can get in the way."
+     },
+     {
+      "start": 23.567,
+      "end": 28.627,
+      "text": "Inclusive leadership matters at DHS\nbecause we serve people best when every"
+     },
+     {
+      "start": 28.627,
+      "end": 32.114,
+      "text": "colleague can speak up, be heard and shape\nthe work."
+     }
+    ]
    },
    {
     "id": "audl01s02",
@@ -11321,6 +11442,541 @@
       "start": 7.422,
       "end": 12.039,
       "text": "If you lead without a title, or your role\nis not listed, choose All staff."
+     }
+    ]
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/objectives.mp3",
+    "type": "audio/mpeg",
+    "bytes": 160959,
+    "seconds": 16.091
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.452,
+      "text": "By the end, you will be able to describe\ninclusive leadership in plain words."
+     },
+     {
+      "start": 5.452,
+      "end": 11.188,
+      "text": "You will practice noticing who is quiet,\nwho is missing and whose ideas get lost."
+     },
+     {
+      "start": 11.511,
+      "end": 15.249,
+      "text": "And you will choose one small habit to\nstart this week."
+     }
+    ]
+   },
+   {
+    "id": "audl02s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/brief.mp3",
+    "type": "audio/mpeg",
+    "bytes": 335457,
+    "seconds": 33.541
+   },
+   {
+    "id": "capl02s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 5.694,
+      "text": "Inclusive leadership is a daily practice."
+     },
+     {
+      "start": 5.694,
+      "end": 11.278,
+      "text": "It makes sure everyone is invited in, can\ntake part fully and can influence the"
+     },
+     {
+      "start": 11.278,
+      "end": 11.779,
+      "text": "result."
+     },
+     {
+      "start": 11.779,
+      "end": 17.164,
+      "text": "That includes people of every identity,\nbackground, disability and viewpoint."
+     },
+     {
+      "start": 17.449,
+      "end": 20.884,
+      "text": "It goes further than hearing whoever\nspeaks up."
+     },
+     {
+      "start": 20.884,
+      "end": 26.493,
+      "text": "An inclusive leader notices who is\nmissing, who is quiet and whose ideas get"
+     },
+     {
+      "start": 26.493,
+      "end": 27.316,
+      "text": "discounted."
+     },
+     {
+      "start": 27.627,
+      "end": 32.695,
+      "text": "Then they change how the group works, so\nevery voice carries real weight."
+     }
+    ]
+   },
+   {
+    "id": "audl02s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/notice.mp3",
+    "type": "audio/mpeg",
+    "bytes": 261792,
+    "seconds": 26.175
+   },
+   {
+    "id": "capl02s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.892,
+      "text": "Watch how an inclusive leader runs a\nmeeting."
+     },
+     {
+      "start": 2.892,
+      "end": 4.563,
+      "text": "They notice interruptions."
+     },
+     {
+      "start": 4.563,
+      "end": 8.547,
+      "text": "They bring credit back to the person who\nfirst raised an idea."
+     },
+     {
+      "start": 8.844,
+      "end": 14.558,
+      "text": "They invite quieter or remote people in,\nwithout putting anyone on the spot."
+     },
+     {
+      "start": 14.558,
+      "end": 17.114,
+      "text": "They also make access the default."
+     },
+     {
+      "start": 17.114,
+      "end": 19.294,
+      "text": "Agendas go out ahead of time."
+     },
+     {
+      "start": 19.294,
+      "end": 20.497,
+      "text": "Captions are on."
+     },
+     {
+      "start": 20.8,
+      "end": 25.328,
+      "text": "And people can contribute out loud, in the\nchat or in writing afterward."
+     }
+    ]
+   },
+   {
+    "id": "audl02s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 248208,
+    "seconds": 24.816
+   },
+   {
+    "id": "capl02s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.113,
+      "text": "When this style is working, staff feel\nthey belong."
+     },
+     {
+      "start": 3.113,
+      "end": 7.63,
+      "text": "They can contribute their best work\nwithout having to fit one narrow mold."
+     },
+     {
+      "start": 7.63,
+      "end": 12.086,
+      "text": "Different communication styles, cultures\nand working rhythms are welcome."
+     },
+     {
+      "start": 12.4,
+      "end": 14.616,
+      "text": "Staff also notice the limits."
+     },
+     {
+      "start": 14.616,
+      "end": 16.755,
+      "text": "A friendly team is valuable."
+     },
+     {
+      "start": 16.755,
+      "end": 23.235,
+      "text": "But if pay, promotion or service gaps stay\nthe same, warmth alone will not feel like"
+     },
+     {
+      "start": 23.235,
+      "end": 23.938,
+      "text": "fairness."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/helps.mp3",
+    "type": "audio/mpeg",
+    "bytes": 362363,
+    "seconds": 36.232
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.787,
+      "text": "Inclusive leadership is what makes\ndiversity pay off."
+     },
+     {
+      "start": 3.787,
+      "end": 9.702,
+      "text": "Research shows diverse teams solve complex\nproblems better only when leadership is"
+     },
+     {
+      "start": 9.702,
+      "end": 10.432,
+      "text": "inclusive."
+     },
+     {
+      "start": 10.432,
+      "end": 15.291,
+      "text": "Without it, differences can turn into\nmisunderstanding and turnover."
+     },
+     {
+      "start": 15.6,
+      "end": 23.015,
+      "text": "With it, teams catch blind spots early and\nfind more creative answers."
+     },
+     {
+      "start": 23.015,
+      "end": 26.829,
+      "text": "Use it on purpose in human services."
+     },
+     {
+      "start": 27.111,
+      "end": 31.468,
+      "text": "Teams that practice accessible\ncommunication and cultural humility with"
+     },
+     {
+      "start": 31.468,
+      "end": 35.39,
+      "text": "each other carry those habits to clients,\nfamilies and partners."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/fallsShort.mp3",
+    "type": "audio/mpeg",
+    "bytes": 340159,
+    "seconds": 34.011
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.534,
+      "text": "The most common slip is confusing\ninclusion with keeping everyone happy."
+     },
+     {
+      "start": 4.534,
+      "end": 9.623,
+      "text": "Real inclusion means people feel safe\nenough to disagree openly and work through"
+     },
+     {
+      "start": 9.623,
+      "end": 10.138,
+      "text": "tension."
+     },
+     {
+      "start": 10.444,
+      "end": 17.219,
+      "text": "When a leader avoids conflict, hard\ndecisions stall and accountability"
+     },
+     {
+      "start": 17.219,
+      "end": 18.005,
+      "text": "softens."
+     },
+     {
+      "start": 18.005,
+      "end": 20.78,
+      "text": "The biggest risk is tokenism."
+     },
+     {
+      "start": 21.067,
+      "end": 26.003,
+      "text": "Inviting staff to share ideas, then\nignoring them when budgets and policies"
+     },
+     {
+      "start": 26.003,
+      "end": 28.871,
+      "text": "are set, leaves people deeply\ndisillusioned."
+     },
+     {
+      "start": 28.871,
+      "end": 33.163,
+      "text": "Inclusion without real influence erodes\ntrust faster than silence."
+     }
+    ]
+   },
+   {
+    "id": "audl03s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/advances.mp3",
+    "type": "audio/mpeg",
+    "bytes": 328404,
+    "seconds": 32.836
+   },
+   {
+    "id": "capl03s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 6.313,
+      "text": "Inclusive leadership is how people live\nequity day to day."
+     },
+     {
+      "start": 6.313,
+      "end": 11.034,
+      "text": "It helps new hires from underrepresented\ncommunities feel they belong from the"
+     },
+     {
+      "start": 11.034,
+      "end": 12.505,
+      "text": "first day, so they stay."
+     },
+     {
+      "start": 12.827,
+      "end": 17.974,
+      "text": "It moves accessibility out of the\ncompliance corner and into routine habits,"
+     },
+     {
+      "start": 17.974,
+      "end": 21.68,
+      "text": "like accessible documents, live captions\nand pre-reads."
+     },
+     {
+      "start": 21.68,
+      "end": 26.442,
+      "text": "Staff with disabilities no longer have to\nkeep asking for basic access."
+     },
+     {
+      "start": 26.738,
+      "end": 31.988,
+      "text": "And it catches small unfair moments before\nthey grow into career gaps."
+     }
+    ]
+   },
+   {
+    "id": "audl03s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/getsInWay.mp3",
+    "type": "audio/mpeg",
+    "bytes": 302804,
+    "seconds": 30.276
+   },
+   {
+    "id": "capl03s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.498,
+      "text": "Two traps are common."
+     },
+     {
+      "start": 1.498,
+      "end": 3.782,
+      "text": "The first is stopping at warmth."
+     },
+     {
+      "start": 3.782,
+      "end": 9.542,
+      "text": "A welcoming team matters, but on its own\nit cannot fix biased promotion rules or"
+     },
+     {
+      "start": 9.542,
+      "end": 10.417,
+      "text": "unequal pay."
+     },
+     {
+      "start": 10.711,
+      "end": 15.281,
+      "text": "The second is leaning on underrepresented\nstaff to educate everyone."
+     },
+     {
+      "start": 15.281,
+      "end": 20.363,
+      "text": "Asking the same colleague for the\ndisability perspective again and again is"
+     },
+     {
+      "start": 20.363,
+      "end": 21.531,
+      "text": "an unfair burden."
+     },
+     {
+      "start": 21.531,
+      "end": 24.219,
+      "text": "Inclusive leaders do their own homework."
+     },
+     {
+      "start": 24.533,
+      "end": 29.411,
+      "text": "They draw on formal community partnerships\nand research instead."
+     }
+    ]
+   },
+   {
+    "id": "audl03s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/whatToDo.mp3",
+    "type": "audio/mpeg",
+    "bytes": 328665,
+    "seconds": 32.862
+   },
+   {
+    "id": "capl03s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.92,
+      "text": "To make this style last, build it into how\nthe work gets done."
+     },
+     {
+      "start": 3.92,
+      "end": 7.752,
+      "text": "First, pair daily belonging with\nstructural reform and clear"
+     },
+     {
+      "start": 7.752,
+      "end": 8.726,
+      "text": "accountability."
+     },
+     {
+      "start": 8.726,
+      "end": 12.71,
+      "text": "Transformative and transactional\nleadership can help with that."
+     },
+     {
+      "start": 13.022,
+      "end": 19.076,
+      "text": "Second, make inclusive habits routine,\nlike accessible meeting steps, round-robin"
+     },
+     {
+      "start": 19.076,
+      "end": 21.724,
+      "text": "input and objective hiring rubrics."
+     },
+     {
+      "start": 21.724,
+      "end": 24.774,
+      "text": "Then inclusion happens even on busy days."
+     },
+     {
+      "start": 25.067,
+      "end": 30.854,
+      "text": "Third, measure belonging alongside\nrepresentation, and check it across every"
+     },
+     {
+      "start": 30.854,
+      "end": 32.011,
+      "text": "group and unit."
+     }
+    ]
+   },
+   {
+    "id": "audl03s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/clas.mp3",
+    "type": "audio/mpeg",
+    "bytes": 244551,
+    "seconds": 24.451
+   },
+   {
+    "id": "capl03s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.205,
+      "text": "Standard three of the CLAS Standards is\nabout a workforce equipped and supported"
+     },
+     {
+      "start": 5.205,
+      "end": 7.248,
+      "text": "to respond to population needs."
+     },
+     {
+      "start": 7.248,
+      "end": 10.16,
+      "text": "Inclusive leadership supports this every\nday."
+     },
+     {
+      "start": 10.16,
+      "end": 13.072,
+      "text": "Hiring a diverse workforce is only the\nstart."
+     },
+     {
+      "start": 13.378,
+      "end": 17.349,
+      "text": "People stay when they feel they belong and\ncan influence the work."
+     },
+     {
+      "start": 17.349,
+      "end": 21.889,
+      "text": "And teams that practice respectful,\naccessible habits with each other carry"
+     },
+     {
+      "start": 21.889,
+      "end": 23.607,
+      "text": "them to the people we serve."
      }
     ]
    },
@@ -11356,6 +12012,154 @@
     ]
    },
    {
+    "id": "audl04s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/tomorrow.mp3",
+    "type": "audio/mpeg",
+    "bytes": 217645,
+    "seconds": 21.76
+   },
+   {
+    "id": "capl04s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 5.446,
+      "text": "Here is one small step for tomorrow."
+     },
+     {
+      "start": 5.446,
+      "end": 9.23,
+      "text": "In your next meeting, notice who has not\nspoken yet."
+     },
+     {
+      "start": 9.538,
+      "end": 14.422,
+      "text": "Invite them in gently, perhaps with a\nquestion they can answer in the chat or"
+     },
+     {
+      "start": 14.422,
+      "end": 15.065,
+      "text": "afterward."
+     },
+     {
+      "start": 15.065,
+      "end": 16.635,
+      "text": "Then notice what changes."
+     },
+     {
+      "start": 16.635,
+      "end": 20.906,
+      "text": "Small moments like this are where people\ndecide whether they belong."
+     }
+    ]
+   },
+   {
+    "id": "audl04s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/commit.mp3",
+    "type": "audio/mpeg",
+    "bytes": 147637,
+    "seconds": 14.759
+   },
+   {
+    "id": "capl04s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.118,
+      "text": "Look over these three commitments."
+     },
+     {
+      "start": 2.118,
+      "end": 4.236,
+      "text": "Each one takes only a few minutes."
+     },
+     {
+      "start": 4.236,
+      "end": 9.39,
+      "text": "Pick the one you will keep this week, the\none that fits a real meeting or decision"
+     },
+     {
+      "start": 9.39,
+      "end": 10.217,
+      "text": "ahead of you."
+     },
+     {
+      "start": 10.533,
+      "end": 13.913,
+      "text": "Then set a reminder, so it actually\nhappens."
+     }
+    ]
+   },
+   {
+    "id": "audl04s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/closing.mp3",
+    "type": "audio/mpeg",
+    "bytes": 311163,
+    "seconds": 31.112
+   },
+   {
+    "id": "capl04s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 1,
+      "end": 3.474,
+      "text": "Inclusion lives in small moments."
+     },
+     {
+      "start": 3.474,
+      "end": 4.449,
+      "text": "Who is asked."
+     },
+     {
+      "start": 4.449,
+      "end": 5.424,
+      "text": "Who is heard."
+     },
+     {
+      "start": 5.424,
+      "end": 6.924,
+      "text": "Who gets the credit."
+     },
+     {
+      "start": 6.924,
+      "end": 10.598,
+      "text": "If you carry one idea from today, let it\nbe this."
+     },
+     {
+      "start": 10.911,
+      "end": 13.839,
+      "text": "Notice who is missing, and then make room."
+     },
+     {
+      "start": 13.839,
+      "end": 16.28,
+      "text": "You do not need a title to do that."
+     },
+     {
+      "start": 16.28,
+      "end": 20.254,
+      "text": "Each of us shapes whether people feel they\nbelong at DHS."
+     },
+     {
+      "start": 20.556,
+      "end": 24.473,
+      "text": "Thank you for your time, and for making\nroom for others."
+     }
+    ]
+   },
+   {
     "id": "audl04s05",
     "kind": "audio",
     "src": "/learning-media/leadership-courses/shared/end.mp3",
@@ -11383,6 +12187,447 @@
       "start": 6.845,
       "end": 8.547,
       "text": "again from the beginning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-all-staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 155735,
+    "seconds": 15.569
+   },
+   {
+    "id": "capl05s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.229,
+      "text": "You are in a team meeting when a colleague\non the phone line suggests a useful idea."
+     },
+     {
+      "start": 5.229,
+      "end": 6.225,
+      "text": "No one responds."
+     },
+     {
+      "start": 6.533,
+      "end": 12.203,
+      "text": "Ten minutes later, someone in the room\nsays almost the same idea and gets praised"
+     },
+     {
+      "start": 12.203,
+      "end": 12.7,
+      "text": "for it."
+     },
+     {
+      "start": 12.7,
+      "end": 14.709,
+      "text": "The meeting moves on quickly."
+     }
+    ]
+   },
+   {
+    "id": "audl05s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-admin-support.mp3",
+    "type": "audio/mpeg",
+    "bytes": 153123,
+    "seconds": 15.308
+   },
+   {
+    "id": "capl05s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.582,
+      "text": "You prepare the documents for a large\nmonthly staff meeting."
+     },
+     {
+      "start": 3.582,
+      "end": 8.18,
+      "text": "A colleague who uses a screen reader often\ncannot read the charts and tables."
+     },
+     {
+      "start": 8.489,
+      "end": 13.645,
+      "text": "Another coworker suggests asking that\ncolleague to check every document before"
+     },
+     {
+      "start": 13.645,
+      "end": 14.449,
+      "text": "it goes out."
+     }
+    ]
+   },
+   {
+    "id": "audl05s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-data-research.mp3",
+    "type": "audio/mpeg",
+    "bytes": 166445,
+    "seconds": 16.64
+   },
+   {
+    "id": "capl05s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.691,
+      "text": "You analyze the results of an employee\nengagement survey."
+     },
+     {
+      "start": 3.691,
+      "end": 5.698,
+      "text": "Overall belonging looks steady."
+     },
+     {
+      "start": 5.698,
+      "end": 9.259,
+      "text": "Leaders ask for a quick summary for their\nnext meeting."
+     },
+     {
+      "start": 9.556,
+      "end": 13.776,
+      "text": "You know the overall number could hide\nreal differences between groups and units,"
+     },
+     {
+      "start": 13.776,
+      "end": 15.78,
+      "text": "and the breakdown will take more time."
+     }
+    ]
+   },
+   {
+    "id": "audl05s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-eligibility-public.mp3",
+    "type": "audio/mpeg",
+    "bytes": 180551,
+    "seconds": 18.051
+   },
+   {
+    "id": "capl05s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.43,
+      "text": "Your team learns new procedures in quick\nstanding huddles, with no written steps."
+     },
+     {
+      "start": 5.733,
+      "end": 10.578,
+      "text": "A colleague who is hard of hearing often\nmisses details, and others who process"
+     },
+     {
+      "start": 10.578,
+      "end": 14.056,
+      "text": "information best in writing ask the same\nquestions later."
+     },
+     {
+      "start": 14.056,
+      "end": 17.215,
+      "text": "The huddles are friendly, and nobody has\ncomplained."
+     }
+    ]
+   },
+   {
+    "id": "audl05s14",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-enterprise-services.mp3",
+    "type": "audio/mpeg",
+    "bytes": 181335,
+    "seconds": 18.129
+   },
+   {
+    "id": "capl05s14",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.969,
+      "text": "You coordinate onboarding for new staff\nacross several teams."
+     },
+     {
+      "start": 3.969,
+      "end": 9.485,
+      "text": "Exit surveys show that some new hires from\nunderrepresented communities leave within"
+     },
+     {
+      "start": 9.485,
+      "end": 10.149,
+      "text": "two years."
+     },
+     {
+      "start": 10.149,
+      "end": 12.882,
+      "text": "Many say they never felt part of the team."
+     },
+     {
+      "start": 13.2,
+      "end": 17.288,
+      "text": "Leaders ask you to strengthen onboarding\nbefore the next hiring wave."
+     }
+    ]
+   },
+   {
+    "id": "audl05s17",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-executive.mp3",
+    "type": "audio/mpeg",
+    "bytes": 178723,
+    "seconds": 17.868
+   },
+   {
+    "id": "capl05s17",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.133,
+      "text": "Staff from underrepresented communities\nhave shared thoughtful recommendations in"
+     },
+     {
+      "start": 5.133,
+      "end": 6.673,
+      "text": "your listening sessions."
+     },
+     {
+      "start": 6.673,
+      "end": 11.829,
+      "text": "Final budget decisions are now close, and\nnone of the recommendations has funding"
+     },
+     {
+      "start": 11.829,
+      "end": 12.087,
+      "text": "yet."
+     },
+     {
+      "start": 12.4,
+      "end": 17.03,
+      "text": "Some participants are starting to ask what\nwill happen to their ideas."
+     }
+    ]
+   },
+   {
+    "id": "audl05s20",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-finance-contracts.mp3",
+    "type": "audio/mpeg",
+    "bytes": 229400,
+    "seconds": 22.936
+   },
+   {
+    "id": "capl05s20",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.602,
+      "text": "You run an information session for\norganizations applying for a grant."
+     },
+     {
+      "start": 5.602,
+      "end": 9.444,
+      "text": "Most applicants are large, established\nagencies."
+     },
+     {
+      "start": 9.733,
+      "end": 15.899,
+      "text": "Smaller, culturally specific groups say\nthe session moves fast, uses a lot of"
+     },
+     {
+      "start": 15.899,
+      "end": 19.388,
+      "text": "jargon and leaves little room for\nquestions."
+     },
+     {
+      "start": 19.388,
+      "end": 22.079,
+      "text": "This year's session is next month."
+     }
+    ]
+   },
+   {
+    "id": "audl05s23",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-licensing-integrity.mp3",
+    "type": "audio/mpeg",
+    "bytes": 175327,
+    "seconds": 17.528
+   },
+   {
+    "id": "capl05s23",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.835,
+      "text": "You are in a team case review when a newer\ninvestigator raises a concern that"
+     },
+     {
+      "start": 4.835,
+      "end": 8.016,
+      "text": "challenges how senior colleagues read the\nevidence."
+     },
+     {
+      "start": 8.016,
+      "end": 9.259,
+      "text": "The room goes quiet."
+     },
+     {
+      "start": 9.556,
+      "end": 15.286,
+      "text": "Someone says it would be simpler to keep\nthe original finding and move on, since"
+     },
+     {
+      "start": 15.286,
+      "end": 16.664,
+      "text": "the agenda is full."
+     }
+    ]
+   },
+   {
+    "id": "audl05s26",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-managers.mp3",
+    "type": "audio/mpeg",
+    "bytes": 184992,
+    "seconds": 18.495
+   },
+   {
+    "id": "capl05s26",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.173,
+      "text": "A high-profile project on your team needs\na lead, and it would be a real stretch"
+     },
+     {
+      "start": 5.173,
+      "end": 5.959,
+      "text": "opportunity."
+     },
+     {
+      "start": 6.267,
+      "end": 11.234,
+      "text": "The same two staff members usually get\nthese chances, partly because they are"
+     },
+     {
+      "start": 11.234,
+      "end": 13.98,
+      "text": "often in informal planning talks with you."
+     },
+     {
+      "start": 13.98,
+      "end": 17.643,
+      "text": "Several others have the skills but have\nnever been asked."
+     }
+    ]
+   },
+   {
+    "id": "audl05s29",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-policy-program.mp3",
+    "type": "audio/mpeg",
+    "bytes": 182902,
+    "seconds": 18.286
+   },
+   {
+    "id": "capl05s29",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.18,
+      "text": "You are updating guidance for a program\nthat serves people with disabilities."
+     },
+     {
+      "start": 4.489,
+      "end": 9.455,
+      "text": "Each time a draft is ready, you ask the\nsame colleague, who has a disability, to"
+     },
+     {
+      "start": 9.455,
+      "end": 12.033,
+      "text": "review it for the disability perspective."
+     },
+     {
+      "start": 12.356,
+      "end": 17.425,
+      "text": "They always say yes, but you sense the\nrequests are piling up."
+     }
+    ]
+   },
+   {
+    "id": "audl05s32",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/inclusive/example-supervisors.mp3",
+    "type": "audio/mpeg",
+    "bytes": 180551,
+    "seconds": 18.051
+   },
+   {
+    "id": "capl05s32",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.1,
+      "text": "You sit on a hiring panel with two\ncolleagues."
+     },
+     {
+      "start": 3.1,
+      "end": 8.399,
+      "text": "After a strong interview, one panelist\nsays the candidate does not seem like a"
+     },
+     {
+      "start": 8.399,
+      "end": 9.569,
+      "text": "good culture fit."
+     },
+     {
+      "start": 9.569,
+      "end": 11.186,
+      "text": "The other panelist nods."
+     },
+     {
+      "start": 11.511,
+      "end": 16.554,
+      "text": "The candidate's answers match the job\ncriteria well, and the panel is about to"
+     },
+     {
+      "start": 16.554,
+      "end": 17.209,
+      "text": "rate them."
      }
     ]
    },

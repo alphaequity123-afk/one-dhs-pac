@@ -112,7 +112,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at ethical leadership, how it can advance equity, and where it can get in the way. Public service runs on trust, and at DHS the people we serve, our colleagues and taxpayers all count on leaders to keep it."
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at ethical leadership, how it can advance equity, and where it can get in the way. Public service runs on trust, and at DHS the people we serve, our colleagues and taxpayers all count on leaders to keep it.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
       }
      },
      {
@@ -467,7 +469,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff."
+       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
       }
      },
      {
@@ -607,7 +611,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Over the next few minutes, we will look at what ethical leadership is and how it shows up. We will see where it moves equity forward and where it can stall. Then you will try it in an example from your own role."
+       "script": "Over the next few minutes, we will look at what ethical leadership is and how it shows up. We will see where it moves equity forward and where it can stall. Then you will try it in an example from your own role.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
       }
      }
     ]
@@ -645,11 +651,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople15",
+        "media": "picphoto02",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "57% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
@@ -968,14 +974,16 @@
        }
       ],
       "narration": {
-       "script": "Ethical leadership is less a technique and more a foundation. Every decision rests on clear principles like integrity, fairness, honesty and accountability. It has two sides. One is your own character, like telling the truth even when it shows a mistake. The other is using your role to make those values real for everyone. Your authority becomes a public trust, held for staff, the people we serve and taxpayers."
+       "script": "Ethical leadership is less a technique and more a foundation. Every decision rests on clear principles like integrity, fairness, honesty and accountability. It has two sides. One is your own character, like telling the truth even when it shows a mistake. The other is using your role to make those values real for everyone. Your authority becomes a public trust, held for staff, the people we serve and taxpayers.",
+       "media": "audl02s01",
+       "captions": "capl02s01"
       }
      },
      {
       "id": "l02s02sl",
       "number": 5,
       "title": "What you would notice",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -993,12 +1001,12 @@
        {
         "kind": "shape",
         "id": "l02s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1007,42 +1015,88 @@
        {
         "kind": "text",
         "id": "l02s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Explains the values behind hard choices"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "The same rules at every rank"
+            "text": "Explains the values behind hard choices",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "The same rules at every rank",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1053,32 +1107,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople03",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p009",
         "name": "What you would notice (1 of 2)",
         "kind": "panel",
         "heading": "What you would notice (1 of 2)",
@@ -1091,7 +1129,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1128,7 +1166,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b011",
           "name": "Next page",
           "box": {
            "x": 702,
@@ -1143,7 +1181,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p007"
              }
             ]
            }
@@ -1152,7 +1190,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p007",
         "name": "What you would notice (2 of 2)",
         "kind": "panel",
         "heading": "What you would notice (2 of 2)",
@@ -1165,7 +1203,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1204,7 +1242,9 @@
        }
       ],
       "narration": {
-       "script": "Watch how an ethical leader handles a hard trade-off, like a budget cut. They name the values that compete, and they explain why they chose the path they did. You would also notice that the rules hold for everyone. Respect, purchasing rules and conflicts of interest count the same at every level. A senior leader, a top performer and a new hire all meet the same bar."
+       "script": "Watch how an ethical leader handles a hard trade-off, like a budget cut. They name the values that compete, and they explain why they chose the path they did. You would also notice that the rules hold for everyone. Respect, purchasing rules and conflicts of interest count the same at every level. A senior leader, a top performer and a new hire all meet the same bar.",
+       "media": "audl02s02",
+       "captions": "capl02s02"
       }
      },
      {
@@ -1381,14 +1421,16 @@
        }
       ],
       "narration": {
-       "script": "When a leader makes their reasons visible, staff can predict how that leader will act under pressure. That steadiness builds trust. People know the rules apply to everyone, and that raising a concern will not cost them. There is a catch, though. Treating every situation the same can miss real differences in what people need. Fair does not always mean identical."
+       "script": "When a leader makes their reasons visible, staff can predict how that leader will act under pressure. That steadiness builds trust. People know the rules apply to everyone, and that raising a concern will not cost them. There is a catch, though. Treating every situation the same can miss real differences in what people need. Fair does not always mean identical.",
+       "media": "audl02s03",
+       "captions": "capl02s03"
       }
      },
      {
       "id": "l02s04sl",
       "number": 7,
       "title": "Where it helps most",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1404,30 +1446,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "63% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1435,43 +1461,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Essential where public money and trust are at stake"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Staff raise small risks early"
+            "text": "Essential where public money and trust are at stake",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Staff raise small risks early",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1482,7 +1554,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -1491,7 +1563,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p009",
         "name": "Where it helps most (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (1 of 2)",
@@ -1504,7 +1576,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1534,7 +1606,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b011",
           "name": "Next page",
           "box": {
            "x": 743,
@@ -1549,7 +1621,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p007"
              }
             ]
            }
@@ -1558,7 +1630,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p007",
         "name": "Where it helps most (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (2 of 2)",
@@ -1571,7 +1643,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1603,7 +1675,9 @@
        }
       ],
       "narration": {
-       "script": "Ethical leadership matters everywhere, and in government and human services it is not optional. Picture an agency facing outside scrutiny or a sudden failure. A history of ethical leadership protects its standing and staff morale. Use it on purpose every day, not only in a crisis. When staff see leaders refuse to cut corners on safety or fair treatment, they speak up early. Risks get raised while they are still small."
+       "script": "Ethical leadership matters everywhere, and in government and human services it is not optional. Picture an agency facing outside scrutiny or a sudden failure. A history of ethical leadership protects its standing and staff morale. Use it on purpose every day, not only in a crisis. When staff see leaders refuse to cut corners on safety or fair treatment, they speak up early. Risks get raised while they are still small.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
       }
      },
      {
@@ -1869,7 +1943,9 @@
        }
       ],
       "narration": {
-       "script": "Ethical leadership can slide into rigidity. Most hard calls in public service are not good against bad. They are good against good, like fast access for clients and strong fraud prevention. Treating every disagreement as a moral fight shuts down honest discussion. The quieter risk is a blind spot. A leader who knows they mean to be fair may assume their policies cannot produce unfair results."
+       "script": "Ethical leadership can slide into rigidity. Most hard calls in public service are not good against bad. They are good against good, like fast access for clients and strong fraud prevention. Treating every disagreement as a moral fight shuts down honest discussion. The quieter risk is a blind spot. A leader who knows they mean to be fair may assume their policies cannot produce unfair results.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
       }
      }
     ]
@@ -1882,7 +1958,7 @@
       "id": "l03s01sl",
       "number": 9,
       "title": "How it advances equity",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1900,12 +1976,12 @@
        {
         "kind": "shape",
         "id": "l03s01x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1914,42 +1990,88 @@
        {
         "kind": "text",
         "id": "l03s01x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Equity treated as a duty, not a trend"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Respect expected at every rank"
+            "text": "Equity treated as a duty, not a trend",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Respect expected at every rank",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s01b012",
+        "id": "l03s01b015",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1960,32 +2082,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s01p009"
+            "panel": "l03s01p012"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople23",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s01p009",
+        "id": "l03s01p012",
         "name": "How it advances equity (1 of 3)",
         "kind": "panel",
         "heading": "How it advances equity (1 of 3)",
@@ -1998,7 +2104,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x010",
+          "id": "l03s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2045,7 +2151,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b011",
+          "id": "l03s01b014",
           "name": "Next page",
           "box": {
            "x": 697,
@@ -2060,7 +2166,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p006"
+              "panel": "l03s01p009"
              }
             ]
            }
@@ -2069,7 +2175,7 @@
         ]
        },
        {
-        "id": "l03s01p006",
+        "id": "l03s01p009",
         "name": "How it advances equity (2 of 3)",
         "kind": "panel",
         "heading": "How it advances equity (2 of 3)",
@@ -2082,7 +2188,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x007",
+          "id": "l03s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2112,7 +2218,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b008",
+          "id": "l03s01b011",
           "name": "Next page",
           "box": {
            "x": 697,
@@ -2127,7 +2233,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p004"
+              "panel": "l03s01p007"
              }
             ]
            }
@@ -2136,7 +2242,7 @@
         ]
        },
        {
-        "id": "l03s01p004",
+        "id": "l03s01p007",
         "name": "How it advances equity (3 of 3)",
         "kind": "panel",
         "heading": "How it advances equity (3 of 3)",
@@ -2149,7 +2255,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x005",
+          "id": "l03s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2181,7 +2287,9 @@
        }
       ],
       "narration": {
-       "script": "Ethical leadership gives equity a backbone. It treats equity and accessibility as duties of fairness and public trust. So the commitment holds when budgets tighten or priorities shift. It also ends double standards. A high performer who belittles colleagues or ignores accommodations is held to the same standard as anyone else. And people who report bias or barriers are protected, not quietly sidelined."
+       "script": "Ethical leadership gives equity a backbone. It treats equity and accessibility as duties of fairness and public trust. So the commitment holds when budgets tighten or priorities shift. It also ends double standards. A high performer who belittles colleagues or ignores accommodations is held to the same standard as anyone else. And people who report bias or barriers are protected, not quietly sidelined.",
+       "media": "audl03s01",
+       "captions": "capl03s01"
       }
      },
      {
@@ -2433,7 +2541,9 @@
        }
       ],
       "narration": {
-       "script": "Two blind spots can get in the way. The first is mistaking sameness for fairness. In an uneven system, treating everyone identically keeps existing gaps in place. The second is defensiveness. Say you hear that a policy you championed has an unfair impact by race or disability. That can feel like a judgment of your character. If a leader pushes back instead of getting curious, staff stop raising those concerns."
+       "script": "Two blind spots can get in the way. The first is mistaking sameness for fairness. In an uneven system, treating everyone identically keeps existing gaps in place. The second is defensiveness. Say you hear that a policy you championed has an unfair impact by race or disability. That can feel like a judgment of your character. If a leader pushes back instead of getting curious, staff stop raising those concerns.",
+       "media": "audl03s02",
+       "captions": "capl03s02"
       }
      },
      {
@@ -2718,7 +2828,9 @@
        }
       ],
       "narration": {
-       "script": "Here are three moves. First, make equity part of what ethical leadership means. Fair access, disability inclusion and reducing bias belong in the standards for leaders. Second, separate intent from impact. Equity feedback is not an attack on your character. It is useful information that helps you keep your own commitment to fairness. Third, when values collide, ask who carries the heaviest burden, and whether they had a voice."
+       "script": "Here are three moves. First, make equity part of what ethical leadership means. Fair access, disability inclusion and reducing bias belong in the standards for leaders. Second, separate intent from impact. Equity feedback is not an attack on your character. It is useful information that helps you keep your own commitment to fairness. Third, when values collide, ask who carries the heaviest burden, and whether they had a voice.",
+       "media": "audl03s03",
+       "captions": "capl03s03"
       }
      },
      {
@@ -2821,7 +2933,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "CLAS Standard nine is about goals, policies and management accountability built into daily operations. Ethical leadership supports it directly. It turns values into clear standards, and it holds every rank to them, senior leaders included. It goes further when fair access and disability inclusion are part of what leaders are held to. Then equity is not a side project. It is part of the job we answer for."
+       "script": "CLAS Standard nine is about goals, policies and management accountability built into daily operations. Ethical leadership supports it directly. It turns values into clear standards, and it holds every rank to them, senior leaders included. It goes further when fair access and disability inclusion are part of what leaders are held to. Then equity is not a side project. It is part of the job we answer for.",
+       "media": "audl03s04",
+       "captions": "capl03s04"
       }
      }
     ]
@@ -3092,7 +3206,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there."
+       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there.",
+       "media": "audl04s01",
+       "captions": "capl04s01"
       }
      },
      {
@@ -3141,7 +3257,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Tomorrow, pick one recent decision you made, large or small. Ask one person it touched how it landed for them. Then listen without defending. You may hear something you did not expect. That is the whole idea. Impact is useful information. It helps you live up to your own values."
+       "script": "Tomorrow, pick one recent decision you made, large or small. Ask one person it touched how it landed for them. Then listen without defending. You may hear something you did not expect. That is the whole idea. Impact is useful information. It helps you live up to your own values.",
+       "media": "audl04s02",
+       "captions": "capl04s02"
       }
      },
      {
@@ -3550,7 +3668,9 @@
        }
       ],
       "narration": {
-       "script": "Here are three commitments. Pick the one you will keep this week, the one that fits the work in front of you. Small and real is better than big and someday. Then put a time on your calendar to do it.\n\nChoose one thing you will do this week.\n\nI will explain the values behind my next hard decision to those affected.\n\nI will thank the next person who raises a concern, then follow up.\n\nI will ask who bears the heaviest burden before my next decision."
+       "script": "Here are three commitments. Pick the one you will keep this week, the one that fits the work in front of you. Small and real is better than big and someday. Then put a time on your calendar to do it.\n\nChoose one thing you will do this week.\n\nI will explain the values behind my next hard decision to those affected.\n\nI will thank the next person who raises a concern, then follow up.\n\nI will ask who bears the heaviest burden before my next decision.",
+       "media": "audl04s03",
+       "captions": "capl04s03"
       }
      },
      {
@@ -3629,7 +3749,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "If you carry one idea from this course, let it be this. Ethical leadership is more than being a good person. It means making fairness real for everyone, at every rank. And it means staying curious when someone shows you a gap, because intent and impact are not the same. Thank you for the time you gave to this, and for the trust you keep every day."
+       "script": "If you carry one idea from this course, let it be this. Ethical leadership is more than being a good person. It means making fairness real for everyone, at every rank. And it means staying curious when someone shows you a gap, because intent and impact are not the same. Thank you for the time you gave to this, and for the trust you keep every day.",
+       "media": "audl04s04",
+       "captions": "capl04s04"
       }
      },
      {
@@ -3723,7 +3845,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning."
+       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning.",
+       "media": "audl04s05",
+       "captions": "capl04s05"
       }
      },
      {
@@ -4545,7 +4669,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -4559,7 +4683,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -4581,21 +4705,23 @@
         "id": "l05s02x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto06c",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
+        "focus": "67% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "After a team meeting, a coworker quietly tells you that a joke you made about a disability landed badly. Two colleagues felt singled out. You meant it lightly, and you think of yourself as someone who treats everyone fairly."
+       "script": "After a team meeting, a coworker quietly tells you that a joke you made about a disability landed badly. Two colleagues felt singled out. You meant it lightly, and you think of yourself as someone who treats everyone fairly.",
+       "media": "audl05s02",
+       "captions": "capl05s02"
       }
      },
      {
@@ -5171,16 +5297,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto10c",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
-        "focus": "94% 50%",
-        "alt": "Two people at work together."
+        "focus": "11% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You prepare packets for a monthly team meeting. Your office hands them out at the start, so everyone gets them at the same time. A team member who uses a screen reader asks for an accessible version two days ahead. A coworker says that would not be fair to others."
+       "script": "You prepare packets for a monthly team meeting. Your office hands them out at the start, so everyone gets them at the same time. A team member who uses a screen reader asks for an accessible version two days ahead. A coworker says that would not be fair to others.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
@@ -5756,16 +5884,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople01",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "27% 50%",
-        "alt": "Two people at work together."
+        "focus": "71% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You prepare a report showing that approval rates for a program differ sharply by the language people speak. A manager asks you to leave that breakdown out of the version going to senior leaders. The manager worries it will cause alarm before anyone understands it."
+       "script": "You prepare a report showing that approval rates for a program differ sharply by the language people speak. A manager asks you to leave that breakdown out of the version going to senior leaders. The manager worries it will cause alarm before anyone understands it.",
+       "media": "audl05s08",
+       "captions": "capl05s08"
       }
      },
      {
@@ -6341,16 +6471,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople06",
+        "media": "picphoto13b",
         "fit": "fill",
         "role": "picture",
-        "focus": "27% 50%",
-        "alt": "A person at work."
+        "focus": "89% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You notice that a renewal notice your unit sent last week lists a deadline two weeks too early. The notice also went out in several translated versions. No one else seems to have caught it yet, and your unit is already behind on calls."
+       "script": "You notice that a renewal notice your unit sent last week lists a deadline two weeks too early. The notice also went out in several translated versions. No one else seems to have caught it yet, and your unit is already behind on calls.",
+       "media": "audl05s11",
+       "captions": "capl05s11"
       }
      },
      {
@@ -6885,7 +7017,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -6899,7 +7031,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -6921,21 +7053,23 @@
         "id": "l05s14x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picpeople11",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "81% 50%",
+        "focus": "15% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You work in human resources. An employee brings you a complaint that a well-regarded senior manager makes dismissive comments about staff with disabilities. A colleague hints that this employee is known for being difficult. The senior manager is respected across the agency."
+       "script": "You work in human resources. An employee brings you a complaint that a well-regarded senior manager makes dismissive comments about staff with disabilities. A colleague hints that this employee is known for being difficult. The senior manager is respected across the agency.",
+       "media": "audl05s14",
+       "captions": "capl05s14"
       }
      },
      {
@@ -7511,16 +7645,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople16",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "14% 50%",
+        "focus": "0% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Budgets are tight, and senior leaders are weighing cuts. One proposal pauses a planned expansion of interpreter and translation services to protect other programs. Some colleagues see the pause as practical. Others see it as a step back on equity. You will help make the final call this month."
+       "script": "Budgets are tight, and senior leaders are weighing cuts. One proposal pauses a planned expansion of interpreter and translation services to protect other programs. Some colleagues see the pause as practical. Others see it as a step back on equity. You will help make the final call this month.",
+       "media": "audl05s17",
+       "captions": "capl05s17"
       }
      },
      {
@@ -8096,16 +8232,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople21",
+        "media": "picpeople07",
         "fit": "fill",
         "role": "picture",
-        "focus": "7% 50%",
+        "focus": "83% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You sit on a panel reviewing grant applications. Several small community organizations have applied for the first time. You learn that another panel member used to work for one of the larger applicants and has not mentioned it. The panel meets tomorrow to make final choices."
+       "script": "You sit on a panel reviewing grant applications. Several small community organizations have applied for the first time. You learn that another panel member used to work for one of the larger applicants and has not mentioned it. The panel meets tomorrow to make final choices.",
+       "media": "audl05s20",
+       "captions": "capl05s20"
       }
      },
      {
@@ -8681,16 +8819,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople26",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "11% 50%",
+        "focus": "14% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "An investigator on your team raises a concern. The way your unit picks providers for extra audits seems to land on small, culturally specific providers far more often than large ones. The method has been in place for years, and you helped design it."
+       "script": "An investigator on your team raises a concern. The way your unit picks providers for extra audits seems to land on small, culturally specific providers far more often than large ones. The method has been in place for years, and you helped design it.",
+       "media": "audl05s23",
+       "captions": "capl05s23"
       }
      },
      {
@@ -9266,16 +9406,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto14",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "60% 50%",
-        "alt": "Two people at work together."
+        "focus": "87% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A supervisor who reports to you leads the unit with the best results. Several staff tell you this supervisor jokes about a colleague’s accent and brushes off accommodation requests. They ask you not to share their names. You know this supervisor well and have always found them fair."
+       "script": "A supervisor who reports to you leads the unit with the best results. Several staff tell you this supervisor jokes about a colleague’s accent and brushes off accommodation requests. They ask you not to share their names. You know this supervisor well and have always found them fair.",
+       "media": "audl05s26",
+       "captions": "capl05s26"
       }
      },
      {
@@ -9851,16 +9993,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto05",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
-        "focus": "71% 50%",
+        "focus": "23% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You helped write a new policy that changes how people renew their benefits. A community partner tells you the new steps are hard for many disabled people to complete, and some are losing coverage. You worked hard to make the policy fair, and the feedback stings."
+       "script": "You helped write a new policy that changes how people renew their benefits. A community partner tells you the new steps are hard for many disabled people to complete, and some are losing coverage. You worked hard to make the policy fair, and the feedback stings.",
+       "media": "audl05s29",
+       "captions": "capl05s29"
       }
      },
      {
@@ -10436,16 +10580,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto01b",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
-        "focus": "52% 50%",
+        "focus": "0% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are hiring for an open caseworker position. One of your strongest candidates is Deaf and asks for a sign language interpreter for the interview. A panel member worries that changing anything for one candidate could look unfair to the others. The interviews start next week."
+       "script": "You are hiring for an open caseworker position. One of your strongest candidates is Deaf and asks for a sign language interpreter for the interview. A panel member worries that changing anything for one candidate could look unfair to the others. The interviews start next week.",
+       "media": "audl05s32",
+       "captions": "capl05s32"
       }
      },
      {
@@ -10963,8 +11109,8 @@
       "id": "l06s01sl",
       "number": 54,
       "title": "Hear it in conversation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "extra": true,
       "objects": [
        {
@@ -10980,28 +11126,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s01x003",
-        "name": "Words",
+        "id": "l06s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -11014,24 +11146,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11078,114 +11194,24 @@
     "alt": "Three colleagues lay a row of folders along a meeting table."
    },
    {
-    "id": "picpeople15",
+    "id": "picphoto02",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/african-american.webp",
+    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
     "type": "image/webp",
-    "bytes": 591408,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person talks over a map while a colleague takes notes."
+    "bytes": 201844,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Two colleagues work through a document together."
    },
    {
-    "id": "picpeople03",
+    "id": "picphoto14b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/american.webp",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
     "type": "image/webp",
-    "bytes": 633870,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three colleagues talk at a table with notebooks."
-   },
-   {
-    "id": "picpeople13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/liberian.webp",
-    "type": "image/webp",
-    "bytes": 560354,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues talk by an elevator, one with a folder."
-   },
-   {
-    "id": "picpeople23",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/french.webp",
-    "type": "image/webp",
-    "bytes": 595646,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a leaflet together beside a rack of leaflets."
-   },
-   {
-    "id": "picphoto06c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-c.webp",
-    "type": "image/webp",
-    "bytes": 146136,
+    "bytes": 198474,
     "width": 2560,
     "height": 1440,
-    "alt": "A man makes a point with both hands while two people listen at an evening meeting."
-   },
-   {
-    "id": "picphoto10c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
-    "type": "image/webp",
-    "bytes": 135194,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man in headphones and a colleague talk while he works at a laptop."
-   },
-   {
-    "id": "picpeople01",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/minnesota.webp",
-    "type": "image/webp",
-    "bytes": 651618,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people talk over a map at a table."
-   },
-   {
-    "id": "picpeople06",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/hmong.webp",
-    "type": "image/webp",
-    "bytes": 750524,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues look at a planning notebook together."
-   },
-   {
-    "id": "picpeople11",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
-    "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
-   },
-   {
-    "id": "picpeople16",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/chinese.webp",
-    "type": "image/webp",
-    "bytes": 526402,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a page together."
-   },
-   {
-    "id": "picpeople21",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/alaska-native.webp",
-    "type": "image/webp",
-    "bytes": 498472,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues go over a planning calendar together."
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
    },
    {
     "id": "picpeople26",
@@ -11208,24 +11234,1347 @@
     "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
-    "id": "picphoto01b",
+    "id": "picphoto13b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
     "type": "image/webp",
-    "bytes": 265448,
+    "bytes": 176890,
     "width": 2560,
     "height": 1440,
-    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
+    "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
-    "id": "picphoto05c",
+    "id": "picpeople19",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
-    "bytes": 219444,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man listens to a young woman who has a tablet in front of her."
+    "bytes": 666104,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check a page beside a copier."
+   },
+   {
+    "id": "picpeople03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/american.webp",
+    "type": "image/webp",
+    "bytes": 633870,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with notebooks."
+   },
+   {
+    "id": "picpeople07",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/thai.webp",
+    "type": "image/webp",
+    "bytes": 839548,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check figures on a page with a calculator."
+   },
+   {
+    "id": "picpeople10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "type": "image/webp",
+    "bytes": 660284,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picpeople02",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ethiopian.webp",
+    "type": "image/webp",
+    "bytes": 515014,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare two pages at a desk."
+   },
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/cover.mp3",
+    "type": "audio/mpeg",
+    "bytes": 336502,
+    "seconds": 33.646
+   },
+   {
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 6,
+      "end": 7.344,
+      "text": "Hello, and welcome."
+     },
+     {
+      "start": 7.344,
+      "end": 12.893,
+      "text": "I'm the Equity and Inclusion Operations\nConsultant here at DHS, working in the"
+     },
+     {
+      "start": 12.893,
+      "end": 14.983,
+      "text": "Disability Services Division."
+     },
+     {
+      "start": 15.789,
+      "end": 20.851,
+      "text": "In this short course, we'll look at\nethical leadership, how it can advance"
+     },
+     {
+      "start": 20.851,
+      "end": 23.624,
+      "text": "equity, and where it can get in the way."
+     },
+     {
+      "start": 23.922,
+      "end": 29.322,
+      "text": "Public service runs on trust, and at DHS\nthe people we serve, our colleagues and"
+     },
+     {
+      "start": 29.322,
+      "end": 32.193,
+      "text": "taxpayers all count on leaders to keep it."
+     }
+    ]
+   },
+   {
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/role.mp3",
+    "type": "audio/mpeg",
+    "bytes": 129090,
+    "seconds": 12.904
+   },
+   {
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.877,
+      "text": "Before we begin, choose the role closest\nto your work."
+     },
+     {
+      "start": 3.877,
+      "end": 7.108,
+      "text": "The example later in this course will fit\nit."
+     },
+     {
+      "start": 7.422,
+      "end": 12.039,
+      "text": "If you lead without a title, or your role\nis not listed, choose All staff."
+     }
+    ]
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/objectives.mp3",
+    "type": "audio/mpeg",
+    "bytes": 146853,
+    "seconds": 14.681
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.144,
+      "text": "Over the next few minutes, we will look at\nwhat ethical leadership is and how it"
+     },
+     {
+      "start": 5.144,
+      "end": 5.73,
+      "text": "shows up."
+     },
+     {
+      "start": 5.73,
+      "end": 9.869,
+      "text": "We will see where it moves equity forward\nand where it can stall."
+     },
+     {
+      "start": 10.178,
+      "end": 13.821,
+      "text": "Then you will try it in an example from\nyour own role."
+     }
+    ]
+   },
+   {
+    "id": "audl02s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/brief.mp3",
+    "type": "audio/mpeg",
+    "bytes": 314037,
+    "seconds": 31.399
+   },
+   {
+    "id": "capl02s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 7.078,
+      "text": "Ethical leadership is less a technique and\nmore a foundation."
+     },
+     {
+      "start": 7.078,
+      "end": 12.561,
+      "text": "Every decision rests on clear principles\nlike integrity, fairness, honesty and"
+     },
+     {
+      "start": 12.561,
+      "end": 13.629,
+      "text": "accountability."
+     },
+     {
+      "start": 13.629,
+      "end": 14.814,
+      "text": "It has two sides."
+     },
+     {
+      "start": 15.138,
+      "end": 20.013,
+      "text": "One is your own character, like telling\nthe truth even when it shows a mistake."
+     },
+     {
+      "start": 20.013,
+      "end": 24.209,
+      "text": "The other is using your role to make those\nvalues real for everyone."
+     },
+     {
+      "start": 24.516,
+      "end": 29.861,
+      "text": "Your authority becomes a public trust,\nheld for staff, the people we serve and"
+     },
+     {
+      "start": 29.861,
+      "end": 30.555,
+      "text": "taxpayers."
+     }
+    ]
+   },
+   {
+    "id": "audl02s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/notice.mp3",
+    "type": "audio/mpeg",
+    "bytes": 252127,
+    "seconds": 25.208
+   },
+   {
+    "id": "capl02s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.813,
+      "text": "Watch how an ethical leader handles a hard\ntrade-off, like a budget cut."
+     },
+     {
+      "start": 4.813,
+      "end": 10.222,
+      "text": "They name the values that compete, and\nthey explain why they chose the path they"
+     },
+     {
+      "start": 10.222,
+      "end": 10.496,
+      "text": "did."
+     },
+     {
+      "start": 10.8,
+      "end": 14.231,
+      "text": "You would also notice that the rules hold\nfor everyone."
+     },
+     {
+      "start": 14.231,
+      "end": 19.347,
+      "text": "Respect, purchasing rules and conflicts of\ninterest count the same at every level."
+     },
+     {
+      "start": 19.644,
+      "end": 24.353,
+      "text": "A senior leader, a top performer and a new\nhire all meet the same bar."
+     }
+    ]
+   },
+   {
+    "id": "audl02s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 251343,
+    "seconds": 25.13
+   },
+   {
+    "id": "capl02s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 6.032,
+      "text": "When a leader makes their reasons visible,\nstaff can predict how that leader will act"
+     },
+     {
+      "start": 6.032,
+      "end": 7.109,
+      "text": "under pressure."
+     },
+     {
+      "start": 7.109,
+      "end": 9.15,
+      "text": "That steadiness builds trust."
+     },
+     {
+      "start": 9.467,
+      "end": 14.732,
+      "text": "People know the rules apply to everyone,\nand that raising a concern will not cost"
+     },
+     {
+      "start": 14.732,
+      "end": 15.061,
+      "text": "them."
+     },
+     {
+      "start": 15.061,
+      "end": 16.668,
+      "text": "There is a catch, though."
+     },
+     {
+      "start": 16.978,
+      "end": 21.998,
+      "text": "Treating every situation the same can miss\nreal differences in what people need."
+     },
+     {
+      "start": 21.998,
+      "end": 24.257,
+      "text": "Fair does not always mean identical."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/helps.mp3",
+    "type": "audio/mpeg",
+    "bytes": 323180,
+    "seconds": 32.313
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 6.748,
+      "text": "Ethical leadership matters everywhere, and\nin government and human services it is not"
+     },
+     {
+      "start": 6.748,
+      "end": 7.471,
+      "text": "optional."
+     },
+     {
+      "start": 7.471,
+      "end": 12.346,
+      "text": "Picture an agency facing outside scrutiny\nor a sudden failure."
+     },
+     {
+      "start": 12.667,
+      "end": 17.562,
+      "text": "A history of ethical leadership protects\nits standing and staff morale."
+     },
+     {
+      "start": 17.562,
+      "end": 21.009,
+      "text": "Use it on purpose every day, not only in a\ncrisis."
+     },
+     {
+      "start": 21.333,
+      "end": 27.113,
+      "text": "When staff see leaders refuse to cut\ncorners on safety or fair treatment, they"
+     },
+     {
+      "start": 27.113,
+      "end": 28.239,
+      "text": "speak up early."
+     },
+     {
+      "start": 28.239,
+      "end": 31.471,
+      "text": "Risks get raised while they are still\nsmall."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/fallsShort.mp3",
+    "type": "audio/mpeg",
+    "bytes": 273547,
+    "seconds": 27.35
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.168,
+      "text": "Ethical leadership can slide into\nrigidity."
+     },
+     {
+      "start": 3.168,
+      "end": 7.515,
+      "text": "Most hard calls in public service are not\ngood against bad."
+     },
+     {
+      "start": 7.515,
+      "end": 12.948,
+      "text": "They are good against good, like fast\naccess for clients and strong fraud"
+     },
+     {
+      "start": 12.948,
+      "end": 13.778,
+      "text": "prevention."
+     },
+     {
+      "start": 14.089,
+      "end": 18.452,
+      "text": "Treating every disagreement as a moral\nfight shuts down honest discussion."
+     },
+     {
+      "start": 18.452,
+      "end": 20.398,
+      "text": "The quieter risk is a blind spot."
+     },
+     {
+      "start": 20.711,
+      "end": 25.566,
+      "text": "A leader who knows they mean to be fair\nmay assume their policies cannot produce"
+     },
+     {
+      "start": 25.566,
+      "end": 26.488,
+      "text": "unfair results."
+     }
+    ]
+   },
+   {
+    "id": "audl03s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/advances.mp3",
+    "type": "audio/mpeg",
+    "bytes": 328404,
+    "seconds": 32.836
+   },
+   {
+    "id": "capl03s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 5.827,
+      "text": "Ethical leadership gives equity a\nbackbone."
+     },
+     {
+      "start": 5.827,
+      "end": 10.991,
+      "text": "It treats equity and accessibility as\nduties of fairness and public trust."
+     },
+     {
+      "start": 10.991,
+      "end": 15.526,
+      "text": "So the commitment holds when budgets\ntighten or priorities shift."
+     },
+     {
+      "start": 15.849,
+      "end": 17.934,
+      "text": "It also ends double standards."
+     },
+     {
+      "start": 17.934,
+      "end": 23.664,
+      "text": "A high performer who belittles colleagues\nor ignores accommodations is held to the"
+     },
+     {
+      "start": 23.664,
+      "end": 25.716,
+      "text": "same standard as anyone else."
+     },
+     {
+      "start": 26.027,
+      "end": 31.98,
+      "text": "And people who report bias or barriers are\nprotected, not quietly sidelined."
+     }
+    ]
+   },
+   {
+    "id": "audl03s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/getsInWay.mp3",
+    "type": "audio/mpeg",
+    "bytes": 299147,
+    "seconds": 29.91
+   },
+   {
+    "id": "capl03s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.486,
+      "text": "Two blind spots can get in the way."
+     },
+     {
+      "start": 2.486,
+      "end": 5.681,
+      "text": "The first is mistaking sameness for\nfairness."
+     },
+     {
+      "start": 5.681,
+      "end": 11.363,
+      "text": "In an uneven system, treating everyone\nidentically keeps existing gaps in place."
+     },
+     {
+      "start": 11.363,
+      "end": 13.351,
+      "text": "The second is defensiveness."
+     },
+     {
+      "start": 13.644,
+      "end": 18.973,
+      "text": "Say you hear that a policy you championed\nhas an unfair impact by race or"
+     },
+     {
+      "start": 18.973,
+      "end": 19.787,
+      "text": "disability."
+     },
+     {
+      "start": 19.787,
+      "end": 23.256,
+      "text": "That can feel like a judgment of your\ncharacter."
+     },
+     {
+      "start": 23.556,
+      "end": 28.481,
+      "text": "If a leader pushes back instead of getting\ncurious, staff stop raising those"
+     },
+     {
+      "start": 28.481,
+      "end": 29.072,
+      "text": "concerns."
+     }
+    ]
+   },
+   {
+    "id": "audl03s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/whatToDo.mp3",
+    "type": "audio/mpeg",
+    "bytes": 324225,
+    "seconds": 32.418
+   },
+   {
+    "id": "capl03s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.666,
+      "text": "Here are three moves."
+     },
+     {
+      "start": 1.666,
+      "end": 6.186,
+      "text": "First, make equity part of what ethical\nleadership means."
+     },
+     {
+      "start": 6.186,
+      "end": 12.517,
+      "text": "Fair access, disability inclusion and\nreducing bias belong in the standards for"
+     },
+     {
+      "start": 12.517,
+      "end": 13.166,
+      "text": "leaders."
+     },
+     {
+      "start": 13.166,
+      "end": 16.021,
+      "text": "Second, separate intent from impact."
+     },
+     {
+      "start": 16.311,
+      "end": 19.393,
+      "text": "Equity feedback is not an attack on your\ncharacter."
+     },
+     {
+      "start": 19.393,
+      "end": 24.047,
+      "text": "It is useful information that helps you\nkeep your own commitment to fairness."
+     },
+     {
+      "start": 24.356,
+      "end": 30.223,
+      "text": "Third, when values collide, ask who\ncarries the heaviest burden, and whether"
+     },
+     {
+      "start": 30.223,
+      "end": 31.553,
+      "text": "they had a voice."
+     }
+    ]
+   },
+   {
+    "id": "audl03s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/clas.mp3",
+    "type": "audio/mpeg",
+    "bytes": 312208,
+    "seconds": 31.216
+   },
+   {
+    "id": "capl03s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.432,
+      "text": "CLAS Standard nine is about goals,\npolicies and management accountability"
+     },
+     {
+      "start": 5.432,
+      "end": 7.544,
+      "text": "built into daily operations."
+     },
+     {
+      "start": 7.544,
+      "end": 10.503,
+      "text": "Ethical leadership supports it directly."
+     },
+     {
+      "start": 10.8,
+      "end": 16.324,
+      "text": "It turns values into clear standards, and\nit holds every rank to them, senior"
+     },
+     {
+      "start": 16.324,
+      "end": 17.56,
+      "text": "leaders included."
+     },
+     {
+      "start": 17.867,
+      "end": 23.472,
+      "text": "It goes further when fair access and\ndisability inclusion are part of what"
+     },
+     {
+      "start": 23.472,
+      "end": 25.008,
+      "text": "leaders are held to."
+     },
+     {
+      "start": 25.008,
+      "end": 27.564,
+      "text": "Then equity is not a side project."
+     },
+     {
+      "start": 27.867,
+      "end": 30.354,
+      "text": "It is part of the job we answer for."
+     }
+    ]
+   },
+   {
+    "id": "audl04s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/example.mp3",
+    "type": "audio/mpeg",
+    "bytes": 95653,
+    "seconds": 9.561
+   },
+   {
+    "id": "capl04s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.262,
+      "text": "Now it's your turn."
+     },
+     {
+      "start": 1.262,
+      "end": 3.919,
+      "text": "Open the example for the role you chose."
+     },
+     {
+      "start": 3.919,
+      "end": 8.701,
+      "text": "You can also choose another role, to see\nhow the same ideas apply there."
+     }
+    ]
+   },
+   {
+    "id": "audl04s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/tomorrow.mp3",
+    "type": "audio/mpeg",
+    "bytes": 246119,
+    "seconds": 24.607
+   },
+   {
+    "id": "capl04s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 7.007,
+      "text": "Tomorrow, pick one recent decision you\nmade, large or small."
+     },
+     {
+      "start": 7.007,
+      "end": 10.42,
+      "text": "Ask one person it touched how it landed\nfor them."
+     },
+     {
+      "start": 10.42,
+      "end": 12.51,
+      "text": "Then listen without defending."
+     },
+     {
+      "start": 12.51,
+      "end": 15.436,
+      "text": "You may hear something you did not expect."
+     },
+     {
+      "start": 15.761,
+      "end": 17.761,
+      "text": "That is the whole idea."
+     },
+     {
+      "start": 17.761,
+      "end": 20.283,
+      "text": "Impact is useful information."
+     },
+     {
+      "start": 20.283,
+      "end": 23.761,
+      "text": "It helps you live up to your own values."
+     }
+    ]
+   },
+   {
+    "id": "audl04s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/commit.mp3",
+    "type": "audio/mpeg",
+    "bytes": 141367,
+    "seconds": 14.132
+   },
+   {
+    "id": "capl04s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.792,
+      "text": "Here are three commitments."
+     },
+     {
+      "start": 1.792,
+      "end": 7.168,
+      "text": "Pick the one you will keep this week, the\none that fits the work in front of you."
+     },
+     {
+      "start": 7.168,
+      "end": 10.221,
+      "text": "Small and real is better than big and\nsomeday."
+     },
+     {
+      "start": 10.533,
+      "end": 13.29,
+      "text": "Then put a time on your calendar to do it."
+     }
+    ]
+   },
+   {
+    "id": "audl04s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/closing.mp3",
+    "type": "audio/mpeg",
+    "bytes": 318216,
+    "seconds": 31.817
+   },
+   {
+    "id": "capl04s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 1,
+      "end": 4.946,
+      "text": "If you carry one idea from this course,\nlet it be this."
+     },
+     {
+      "start": 4.946,
+      "end": 8.676,
+      "text": "Ethical leadership is more than being a\ngood person."
+     },
+     {
+      "start": 8.676,
+      "end": 12.837,
+      "text": "It means making fairness real for\neveryone, at every rank."
+     },
+     {
+      "start": 13.133,
+      "end": 18.154,
+      "text": "And it means staying curious when someone\nshows you a gap, because intent and impact"
+     },
+     {
+      "start": 18.154,
+      "end": 19.182,
+      "text": "are not the same."
+     },
+     {
+      "start": 19.489,
+      "end": 25.178,
+      "text": "Thank you for the time you gave to this,\nand for the trust you keep every day."
+     }
+    ]
+   },
+   {
+    "id": "audl04s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/end.mp3",
+    "type": "audio/mpeg",
+    "bytes": 93825,
+    "seconds": 9.378
+   },
+   {
+    "id": "capl04s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.536,
+      "text": "You've reached the end."
+     },
+     {
+      "start": 1.536,
+      "end": 6.845,
+      "text": "You can hear two colleagues talk about\nthis style, open the Resources, or start"
+     },
+     {
+      "start": 6.845,
+      "end": 8.547,
+      "text": "again from the beginning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-all-staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 148682,
+    "seconds": 14.864
+   },
+   {
+    "id": "capl05s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.147,
+      "text": "After a team meeting, a coworker quietly\ntells you that a joke you made about a"
+     },
+     {
+      "start": 5.147,
+      "end": 6.73,
+      "text": "disability landed badly."
+     },
+     {
+      "start": 6.73,
+      "end": 8.801,
+      "text": "Two colleagues felt singled out."
+     },
+     {
+      "start": 9.111,
+      "end": 13.592,
+      "text": "You meant it lightly, and you think of\nyourself as someone who treats everyone"
+     },
+     {
+      "start": 13.592,
+      "end": 13.999,
+      "text": "fairly."
+     }
+    ]
+   },
+   {
+    "id": "audl05s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-admin-support.mp3",
+    "type": "audio/mpeg",
+    "bytes": 176110,
+    "seconds": 17.607
+   },
+   {
+    "id": "capl05s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.928,
+      "text": "You prepare packets for a monthly team\nmeeting."
+     },
+     {
+      "start": 2.928,
+      "end": 7.913,
+      "text": "Your office hands them out at the start,\nso everyone gets them at the same time."
+     },
+     {
+      "start": 8.222,
+      "end": 13.237,
+      "text": "A team member who uses a screen reader\nasks for an accessible version two days"
+     },
+     {
+      "start": 13.237,
+      "end": 13.628,
+      "text": "ahead."
+     },
+     {
+      "start": 13.628,
+      "end": 16.744,
+      "text": "A coworker says that would not be fair to\nothers."
+     }
+    ]
+   },
+   {
+    "id": "audl05s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-data-research.mp3",
+    "type": "audio/mpeg",
+    "bytes": 176110,
+    "seconds": 17.607
+   },
+   {
+    "id": "capl05s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.27,
+      "text": "You prepare a report showing that approval\nrates for a program differ sharply by the"
+     },
+     {
+      "start": 5.27,
+      "end": 6.667,
+      "text": "language people speak."
+     },
+     {
+      "start": 6.978,
+      "end": 11.884,
+      "text": "A manager asks you to leave that breakdown\nout of the version going to senior"
+     },
+     {
+      "start": 11.884,
+      "end": 12.4,
+      "text": "leaders."
+     },
+     {
+      "start": 12.4,
+      "end": 16.75,
+      "text": "The manager worries it will cause alarm\nbefore anyone understands it."
+     }
+    ]
+   },
+   {
+    "id": "audl05s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-eligibility-public.mp3",
+    "type": "audio/mpeg",
+    "bytes": 159131,
+    "seconds": 15.909
+   },
+   {
+    "id": "capl05s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.399,
+      "text": "You notice that a renewal notice your unit\nsent last week lists a deadline two weeks"
+     },
+     {
+      "start": 5.399,
+      "end": 6.049,
+      "text": "too early."
+     },
+     {
+      "start": 6.049,
+      "end": 9.615,
+      "text": "The notice also went out in several\ntranslated versions."
+     },
+     {
+      "start": 9.911,
+      "end": 15.072,
+      "text": "No one else seems to have caught it yet,\nand your unit is already behind on calls."
+     }
+    ]
+   },
+   {
+    "id": "audl05s14",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-enterprise-services.mp3",
+    "type": "audio/mpeg",
+    "bytes": 188649,
+    "seconds": 18.86
+   },
+   {
+    "id": "capl05s14",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.655,
+      "text": "You work in human resources."
+     },
+     {
+      "start": 1.655,
+      "end": 6.194,
+      "text": "An employee brings you a complaint that a\nwell-regarded senior manager makes"
+     },
+     {
+      "start": 6.194,
+      "end": 9.16,
+      "text": "dismissive comments about staff with\ndisabilities."
+     },
+     {
+      "start": 9.467,
+      "end": 14.33,
+      "text": "A colleague hints that this employee is\nknown for being difficult."
+     },
+     {
+      "start": 14.33,
+      "end": 18.014,
+      "text": "The senior manager is respected across the\nagency."
+     }
+    ]
+   },
+   {
+    "id": "audl05s17",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-executive.mp3",
+    "type": "audio/mpeg",
+    "bytes": 200927,
+    "seconds": 20.088
+   },
+   {
+    "id": "capl05s17",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.647,
+      "text": "Budgets are tight, and senior leaders are\nweighing cuts."
+     },
+     {
+      "start": 3.647,
+      "end": 9.024,
+      "text": "One proposal pauses a planned expansion of\ninterpreter and translation services to"
+     },
+     {
+      "start": 9.024,
+      "end": 10.551,
+      "text": "protect other programs."
+     },
+     {
+      "start": 10.551,
+      "end": 13.351,
+      "text": "Some colleagues see the pause as\npractical."
+     },
+     {
+      "start": 13.644,
+      "end": 16.245,
+      "text": "Others see it as a step back on equity."
+     },
+     {
+      "start": 16.245,
+      "end": 19.247,
+      "text": "You will help make the final call this\nmonth."
+     }
+    ]
+   },
+   {
+    "id": "audl05s20",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-finance-contracts.mp3",
+    "type": "audio/mpeg",
+    "bytes": 183163,
+    "seconds": 18.312
+   },
+   {
+    "id": "capl05s20",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.216,
+      "text": "You sit on a panel reviewing grant\napplications."
+     },
+     {
+      "start": 3.216,
+      "end": 7.905,
+      "text": "Several small community organizations have\napplied for the first time."
+     },
+     {
+      "start": 8.222,
+      "end": 13.109,
+      "text": "You learn that another panel member used\nto work for one of the larger applicants"
+     },
+     {
+      "start": 13.109,
+      "end": 14.636,
+      "text": "and has not mentioned it."
+     },
+     {
+      "start": 14.636,
+      "end": 17.454,
+      "text": "The panel meets tomorrow to make final\nchoices."
+     }
+    ]
+   },
+   {
+    "id": "audl05s23",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-licensing-integrity.mp3",
+    "type": "audio/mpeg",
+    "bytes": 160176,
+    "seconds": 16.013
+   },
+   {
+    "id": "capl05s23",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.808,
+      "text": "An investigator on your team raises a\nconcern."
+     },
+     {
+      "start": 2.808,
+      "end": 7.365,
+      "text": "The way your unit picks providers for\nextra audits seems to land on small,"
+     },
+     {
+      "start": 7.365,
+      "end": 11.111,
+      "text": "culturally specific providers far more\noften than large ones."
+     },
+     {
+      "start": 11.422,
+      "end": 15.155,
+      "text": "The method has been in place for years,\nand you helped design it."
+     }
+    ]
+   },
+   {
+    "id": "audl05s26",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-managers.mp3",
+    "type": "audio/mpeg",
+    "bytes": 187604,
+    "seconds": 18.756
+   },
+   {
+    "id": "capl05s26",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.289,
+      "text": "A supervisor who reports to you leads the\nunit with the best results."
+     },
+     {
+      "start": 4.289,
+      "end": 8.973,
+      "text": "Several staff tell you this supervisor\njokes about a colleague's accent and"
+     },
+     {
+      "start": 8.973,
+      "end": 11.188,
+      "text": "brushes off accommodation requests."
+     },
+     {
+      "start": 11.511,
+      "end": 13.942,
+      "text": "They ask you not to share their names."
+     },
+     {
+      "start": 13.942,
+      "end": 17.908,
+      "text": "You know this supervisor well and have\nalways found them fair."
+     }
+    ]
+   },
+   {
+    "id": "audl05s29",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-policy-program.mp3",
+    "type": "audio/mpeg",
+    "bytes": 175588,
+    "seconds": 17.554
+   },
+   {
+    "id": "capl05s29",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.092,
+      "text": "You helped write a new policy that changes\nhow people renew their benefits."
+     },
+     {
+      "start": 4.4,
+      "end": 9.105,
+      "text": "A community partner tells you the new\nsteps are hard for many disabled people to"
+     },
+     {
+      "start": 9.105,
+      "end": 11.428,
+      "text": "complete, and some are losing coverage."
+     },
+     {
+      "start": 11.733,
+      "end": 16.708,
+      "text": "You worked hard to make the policy fair,\nand the feedback stings."
+     }
+    ]
+   },
+   {
+    "id": "audl05s32",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/ethical/example-supervisors.mp3",
+    "type": "audio/mpeg",
+    "bytes": 185776,
+    "seconds": 18.573
+   },
+   {
+    "id": "capl05s32",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.724,
+      "text": "You are hiring for an open caseworker\nposition."
+     },
+     {
+      "start": 2.724,
+      "end": 7.456,
+      "text": "One of your strongest candidates is Deaf\nand asks for a sign language interpreter"
+     },
+     {
+      "start": 7.456,
+      "end": 8.521,
+      "text": "for the interview."
+     },
+     {
+      "start": 8.844,
+      "end": 14.072,
+      "text": "A panel member worries that changing\nanything for one candidate could look"
+     },
+     {
+      "start": 14.072,
+      "end": 15.576,
+      "text": "unfair to the others."
+     },
+     {
+      "start": 15.576,
+      "end": 17.75,
+      "text": "The interviews start next week."
+     }
+    ]
    },
    {
     "id": "audl06s01",

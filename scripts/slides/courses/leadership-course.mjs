@@ -113,7 +113,11 @@ function captionsOf(chunks) {
 /** The recording of a piece, while its words are the ones recorded. */
 function voiceOf(piece) {
   const made = voices[piece.id];
-  if (!made || made.sha !== sha(piece.text) || !existsSync(join(root, "public", made.src))) return undefined;
+  // The mixer (scripts/storyline/leadership_export.py) adds the name of its mix to the words before it fingerprints
+  // them, so a recording's fingerprint is of the words and that name. Without this the builder took every recording
+  // for one whose words had changed, and built the courses silent.
+  const MIX = "audio-standard-2026-12-24-parts";
+  if (!made || ![sha(piece.text), sha(piece.text + MIX)].includes(made.sha) || !existsSync(join(root, "public", made.src))) return undefined;
   return { src: made.src, cues: captionsOf(made.chunks) };
 }
 

@@ -112,7 +112,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at charismatic leadership, how it can advance equity, and where it can get in the way. When a leader can move a room, people at DHS listen, so what happens after the speech matters just as much."
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at charismatic leadership, how it can advance equity, and where it can get in the way. When a leader can move a room, people at DHS listen, so what happens after the speech matters just as much.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
       }
      },
      {
@@ -467,7 +469,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff."
+       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
       }
      },
      {
@@ -607,7 +611,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "We’ll look at what charismatic leadership is and how it feels to the people who follow it. You’ll see where its energy helps, and where it can leave people out or let them down. Then you’ll practice with an example from your own role."
+       "script": "We’ll look at what charismatic leadership is and how it feels to the people who follow it. You’ll see where its energy helps, and where it can leave people out or let them down. Then you’ll practice with an example from your own role.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
       }
      }
     ]
@@ -968,14 +974,16 @@
        }
       ],
       "narration": {
-       "script": "Charismatic leadership draws its force from the leader as a person. Their conviction, presence and stories make people feel part of something urgent and important. People follow because of who the leader is, not only because of their title. That creates real energy, fast. It also creates fragility. When trust flows to one person instead of shared systems, momentum can fade when that person moves on."
+       "script": "Charismatic leadership draws its force from the leader as a person. Their conviction, presence and stories make people feel part of something urgent and important. People follow because of who the leader is, not only because of their title. That creates real energy, fast. It also creates fragility. When trust flows to one person instead of shared systems, momentum can fade when that person moves on.",
+       "media": "audl02s01",
+       "captions": "capl02s01"
       }
      },
      {
       "id": "l02s02sl",
       "number": 5,
       "title": "Stories, stages and bold goals",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -993,12 +1001,12 @@
        {
         "kind": "shape",
         "id": "l02s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1007,42 +1015,88 @@
        {
         "kind": "text",
         "id": "l02s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Vivid stories that stir urgency"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Town halls used to rally commitment"
+            "text": "Vivid stories that stir urgency",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Town halls used to rally commitment",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1053,32 +1107,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "43% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p009",
         "name": "Stories, stages and bold goals (1 of 2)",
         "kind": "panel",
         "heading": "Stories, stages and bold goals (1 of 2)",
@@ -1091,7 +1129,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1136,7 +1174,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b011",
           "name": "Next page",
           "box": {
            "x": 603,
@@ -1151,7 +1189,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p007"
              }
             ]
            }
@@ -1160,7 +1198,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p007",
         "name": "Stories, stages and bold goals (2 of 2)",
         "kind": "panel",
         "heading": "Stories, stages and bold goals (2 of 2)",
@@ -1173,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1204,7 +1242,9 @@
        }
       ],
       "narration": {
-       "script": "Watch for two habits. The leader speaks in stories, images and big framing, not dry memos, so the work feels like a mission. They also lean on visible moments, like town halls and all-staff meetings, to set direction. You may also see bold goals and a quick read of the room. Loyalty can get personal, with questions like “Are you with me on this?”"
+       "script": "Watch for two habits. The leader speaks in stories, images and big framing, not dry memos, so the work feels like a mission. They also lean on visible moments, like town halls and all-staff meetings, to set direction. You may also see bold goals and a quick read of the room. Loyalty can get personal, with questions like “Are you with me on this?”",
+       "media": "audl02s02",
+       "captions": "capl02s02"
       }
      },
      {
@@ -1381,14 +1421,16 @@
        }
       ],
       "narration": {
-       "script": "Many staff feel a real lift. The work matters, and they feel seen and energized. That pride is worth a lot in a large agency. But staff also watch what happens next. When the follow-through does not match the words, trust falls further than it rose. People who share the leader’s energy may feel close to the center. Quieter, detail-minded colleagues can feel outside the circle."
+       "script": "Many staff feel a real lift. The work matters, and they feel seen and energized. That pride is worth a lot in a large agency. But staff also watch what happens next. When the follow-through does not match the words, trust falls further than it rose. People who share the leader’s energy may feel close to the center. Quieter, detail-minded colleagues can feel outside the circle.",
+       "media": "audl02s03",
+       "captions": "capl02s03"
       }
      },
      {
       "id": "l02s04sl",
       "number": 7,
       "title": "Where it helps most",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1404,30 +1446,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople21",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "41% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1435,43 +1461,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Breaks inertia and renews pride in the mission"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Works best with strong operations"
+            "text": "Breaks inertia and renews pride in the mission",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Works best with strong operations",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1482,7 +1554,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -1491,7 +1563,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p009",
         "name": "Where it helps most (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (1 of 2)",
@@ -1504,7 +1576,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1534,7 +1606,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b011",
           "name": "Next page",
           "box": {
            "x": 743,
@@ -1549,7 +1621,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p007"
              }
             ]
            }
@@ -1558,7 +1630,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p007",
         "name": "Where it helps most (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (2 of 2)",
@@ -1571,7 +1643,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1603,7 +1675,9 @@
        }
       ],
       "narration": {
-       "script": "This style is good at breaking inertia. When people say “that’s how we’ve always done it,” a memo rarely moves anyone. A charismatic leader can capture attention and renew pride in the mission. They can win over skeptical partners, like legislators and community coalitions. Use it on purpose with strong operational partners. Let the energy champion a clear, evidence-based plan, while steady managers build the systems underneath."
+       "script": "This style is good at breaking inertia. When people say “that’s how we’ve always done it,” a memo rarely moves anyone. A charismatic leader can capture attention and renew pride in the mission. They can win over skeptical partners, like legislators and community coalitions. Use it on purpose with strong operational partners. Let the energy champion a clear, evidence-based plan, while steady managers build the systems underneath.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
       }
      },
      {
@@ -1869,7 +1943,9 @@
        }
       ],
       "narration": {
-       "script": "The gap is between inspiration and delivery. Exciting a town hall is far easier than building the budget, staffing and systems a promise needs. Charismatic leaders can also attract people who echo their confidence, while realists who raise risks get sidelined. When questioning the vision feels negative, warnings go unspoken. And repeated cycles of big words and thin delivery can leave staff more cynical than before."
+       "script": "The gap is between inspiration and delivery. Exciting a town hall is far easier than building the budget, staffing and systems a promise needs. Charismatic leaders can also attract people who echo their confidence, while realists who raise risks get sidelined. When questioning the vision feels negative, warnings go unspoken. And repeated cycles of big words and thin delivery can leave staff more cynical than before.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
       }
      }
     ]
@@ -1882,7 +1958,7 @@
       "id": "l03s01sl",
       "number": 9,
       "title": "How it can advance equity",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1900,12 +1976,12 @@
        {
         "kind": "shape",
         "id": "l03s01x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1914,42 +1990,88 @@
        {
         "kind": "text",
         "id": "l03s01x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Makes equity a mission, not a side project"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Opens doors with communities and partners"
+            "text": "Makes equity a mission, not a side project",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1160,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Opens doors with communities and partners",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s01b009",
+        "id": "l03s01b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1960,32 +2082,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s01p006"
+            "panel": "l03s01p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto14",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "50% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s01p006",
+        "id": "l03s01p009",
         "name": "How it can advance equity (1 of 2)",
         "kind": "panel",
         "heading": "How it can advance equity (1 of 2)",
@@ -1998,7 +2104,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x007",
+          "id": "l03s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2045,7 +2151,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b008",
+          "id": "l03s01b011",
           "name": "Next page",
           "box": {
            "x": 653,
@@ -2060,7 +2166,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p004"
+              "panel": "l03s01p007"
              }
             ]
            }
@@ -2069,7 +2175,7 @@
         ]
        },
        {
-        "id": "l03s01p004",
+        "id": "l03s01p007",
         "name": "How it can advance equity (2 of 2)",
         "kind": "panel",
         "heading": "How it can advance equity (2 of 2)",
@@ -2082,7 +2188,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x005",
+          "id": "l03s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2114,7 +2220,9 @@
        }
       ],
       "narration": {
-       "script": "Used well, this style can put equity at the center quickly. Many equity efforts stall when they feel like compliance paperwork. A leader who speaks honestly and with passion about disability justice, racial equity and human dignity can cut through apathy. They can help secure funding, too. They can also open doors with advocates and underserved communities, repair strained relationships, and attract diverse talent to the work."
+       "script": "Used well, this style can put equity at the center quickly. Many equity efforts stall when they feel like compliance paperwork. A leader who speaks honestly and with passion about disability justice, racial equity and human dignity can cut through apathy. They can help secure funding, too. They can also open doors with advocates and underserved communities, repair strained relationships, and attract diverse talent to the work.",
+       "media": "audl03s01",
+       "captions": "capl03s01"
       }
      },
      {
@@ -2433,7 +2541,9 @@
        }
       ],
       "narration": {
-       "script": "The biggest risk is overpromising. A stirring speech raises real hope, then the unglamorous work never gets funded. Think hiring rubrics, captioning and assistive technology. When reality doesn’t match the words, people feel betrayed. Charismatic cultures can also mistake polish for potential. They may overlook introverted and neurodivergent colleagues, Deaf and hard of hearing staff, and those whose first language is not English. And equity that lives only in speeches leaves with the leader."
+       "script": "The biggest risk is overpromising. A stirring speech raises real hope, then the unglamorous work never gets funded. Think hiring rubrics, captioning and assistive technology. When reality doesn’t match the words, people feel betrayed. Charismatic cultures can also mistake polish for potential. They may overlook introverted and neurodivergent colleagues, Deaf and hard of hearing staff, and those whose first language is not English. And equity that lives only in speeches leaves with the leader.",
+       "media": "audl03s02",
+       "captions": "capl03s02"
       }
      },
      {
@@ -2718,7 +2828,9 @@
        }
       ],
       "narration": {
-       "script": "Three moves help the energy last. First, tie every public commitment to an owner, a funded plan, a timeline and a clear measure. Second, look at how your team recognizes and promotes people. Make sure quiet skill, inclusive facilitation and fair outcomes count, not only stage presence. Third, share the microphone early with frontline staff, employee resource groups and operational leaders. Then the mission belongs to everyone."
+       "script": "Three moves help the energy last. First, tie every public commitment to an owner, a funded plan, a timeline and a clear measure. Second, look at how your team recognizes and promotes people. Make sure quiet skill, inclusive facilitation and fair outcomes count, not only stage presence. Third, share the microphone early with frontline staff, employee resource groups and operational leaders. Then the mission belongs to everyone.",
+       "media": "audl03s03",
+       "captions": "capl03s03"
       }
      },
      {
@@ -2821,7 +2933,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Standard two asks leaders to sustain equity through policy, practice and real resources. That is where charismatic leadership needs care. A leader’s voice can put language access and cultural responsiveness on the agenda. The standard is met only when that support is written into policy and funded in the budget. It also has to keep going after the spotlight moves. Sustained is the key word."
+       "script": "Standard two asks leaders to sustain equity through policy, practice and real resources. That is where charismatic leadership needs care. A leader’s voice can put language access and cultural responsiveness on the agenda. The standard is met only when that support is written into policy and funded in the budget. It also has to keep going after the spotlight moves. Sustained is the key word.",
+       "media": "audl03s04",
+       "captions": "capl03s04"
       }
      }
     ]
@@ -3092,7 +3206,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there."
+       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there.",
+       "media": "audl04s01",
+       "captions": "capl04s01"
       }
      },
      {
@@ -3141,7 +3257,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Next time you share an idea that gets people excited, pause and pin it down. Name who owns it, what it needs and when you’ll report back. Then ask one colleague who tends to spot risks what could get in the way. Energy plus follow-through is what builds trust."
+       "script": "Next time you share an idea that gets people excited, pause and pin it down. Name who owns it, what it needs and when you’ll report back. Then ask one colleague who tends to spot risks what could get in the way. Energy plus follow-through is what builds trust.",
+       "media": "audl04s02",
+       "captions": "capl04s02"
       }
      },
      {
@@ -3550,7 +3668,9 @@
        }
       ],
       "narration": {
-       "script": "Look over these three and pick one you can keep this week. Choose the one that fits the work in front of you. Small, visible follow-through is how people learn to trust the energy you bring.\n\nChoose one thing you will do this week.\n\nI will name an owner and a date for my next public commitment.\n\nI will ask one colleague for risks before I announce my next plan.\n\nI will invite a frontline colleague to lead part of my next meeting."
+       "script": "Look over these three and pick one you can keep this week. Choose the one that fits the work in front of you. Small, visible follow-through is how people learn to trust the energy you bring.\n\nChoose one thing you will do this week.\n\nI will name an owner and a date for my next public commitment.\n\nI will ask one colleague for risks before I announce my next plan.\n\nI will invite a frontline colleague to lead part of my next meeting.",
+       "media": "audl04s03",
+       "captions": "capl04s03"
       }
      },
      {
@@ -3629,7 +3749,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here is one idea to carry with you. Your words can open the door, but follow-through is what lets people walk through it. Share the stage. Make the plan real. And make room for the quiet voice with the hard question. That is how energy becomes lasting trust. Thank you for taking this time, and for the care you bring to your work at DHS."
+       "script": "Here is one idea to carry with you. Your words can open the door, but follow-through is what lets people walk through it. Share the stage. Make the plan real. And make room for the quiet voice with the hard question. That is how energy becomes lasting trust. Thank you for taking this time, and for the care you bring to your work at DHS.",
+       "media": "audl04s04",
+       "captions": "capl04s04"
       }
      },
      {
@@ -3723,7 +3845,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning."
+       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning.",
+       "media": "audl04s05",
+       "captions": "capl04s05"
       }
      },
      {
@@ -4545,7 +4669,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -4559,7 +4683,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -4581,21 +4705,23 @@
         "id": "l05s02x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto13b",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "89% 50%",
+        "focus": "67% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You have an idea to improve how your team welcomes new coworkers. You pitch it with energy at a team meeting. Several people nod and smile. Two quieter colleagues, who often notice problems others miss, say nothing. You want to launch it soon."
+       "script": "You have an idea to improve how your team welcomes new coworkers. You pitch it with energy at a team meeting. Several people nod and smile. Two quieter colleagues, who often notice problems others miss, say nothing. You want to launch it soon.",
+       "media": "audl05s02",
+       "captions": "capl05s02"
       }
      },
      {
@@ -5171,16 +5297,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople04",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
-        "focus": "49% 50%",
+        "focus": "11% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You support a manager who runs lively, energetic all-staff meetings. People leave excited, but decisions and action items are rarely written down. A few weeks later, coworkers often ask you what was decided. Some ideas from the meetings never move forward."
+       "script": "You support a manager who runs lively, energetic all-staff meetings. People leave excited, but decisions and action items are rarely written down. A few weeks later, coworkers often ask you what was decided. Some ideas from the meetings never move forward.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
@@ -5756,16 +5884,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople09",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
+        "focus": "71% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A senior leader plans to tell a town hall that a new program cut wait times in half. Your analysis shows a smaller gain overall, mostly in one region. For people who need an interpreter, wait times actually grew. The leader wants a short, upbeat message."
+       "script": "A senior leader plans to tell a town hall that a new program cut wait times in half. Your analysis shows a smaller gain overall, mostly in one region. For people who need an interpreter, wait times actually grew. The leader wants a short, upbeat message.",
+       "media": "audl05s08",
+       "captions": "capl05s08"
       }
      },
      {
@@ -6341,16 +6471,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople14",
+        "media": "picphoto13b",
         "fit": "fill",
         "role": "picture",
-        "focus": "10% 50%",
-        "alt": "A person at work."
+        "focus": "89% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A senior leader opened a campaign with an energetic kickoff, promising shorter wait times on the call line. Two months later, wait times have not changed and coworkers are cynical. Your supervisor asks you to share frontline input at a team huddle with the leader."
+       "script": "A senior leader opened a campaign with an energetic kickoff, promising shorter wait times on the call line. Two months later, wait times have not changed and coworkers are cynical. Your supervisor asks you to share frontline input at a team huddle with the leader.",
+       "media": "audl05s11",
+       "captions": "capl05s11"
       }
      },
      {
@@ -6885,7 +7017,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -6899,7 +7031,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -6921,21 +7053,23 @@
         "id": "l05s14x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picpeople20",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "84% 50%",
-        "alt": "Two people at work together."
+        "focus": "15% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are helping a senior leader prepare remarks for an agency-wide event on accessibility. The draft is inspiring and full of big promises, but few are tied to plans. The event will be streamed to staff across the state. Every speaker is a senior leader."
+       "script": "You are helping a senior leader prepare remarks for an agency-wide event on accessibility. The draft is inspiring and full of big promises, but few are tied to plans. The event will be streamed to staff across the state. Every speaker is a senior leader.",
+       "media": "audl05s14",
+       "captions": "capl05s14"
       }
      },
      {
@@ -7511,16 +7645,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople24",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "16% 50%",
+        "focus": "0% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are speaking at a large public event next month. Your team suggests announcing that every public DHS document will be accessible within a year. The idea is popular with staff and advocates. Funding and staffing for the work are not yet in place."
+       "script": "You are speaking at a large public event next month. Your team suggests announcing that every public DHS document will be accessible within a year. The idea is popular with staff and advocates. Funding and staffing for the work are not yet in place.",
+       "media": "audl05s17",
+       "captions": "capl05s17"
       }
      },
      {
@@ -8096,16 +8232,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto12",
+        "media": "picpeople07",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Two people at work together."
+        "focus": "83% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "At a community event, a senior leader promised new grants for culturally specific community organizations. You are asked to set up the grant program. No budget has been identified yet. The standard application is long and hard for small organizations to complete."
+       "script": "At a community event, a senior leader promised new grants for culturally specific community organizations. You are asked to set up the grant program. No budget has been identified yet. The standard application is long and hard for small organizations to complete.",
+       "media": "audl05s20",
+       "captions": "capl05s20"
       }
      },
      {
@@ -8681,16 +8819,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto03",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "83% 50%",
-        "alt": "Two people at work together."
+        "focus": "14% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You lead training sessions for new licensors. You are an energetic speaker, and trainees enjoy your stories. After one session, a trainee whose first language is not English talks with you. The fast pace and inside jokes made the key requirements hard to follow."
+       "script": "You lead training sessions for new licensors. You are an energetic speaker, and trainees enjoy your stories. After one session, a trainee whose first language is not English talks with you. The fast pace and inside jokes made the key requirements hard to follow.",
+       "media": "audl05s23",
+       "captions": "capl05s23"
       }
      },
      {
@@ -9266,16 +9406,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "3% 50%",
-        "alt": "Two people at work together."
+        "focus": "87% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are choosing who will lead a new project with community partners. One supervisor is an energetic, polished presenter who stands out at every all-staff meeting. Another is quieter, known for careful analysis and steady trust with partners. Both have strong results."
+       "script": "You are choosing who will lead a new project with community partners. One supervisor is an energetic, polished presenter who stands out at every all-staff meeting. Another is quieter, known for careful analysis and steady trust with partners. Both have strong results.",
+       "media": "audl05s26",
+       "captions": "capl05s26"
       }
      },
      {
@@ -9851,16 +9993,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto04b",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
-        "focus": "56% 50%",
+        "focus": "23% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are leading listening sessions with community partners about a proposed policy change. You present well, and partners respond to your energy. At the last session, though, your presentation filled most of the hour. Only a few partners spoke, mostly those who already know the agency well."
+       "script": "You are leading listening sessions with community partners about a proposed policy change. You present well, and partners respond to your energy. At the last session, though, your presentation filled most of the hour. Only a few partners spoke, mostly those who already know the agency well.",
+       "media": "audl05s29",
+       "captions": "capl05s29"
       }
      },
      {
@@ -10436,16 +10580,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto07b",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
-        "focus": "74% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your team has had a hard few months, and a backlog of cases has grown. Leaders have asked each unit to cut its backlog. You are energized by the goal. You plan to open your next team meeting with a talk to lift morale and rally everyone."
+       "script": "Your team has had a hard few months, and a backlog of cases has grown. Leaders have asked each unit to cut its backlog. You are energized by the goal. You plan to open your next team meeting with a talk to lift morale and rally everyone.",
+       "media": "audl05s32",
+       "captions": "capl05s32"
       }
      },
      {
@@ -10963,8 +11109,8 @@
       "id": "l06s01sl",
       "number": 54,
       "title": "Hear it in conversation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "extra": true,
       "objects": [
        {
@@ -10980,28 +11126,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s01x003",
-        "name": "Words",
+        "id": "l06s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -11014,24 +11146,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto11b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11088,24 +11204,34 @@
     "alt": "Three colleagues lay a row of folders along a meeting table."
    },
    {
-    "id": "picpeople11",
+    "id": "picphoto14b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
     "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
+    "bytes": 198474,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
    },
    {
-    "id": "picpeople21",
+    "id": "picpeople26",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/alaska-native.webp",
+    "src": "/equity-toolkit-player/people/guatemalan.webp",
     "type": "image/webp",
-    "bytes": 498472,
+    "bytes": 752628,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues go over a planning calendar together."
+    "alt": "A visitor asks about a page at a front desk."
+   },
+   {
+    "id": "picphoto05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
+    "type": "image/webp",
+    "bytes": 202666,
+    "width": 2560,
+    "height": 1707,
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
     "id": "picphoto13b",
@@ -11118,114 +11244,1312 @@
     "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
-    "id": "picpeople04",
+    "id": "picpeople19",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/tribal-nations.webp",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
-    "bytes": 424860,
+    "bytes": 666104,
     "width": 3840,
     "height": 2160,
-    "alt": "Three colleagues talk at a table with a laptop."
+    "alt": "Two colleagues check a page beside a copier."
    },
    {
-    "id": "picpeople09",
+    "id": "picpeople03",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/nigerian.webp",
+    "src": "/equity-toolkit-player/people/american.webp",
     "type": "image/webp",
-    "bytes": 709330,
+    "bytes": 633870,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues compare documents at a desk."
+    "alt": "Three colleagues talk at a table with notebooks."
    },
    {
-    "id": "picpeople14",
+    "id": "picpeople07",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/somali.webp",
+    "src": "/equity-toolkit-player/people/thai.webp",
     "type": "image/webp",
-    "bytes": 595674,
+    "bytes": 839548,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues work through a page together."
+    "alt": "Two colleagues check figures on a page with a calculator."
    },
    {
-    "id": "picpeople20",
+    "id": "picpeople10",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
     "type": "image/webp",
-    "bytes": 724540,
+    "bytes": 660284,
     "width": 3840,
     "height": 2160,
-    "alt": "Three people read a leaflet together."
+    "alt": "Two people read a folder together."
    },
    {
-    "id": "picpeople24",
+    "id": "picpeople05",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/ecuadorian.webp",
+    "src": "/equity-toolkit-player/people/mexican.webp",
     "type": "image/webp",
-    "bytes": 510088,
+    "bytes": 765454,
     "width": 3840,
     "height": 2160,
-    "alt": "Two people go over a page together at a desk."
+    "alt": "Two colleagues plan over a calendar."
    },
    {
-    "id": "picphoto12",
+    "id": "picpeople02",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "src": "/equity-toolkit-player/people/ethiopian.webp",
     "type": "image/webp",
-    "bytes": 224768,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk around a table with a laptop."
+    "bytes": 515014,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare two pages at a desk."
    },
    {
-    "id": "picphoto03",
+    "id": "picpeople08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-03-trimmed.webp",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
     "type": "image/webp",
-    "bytes": 252106,
-    "width": 2504,
-    "height": 1707,
-    "alt": "Three colleagues plan an analysis around a laptop."
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
    },
    {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/cover.mp3",
+    "type": "audio/mpeg",
+    "bytes": 328404,
+    "seconds": 32.836
    },
    {
-    "id": "picphoto04b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
-    "type": "image/webp",
-    "bytes": 208560,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk over tea at a kitchen table during a home visit."
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 6,
+      "end": 7.344,
+      "text": "Hello, and welcome."
+     },
+     {
+      "start": 7.344,
+      "end": 12.893,
+      "text": "I'm the Equity and Inclusion Operations\nConsultant here at DHS, working in the"
+     },
+     {
+      "start": 12.893,
+      "end": 14.983,
+      "text": "Disability Services Division."
+     },
+     {
+      "start": 15.789,
+      "end": 20.995,
+      "text": "In this short course, we'll look at\ncharismatic leadership, how it can advance"
+     },
+     {
+      "start": 20.995,
+      "end": 23.7,
+      "text": "equity, and where it can get in the way."
+     },
+     {
+      "start": 24.011,
+      "end": 29.426,
+      "text": "When a leader can move a room, people at\nDHS listen, so what happens after the"
+     },
+     {
+      "start": 29.426,
+      "end": 31.395,
+      "text": "speech matters just as much."
+     }
+    ]
    },
    {
-    "id": "picphoto07b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
-    "type": "image/webp",
-    "bytes": 246750,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk while they wait at a bus stop in winter."
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/role.mp3",
+    "type": "audio/mpeg",
+    "bytes": 129090,
+    "seconds": 12.904
    },
    {
-    "id": "picphoto11b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
-    "type": "image/webp",
-    "bytes": 173700,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues work through one page of a plan at a table."
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.877,
+      "text": "Before we begin, choose the role closest\nto your work."
+     },
+     {
+      "start": 3.877,
+      "end": 7.108,
+      "text": "The example later in this course will fit\nit."
+     },
+     {
+      "start": 7.422,
+      "end": 12.039,
+      "text": "If you lead without a title, or your role\nis not listed, choose All staff."
+     }
+    ]
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/objectives.mp3",
+    "type": "audio/mpeg",
+    "bytes": 159131,
+    "seconds": 15.909
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.881,
+      "text": "We'll look at what charismatic leadership\nis and how it feels to the people who"
+     },
+     {
+      "start": 4.881,
+      "end": 5.507,
+      "text": "follow it."
+     },
+     {
+      "start": 5.822,
+      "end": 11.08,
+      "text": "You'll see where its energy helps, and\nwhere it can leave people out or let them"
+     },
+     {
+      "start": 11.08,
+      "end": 11.413,
+      "text": "down."
+     },
+     {
+      "start": 11.413,
+      "end": 15.053,
+      "text": "Then you'll practice with an example from\nyour own role."
+     }
+    ]
+   },
+   {
+    "id": "audl02s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/brief.mp3",
+    "type": "audio/mpeg",
+    "bytes": 314037,
+    "seconds": 31.399
+   },
+   {
+    "id": "capl02s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 6.802,
+      "text": "Charismatic leadership draws its force\nfrom the leader as a person."
+     },
+     {
+      "start": 6.802,
+      "end": 11.59,
+      "text": "Their conviction, presence and stories\nmake people feel part of something urgent"
+     },
+     {
+      "start": 11.59,
+      "end": 12.439,
+      "text": "and important."
+     },
+     {
+      "start": 12.738,
+      "end": 18.488,
+      "text": "People follow because of who the leader\nis, not only because of their title."
+     },
+     {
+      "start": 18.488,
+      "end": 20.833,
+      "text": "That creates real energy, fast."
+     },
+     {
+      "start": 20.833,
+      "end": 22.8,
+      "text": "It also creates fragility."
+     },
+     {
+      "start": 23.094,
+      "end": 28.99,
+      "text": "When trust flows to one person instead of\nshared systems, momentum can fade when"
+     },
+     {
+      "start": 28.99,
+      "end": 30.557,
+      "text": "that person moves on."
+     }
+    ]
+   },
+   {
+    "id": "audl02s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/notice.mp3",
+    "type": "audio/mpeg",
+    "bytes": 265449,
+    "seconds": 26.54
+   },
+   {
+    "id": "capl02s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.61,
+      "text": "Watch for two habits."
+     },
+     {
+      "start": 1.61,
+      "end": 7.788,
+      "text": "The leader speaks in stories, images and\nbig framing, not dry memos, so the work"
+     },
+     {
+      "start": 7.788,
+      "end": 9.43,
+      "text": "feels like a mission."
+     },
+     {
+      "start": 9.733,
+      "end": 15.295,
+      "text": "They also lean on visible moments, like\ntown halls and all-staff meetings, to set"
+     },
+     {
+      "start": 15.295,
+      "end": 15.99,
+      "text": "direction."
+     },
+     {
+      "start": 15.99,
+      "end": 19.867,
+      "text": "You may also see bold goals and a quick\nread of the room."
+     },
+     {
+      "start": 20.178,
+      "end": 25.691,
+      "text": "Loyalty can get personal, with questions\nlike \"Are you with me on this?\""
+     }
+    ]
+   },
+   {
+    "id": "audl02s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 279555,
+    "seconds": 27.951
+   },
+   {
+    "id": "capl02s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.076,
+      "text": "Many staff feel a real lift."
+     },
+     {
+      "start": 2.076,
+      "end": 5.858,
+      "text": "The work matters, and they feel seen and\nenergized."
+     },
+     {
+      "start": 5.858,
+      "end": 9.12,
+      "text": "That pride is worth a lot in a large\nagency."
+     },
+     {
+      "start": 9.12,
+      "end": 12.012,
+      "text": "But staff also watch what happens next."
+     },
+     {
+      "start": 12.311,
+      "end": 17.766,
+      "text": "When the follow-through does not match the\nwords, trust falls further than it rose."
+     },
+     {
+      "start": 17.766,
+      "end": 22.104,
+      "text": "People who share the leader's energy may\nfeel close to the center."
+     },
+     {
+      "start": 22.4,
+      "end": 27.103,
+      "text": "Quieter, detail-minded colleagues can feel\noutside the circle."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/helps.mp3",
+    "type": "audio/mpeg",
+    "bytes": 310902,
+    "seconds": 31.086
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.61,
+      "text": "This style is good at breaking inertia."
+     },
+     {
+      "start": 2.61,
+      "end": 7.83,
+      "text": "When people say \"that's how we've always\ndone it,\" a memo rarely moves anyone."
+     },
+     {
+      "start": 8.133,
+      "end": 13.147,
+      "text": "A charismatic leader can capture attention\nand renew pride in the mission."
+     },
+     {
+      "start": 13.147,
+      "end": 18.567,
+      "text": "They can win over skeptical partners, like\nlegislators and community coalitions."
+     },
+     {
+      "start": 18.567,
+      "end": 22.022,
+      "text": "Use it on purpose with strong operational\npartners."
+     },
+     {
+      "start": 22.311,
+      "end": 27.986,
+      "text": "Let the energy champion a clear,\nevidence-based plan, while steady managers"
+     },
+     {
+      "start": 27.986,
+      "end": 30.21,
+      "text": "build the systems underneath."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/fallsShort.mp3",
+    "type": "audio/mpeg",
+    "bytes": 313514,
+    "seconds": 31.347
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.414,
+      "text": "The gap is between inspiration and\ndelivery."
+     },
+     {
+      "start": 3.414,
+      "end": 9.752,
+      "text": "Exciting a town hall is far easier than\nbuilding the budget, staffing and systems"
+     },
+     {
+      "start": 9.752,
+      "end": 11.019,
+      "text": "a promise needs."
+     },
+     {
+      "start": 11.333,
+      "end": 16.473,
+      "text": "Charismatic leaders can also attract\npeople who echo their confidence, while"
+     },
+     {
+      "start": 16.473,
+      "end": 19.145,
+      "text": "realists who raise risks get sidelined."
+     },
+     {
+      "start": 19.145,
+      "end": 23.523,
+      "text": "When questioning the vision feels\nnegative, warnings go unspoken."
+     },
+     {
+      "start": 23.822,
+      "end": 29.963,
+      "text": "And repeated cycles of big words and thin\ndelivery can leave staff more cynical than"
+     },
+     {
+      "start": 29.963,
+      "end": 30.481,
+      "text": "before."
+     }
+    ]
+   },
+   {
+    "id": "audl03s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/advances.mp3",
+    "type": "audio/mpeg",
+    "bytes": 339114,
+    "seconds": 33.907
+   },
+   {
+    "id": "capl03s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 7.233,
+      "text": "Used well, this style can put equity at\nthe center quickly."
+     },
+     {
+      "start": 7.233,
+      "end": 12.236,
+      "text": "Many equity efforts stall when they feel\nlike compliance paperwork."
+     },
+     {
+      "start": 12.561,
+      "end": 18.221,
+      "text": "A leader who speaks honestly and with\npassion about disability justice, racial"
+     },
+     {
+      "start": 18.221,
+      "end": 21.676,
+      "text": "equity and human dignity can cut through\napathy."
+     },
+     {
+      "start": 21.676,
+      "end": 24.116,
+      "text": "They can help secure funding, too."
+     },
+     {
+      "start": 24.427,
+      "end": 29.114,
+      "text": "They can also open doors with advocates\nand underserved communities, repair"
+     },
+     {
+      "start": 29.114,
+      "end": 33.041,
+      "text": "strained relationships, and attract\ndiverse talent to the work."
+     }
+    ]
+   },
+   {
+    "id": "audl03s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/getsInWay.mp3",
+    "type": "audio/mpeg",
+    "bytes": 364976,
+    "seconds": 36.493
+   },
+   {
+    "id": "capl03s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.462,
+      "text": "The biggest risk is overpromising."
+     },
+     {
+      "start": 2.462,
+      "end": 8.256,
+      "text": "A stirring speech raises real hope, then\nthe unglamorous work never gets funded."
+     },
+     {
+      "start": 8.256,
+      "end": 12.456,
+      "text": "Think hiring rubrics, captioning and\nassistive technology."
+     },
+     {
+      "start": 12.756,
+      "end": 17.149,
+      "text": "When reality doesn't match the words,\npeople feel betrayed."
+     },
+     {
+      "start": 17.149,
+      "end": 21.541,
+      "text": "Charismatic cultures can also mistake\npolish for potential."
+     },
+     {
+      "start": 21.867,
+      "end": 26.982,
+      "text": "They may overlook introverted and\nneurodivergent colleagues, Deaf and hard"
+     },
+     {
+      "start": 26.982,
+      "end": 31.397,
+      "text": "of hearing staff, and those whose first\nlanguage is not English."
+     },
+     {
+      "start": 31.397,
+      "end": 35.648,
+      "text": "And equity that lives only in speeches\nleaves with the leader."
+     }
+    ]
+   },
+   {
+    "id": "audl03s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/whatToDo.mp3",
+    "type": "audio/mpeg",
+    "bytes": 338331,
+    "seconds": 33.829
+   },
+   {
+    "id": "capl03s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.699,
+      "text": "Three moves help the energy last."
+     },
+     {
+      "start": 2.699,
+      "end": 9.218,
+      "text": "First, tie every public commitment to an\nowner, a funded plan, a timeline and a"
+     },
+     {
+      "start": 9.218,
+      "end": 10.388,
+      "text": "clear measure."
+     },
+     {
+      "start": 10.711,
+      "end": 15.225,
+      "text": "Second, look at how your team recognizes\nand promotes people."
+     },
+     {
+      "start": 15.225,
+      "end": 20.743,
+      "text": "Make sure quiet skill, inclusive\nfacilitation and fair outcomes count, not"
+     },
+     {
+      "start": 20.743,
+      "end": 22.255,
+      "text": "only stage presence."
+     },
+     {
+      "start": 22.578,
+      "end": 28.467,
+      "text": "Third, share the microphone early with\nfrontline staff, employee resource groups"
+     },
+     {
+      "start": 28.467,
+      "end": 30.256,
+      "text": "and operational leaders."
+     },
+     {
+      "start": 30.256,
+      "end": 32.962,
+      "text": "Then the mission belongs to everyone."
+     }
+    ]
+   },
+   {
+    "id": "audl03s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/clas.mp3",
+    "type": "audio/mpeg",
+    "bytes": 281384,
+    "seconds": 28.134
+   },
+   {
+    "id": "capl03s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.339,
+      "text": "Standard two asks leaders to sustain\nequity through policy, practice and real"
+     },
+     {
+      "start": 5.339,
+      "end": 6.042,
+      "text": "resources."
+     },
+     {
+      "start": 6.042,
+      "end": 9.337,
+      "text": "That is where charismatic leadership needs\ncare."
+     },
+     {
+      "start": 9.644,
+      "end": 15.165,
+      "text": "A leader's voice can put language access\nand cultural responsiveness on the agenda."
+     },
+     {
+      "start": 15.165,
+      "end": 20.743,
+      "text": "The standard is met only when that support\nis written into policy and funded in the"
+     },
+     {
+      "start": 20.743,
+      "end": 21.219,
+      "text": "budget."
+     },
+     {
+      "start": 21.511,
+      "end": 25.369,
+      "text": "It also has to keep going after the\nspotlight moves."
+     },
+     {
+      "start": 25.369,
+      "end": 27.298,
+      "text": "Sustained is the key word."
+     }
+    ]
+   },
+   {
+    "id": "audl04s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/example.mp3",
+    "type": "audio/mpeg",
+    "bytes": 95653,
+    "seconds": 9.561
+   },
+   {
+    "id": "capl04s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.262,
+      "text": "Now it's your turn."
+     },
+     {
+      "start": 1.262,
+      "end": 3.919,
+      "text": "Open the example for the role you chose."
+     },
+     {
+      "start": 3.919,
+      "end": 8.701,
+      "text": "You can also choose another role, to see\nhow the same ideas apply there."
+     }
+    ]
+   },
+   {
+    "id": "audl04s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/tomorrow.mp3",
+    "type": "audio/mpeg",
+    "bytes": 209808,
+    "seconds": 20.976
+   },
+   {
+    "id": "capl04s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 8.342,
+      "text": "Next time you share an idea that gets\npeople excited, pause and pin it down."
+     },
+     {
+      "start": 8.342,
+      "end": 12.696,
+      "text": "Name who owns it, what it needs and when\nyou'll report back."
+     },
+     {
+      "start": 13.005,
+      "end": 17.292,
+      "text": "Then ask one colleague who tends to spot\nrisks what could get in the way."
+     },
+     {
+      "start": 17.292,
+      "end": 20.111,
+      "text": "Energy plus follow-through is what builds\ntrust."
+     }
+    ]
+   },
+   {
+    "id": "audl04s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/commit.mp3",
+    "type": "audio/mpeg",
+    "bytes": 124649,
+    "seconds": 12.46
+   },
+   {
+    "id": "capl04s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.339,
+      "text": "Look over these three and pick one you can\nkeep this week."
+     },
+     {
+      "start": 3.339,
+      "end": 6.218,
+      "text": "Choose the one that fits the work in front\nof you."
+     },
+     {
+      "start": 6.533,
+      "end": 11.212,
+      "text": "Small, visible follow-through is how\npeople learn to trust the energy you"
+     },
+     {
+      "start": 11.212,
+      "end": 11.602,
+      "text": "bring."
+     }
+    ]
+   },
+   {
+    "id": "audl04s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/closing.mp3",
+    "type": "audio/mpeg",
+    "bytes": 319261,
+    "seconds": 31.922
+   },
+   {
+    "id": "capl04s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 1,
+      "end": 3.207,
+      "text": "Here is one idea to carry with you."
+     },
+     {
+      "start": 3.207,
+      "end": 7.857,
+      "text": "Your words can open the door, but\nfollow-through is what lets people walk"
+     },
+     {
+      "start": 7.857,
+      "end": 8.568,
+      "text": "through it."
+     },
+     {
+      "start": 8.568,
+      "end": 9.577,
+      "text": "Share the stage."
+     },
+     {
+      "start": 9.577,
+      "end": 10.775,
+      "text": "Make the plan real."
+     },
+     {
+      "start": 11.089,
+      "end": 16.103,
+      "text": "And make room for the quiet voice with the\nhard question."
+     },
+     {
+      "start": 16.103,
+      "end": 19.71,
+      "text": "That is how energy becomes lasting trust."
+     },
+     {
+      "start": 20.022,
+      "end": 25.269,
+      "text": "Thank you for taking this time, and for\nthe care you bring to your work at DHS."
+     }
+    ]
+   },
+   {
+    "id": "audl04s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/end.mp3",
+    "type": "audio/mpeg",
+    "bytes": 93825,
+    "seconds": 9.378
+   },
+   {
+    "id": "capl04s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.536,
+      "text": "You've reached the end."
+     },
+     {
+      "start": 1.536,
+      "end": 6.845,
+      "text": "You can hear two colleagues talk about\nthis style, open the Resources, or start"
+     },
+     {
+      "start": 6.845,
+      "end": 8.547,
+      "text": "again from the beginning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-all-staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 184992,
+    "seconds": 18.495
+   },
+   {
+    "id": "capl05s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.895,
+      "text": "You have an idea to improve how your team\nwelcomes new coworkers."
+     },
+     {
+      "start": 4.895,
+      "end": 8.133,
+      "text": "You pitch it with energy at a team\nmeeting."
+     },
+     {
+      "start": 8.133,
+      "end": 10.317,
+      "text": "Several people nod and smile."
+     },
+     {
+      "start": 10.622,
+      "end": 15.785,
+      "text": "Two quieter colleagues, who often notice\nproblems others miss, say nothing."
+     },
+     {
+      "start": 15.785,
+      "end": 17.644,
+      "text": "You want to launch it soon."
+     }
+    ]
+   },
+   {
+    "id": "audl05s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-admin-support.mp3",
+    "type": "audio/mpeg",
+    "bytes": 177939,
+    "seconds": 17.789
+   },
+   {
+    "id": "capl05s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.426,
+      "text": "You support a manager who runs lively,\nenergetic all-staff meetings."
+     },
+     {
+      "start": 4.426,
+      "end": 9.438,
+      "text": "People leave excited, but decisions and\naction items are rarely written down."
+     },
+     {
+      "start": 9.733,
+      "end": 13.736,
+      "text": "A few weeks later, coworkers often ask you\nwhat was decided."
+     },
+     {
+      "start": 13.736,
+      "end": 16.938,
+      "text": "Some ideas from the meetings never move\nforward."
+     }
+    ]
+   },
+   {
+    "id": "audl05s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-data-research.mp3",
+    "type": "audio/mpeg",
+    "bytes": 186821,
+    "seconds": 18.678
+   },
+   {
+    "id": "capl05s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 6.055,
+      "text": "A senior leader plans to tell a town hall\nthat a new program cut wait times in half."
+     },
+     {
+      "start": 6.055,
+      "end": 10.741,
+      "text": "Your analysis shows a smaller gain\noverall, mostly in one region."
+     },
+     {
+      "start": 11.067,
+      "end": 15.101,
+      "text": "For people who need an interpreter, wait\ntimes actually grew."
+     },
+     {
+      "start": 15.101,
+      "end": 17.813,
+      "text": "The leader wants a short, upbeat message."
+     }
+    ]
+   },
+   {
+    "id": "audl05s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-eligibility-public.mp3",
+    "type": "audio/mpeg",
+    "bytes": 186821,
+    "seconds": 18.678
+   },
+   {
+    "id": "capl05s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.597,
+      "text": "A senior leader opened a campaign with an\nenergetic kickoff, promising shorter wait"
+     },
+     {
+      "start": 5.597,
+      "end": 7.167,
+      "text": "times on the call line."
+     },
+     {
+      "start": 7.167,
+      "end": 11.99,
+      "text": "Two months later, wait times have not\nchanged and coworkers are cynical."
+     },
+     {
+      "start": 12.311,
+      "end": 17.353,
+      "text": "Your supervisor asks you to share\nfrontline input at a team huddle with the"
+     },
+     {
+      "start": 17.353,
+      "end": 17.83,
+      "text": "leader."
+     }
+    ]
+   },
+   {
+    "id": "audl05s14",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-enterprise-services.mp3",
+    "type": "audio/mpeg",
+    "bytes": 180551,
+    "seconds": 18.051
+   },
+   {
+    "id": "capl05s14",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.132,
+      "text": "You are helping a senior leader prepare\nremarks for an agency-wide event on"
+     },
+     {
+      "start": 5.132,
+      "end": 6.103,
+      "text": "accessibility."
+     },
+     {
+      "start": 6.103,
+      "end": 11.188,
+      "text": "The draft is inspiring and full of big\npromises, but few are tied to plans."
+     },
+     {
+      "start": 11.511,
+      "end": 15.023,
+      "text": "The event will be streamed to staff across\nthe state."
+     },
+     {
+      "start": 15.023,
+      "end": 17.209,
+      "text": "Every speaker is a senior leader."
+     }
+    ]
+   },
+   {
+    "id": "audl05s17",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-executive.mp3",
+    "type": "audio/mpeg",
+    "bytes": 177939,
+    "seconds": 17.789
+   },
+   {
+    "id": "capl05s17",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.423,
+      "text": "You are speaking at a large public event\nnext month."
+     },
+     {
+      "start": 3.423,
+      "end": 8.67,
+      "text": "Your team suggests announcing that every\npublic DHS document will be accessible"
+     },
+     {
+      "start": 8.67,
+      "end": 9.612,
+      "text": "within a year."
+     },
+     {
+      "start": 9.911,
+      "end": 13.067,
+      "text": "The idea is popular with staff and\nadvocates."
+     },
+     {
+      "start": 13.067,
+      "end": 16.925,
+      "text": "Funding and staffing for the work are not\nyet in place."
+     }
+    ]
+   },
+   {
+    "id": "audl05s20",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-finance-contracts.mp3",
+    "type": "audio/mpeg",
+    "bytes": 179767,
+    "seconds": 17.972
+   },
+   {
+    "id": "capl05s20",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.945,
+      "text": "At a community event, a senior leader\npromised new grants for culturally"
+     },
+     {
+      "start": 4.945,
+      "end": 7.244,
+      "text": "specific community organizations."
+     },
+     {
+      "start": 7.244,
+      "end": 10.114,
+      "text": "You are asked to set up the grant program."
+     },
+     {
+      "start": 10.114,
+      "end": 12.438,
+      "text": "No budget has been identified yet."
+     },
+     {
+      "start": 12.756,
+      "end": 17.113,
+      "text": "The standard application is long and hard\nfor small organizations to complete."
+     }
+    ]
+   },
+   {
+    "id": "audl05s23",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-licensing-integrity.mp3",
+    "type": "audio/mpeg",
+    "bytes": 194657,
+    "seconds": 19.461
+   },
+   {
+    "id": "capl05s23",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.316,
+      "text": "You lead training sessions for new\nlicensors."
+     },
+     {
+      "start": 3.316,
+      "end": 7.884,
+      "text": "You are an energetic speaker, and trainees\nenjoy your stories."
+     },
+     {
+      "start": 7.884,
+      "end": 13.778,
+      "text": "After one session, a trainee whose first\nlanguage is not English talks with you."
+     },
+     {
+      "start": 14.089,
+      "end": 18.617,
+      "text": "The fast pace and inside jokes made the\nkey requirements hard to follow."
+     }
+    ]
+   },
+   {
+    "id": "audl05s26",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-managers.mp3",
+    "type": "audio/mpeg",
+    "bytes": 198314,
+    "seconds": 19.827
+   },
+   {
+    "id": "capl05s26",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.54,
+      "text": "You are choosing who will lead a new\nproject with community partners."
+     },
+     {
+      "start": 4.54,
+      "end": 9.45,
+      "text": "One supervisor is an energetic, polished\npresenter who stands out at every"
+     },
+     {
+      "start": 9.45,
+      "end": 10.66,
+      "text": "all-staff meeting."
+     },
+     {
+      "start": 10.978,
+      "end": 17.042,
+      "text": "Another is quieter, known for careful\nanalysis and steady trust with partners."
+     },
+     {
+      "start": 17.042,
+      "end": 18.986,
+      "text": "Both have strong results."
+     }
+    ]
+   },
+   {
+    "id": "audl05s29",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-policy-program.mp3",
+    "type": "audio/mpeg",
+    "bytes": 195702,
+    "seconds": 19.566
+   },
+   {
+    "id": "capl05s29",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.43,
+      "text": "You are leading listening sessions with\ncommunity partners about a proposed policy"
+     },
+     {
+      "start": 5.43,
+      "end": 5.899,
+      "text": "change."
+     },
+     {
+      "start": 5.899,
+      "end": 9.438,
+      "text": "You present well, and partners respond to\nyour energy."
+     },
+     {
+      "start": 9.733,
+      "end": 14.166,
+      "text": "At the last session, though, your\npresentation filled most of the hour."
+     },
+     {
+      "start": 14.166,
+      "end": 18.723,
+      "text": "Only a few partners spoke, mostly those\nwho already know the agency well."
+     }
+    ]
+   },
+   {
+    "id": "audl05s32",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/charismatic/example-supervisors.mp3",
+    "type": "audio/mpeg",
+    "bytes": 166445,
+    "seconds": 16.64
+   },
+   {
+    "id": "capl05s32",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.958,
+      "text": "Your team has had a hard few months, and a\nbacklog of cases has grown."
+     },
+     {
+      "start": 4.958,
+      "end": 8.357,
+      "text": "Leaders have asked each unit to cut its\nbacklog."
+     },
+     {
+      "start": 8.357,
+      "end": 10.482,
+      "text": "You are energized by the goal."
+     },
+     {
+      "start": 10.8,
+      "end": 15.25,
+      "text": "You plan to open your next team meeting\nwith a talk to lift morale and rally"
+     },
+     {
+      "start": 15.25,
+      "end": 15.784,
+      "text": "everyone."
+     }
+    ]
    },
    {
     "id": "audl06s01",

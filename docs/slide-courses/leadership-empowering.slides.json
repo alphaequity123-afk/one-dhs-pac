@@ -112,7 +112,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at empowering leadership, how it can advance equity, and where it can get in the way. Handing over real authority, fairly and with support, helps DHS leaders grow people and respond to clients faster."
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at empowering leadership, how it can advance equity, and where it can get in the way. Handing over real authority, fairly and with support, helps DHS leaders grow people and respond to clients faster.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
       }
      },
      {
@@ -467,7 +469,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff."
+       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
       }
      },
      {
@@ -607,7 +611,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "In the next few minutes, you will learn what empowering leadership looks like in daily work. You will see how clear goals and boundaries make delegation work. And you will practice extending trust fairly, in an example from your own role."
+       "script": "In the next few minutes, you will learn what empowering leadership looks like in daily work. You will see how clear goals and boundaries make delegation work. And you will practice extending trust fairly, in an example from your own role.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
       }
      }
     ]
@@ -968,14 +974,16 @@
        }
       ],
       "narration": {
-       "script": "Empowering leadership, sometimes called delegative leadership, hands real decision-making authority to the people closest to the work. It is not stepping away. The leader sets the destination and the guardrails, such as budget, legal rules, deadlines and quality. They make sure the person has the authority and resources to succeed. Then they step back from managing every step. Staff own the outcome, not just the task."
+       "script": "Empowering leadership, sometimes called delegative leadership, hands real decision-making authority to the people closest to the work. It is not stepping away. The leader sets the destination and the guardrails, such as budget, legal rules, deadlines and quality. They make sure the person has the authority and resources to succeed. Then they step back from managing every step. Staff own the outcome, not just the task.",
+       "media": "audl02s01",
+       "captions": "capl02s01"
       }
      },
      {
       "id": "l02s02sl",
       "number": 5,
       "title": "Signs of real delegation",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -993,12 +1001,12 @@
        {
         "kind": "shape",
         "id": "l02s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1007,42 +1015,88 @@
        {
         "kind": "text",
         "id": "l02s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Whole pieces of work, not just chores"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Clear lines on what staff can decide"
+            "text": "Whole pieces of work, not just chores",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Clear lines on what staff can decide",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1053,32 +1107,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople10",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "40% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p009",
         "name": "Signs of real delegation (1 of 2)",
         "kind": "panel",
         "heading": "Signs of real delegation (1 of 2)",
@@ -1091,7 +1129,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1136,7 +1174,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b011",
           "name": "Next page",
           "box": {
            "x": 693,
@@ -1151,7 +1189,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p007"
              }
             ]
            }
@@ -1160,7 +1198,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p007",
         "name": "Signs of real delegation (2 of 2)",
         "kind": "panel",
         "heading": "Signs of real delegation (2 of 2)",
@@ -1173,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1204,7 +1242,9 @@
        }
       ],
       "narration": {
-       "script": "You would see the leader hand over complete, meaningful work, with clear measures of success. It is not just the chores, with all the judgment kept at the top. You would also hear clear decision boundaries. Staff know what they can decide alone, what needs a quick heads-up and what needs formal sign-off. That clarity lets people act with confidence."
+       "script": "You would see the leader hand over complete, meaningful work, with clear measures of success. It is not just the chores, with all the judgment kept at the top. You would also hear clear decision boundaries. Staff know what they can decide alone, what needs a quick heads-up and what needs formal sign-off. That clarity lets people act with confidence.",
+       "media": "audl02s02",
+       "captions": "capl02s02"
       }
      },
      {
@@ -1381,14 +1421,16 @@
        }
       ],
       "narration": {
-       "script": "When it is done well, staff feel trusted. They own decisions, spot problems early and build the judgment that senior roles need. Check-ins happen at agreed milestones, not every day. Mistakes made in good faith become learning moments. But when trust is extended unevenly, some people get room to grow while others are watched closely. Those staff are held back, and they feel it."
+       "script": "When it is done well, staff feel trusted. They own decisions, spot problems early and build the judgment that senior roles need. Check-ins happen at agreed milestones, not every day. Mistakes made in good faith become learning moments. But when trust is extended unevenly, some people get room to grow while others are watched closely. Those staff are held back, and they feel it.",
+       "media": "audl02s03",
+       "captions": "capl02s03"
       }
      },
      {
       "id": "l02s04sl",
       "number": 7,
       "title": "Where it helps most",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1404,30 +1446,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople20",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "20% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1435,43 +1461,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Experienced staff and complex work"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Grows a bench ready for bigger roles"
+            "text": "Experienced staff and complex work",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Grows a bench ready for bigger roles",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1482,7 +1554,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -1491,7 +1563,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p009",
         "name": "Where it helps most (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (1 of 2)",
@@ -1504,7 +1576,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1534,7 +1606,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b011",
           "name": "Next page",
           "box": {
            "x": 743,
@@ -1549,7 +1621,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p007"
              }
             ]
            }
@@ -1558,7 +1630,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p007",
         "name": "Where it helps most (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (2 of 2)",
@@ -1571,7 +1643,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1603,7 +1675,9 @@
        }
       ],
       "narration": {
-       "script": "Empowering leadership works best with experienced, capable and motivated staff. It also fits complex work, where no senior leader can hold every detail. Giving decisions to knowledgeable staff removes approval bottlenecks and speeds up our response to clients. Use it on purpose to plan ahead. As you widen someone’s decision rights step by step, you build people ready to move up when turnover comes."
+       "script": "Empowering leadership works best with experienced, capable and motivated staff. It also fits complex work, where no senior leader can hold every detail. Giving decisions to knowledgeable staff removes approval bottlenecks and speeds up our response to clients. Use it on purpose to plan ahead. As you widen someone’s decision rights step by step, you build people ready to move up when turnover comes.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
       }
      },
      {
@@ -1869,7 +1943,9 @@
        }
       ],
       "narration": {
-       "script": "Delegation only empowers when the person is ready and resourced. Handing a high-stakes, unclear project to someone brand new, or already overwhelmed, sets them up to fail. Asking for results while making staff beg for every small approval is frustrating too. The biggest risk is uneven delegation. When the best work always goes to the same few people, they burn out and everyone else stalls."
+       "script": "Delegation only empowers when the person is ready and resourced. Handing a high-stakes, unclear project to someone brand new, or already overwhelmed, sets them up to fail. Asking for results while making staff beg for every small approval is frustrating too. The biggest risk is uneven delegation. When the best work always goes to the same few people, they burn out and everyone else stalls.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
       }
      }
     ]
@@ -1882,7 +1958,7 @@
       "id": "l03s01sl",
       "number": 9,
       "title": "How it advances equity",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1900,12 +1976,12 @@
        {
         "kind": "shape",
         "id": "l03s01x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1914,42 +1990,88 @@
        {
         "kind": "text",
         "id": "l03s01x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Real ownership builds the track record to advance"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Frontline staff can adapt to remove barriers"
+            "text": "Real ownership builds the track record to advance",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1160,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Frontline staff can adapt to remove barriers",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s01b015",
+        "id": "l03s01b018",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1960,32 +2082,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s01p012"
+            "panel": "l03s01p015"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x016",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto13",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "35% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s01p012",
+        "id": "l03s01p015",
         "name": "How it advances equity (1 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (1 of 4)",
@@ -1998,7 +2104,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x013",
+          "id": "l03s01x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2028,7 +2134,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b014",
+          "id": "l03s01b017",
           "name": "Next page",
           "box": {
            "x": 697,
@@ -2043,7 +2149,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p009"
+              "panel": "l03s01p012"
              }
             ]
            }
@@ -2052,7 +2158,7 @@
         ]
        },
        {
-        "id": "l03s01p009",
+        "id": "l03s01p012",
         "name": "How it advances equity (2 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (2 of 4)",
@@ -2065,7 +2171,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x010",
+          "id": "l03s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2095,7 +2201,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b011",
+          "id": "l03s01b014",
           "name": "Next page",
           "box": {
            "x": 697,
@@ -2110,7 +2216,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p006"
+              "panel": "l03s01p009"
              }
             ]
            }
@@ -2119,7 +2225,7 @@
         ]
        },
        {
-        "id": "l03s01p006",
+        "id": "l03s01p009",
         "name": "How it advances equity (3 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (3 of 4)",
@@ -2132,7 +2238,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x007",
+          "id": "l03s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2162,7 +2268,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b008",
+          "id": "l03s01b011",
           "name": "Next page",
           "box": {
            "x": 695,
@@ -2177,7 +2283,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p004"
+              "panel": "l03s01p007"
              }
             ]
            }
@@ -2186,7 +2292,7 @@
         ]
        },
        {
-        "id": "l03s01p004",
+        "id": "l03s01p007",
         "name": "How it advances equity (4 of 4)",
         "kind": "panel",
         "heading": "How it advances equity (4 of 4)",
@@ -2199,7 +2305,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x005",
+          "id": "l03s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2231,7 +2337,9 @@
        }
       ],
       "narration": {
-       "script": "Empowering leadership can speed up equity. Staff from underrepresented groups are often kept in narrow roles, while others get visible ownership. Giving them real budget, project and partner authority builds the track record for promotion. It also lets frontline staff with lived experience adapt and solve barriers for clients in real time. And a focus on outcomes gives disabled, neurodivergent and caregiving staff room to shape how they work."
+       "script": "Empowering leadership can speed up equity. Staff from underrepresented groups are often kept in narrow roles, while others get visible ownership. Giving them real budget, project and partner authority builds the track record for promotion. It also lets frontline staff with lived experience adapt and solve barriers for clients in real time. And a focus on outcomes gives disabled, neurodivergent and caregiving staff room to shape how they work.",
+       "media": "audl03s01",
+       "captions": "capl03s01"
       }
      },
      {
@@ -2483,7 +2591,9 @@
        }
       ],
       "narration": {
-       "script": "Two risks matter most for equity. Research shows leaders tend to extend trust faster to people who resemble them. Others with the same skills, often women, people of color and staff with disabilities, get tighter oversight. That makes delegation itself unfair. The second risk is the glass cliff. It happens when underrepresented staff are handed risky, underfunded work without backing. When it struggles, they take the blame."
+       "script": "Two risks matter most for equity. Research shows leaders tend to extend trust faster to people who resemble them. Others with the same skills, often women, people of color and staff with disabilities, get tighter oversight. That makes delegation itself unfair. The second risk is the glass cliff. It happens when underrepresented staff are handed risky, underfunded work without backing. When it struggles, they take the blame.",
+       "media": "audl03s02",
+       "captions": "capl03s02"
       }
      },
      {
@@ -2768,7 +2878,9 @@
        }
       ],
       "narration": {
-       "script": "Three practices keep empowering leadership fair. First, look at your patterns. Every so often, check who gets the visible stretch work and who gets routine tasks. Second, give air cover. When staff lead sensitive or cross-unit work, back their authority in public. Make sure they have the budget, time and backing to succeed. Third, ask each person what support they need, instead of assuming based on who they are."
+       "script": "Three practices keep empowering leadership fair. First, look at your patterns. Every so often, check who gets the visible stretch work and who gets routine tasks. Second, give air cover. When staff lead sensitive or cross-unit work, back their authority in public. Make sure they have the budget, time and backing to succeed. Third, ask each person what support they need, instead of assuming based on who they are.",
+       "media": "audl03s03",
+       "captions": "capl03s03"
       }
      },
      {
@@ -2871,7 +2983,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "CLAS Standard three calls for a workforce equipped and supported to respond to population needs. Empowering leadership does exactly that when it is fair. Staff get real authority, resources and backing, so they can adapt services for the people in front of them. And when stretch work reaches staff from every background, it builds leaders who reflect the communities we serve."
+       "script": "CLAS Standard three calls for a workforce equipped and supported to respond to population needs. Empowering leadership does exactly that when it is fair. Staff get real authority, resources and backing, so they can adapt services for the people in front of them. And when stretch work reaches staff from every background, it builds leaders who reflect the communities we serve.",
+       "media": "audl03s04",
+       "captions": "capl03s04"
       }
      }
     ]
@@ -3142,7 +3256,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there."
+       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there.",
+       "media": "audl04s01",
+       "captions": "capl04s01"
       }
      },
      {
@@ -3191,7 +3307,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Think back over the last few months. Write down who got your last three stretch assignments, and who got the routine work. Look at the pattern honestly. If the same few names keep showing up, pick someone new for the next real chance. Ask what support they need."
+       "script": "Think back over the last few months. Write down who got your last three stretch assignments, and who got the routine work. Look at the pattern honestly. If the same few names keep showing up, pick someone new for the next real chance. Ask what support they need.",
+       "media": "audl04s02",
+       "captions": "capl04s02"
       }
      },
      {
@@ -3600,7 +3718,9 @@
        }
       ],
       "narration": {
-       "script": "Here are three commitments. Each one takes only a few minutes, but each one changes how trust moves on your team. Choose the one you will keep this week, and tell someone which one you picked.\n\nChoose one thing you will do this week.\n\nI will tell one person what they can decide without asking me.\n\nI will ask the next person I delegate to what support they need.\n\nI will introduce a delegated lead to partners as the decision-maker."
+       "script": "Here are three commitments. Each one takes only a few minutes, but each one changes how trust moves on your team. Choose the one you will keep this week, and tell someone which one you picked.\n\nChoose one thing you will do this week.\n\nI will tell one person what they can decide without asking me.\n\nI will ask the next person I delegate to what support they need.\n\nI will introduce a delegated lead to partners as the decision-maker.",
+       "media": "audl04s03",
+       "captions": "capl04s03"
       }
      },
      {
@@ -3679,7 +3799,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Empowering leadership is trust that comes with clarity and support. You set the destination, give people the authority and resources to get there, and then step back. If you carry one idea from today, carry this. Who you trust with real decisions shapes who gets to grow. So extend that trust fairly. Thank you for your time, and for the people you help to lead."
+       "script": "Empowering leadership is trust that comes with clarity and support. You set the destination, give people the authority and resources to get there, and then step back. If you carry one idea from today, carry this. Who you trust with real decisions shapes who gets to grow. So extend that trust fairly. Thank you for your time, and for the people you help to lead.",
+       "media": "audl04s04",
+       "captions": "capl04s04"
       }
      },
      {
@@ -3773,7 +3895,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning."
+       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning.",
+       "media": "audl04s05",
+       "captions": "capl04s05"
       }
      },
      {
@@ -4595,7 +4719,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -4609,7 +4733,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -4631,21 +4755,23 @@
         "id": "l05s02x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto12b",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "59% 50%",
+        "focus": "67% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You coordinate a peer group that plans learning sessions for staff in your area, though it is not part of your job title. A colleague who joined DHS recently offers to take on making the next session accessible. They bring ideas from a past job. You have always handled this part yourself."
+       "script": "You coordinate a peer group that plans learning sessions for staff in your area, though it is not part of your job title. A colleague who joined DHS recently offers to take on making the next session accessible. They bring ideas from a past job. You have always handled this part yourself.",
+       "media": "audl05s02",
+       "captions": "capl05s02"
       }
      },
      {
@@ -5221,16 +5347,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople03",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
+        "focus": "11% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your supervisor has given you ownership of redesigning how your office handles requests for documents in other languages and formats. You can change the steps within agreed limits, with a check-in every two weeks. One change you made in good faith has caused a mix-up, and two requests have gone to another unit’s queue."
+       "script": "Your supervisor has given you ownership of redesigning how your office handles requests for documents in other languages and formats. You can change the steps within agreed limits, with a check-in every two weeks. One change you made in good faith has caused a mix-up, and two requests have gone to another unit’s queue.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
@@ -5806,16 +5934,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople08",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
+        "focus": "71% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your manager has made you the owner of an evaluation of a program that serves families across the state. You answer for the results and the timeline. Yet every choice about methods, survey questions and community interviews still needs your manager’s approval, and each approval takes a week or more."
+       "script": "Your manager has made you the owner of an evaluation of a program that serves families across the state. You answer for the results and the timeline. Yet every choice about methods, survey questions and community interviews still needs your manager’s approval, and each approval takes a week or more.",
+       "media": "audl05s08",
+       "captions": "capl05s08"
       }
      },
      {
@@ -6391,16 +6521,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople13",
+        "media": "picphoto13b",
         "fit": "fill",
         "role": "picture",
-        "focus": "17% 50%",
-        "alt": "A person at work."
+        "focus": "89% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your supervisor has given eligibility workers authority to adjust how they explain notices to clients. The limits are clear. You cannot change required steps or deadlines, and you give a heads-up on anything new. A client with an intellectual disability calls, confused by a renewal notice. The deadline is in ten days."
+       "script": "Your supervisor has given eligibility workers authority to adjust how they explain notices to clients. The limits are clear. You cannot change required steps or deadlines, and you give a heads-up on anything new. A client with an intellectual disability calls, confused by a renewal notice. The deadline is in ten days.",
+       "media": "audl05s11",
+       "captions": "capl05s11"
       }
      },
      {
@@ -6935,7 +7067,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -6949,7 +7081,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -6971,21 +7103,23 @@
         "id": "l05s14x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picpeople18",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
+        "focus": "15% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You lead a small human resources team. A team member who is Deaf has asked to lead a redesign of accessible interviews in your area. They know the topic well. A colleague suggests adding someone to oversee their work, in case communication is a challenge. The redesign is due before the next hiring round."
+       "script": "You lead a small human resources team. A team member who is Deaf has asked to lead a redesign of accessible interviews in your area. They know the topic well. A colleague suggests adding someone to oversee their work, in case communication is a challenge. The redesign is due before the next hiring round.",
+       "media": "audl05s14",
+       "captions": "capl05s14"
       }
      },
      {
@@ -7561,16 +7695,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople23",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "28% 50%",
+        "focus": "0% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "The agency needs a new language access plan that crosses many parts of DHS. A senior colleague suggests asking a respected manager from an immigrant community to lead it. The manager is qualified and interested. So far, the effort has no budget, no staff time and no clear authority across the agency."
+       "script": "The agency needs a new language access plan that crosses many parts of DHS. A senior colleague suggests asking a respected manager from an immigrant community to lead it. The manager is qualified and interested. So far, the effort has no budget, no staff time and no clear authority across the agency.",
+       "media": "audl05s17",
+       "captions": "capl05s17"
       }
      },
      {
@@ -8146,16 +8282,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto11",
+        "media": "picpeople07",
         "fit": "fill",
         "role": "picture",
-        "focus": "22% 50%",
+        "focus": "83% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You have asked a contract specialist on your team to lead the renewal of a grant contract with a community partner. They have full authority for the renewal, within the budget you set. The partner keeps emailing you instead, asking you to weigh in on terms the specialist has already discussed with them."
+       "script": "You have asked a contract specialist on your team to lead the renewal of a grant contract with a community partner. They have full authority for the renewal, within the budget you set. The partner keeps emailing you instead, asking you to weigh in on terms the specialist has already discussed with them.",
+       "media": "audl05s20",
+       "captions": "capl05s20"
       }
      },
      {
@@ -8731,16 +8869,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto02",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "54% 50%",
-        "alt": "Two people at work together."
+        "focus": "14% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You lead a small team of auditors on a large provider review. Two auditors have the same training and experience. You notice you let one work freely, while you check the other’s work line by line and ask for daily updates. The auditor with closer checks has asked why their process looks different."
+       "script": "You lead a small team of auditors on a large provider review. Two auditors have the same training and experience. You notice you let one work freely, while you check the other’s work line by line and ask for daily updates. The auditor with closer checks has asked why their process looks different.",
+       "media": "audl05s23",
+       "captions": "capl05s23"
       }
      },
      {
@@ -9316,16 +9456,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto07",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "78% 50%",
-        "alt": "Two people at work together."
+        "focus": "87% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your area has a growing backlog of routine approvals that all wait for your sign-off. You decide to hand those decisions to experienced staff. Your first thought is your two go-to staff members, who already lead most of the high-profile work. Several other experienced staff have handled mostly routine tasks for years."
+       "script": "Your area has a growing backlog of routine approvals that all wait for your sign-off. You decide to hand those decisions to experienced staff. Your first thought is your two go-to staff members, who already lead most of the high-profile work. Several other experienced staff have handled mostly routine tasks for years.",
+       "media": "audl05s26",
+       "captions": "capl05s26"
       }
      },
      {
@@ -9901,16 +10043,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto04b",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
-        "focus": "56% 50%",
+        "focus": "23% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You lead a project on a policy change that affects disability services. You want to hand the stakeholder engagement piece to a colleague who joined DHS two months ago. They are skilled and eager, but new to this policy area. The engagement plan is due to senior leaders in six weeks."
+       "script": "You lead a project on a policy change that affects disability services. You want to hand the stakeholder engagement piece to a colleague who joined DHS two months ago. They are skilled and eager, but new to this policy area. The engagement plan is due to senior leaders in six weeks.",
+       "media": "audl05s29",
+       "captions": "capl05s29"
       }
      },
      {
@@ -10486,16 +10630,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto06c",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You have given a worker on your team authority to choose how they reach clients who do not answer letters. They start sending text reminders, and many more clients respond. This week, one reminder shows an old appointment time, and a client misses a visit. The worker is upset."
+       "script": "You have given a worker on your team authority to choose how they reach clients who do not answer letters. They start sending text reminders, and many more clients respond. This week, one reminder shows an old appointment time, and a client misses a visit. The worker is upset.",
+       "media": "audl05s32",
+       "captions": "capl05s32"
       }
      },
      {
@@ -11013,8 +11159,8 @@
       "id": "l06s01sl",
       "number": 54,
       "title": "Hear it in conversation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "extra": true,
       "objects": [
        {
@@ -11030,28 +11176,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s01x003",
-        "name": "Words",
+        "id": "l06s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -11064,24 +11196,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11138,44 +11254,44 @@
     "alt": "Three colleagues laugh together as they leave a building in the snow."
    },
    {
-    "id": "picpeople10",
+    "id": "picpeople26",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "src": "/equity-toolkit-player/people/guatemalan.webp",
     "type": "image/webp",
-    "bytes": 660284,
+    "bytes": 752628,
     "width": 3840,
     "height": 2160,
-    "alt": "Two people read a folder together."
+    "alt": "A visitor asks about a page at a front desk."
    },
    {
-    "id": "picpeople20",
+    "id": "picphoto05",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
     "type": "image/webp",
-    "bytes": 724540,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Three people read a leaflet together."
-   },
-   {
-    "id": "picphoto13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
-    "type": "image/webp",
-    "bytes": 176948,
+    "bytes": 202666,
     "width": 2560,
     "height": 1707,
-    "alt": "Two colleagues plan next steps together at a table."
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
-    "id": "picphoto12b",
+    "id": "picphoto13b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
     "type": "image/webp",
-    "bytes": 175806,
+    "bytes": 176890,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
+    "alt": "A staff member makes a call while a visitor points to a letter."
+   },
+   {
+    "id": "picpeople19",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
+    "type": "image/webp",
+    "bytes": 666104,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check a page beside a copier."
    },
    {
     "id": "picpeople03",
@@ -11188,6 +11304,46 @@
     "alt": "Three colleagues talk at a table with notebooks."
    },
    {
+    "id": "picpeople07",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/thai.webp",
+    "type": "image/webp",
+    "bytes": 839548,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check figures on a page with a calculator."
+   },
+   {
+    "id": "picpeople10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "type": "image/webp",
+    "bytes": 660284,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picpeople02",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ethiopian.webp",
+    "type": "image/webp",
+    "bytes": 515014,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare two pages at a desk."
+   },
+   {
     "id": "picpeople08",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/bosnian.webp",
@@ -11198,84 +11354,1297 @@
     "alt": "One person explains while another listens and takes notes."
    },
    {
-    "id": "picpeople13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/liberian.webp",
-    "type": "image/webp",
-    "bytes": 560354,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues talk by an elevator, one with a folder."
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/cover.mp3",
+    "type": "audio/mpeg",
+    "bytes": 331016,
+    "seconds": 33.097
    },
    {
-    "id": "picpeople18",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/kenyan.webp",
-    "type": "image/webp",
-    "bytes": 684820,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person hands another a card across a desk."
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 6,
+      "end": 7.344,
+      "text": "Hello, and welcome."
+     },
+     {
+      "start": 7.344,
+      "end": 12.893,
+      "text": "I'm the Equity and Inclusion Operations\nConsultant here at DHS, working in the"
+     },
+     {
+      "start": 12.893,
+      "end": 14.983,
+      "text": "Disability Services Division."
+     },
+     {
+      "start": 15.789,
+      "end": 20.326,
+      "text": "In this short course, we'll look at\nempowering leadership, how it can advance"
+     },
+     {
+      "start": 20.326,
+      "end": 22.714,
+      "text": "equity, and where it can get in the way."
+     },
+     {
+      "start": 23.033,
+      "end": 28.806,
+      "text": "Handing over real authority, fairly and\nwith support, helps DHS leaders grow"
+     },
+     {
+      "start": 28.806,
+      "end": 31.654,
+      "text": "people and respond to clients faster."
+     }
+    ]
    },
    {
-    "id": "picpeople23",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/french.webp",
-    "type": "image/webp",
-    "bytes": 595646,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a leaflet together beside a rack of leaflets."
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/role.mp3",
+    "type": "audio/mpeg",
+    "bytes": 129090,
+    "seconds": 12.904
    },
    {
-    "id": "picphoto11",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
-    "type": "image/webp",
-    "bytes": 304576,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review a printed chart at a table."
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.877,
+      "text": "Before we begin, choose the role closest\nto your work."
+     },
+     {
+      "start": 3.877,
+      "end": 7.108,
+      "text": "The example later in this course will fit\nit."
+     },
+     {
+      "start": 7.422,
+      "end": 12.039,
+      "text": "If you lead without a title, or your role\nis not listed, choose All staff."
+     }
+    ]
    },
    {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/objectives.mp3",
+    "type": "audio/mpeg",
+    "bytes": 162004,
+    "seconds": 16.196
    },
    {
-    "id": "picphoto07",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-trimmed.webp",
-    "type": "image/webp",
-    "bytes": 215634,
-    "width": 2346,
-    "height": 1707,
-    "alt": "Three colleagues compare options together at a table."
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.899,
+      "text": "In the next few minutes, you will learn\nwhat empowering leadership looks like in"
+     },
+     {
+      "start": 4.899,
+      "end": 5.581,
+      "text": "daily work."
+     },
+     {
+      "start": 5.581,
+      "end": 9.524,
+      "text": "You will see how clear goals and\nboundaries make delegation work."
+     },
+     {
+      "start": 9.822,
+      "end": 15.338,
+      "text": "And you will practice extending trust\nfairly, in an example from your own role."
+     }
+    ]
    },
    {
-    "id": "picphoto04b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
-    "type": "image/webp",
-    "bytes": 208560,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk over tea at a kitchen table during a home visit."
+    "id": "audl02s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/brief.mp3",
+    "type": "audio/mpeg",
+    "bytes": 325792,
+    "seconds": 32.575
    },
    {
-    "id": "picphoto10c",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-c.webp",
-    "type": "image/webp",
-    "bytes": 135194,
-    "width": 2560,
-    "height": 1440,
-    "alt": "A man in headphones and a colleague talk while he works at a laptop."
+    "id": "capl02s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 7.516,
+      "text": "Empowering leadership, sometimes called\ndelegative leadership, hands real"
+     },
+     {
+      "start": 7.516,
+      "end": 11.359,
+      "text": "decision-making authority to the people\nclosest to the work."
+     },
+     {
+      "start": 11.359,
+      "end": 12.887,
+      "text": "It is not stepping away."
+     },
+     {
+      "start": 13.183,
+      "end": 18.682,
+      "text": "The leader sets the destination and the\nguardrails, such as budget, legal rules,"
+     },
+     {
+      "start": 18.682,
+      "end": 20.213,
+      "text": "deadlines and quality."
+     },
+     {
+      "start": 20.213,
+      "end": 24.923,
+      "text": "They make sure the person has the\nauthority and resources to succeed."
+     },
+     {
+      "start": 25.227,
+      "end": 28.622,
+      "text": "Then they step back from managing every\nstep."
+     },
+     {
+      "start": 28.622,
+      "end": 31.715,
+      "text": "Staff own the outcome, not just the task."
+     }
+    ]
+   },
+   {
+    "id": "audl02s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/notice.mp3",
+    "type": "audio/mpeg",
+    "bytes": 233057,
+    "seconds": 23.301
+   },
+   {
+    "id": "capl02s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.773,
+      "text": "You would see the leader hand over\ncomplete, meaningful work, with clear"
+     },
+     {
+      "start": 4.773,
+      "end": 6.118,
+      "text": "measures of success."
+     },
+     {
+      "start": 6.118,
+      "end": 10.394,
+      "text": "It is not just the chores, with all the\njudgment kept at the top."
+     },
+     {
+      "start": 10.711,
+      "end": 13.563,
+      "text": "You would also hear clear decision\nboundaries."
+     },
+     {
+      "start": 13.563,
+      "end": 18.625,
+      "text": "Staff know what they can decide alone,\nwhat needs a quick heads-up and what needs"
+     },
+     {
+      "start": 18.625,
+      "end": 19.637,
+      "text": "formal sign-off."
+     },
+     {
+      "start": 19.637,
+      "end": 22.427,
+      "text": "That clarity lets people act with\nconfidence."
+     }
+    ]
+   },
+   {
+    "id": "audl02s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 277988,
+    "seconds": 27.794
+   },
+   {
+    "id": "capl02s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.112,
+      "text": "When it is done well, staff feel trusted."
+     },
+     {
+      "start": 3.112,
+      "end": 9.25,
+      "text": "They own decisions, spot problems early\nand build the judgment that senior roles"
+     },
+     {
+      "start": 9.25,
+      "end": 9.639,
+      "text": "need."
+     },
+     {
+      "start": 9.639,
+      "end": 13.661,
+      "text": "Check-ins happen at agreed milestones, not\nevery day."
+     },
+     {
+      "start": 14,
+      "end": 17.243,
+      "text": "Mistakes made in good faith become\nlearning moments."
+     },
+     {
+      "start": 17.243,
+      "end": 22.398,
+      "text": "But when trust is extended unevenly, some\npeople get room to grow while others are"
+     },
+     {
+      "start": 22.398,
+      "end": 23.416,
+      "text": "watched closely."
+     },
+     {
+      "start": 23.733,
+      "end": 26.938,
+      "text": "Those staff are held back, and they feel\nit."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/helps.mp3",
+    "type": "audio/mpeg",
+    "bytes": 279555,
+    "seconds": 27.951
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.666,
+      "text": "Empowering leadership works best with\nexperienced, capable and motivated staff."
+     },
+     {
+      "start": 5.666,
+      "end": 10.829,
+      "text": "It also fits complex work, where no senior\nleader can hold every detail."
+     },
+     {
+      "start": 11.156,
+      "end": 16.492,
+      "text": "Giving decisions to knowledgeable staff\nremoves approval bottlenecks and speeds up"
+     },
+     {
+      "start": 16.492,
+      "end": 18.073,
+      "text": "our response to clients."
+     },
+     {
+      "start": 18.073,
+      "end": 20.142,
+      "text": "Use it on purpose to plan ahead."
+     },
+     {
+      "start": 20.444,
+      "end": 25.328,
+      "text": "As you widen someone's decision rights\nstep by step, you build people ready to"
+     },
+     {
+      "start": 25.328,
+      "end": 27.104,
+      "text": "move up when turnover comes."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/fallsShort.mp3",
+    "type": "audio/mpeg",
+    "bytes": 280600,
+    "seconds": 28.056
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.344,
+      "text": "Delegation only empowers when the person\nis ready and resourced."
+     },
+     {
+      "start": 4.344,
+      "end": 10.085,
+      "text": "Handing a high-stakes, unclear project to\nsomeone brand new, or already overwhelmed,"
+     },
+     {
+      "start": 10.085,
+      "end": 11.538,
+      "text": "sets them up to fail."
+     },
+     {
+      "start": 11.867,
+      "end": 17.907,
+      "text": "Asking for results while making staff beg\nfor every small approval is frustrating"
+     },
+     {
+      "start": 17.907,
+      "end": 18.21,
+      "text": "too."
+     },
+     {
+      "start": 18.21,
+      "end": 21.012,
+      "text": "The biggest risk is uneven delegation."
+     },
+     {
+      "start": 21.333,
+      "end": 26.433,
+      "text": "When the best work always goes to the same\nfew people, they burn out and everyone"
+     },
+     {
+      "start": 26.433,
+      "end": 27.198,
+      "text": "else stalls."
+     }
+    ]
+   },
+   {
+    "id": "audl03s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/advances.mp3",
+    "type": "audio/mpeg",
+    "bytes": 312470,
+    "seconds": 31.242
+   },
+   {
+    "id": "capl03s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 5.425,
+      "text": "Empowering leadership can speed up equity."
+     },
+     {
+      "start": 5.425,
+      "end": 10.345,
+      "text": "Staff from underrepresented groups are\noften kept in narrow roles, while others"
+     },
+     {
+      "start": 10.345,
+      "end": 11.733,
+      "text": "get visible ownership."
+     },
+     {
+      "start": 12.027,
+      "end": 16.716,
+      "text": "Giving them real budget, project and\npartner authority builds the track record"
+     },
+     {
+      "start": 16.716,
+      "end": 17.568,
+      "text": "for promotion."
+     },
+     {
+      "start": 17.568,
+      "end": 22.309,
+      "text": "It also lets frontline staff with lived\nexperience adapt and solve barriers for"
+     },
+     {
+      "start": 22.309,
+      "end": 23.586,
+      "text": "clients in real time."
+     },
+     {
+      "start": 23.894,
+      "end": 28.921,
+      "text": "And a focus on outcomes gives disabled,\nneurodivergent and caregiving staff room"
+     },
+     {
+      "start": 28.921,
+      "end": 30.385,
+      "text": "to shape how they work."
+     }
+    ]
+   },
+   {
+    "id": "audl03s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/getsInWay.mp3",
+    "type": "audio/mpeg",
+    "bytes": 316910,
+    "seconds": 31.687
+   },
+   {
+    "id": "capl03s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.304,
+      "text": "Two risks matter most for equity."
+     },
+     {
+      "start": 2.304,
+      "end": 7.819,
+      "text": "Research shows leaders tend to extend\ntrust faster to people who resemble them."
+     },
+     {
+      "start": 8.133,
+      "end": 13.271,
+      "text": "Others with the same skills, often women,\npeople of color and staff with"
+     },
+     {
+      "start": 13.271,
+      "end": 15.876,
+      "text": "disabilities, get tighter oversight."
+     },
+     {
+      "start": 15.876,
+      "end": 18.434,
+      "text": "That makes delegation itself unfair."
+     },
+     {
+      "start": 18.434,
+      "end": 20.92,
+      "text": "The second risk is the glass cliff."
+     },
+     {
+      "start": 21.244,
+      "end": 27.33,
+      "text": "It happens when underrepresented staff are\nhanded risky, underfunded work without"
+     },
+     {
+      "start": 27.33,
+      "end": 27.939,
+      "text": "backing."
+     },
+     {
+      "start": 27.939,
+      "end": 30.84,
+      "text": "When it struggles, they take the blame."
+     }
+    ]
+   },
+   {
+    "id": "audl03s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/whatToDo.mp3",
+    "type": "audio/mpeg",
+    "bytes": 325792,
+    "seconds": 32.575
+   },
+   {
+    "id": "capl03s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.029,
+      "text": "Three practices keep empowering leadership\nfair."
+     },
+     {
+      "start": 4.029,
+      "end": 6.463,
+      "text": "First, look at your patterns."
+     },
+     {
+      "start": 6.463,
+      "end": 13.43,
+      "text": "Every so often, check who gets the visible\nstretch work and who gets routine tasks."
+     },
+     {
+      "start": 13.43,
+      "end": 15.361,
+      "text": "Second, give air cover."
+     },
+     {
+      "start": 15.689,
+      "end": 20.893,
+      "text": "When staff lead sensitive or cross-unit\nwork, back their authority in public."
+     },
+     {
+      "start": 20.893,
+      "end": 24.948,
+      "text": "Make sure they have the budget, time and\nbacking to succeed."
+     },
+     {
+      "start": 25.244,
+      "end": 31.062,
+      "text": "Third, ask each person what support they\nneed, instead of assuming based on who"
+     },
+     {
+      "start": 31.062,
+      "end": 31.733,
+      "text": "they are."
+     }
+    ]
+   },
+   {
+    "id": "audl03s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/clas.mp3",
+    "type": "audio/mpeg",
+    "bytes": 261792,
+    "seconds": 26.175
+   },
+   {
+    "id": "capl03s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.432,
+      "text": "CLAS Standard three calls for a workforce\nequipped and supported to respond to"
+     },
+     {
+      "start": 5.432,
+      "end": 6.631,
+      "text": "population needs."
+     },
+     {
+      "start": 6.631,
+      "end": 10.499,
+      "text": "Empowering leadership does exactly that\nwhen it is fair."
+     },
+     {
+      "start": 10.8,
+      "end": 16.157,
+      "text": "Staff get real authority, resources and\nbacking, so they can adapt services for"
+     },
+     {
+      "start": 16.157,
+      "end": 18.08,
+      "text": "the people in front of them."
+     },
+     {
+      "start": 18.4,
+      "end": 23.298,
+      "text": "And when stretch work reaches staff from\nevery background, it builds leaders who"
+     },
+     {
+      "start": 23.298,
+      "end": 25.344,
+      "text": "reflect the communities we serve."
+     }
+    ]
+   },
+   {
+    "id": "audl04s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/example.mp3",
+    "type": "audio/mpeg",
+    "bytes": 95653,
+    "seconds": 9.561
+   },
+   {
+    "id": "capl04s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.262,
+      "text": "Now it's your turn."
+     },
+     {
+      "start": 1.262,
+      "end": 3.919,
+      "text": "Open the example for the role you chose."
+     },
+     {
+      "start": 3.919,
+      "end": 8.701,
+      "text": "You can also choose another role, to see\nhow the same ideas apply there."
+     }
+    ]
+   },
+   {
+    "id": "audl04s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/tomorrow.mp3",
+    "type": "audio/mpeg",
+    "bytes": 204323,
+    "seconds": 20.428
+   },
+   {
+    "id": "capl04s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 4.92,
+      "text": "Think back over the last few months."
+     },
+     {
+      "start": 4.92,
+      "end": 9.862,
+      "text": "Write down who got your last three stretch\nassignments, and who got the routine work."
+     },
+     {
+      "start": 9.862,
+      "end": 11.548,
+      "text": "Look at the pattern honestly."
+     },
+     {
+      "start": 11.849,
+      "end": 17.644,
+      "text": "If the same few names keep showing up,\npick someone new for the next real chance."
+     },
+     {
+      "start": 17.644,
+      "end": 19.576,
+      "text": "Ask what support they need."
+     }
+    ]
+   },
+   {
+    "id": "audl04s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/commit.mp3",
+    "type": "audio/mpeg",
+    "bytes": 138755,
+    "seconds": 13.871
+   },
+   {
+    "id": "capl04s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.953,
+      "text": "Here are three commitments."
+     },
+     {
+      "start": 1.953,
+      "end": 7.732,
+      "text": "Each one takes only a few minutes, but\neach one changes how trust moves on your"
+     },
+     {
+      "start": 7.732,
+      "end": 8.102,
+      "text": "team."
+     },
+     {
+      "start": 8.4,
+      "end": 13.017,
+      "text": "Choose the one you will keep this week,\nand tell someone which one you picked."
+     }
+    ]
+   },
+   {
+    "id": "audl04s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/closing.mp3",
+    "type": "audio/mpeg",
+    "bytes": 328927,
+    "seconds": 32.888
+   },
+   {
+    "id": "capl04s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 1,
+      "end": 5.366,
+      "text": "Empowering leadership is trust that comes\nwith clarity and support."
+     },
+     {
+      "start": 5.366,
+      "end": 10.755,
+      "text": "You set the destination, give people the\nauthority and resources to get there, and"
+     },
+     {
+      "start": 10.755,
+      "end": 11.753,
+      "text": "then step back."
+     },
+     {
+      "start": 12.067,
+      "end": 15.451,
+      "text": "If you carry one idea from today, carry\nthis."
+     },
+     {
+      "start": 15.451,
+      "end": 19.812,
+      "text": "Who you trust with real decisions shapes\nwho gets to grow."
+     },
+     {
+      "start": 19.812,
+      "end": 21.917,
+      "text": "So extend that trust fairly."
+     },
+     {
+      "start": 22.244,
+      "end": 26.246,
+      "text": "Thank you for your time, and for the\npeople you help to lead."
+     }
+    ]
+   },
+   {
+    "id": "audl04s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/end.mp3",
+    "type": "audio/mpeg",
+    "bytes": 93825,
+    "seconds": 9.378
+   },
+   {
+    "id": "capl04s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.536,
+      "text": "You've reached the end."
+     },
+     {
+      "start": 1.536,
+      "end": 6.845,
+      "text": "You can hear two colleagues talk about\nthis style, open the Resources, or start"
+     },
+     {
+      "start": 6.845,
+      "end": 8.547,
+      "text": "again from the beginning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-all-staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 186821,
+    "seconds": 18.678
+   },
+   {
+    "id": "capl05s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.429,
+      "text": "You coordinate a peer group that plans\nlearning sessions for staff in your area,"
+     },
+     {
+      "start": 4.429,
+      "end": 6.672,
+      "text": "though it is not part of your job title."
+     },
+     {
+      "start": 6.978,
+      "end": 12.09,
+      "text": "A colleague who joined DHS recently offers\nto take on making the next session"
+     },
+     {
+      "start": 12.09,
+      "end": 12.83,
+      "text": "accessible."
+     },
+     {
+      "start": 12.83,
+      "end": 15,
+      "text": "They bring ideas from a past job."
+     },
+     {
+      "start": 15,
+      "end": 17.827,
+      "text": "You have always handled this part\nyourself."
+     }
+    ]
+   },
+   {
+    "id": "audl05s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-admin-support.mp3",
+    "type": "audio/mpeg",
+    "bytes": 224437,
+    "seconds": 22.439
+   },
+   {
+    "id": "capl05s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.202,
+      "text": "Your supervisor has given you ownership of\nredesigning how your office handles"
+     },
+     {
+      "start": 5.202,
+      "end": 8.783,
+      "text": "requests for documents in other languages\nand formats."
+     },
+     {
+      "start": 9.111,
+      "end": 14.707,
+      "text": "You can change the steps within agreed\nlimits, with a check-in every two weeks."
+     },
+     {
+      "start": 15.022,
+      "end": 19.764,
+      "text": "One change you made in good faith has\ncaused a mix-up, and two requests have"
+     },
+     {
+      "start": 19.764,
+      "end": 21.597,
+      "text": "gone to another unit's queue."
+     }
+    ]
+   },
+   {
+    "id": "audl05s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-data-research.mp3",
+    "type": "audio/mpeg",
+    "bytes": 213465,
+    "seconds": 21.342
+   },
+   {
+    "id": "capl05s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.939,
+      "text": "Your manager has made you the owner of an\nevaluation of a program that serves"
+     },
+     {
+      "start": 4.939,
+      "end": 6.629,
+      "text": "families across the state."
+     },
+     {
+      "start": 6.629,
+      "end": 9.434,
+      "text": "You answer for the results and the\ntimeline."
+     },
+     {
+      "start": 9.733,
+      "end": 15.431,
+      "text": "Yet every choice about methods, survey\nquestions and community interviews still"
+     },
+     {
+      "start": 15.431,
+      "end": 20.471,
+      "text": "needs your manager's approval, and each\napproval takes a week or more."
+     }
+    ]
+   },
+   {
+    "id": "audl05s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-eligibility-public.mp3",
+    "type": "audio/mpeg",
+    "bytes": 227310,
+    "seconds": 22.727
+   },
+   {
+    "id": "capl05s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.281,
+      "text": "Your supervisor has given eligibility\nworkers authority to adjust how they"
+     },
+     {
+      "start": 5.281,
+      "end": 7.235,
+      "text": "explain notices to clients."
+     },
+     {
+      "start": 7.235,
+      "end": 8.724,
+      "text": "The limits are clear."
+     },
+     {
+      "start": 9.022,
+      "end": 13.501,
+      "text": "You cannot change required steps or\ndeadlines, and you give a heads-up on"
+     },
+     {
+      "start": 13.501,
+      "end": 14.309,
+      "text": "anything new."
+     },
+     {
+      "start": 14.309,
+      "end": 18.989,
+      "text": "A client with an intellectual disability\ncalls, confused by a renewal notice."
+     },
+     {
+      "start": 19.289,
+      "end": 21.863,
+      "text": "The deadline is in ten days."
+     }
+    ]
+   },
+   {
+    "id": "audl05s14",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-enterprise-services.mp3",
+    "type": "audio/mpeg",
+    "bytes": 213465,
+    "seconds": 21.342
+   },
+   {
+    "id": "capl05s14",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.79,
+      "text": "You lead a small human resources team."
+     },
+     {
+      "start": 2.79,
+      "end": 8.644,
+      "text": "A team member who is Deaf has asked to\nlead a redesign of accessible interviews"
+     },
+     {
+      "start": 8.644,
+      "end": 9.619,
+      "text": "in your area."
+     },
+     {
+      "start": 9.619,
+      "end": 11.455,
+      "text": "They know the topic well."
+     },
+     {
+      "start": 11.778,
+      "end": 16.627,
+      "text": "A colleague suggests adding someone to\noversee their work, in case communication"
+     },
+     {
+      "start": 16.627,
+      "end": 17.547,
+      "text": "is a challenge."
+     },
+     {
+      "start": 17.547,
+      "end": 20.492,
+      "text": "The redesign is due before the next hiring\nround."
+     }
+    ]
+   },
+   {
+    "id": "audl05s17",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-executive.mp3",
+    "type": "audio/mpeg",
+    "bytes": 214249,
+    "seconds": 21.42
+   },
+   {
+    "id": "capl05s17",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.897,
+      "text": "The agency needs a new language access\nplan that crosses many parts of DHS."
+     },
+     {
+      "start": 4.897,
+      "end": 9.634,
+      "text": "A senior colleague suggests asking a\nrespected manager from an immigrant"
+     },
+     {
+      "start": 9.634,
+      "end": 11.035,
+      "text": "community to lead it."
+     },
+     {
+      "start": 11.333,
+      "end": 14.204,
+      "text": "The manager is qualified and interested."
+     },
+     {
+      "start": 14.204,
+      "end": 20.079,
+      "text": "So far, the effort has no budget, no staff\ntime and no clear authority across the"
+     },
+     {
+      "start": 20.079,
+      "end": 20.593,
+      "text": "agency."
+     }
+    ]
+   },
+   {
+    "id": "audl05s20",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-finance-contracts.mp3",
+    "type": "audio/mpeg",
+    "bytes": 189433,
+    "seconds": 18.939
+   },
+   {
+    "id": "capl05s20",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.913,
+      "text": "You have asked a contract specialist on\nyour team to lead the renewal of a grant"
+     },
+     {
+      "start": 4.913,
+      "end": 7.028,
+      "text": "contract with a community partner."
+     },
+     {
+      "start": 7.333,
+      "end": 11.239,
+      "text": "They have full authority for the renewal,\nwithin the budget you set."
+     },
+     {
+      "start": 11.239,
+      "end": 15.6,
+      "text": "The partner keeps emailing you instead,\nasking you to weigh in on terms the"
+     },
+     {
+      "start": 15.6,
+      "end": 18.075,
+      "text": "specialist has already discussed with\nthem."
+     }
+    ]
+   },
+   {
+    "id": "audl05s23",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-licensing-integrity.mp3",
+    "type": "audio/mpeg",
+    "bytes": 212159,
+    "seconds": 21.211
+   },
+   {
+    "id": "capl05s23",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.634,
+      "text": "You lead a small team of auditors on a\nlarge provider review."
+     },
+     {
+      "start": 3.634,
+      "end": 6.673,
+      "text": "Two auditors have the same training and\nexperience."
+     },
+     {
+      "start": 6.978,
+      "end": 12.677,
+      "text": "You notice you let one work freely, while\nyou check the other's work line by line"
+     },
+     {
+      "start": 12.677,
+      "end": 14.529,
+      "text": "and ask for daily updates."
+     },
+     {
+      "start": 14.844,
+      "end": 20.354,
+      "text": "The auditor with closer checks has asked\nwhy their process looks different."
+     }
+    ]
+   },
+   {
+    "id": "audl05s26",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-managers.mp3",
+    "type": "audio/mpeg",
+    "bytes": 226004,
+    "seconds": 22.596
+   },
+   {
+    "id": "capl05s26",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 6.28,
+      "text": "Your area has a growing backlog of routine\napprovals that all wait for your sign-off."
+     },
+     {
+      "start": 6.28,
+      "end": 10.417,
+      "text": "You decide to hand those decisions to\nexperienced staff."
+     },
+     {
+      "start": 10.711,
+      "end": 15.794,
+      "text": "Your first thought is your two go-to staff\nmembers, who already lead most of the"
+     },
+     {
+      "start": 15.794,
+      "end": 16.952,
+      "text": "high-profile work."
+     },
+     {
+      "start": 16.952,
+      "end": 21.743,
+      "text": "Several other experienced staff have\nhandled mostly routine tasks for years."
+     }
+    ]
+   },
+   {
+    "id": "audl05s29",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-policy-program.mp3",
+    "type": "audio/mpeg",
+    "bytes": 209808,
+    "seconds": 20.976
+   },
+   {
+    "id": "capl05s29",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.254,
+      "text": "You lead a project on a policy change that\naffects disability services."
+     },
+     {
+      "start": 4.254,
+      "end": 8.782,
+      "text": "You want to hand the stakeholder\nengagement piece to a colleague who joined"
+     },
+     {
+      "start": 8.782,
+      "end": 9.945,
+      "text": "DHS two months ago."
+     },
+     {
+      "start": 10.267,
+      "end": 15.109,
+      "text": "They are skilled and eager, but new to\nthis policy area."
+     },
+     {
+      "start": 15.109,
+      "end": 20.123,
+      "text": "The engagement plan is due to senior\nleaders in six weeks."
+     }
+    ]
+   },
+   {
+    "id": "audl05s32",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/empowering/example-supervisors.mp3",
+    "type": "audio/mpeg",
+    "bytes": 191261,
+    "seconds": 19.122
+   },
+   {
+    "id": "capl05s32",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.967,
+      "text": "You have given a worker on your team\nauthority to choose how they reach clients"
+     },
+     {
+      "start": 4.967,
+      "end": 6.623,
+      "text": "who do not answer letters."
+     },
+     {
+      "start": 6.623,
+      "end": 10.684,
+      "text": "They start sending text reminders, and\nmany more clients respond."
+     },
+     {
+      "start": 10.978,
+      "end": 16.409,
+      "text": "This week, one reminder shows an old\nappointment time, and a client misses a"
+     },
+     {
+      "start": 16.409,
+      "end": 16.844,
+      "text": "visit."
+     },
+     {
+      "start": 16.844,
+      "end": 18.257,
+      "text": "The worker is upset."
+     }
+    ]
    },
    {
     "id": "audl06s01",

@@ -9,7 +9,7 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picpeople15",
+   "media": "picphoto11b",
    "alt": "A person at work."
   },
   "look": "dhs-1",
@@ -45,10 +45,10 @@
          "w": 640,
          "h": 720
         },
-        "media": "picpeople15",
+        "media": "picphoto11b",
         "fit": "fill",
         "role": "picture",
-        "focus": "2% 50%",
+        "focus": "51% 50%",
         "alt": "A person at work."
        },
        {
@@ -112,7 +112,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at procedural leadership, how it can advance equity, and where it can get in the way. At DHS, procedure protects people, so it pays to know which rules protect the public and which ones only protect the routine."
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at procedural leadership, how it can advance equity, and where it can get in the way. At DHS, procedure protects people, so it pays to know which rules protect the public and which ones only protect the routine.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
       }
      },
      {
@@ -467,7 +469,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff."
+       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
       }
      },
      {
@@ -607,7 +611,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "In this short course, we’ll look at what procedural leadership is and how it feels to the people around you. You’ll see where clear rules protect fairness, and where they can shut people out. Then you’ll practice with an example from your own role."
+       "script": "In this short course, we’ll look at what procedural leadership is and how it feels to the people around you. You’ll see where clear rules protect fairness, and where they can shut people out. Then you’ll practice with an example from your own role.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
       }
      }
     ]
@@ -968,14 +974,16 @@
        }
       ],
       "narration": {
-       "script": "Procedural leadership puts authority in written rules, statutes, procedures and the formal chain of command. It does not rest on the leader’s personality or preferences. The leader acts as a steward of the system and is bound by the same rules as everyone else. The goal is fairness and continuity. Work should run the same way, with a clear record, no matter who holds the title."
+       "script": "Procedural leadership puts authority in written rules, statutes, procedures and the formal chain of command. It does not rest on the leader’s personality or preferences. The leader acts as a steward of the system and is bound by the same rules as everyone else. The goal is fairness and continuity. Work should run the same way, with a clear record, no matter who holds the title.",
+       "media": "audl02s01",
+       "captions": "capl02s01"
       }
      },
      {
       "id": "l02s02sl",
       "number": 5,
       "title": "Policy first and on the record",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -993,12 +1001,12 @@
        {
         "kind": "shape",
         "id": "l02s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1007,42 +1015,88 @@
        {
         "kind": "text",
         "id": "l02s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1096,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Checks the policy first when questions arise"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Documents decisions so they hold up"
+            "text": "Checks the policy first when questions arise",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Documents decisions so they hold up",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1053,32 +1107,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople18",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p009",
         "name": "Policy first and on the record (1 of 2)",
         "kind": "panel",
         "heading": "Policy first and on the record (1 of 2)",
@@ -1091,7 +1129,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1128,7 +1166,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b011",
           "name": "Next page",
           "box": {
            "x": 617,
@@ -1143,7 +1181,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p007"
              }
             ]
            }
@@ -1152,7 +1190,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p007",
         "name": "Policy first and on the record (2 of 2)",
         "kind": "panel",
         "heading": "Policy first and on the record (2 of 2)",
@@ -1165,7 +1203,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1204,7 +1242,9 @@
        }
       ],
       "narration": {
-       "script": "Two habits stand out. When a question or exception comes up, the leader first checks the statute, the rule or the written procedure. And decisions get written down, so they can stand up to an audit, an appeal or a legal review. You may also notice clear role boundaries, the same steps for everyone, and careful, formal change."
+       "script": "Two habits stand out. When a question or exception comes up, the leader first checks the statute, the rule or the written procedure. And decisions get written down, so they can stand up to an audit, an appeal or a legal review. You may also notice clear role boundaries, the same steps for everyone, and careful, formal change.",
+       "media": "audl02s02",
+       "captions": "capl02s02"
       }
      },
      {
@@ -1381,14 +1421,16 @@
        }
       ],
       "narration": {
-       "script": "For many staff, this style feels steady and fair. Everyone knows the steps, and nobody gets special treatment because of who they know. Expectations are clear, and communication stays formal and on the record. The trouble starts when rules stop bending to real lives. Staff can feel they spend more time proving compliance than helping people. And the people we serve can start to feel like case numbers."
+       "script": "For many staff, this style feels steady and fair. Everyone knows the steps, and nobody gets special treatment because of who they know. Expectations are clear, and communication stays formal and on the record. The trouble starts when rules stop bending to real lives. Staff can feel they spend more time proving compliance than helping people. And the people we serve can start to feel like case numbers.",
+       "media": "audl02s03",
+       "captions": "capl02s03"
       }
      },
      {
       "id": "l02s04sl",
       "number": 7,
       "title": "Where it helps most",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1404,30 +1446,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto11",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "94% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1435,43 +1461,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Same situation, same fair decision"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Locks a better practice into everyday work"
+            "text": "Same situation, same fair decision",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1160,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Locks a better practice into everyday work",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1482,7 +1554,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -1491,7 +1563,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p009",
         "name": "Where it helps most (1 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (1 of 2)",
@@ -1504,7 +1576,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1534,7 +1606,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b011",
           "name": "Next page",
           "box": {
            "x": 743,
@@ -1549,7 +1621,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p007"
              }
             ]
            }
@@ -1558,7 +1630,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p007",
         "name": "Where it helps most (2 of 2)",
         "kind": "panel",
         "heading": "Where it helps most (2 of 2)",
@@ -1571,7 +1643,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1603,7 +1675,9 @@
        }
       ],
       "narration": {
-       "script": "In a state human services agency, this style is often essential. When public dollars or legal protections are at stake, improvising is risky. Clear procedures mean two people in the same situation get the same fair decision. They also keep knowledge from walking out the door when someone retires. Use it on purpose after you find a better, fairer way to serve people. Procedure is how that improvement becomes the new normal."
+       "script": "In a state human services agency, this style is often essential. When public dollars or legal protections are at stake, improvising is risky. Clear procedures mean two people in the same situation get the same fair decision. They also keep knowledge from walking out the door when someone retires. Use it on purpose after you find a better, fairer way to serve people. Procedure is how that improvement becomes the new normal.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
       }
      },
      {
@@ -1869,7 +1943,9 @@
        }
       ],
       "narration": {
-       "script": "The main weakness is rigidity. Real lives and changing needs rarely fit a form. When every procedure is treated as untouchable, staff spend more time documenting than solving problems. Creative people burn out or leave. The biggest risk is when following the rule matters more than the reason it exists. That can look like denying support to an eligible person over a small clerical error. Or months of sign-offs to fix a broken form."
+       "script": "The main weakness is rigidity. Real lives and changing needs rarely fit a form. When every procedure is treated as untouchable, staff spend more time documenting than solving problems. Creative people burn out or leave. The biggest risk is when following the rule matters more than the reason it exists. That can look like denying support to an eligible person over a small clerical error. Or months of sign-offs to fix a broken form.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
       }
      }
     ]
@@ -1882,7 +1958,7 @@
       "id": "l03s01sl",
       "number": 9,
       "title": "How it can advance equity",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1900,12 +1976,12 @@
        {
         "kind": "shape",
         "id": "l03s01x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1914,42 +1990,88 @@
        {
         "kind": "text",
         "id": "l03s01x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Structured steps reduce gut-feel bias"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Accessibility checks become a required gate"
+            "text": "Structured steps reduce gut-feel bias",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1160,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Accessibility checks become a required gate",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s01b012",
+        "id": "l03s01b015",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1960,32 +2082,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s01p009"
+            "panel": "l03s01p012"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x013",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto08",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s01p009",
+        "id": "l03s01p012",
         "name": "How it can advance equity (1 of 3)",
         "kind": "panel",
         "heading": "How it can advance equity (1 of 3)",
@@ -1998,7 +2104,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x010",
+          "id": "l03s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2028,7 +2134,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b011",
+          "id": "l03s01b014",
           "name": "Next page",
           "box": {
            "x": 653,
@@ -2043,7 +2149,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p006"
+              "panel": "l03s01p009"
              }
             ]
            }
@@ -2052,7 +2158,7 @@
         ]
        },
        {
-        "id": "l03s01p006",
+        "id": "l03s01p009",
         "name": "How it can advance equity (2 of 3)",
         "kind": "panel",
         "heading": "How it can advance equity (2 of 3)",
@@ -2065,7 +2171,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x007",
+          "id": "l03s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2095,7 +2201,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b008",
+          "id": "l03s01b011",
           "name": "Next page",
           "box": {
            "x": 653,
@@ -2110,7 +2216,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p004"
+              "panel": "l03s01p007"
              }
             ]
            }
@@ -2119,7 +2225,7 @@
         ]
        },
        {
-        "id": "l03s01p004",
+        "id": "l03s01p007",
         "name": "How it can advance equity (3 of 3)",
         "kind": "panel",
         "heading": "How it can advance equity (3 of 3)",
@@ -2132,7 +2238,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x005",
+          "id": "l03s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2164,7 +2270,9 @@
        }
       ],
       "narration": {
-       "script": "Procedure cuts both ways for equity, and the upside is real. Unstructured judgment is where unexamined assumptions thrive. Structured interview questions, a shared rubric, clear pay bands and set accommodation timelines protect people who are often overlooked. Procedure also enforces legal floors, like disability access, language access and protection from discrimination. Make an accessibility check a required step before any public document or contract is approved. Then inclusion no longer depends on one person’s goodwill."
+       "script": "Procedure cuts both ways for equity, and the upside is real. Unstructured judgment is where unexamined assumptions thrive. Structured interview questions, a shared rubric, clear pay bands and set accommodation timelines protect people who are often overlooked. Procedure also enforces legal floors, like disability access, language access and protection from discrimination. Make an accessibility check a required step before any public document or contract is approved. Then inclusion no longer depends on one person’s goodwill.",
+       "media": "audl03s01",
+       "captions": "capl03s01"
       }
      },
      {
@@ -2483,7 +2591,9 @@
        }
       ],
       "narration": {
-       "script": "Procedures carry the assumptions of the people who wrote them. Think of a degree requirement for work that relies on lived experience. Or rigid in-person hours, or complex English-only paperwork. These can look neutral and still shut people out. Identical treatment does not always lead to fair outcomes. Rigid rules can block flexible schedules and accommodations. And when someone finds a harmful barrier, too many layers of sign-off can delay a simple fix for months."
+       "script": "Procedures carry the assumptions of the people who wrote them. Think of a degree requirement for work that relies on lived experience. Or rigid in-person hours, or complex English-only paperwork. These can look neutral and still shut people out. Identical treatment does not always lead to fair outcomes. Rigid rules can block flexible schedules and accommodations. And when someone finds a harmful barrier, too many layers of sign-off can delay a simple fix for months.",
+       "media": "audl03s02",
+       "captions": "capl03s02"
       }
      },
      {
@@ -2768,7 +2878,9 @@
        }
       ],
       "narration": {
-       "script": "There are three moves here. First, review your procedures on a regular cycle and ask who each rule screens out, delays or burdens. Second, build in bounded flexibility. Be clear which rules are legal floors. Then say where staff have written authority to adapt for access, language or culture. Third, write equity into the procedure itself, with accessibility, plain language and impact checks built into every approval."
+       "script": "There are three moves here. First, review your procedures on a regular cycle and ask who each rule screens out, delays or burdens. Second, build in bounded flexibility. Be clear which rules are legal floors. Then say where staff have written authority to adapt for access, language or culture. Third, write equity into the procedure itself, with accessibility, plain language and impact checks built into every approval.",
+       "media": "audl03s03",
+       "captions": "capl03s03"
       }
      },
      {
@@ -2871,7 +2983,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Standard nine asks agencies to build culturally and linguistically appropriate goals and policies into everyday operations. Managers are accountable for them. That is home ground for procedural leadership. Write language access, plain language and accessibility checks into standard workflows. Then they happen every time, not only when someone remembers. The same tools that hold a routine in place can hold equity in place."
+       "script": "Standard nine asks agencies to build culturally and linguistically appropriate goals and policies into everyday operations. Managers are accountable for them. That is home ground for procedural leadership. Write language access, plain language and accessibility checks into standard workflows. Then they happen every time, not only when someone remembers. The same tools that hold a routine in place can hold equity in place.",
+       "media": "audl03s04",
+       "captions": "capl03s04"
       }
      }
     ]
@@ -3142,7 +3256,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there."
+       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there.",
+       "media": "audl04s01",
+       "captions": "capl04s01"
       }
      },
      {
@@ -3191,7 +3307,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Pick one procedure your team uses every day, like a form, a deadline or an intake step. Ask one plain question. Who might this screen out, slow down or burden? Write down what you find, and share it with whoever can change it. Small, documented fixes add up."
+       "script": "Pick one procedure your team uses every day, like a form, a deadline or an intake step. Ask one plain question. Who might this screen out, slow down or burden? Write down what you find, and share it with whoever can change it. Small, documented fixes add up.",
+       "media": "audl04s02",
+       "captions": "capl04s02"
       }
      },
      {
@@ -3600,7 +3718,9 @@
        }
       ],
       "narration": {
-       "script": "Choose one of these to keep this week. Pick the one that fits a procedure you touch often. A small change, written down and shared, is how procedural leadership turns a better idea into the way we work.\n\nChoose one thing you will do this week.\n\nI will review one team procedure and ask who it screens out.\n\nI will list which steps in one process are fixed and which can flex.\n\nI will run an accessibility check on one document before I send it."
+       "script": "Choose one of these to keep this week. Pick the one that fits a procedure you touch often. A small change, written down and shared, is how procedural leadership turns a better idea into the way we work.\n\nChoose one thing you will do this week.\n\nI will review one team procedure and ask who it screens out.\n\nI will list which steps in one process are fixed and which can flex.\n\nI will run an accessibility check on one document before I send it.",
+       "media": "audl04s03",
+       "captions": "capl04s03"
       }
      },
      {
@@ -3632,11 +3752,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picpeople15",
+        "media": "picphoto11b",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "focus": "100% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
@@ -3679,7 +3799,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here is one idea to carry with you. Good procedure protects people, and the best procedural leaders keep asking whether each rule still serves its purpose. Keep the rules that protect fairness. Open the steps that only protect the routine. And when you find a better way, write it down so it lasts. Thank you for taking this time, and for the care you bring to public service."
+       "script": "Here is one idea to carry with you. Good procedure protects people, and the best procedural leaders keep asking whether each rule still serves its purpose. Keep the rules that protect fairness. Open the steps that only protect the routine. And when you find a better way, write it down so it lasts. Thank you for taking this time, and for the care you bring to public service.",
+       "media": "audl04s04",
+       "captions": "capl04s04"
       }
      },
      {
@@ -3773,7 +3895,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning."
+       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning.",
+       "media": "audl04s05",
+       "captions": "capl04s05"
       }
      },
      {
@@ -4595,7 +4719,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -4609,7 +4733,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -4631,21 +4755,23 @@
         "id": "l05s02x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picpeople06",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "27% 50%",
-        "alt": "A person at work."
+        "focus": "67% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are helping a new coworker learn your team’s procedures. They are Deaf and use an interpreter for meetings. The onboarding checklist includes several training videos without captions. Everyone is expected to finish it in the first week."
+       "script": "You are helping a new coworker learn your team’s procedures. They are Deaf and use an interpreter for meetings. The onboarding checklist includes several training videos without captions. Everyone is expected to finish it in the first week.",
+       "media": "audl05s02",
+       "captions": "capl05s02"
       }
      },
      {
@@ -5221,16 +5347,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople11",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
-        "focus": "81% 50%",
+        "focus": "11% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You prepare and send materials for a large public meeting. Your team’s checklist covers layout and deadlines but not accessibility. A participant who uses a screen reader asks for the materials a few days early. They need a format that works with their tools."
+       "script": "You prepare and send materials for a large public meeting. Your team’s checklist covers layout and deadlines but not accessibility. A participant who uses a screen reader asks for the materials a few days early. They need a format that works with their tools.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
@@ -5806,16 +5934,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople16",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "14% 50%",
+        "focus": "71% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You produce a monthly report on how quickly applications are processed. The approved method leaves out records with missing demographic fields. You notice that many of those records come from people who used an interpreter. Leaving them out may hide longer waits for that group."
+       "script": "You produce a monthly report on how quickly applications are processed. The approved method leaves out records with missing demographic fields. You notice that many of those records come from people who used an interpreter. Leaving them out may hide longer waits for that group.",
+       "media": "audl05s08",
+       "captions": "capl05s08"
       }
      },
      {
@@ -6391,16 +6521,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople21",
+        "media": "picphoto13b",
         "fit": "fill",
         "role": "picture",
-        "focus": "7% 50%",
-        "alt": "A person at work."
+        "focus": "89% 50%",
+        "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A caller tells you they missed a deadline to return documents by two days because they were in the hospital. Your procedure says cases close when documents are late. They are worried about losing coverage. You want to be fair to them and consistent with everyone else."
+       "script": "A caller tells you they missed a deadline to return documents by two days because they were in the hospital. Your procedure says cases close when documents are late. They are worried about losing coverage. You want to be fair to them and consistent with everyone else.",
+       "media": "audl05s11",
+       "captions": "capl05s11"
       }
      },
      {
@@ -6935,7 +7067,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -6949,7 +7081,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -6971,21 +7103,23 @@
         "id": "l05s14x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picpeople26",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "11% 50%",
+        "focus": "15% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You help run the process for public complaints about services. Complaints are accepted only through an online form in English. A community partner tells you many people they serve cannot use the form. Their concerns never reach the agency."
+       "script": "You help run the process for public complaints about services. Complaints are accepted only through an online form in English. A community partner tells you many people they serve cannot use the form. Their concerns never reach the agency.",
+       "media": "audl05s14",
+       "captions": "capl05s14"
       }
      },
      {
@@ -7561,16 +7695,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto14",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "60% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Community partners tell you a barrier in the online application has kept people from applying for over a year. Staff found the fix months ago. It is still waiting, because every change to the application moves through the same long chain of reviews and sign-offs."
+       "script": "Community partners tell you a barrier in the online application has kept people from applying for over a year. Staff found the fix months ago. It is still waiting, because every change to the application moves through the same long chain of reviews and sign-offs.",
+       "media": "audl05s17",
+       "captions": "capl05s17"
       }
      },
      {
@@ -8146,16 +8282,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto05",
+        "media": "picpeople07",
         "fit": "fill",
         "role": "picture",
-        "focus": "71% 50%",
+        "focus": "83% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are finalizing a contract with a vendor to build a public website for a program. The standard contract template has no accessibility requirements. The vendor says the site will be made accessible after launch. The program team is eager to sign this week."
+       "script": "You are finalizing a contract with a vendor to build a public website for a program. The standard contract template has no accessibility requirements. The vendor says the site will be made accessible after launch. The program team is eager to sign this week.",
+       "media": "audl05s20",
+       "captions": "capl05s20"
       }
      },
      {
@@ -8731,16 +8869,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto01b",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "52% 50%",
+        "focus": "14% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are scheduling a licensing review with the owner of a small home and community-based services agency. The owner’s first language is not English. Your notice letter and checklist are in English only. The owner asks whether someone can explain the requirements in their language before the visit."
+       "script": "You are scheduling a licensing review with the owner of a small home and community-based services agency. The owner’s first language is not English. Your notice letter and checklist are in English only. The owner asks whether someone can explain the requirements in their language before the visit.",
+       "media": "audl05s23",
+       "captions": "capl05s23"
       }
      },
      {
@@ -9316,16 +9456,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto06b",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "45% 50%",
-        "alt": "Two people at work together."
+        "focus": "87% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are filling a program consultant position that works closely with community partners. The posting your unit has used for years requires a four-year degree. A supervisor on your team says the best skills for this work often come from lived experience and community ties."
+       "script": "You are filling a program consultant position that works closely with community partners. The posting your unit has used for years requires a four-year degree. A supervisor on your team says the best skills for this work often come from lived experience and community ties.",
+       "media": "audl05s26",
+       "captions": "capl05s26"
       }
      },
      {
@@ -9901,16 +10043,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto09b",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
-        "focus": "42% 50%",
+        "focus": "23% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are drafting a new procedure for how people apply for a program. The draft form is long, written in dense English, and needs a signature delivered in person. Legal review of the content is done, and your manager wants the procedure final by the end of the month."
+       "script": "You are drafting a new procedure for how people apply for a program. The draft form is long, written in dense English, and needs a signature delivered in person. Legal review of the content is done, and your manager wants the procedure final by the end of the month.",
+       "media": "audl05s29",
+       "captions": "capl05s29"
       }
      },
      {
@@ -10486,16 +10630,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto13b",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
-        "focus": "89% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A caseworker on your team asks to start an hour later for three months, because of medical treatments. Your unit’s written schedule says core hours begin at eight. Two other people have asked about later starts before, and you want to handle this fairly and consistently."
+       "script": "A caseworker on your team asks to start an hour later for three months, because of medical treatments. Your unit’s written schedule says core hours begin at eight. Two other people have asked about later starts before, and you want to handle this fairly and consistently.",
+       "media": "audl05s32",
+       "captions": "capl05s32"
       }
      },
      {
@@ -11013,8 +11159,8 @@
       "id": "l06s01sl",
       "number": 54,
       "title": "Hear it in conversation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "extra": true,
       "objects": [
        {
@@ -11030,28 +11176,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s01x003",
-        "name": "Words",
+        "id": "l06s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -11064,24 +11196,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople04",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "99% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11118,14 +11234,14 @@
   ],
   "media": [
    {
-    "id": "picpeople15",
+    "id": "picphoto11b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/african-american.webp",
+    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
     "type": "image/webp",
-    "bytes": 591408,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person talks over a map while a colleague takes notes."
+    "bytes": 173700,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Two colleagues work through one page of a plan at a table."
    },
    {
     "id": "picphoto10",
@@ -11138,74 +11254,14 @@
     "alt": "Two colleagues review notes together at a desk."
    },
    {
-    "id": "picpeople18",
+    "id": "picphoto14b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/kenyan.webp",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
     "type": "image/webp",
-    "bytes": 684820,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person hands another a card across a desk."
-   },
-   {
-    "id": "picphoto11",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-2560.webp",
-    "type": "image/webp",
-    "bytes": 304576,
+    "bytes": 198474,
     "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review a printed chart at a table."
-   },
-   {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
-   },
-   {
-    "id": "picpeople06",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/hmong.webp",
-    "type": "image/webp",
-    "bytes": 750524,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues look at a planning notebook together."
-   },
-   {
-    "id": "picpeople11",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/khmer.webp",
-    "type": "image/webp",
-    "bytes": 693062,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people look at a page together, and one of them holds a pen."
-   },
-   {
-    "id": "picpeople16",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/chinese.webp",
-    "type": "image/webp",
-    "bytes": 526402,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two people read a page together."
-   },
-   {
-    "id": "picpeople21",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/alaska-native.webp",
-    "type": "image/webp",
-    "bytes": 498472,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues go over a planning calendar together."
+    "height": 1440,
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
    },
    {
     "id": "picpeople26",
@@ -11218,16 +11274,6 @@
     "alt": "A visitor asks about a page at a front desk."
    },
    {
-    "id": "picphoto14",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-14-2560.webp",
-    "type": "image/webp",
-    "bytes": 189242,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues lay a row of folders along a meeting table."
-   },
-   {
     "id": "picphoto05",
     "kind": "picture",
     "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
@@ -11236,36 +11282,6 @@
     "width": 2560,
     "height": 1707,
     "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
-   },
-   {
-    "id": "picphoto01b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-01-b.webp",
-    "type": "image/webp",
-    "bytes": 265448,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk at a table while a form on a clipboard lies pushed aside."
-   },
-   {
-    "id": "picphoto06b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-06-b.webp",
-    "type": "image/webp",
-    "bytes": 179800,
-    "width": 2560,
-    "height": 1440,
-    "alt": "An older woman talks with two people in a community room in the evening."
-   },
-   {
-    "id": "picphoto09b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-b.webp",
-    "type": "image/webp",
-    "bytes": 137162,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Three colleagues sort notes into columns on a wall."
    },
    {
     "id": "picphoto13b",
@@ -11278,14 +11294,1327 @@
     "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
-    "id": "picpeople04",
+    "id": "picpeople19",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/tribal-nations.webp",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
-    "bytes": 424860,
+    "bytes": 666104,
     "width": 3840,
     "height": 2160,
-    "alt": "Three colleagues talk at a table with a laptop."
+    "alt": "Two colleagues check a page beside a copier."
+   },
+   {
+    "id": "picpeople03",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/american.webp",
+    "type": "image/webp",
+    "bytes": 633870,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Three colleagues talk at a table with notebooks."
+   },
+   {
+    "id": "picpeople07",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/thai.webp",
+    "type": "image/webp",
+    "bytes": 839548,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check figures on a page with a calculator."
+   },
+   {
+    "id": "picpeople10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "type": "image/webp",
+    "bytes": 660284,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picpeople02",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ethiopian.webp",
+    "type": "image/webp",
+    "bytes": 515014,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare two pages at a desk."
+   },
+   {
+    "id": "picpeople08",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
+    "type": "image/webp",
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
+   },
+   {
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/cover.mp3",
+    "type": "audio/mpeg",
+    "bytes": 343555,
+    "seconds": 34.351
+   },
+   {
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 6,
+      "end": 7.344,
+      "text": "Hello, and welcome."
+     },
+     {
+      "start": 7.344,
+      "end": 12.893,
+      "text": "I'm the Equity and Inclusion Operations\nConsultant here at DHS, working in the"
+     },
+     {
+      "start": 12.893,
+      "end": 14.983,
+      "text": "Disability Services Division."
+     },
+     {
+      "start": 15.789,
+      "end": 20.499,
+      "text": "In this short course, we'll look at\nprocedural leadership, how it can advance"
+     },
+     {
+      "start": 20.499,
+      "end": 22.978,
+      "text": "equity, and where it can get in the way."
+     },
+     {
+      "start": 23.3,
+      "end": 29.272,
+      "text": "At DHS, procedure protects people, so it\npays to know which rules protect the"
+     },
+     {
+      "start": 29.272,
+      "end": 32.886,
+      "text": "public and which ones only protect the\nroutine."
+     }
+    ]
+   },
+   {
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/role.mp3",
+    "type": "audio/mpeg",
+    "bytes": 129090,
+    "seconds": 12.904
+   },
+   {
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.877,
+      "text": "Before we begin, choose the role closest\nto your work."
+     },
+     {
+      "start": 3.877,
+      "end": 7.108,
+      "text": "The example later in this course will fit\nit."
+     },
+     {
+      "start": 7.422,
+      "end": 12.039,
+      "text": "If you lead without a title, or your role\nis not listed, choose All staff."
+     }
+    ]
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/objectives.mp3",
+    "type": "audio/mpeg",
+    "bytes": 159131,
+    "seconds": 15.909
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.161,
+      "text": "In this short course, we'll look at what\nprocedural leadership is and how it feels"
+     },
+     {
+      "start": 5.161,
+      "end": 6.754,
+      "text": "to the people around you."
+     },
+     {
+      "start": 7.067,
+      "end": 11.587,
+      "text": "You'll see where clear rules protect\nfairness, and where they can shut people"
+     },
+     {
+      "start": 11.587,
+      "end": 11.825,
+      "text": "out."
+     },
+     {
+      "start": 11.825,
+      "end": 15.075,
+      "text": "Then you'll practice with an example from\nyour own role."
+     }
+    ]
+   },
+   {
+    "id": "audl02s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/brief.mp3",
+    "type": "audio/mpeg",
+    "bytes": 287392,
+    "seconds": 28.735
+   },
+   {
+    "id": "capl02s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 7.92,
+      "text": "Procedural leadership puts authority in\nwritten rules, statutes, procedures and"
+     },
+     {
+      "start": 7.92,
+      "end": 9.749,
+      "text": "the formal chain of command."
+     },
+     {
+      "start": 9.749,
+      "end": 13.594,
+      "text": "It does not rest on the leader's\npersonality or preferences."
+     },
+     {
+      "start": 13.894,
+      "end": 19.915,
+      "text": "The leader acts as a steward of the system\nand is bound by the same rules as everyone"
+     },
+     {
+      "start": 19.915,
+      "end": 20.273,
+      "text": "else."
+     },
+     {
+      "start": 20.273,
+      "end": 22.797,
+      "text": "The goal is fairness and continuity."
+     },
+     {
+      "start": 23.094,
+      "end": 27.899,
+      "text": "Work should run the same way, with a clear\nrecord, no matter who holds the title."
+     }
+    ]
+   },
+   {
+    "id": "audl02s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/notice.mp3",
+    "type": "audio/mpeg",
+    "bytes": 253955,
+    "seconds": 25.391
+   },
+   {
+    "id": "capl02s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.384,
+      "text": "Two habits stand out."
+     },
+     {
+      "start": 1.384,
+      "end": 6.956,
+      "text": "When a question or exception comes up, the\nleader first checks the statute, the rule"
+     },
+     {
+      "start": 6.956,
+      "end": 8.634,
+      "text": "or the written procedure."
+     },
+     {
+      "start": 8.933,
+      "end": 15.037,
+      "text": "And decisions get written down, so they\ncan stand up to an audit, an appeal or a"
+     },
+     {
+      "start": 15.037,
+      "end": 16.041,
+      "text": "legal review."
+     },
+     {
+      "start": 16.356,
+      "end": 23.366,
+      "text": "You may also notice clear role boundaries,\nthe same steps for everyone, and careful,"
+     },
+     {
+      "start": 23.366,
+      "end": 24.548,
+      "text": "formal change."
+     }
+    ]
+   },
+   {
+    "id": "audl02s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 286870,
+    "seconds": 28.682
+   },
+   {
+    "id": "capl02s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.636,
+      "text": "For many staff, this style feels steady\nand fair."
+     },
+     {
+      "start": 3.636,
+      "end": 9.564,
+      "text": "Everyone knows the steps, and nobody gets\nspecial treatment because of who they"
+     },
+     {
+      "start": 9.564,
+      "end": 9.944,
+      "text": "know."
+     },
+     {
+      "start": 10.267,
+      "end": 15.365,
+      "text": "Expectations are clear, and communication\nstays formal and on the record."
+     },
+     {
+      "start": 15.365,
+      "end": 19.346,
+      "text": "The trouble starts when rules stop bending\nto real lives."
+     },
+     {
+      "start": 19.644,
+      "end": 24.188,
+      "text": "Staff can feel they spend more time\nproving compliance than helping people."
+     },
+     {
+      "start": 24.188,
+      "end": 27.824,
+      "text": "And the people we serve can start to feel\nlike case numbers."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/helps.mp3",
+    "type": "audio/mpeg",
+    "bytes": 312470,
+    "seconds": 31.242
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.546,
+      "text": "In a state human services agency, this\nstyle is often essential."
+     },
+     {
+      "start": 4.546,
+      "end": 9.944,
+      "text": "When public dollars or legal protections\nare at stake, improvising is risky."
+     },
+     {
+      "start": 10.267,
+      "end": 16.05,
+      "text": "Clear procedures mean two people in the\nsame situation get the same fair decision."
+     },
+     {
+      "start": 16.05,
+      "end": 21.127,
+      "text": "They also keep knowledge from walking out\nthe door when someone retires."
+     },
+     {
+      "start": 21.422,
+      "end": 26.364,
+      "text": "Use it on purpose after you find a better,\nfairer way to serve people."
+     },
+     {
+      "start": 26.364,
+      "end": 30.389,
+      "text": "Procedure is how that improvement becomes\nthe new normal."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/fallsShort.mp3",
+    "type": "audio/mpeg",
+    "bytes": 324225,
+    "seconds": 32.418
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.213,
+      "text": "The main weakness is rigidity."
+     },
+     {
+      "start": 2.213,
+      "end": 5.754,
+      "text": "Real lives and changing needs rarely fit a\nform."
+     },
+     {
+      "start": 5.754,
+      "end": 10.869,
+      "text": "When every procedure is treated as\nuntouchable, staff spend more time"
+     },
+     {
+      "start": 10.869,
+      "end": 13.426,
+      "text": "documenting than solving problems."
+     },
+     {
+      "start": 13.733,
+      "end": 16.292,
+      "text": "Creative people burn out or leave."
+     },
+     {
+      "start": 16.292,
+      "end": 21.998,
+      "text": "The biggest risk is when following the\nrule matters more than the reason it"
+     },
+     {
+      "start": 21.998,
+      "end": 22.538,
+      "text": "exists."
+     },
+     {
+      "start": 22.844,
+      "end": 28.171,
+      "text": "That can look like denying support to an\neligible person over a small clerical"
+     },
+     {
+      "start": 28.171,
+      "end": 28.586,
+      "text": "error."
+     },
+     {
+      "start": 28.586,
+      "end": 31.559,
+      "text": "Or months of sign-offs to fix a broken\nform."
+     }
+    ]
+   },
+   {
+    "id": "audl03s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/advances.mp3",
+    "type": "audio/mpeg",
+    "bytes": 397367,
+    "seconds": 39.732
+   },
+   {
+    "id": "capl03s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 7.065,
+      "text": "Procedure cuts both ways for equity, and\nthe upside is real."
+     },
+     {
+      "start": 7.065,
+      "end": 11.374,
+      "text": "Unstructured judgment is where unexamined\nassumptions thrive."
+     },
+     {
+      "start": 11.672,
+      "end": 16.472,
+      "text": "Structured interview questions, a shared\nrubric, clear pay bands and set"
+     },
+     {
+      "start": 16.472,
+      "end": 20.732,
+      "text": "accommodation timelines protect people who\nare often overlooked."
+     },
+     {
+      "start": 21.049,
+      "end": 26.441,
+      "text": "Procedure also enforces legal floors, like\ndisability access, language access and"
+     },
+     {
+      "start": 26.441,
+      "end": 28.53,
+      "text": "protection from discrimination."
+     },
+     {
+      "start": 28.53,
+      "end": 33.4,
+      "text": "Make an accessibility check a required\nstep before any public document or"
+     },
+     {
+      "start": 33.4,
+      "end": 34.82,
+      "text": "contract is approved."
+     },
+     {
+      "start": 35.138,
+      "end": 38.87,
+      "text": "Then inclusion no longer depends on one\nperson's goodwill."
+     }
+    ]
+   },
+   {
+    "id": "audl03s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/getsInWay.mp3",
+    "type": "audio/mpeg",
+    "bytes": 317955,
+    "seconds": 31.791
+   },
+   {
+    "id": "capl03s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.134,
+      "text": "Procedures carry the assumptions of the\npeople who wrote them."
+     },
+     {
+      "start": 4.134,
+      "end": 8.869,
+      "text": "Think of a degree requirement for work\nthat relies on lived experience."
+     },
+     {
+      "start": 8.869,
+      "end": 12.87,
+      "text": "Or rigid in-person hours, or complex\nEnglish-only paperwork."
+     },
+     {
+      "start": 13.2,
+      "end": 16.485,
+      "text": "These can look neutral and still shut\npeople out."
+     },
+     {
+      "start": 16.485,
+      "end": 20.374,
+      "text": "Identical treatment does not always lead\nto fair outcomes."
+     },
+     {
+      "start": 20.374,
+      "end": 24.397,
+      "text": "Rigid rules can block flexible schedules\nand accommodations."
+     },
+     {
+      "start": 24.711,
+      "end": 29.596,
+      "text": "And when someone finds a harmful barrier,\ntoo many layers of sign-off can delay a"
+     },
+     {
+      "start": 29.596,
+      "end": 30.939,
+      "text": "simple fix for months."
+     }
+    ]
+   },
+   {
+    "id": "audl03s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/whatToDo.mp3",
+    "type": "audio/mpeg",
+    "bytes": 374902,
+    "seconds": 37.486
+   },
+   {
+    "id": "capl03s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.082,
+      "text": "There are three moves here."
+     },
+     {
+      "start": 2.082,
+      "end": 8.533,
+      "text": "First, review your procedures on a regular\ncycle and ask who each rule screens out,"
+     },
+     {
+      "start": 8.533,
+      "end": 9.949,
+      "text": "delays or burdens."
+     },
+     {
+      "start": 9.949,
+      "end": 12.803,
+      "text": "Second, build in bounded flexibility."
+     },
+     {
+      "start": 13.111,
+      "end": 17.23,
+      "text": "Be clear which rules are legal floors."
+     },
+     {
+      "start": 17.23,
+      "end": 25.556,
+      "text": "Then say where staff have written\nauthority to adapt for access, language or"
+     },
+     {
+      "start": 25.556,
+      "end": 26.444,
+      "text": "culture."
+     },
+     {
+      "start": 26.756,
+      "end": 33.164,
+      "text": "Third, write equity into the procedure\nitself, with accessibility, plain language"
+     },
+     {
+      "start": 33.164,
+      "end": 36.608,
+      "text": "and impact checks built into every\napproval."
+     }
+    ]
+   },
+   {
+    "id": "audl03s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/clas.mp3",
+    "type": "audio/mpeg",
+    "bytes": 311686,
+    "seconds": 31.164
+   },
+   {
+    "id": "capl03s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.523,
+      "text": "Standard nine asks agencies to build\nculturally and linguistically appropriate"
+     },
+     {
+      "start": 5.523,
+      "end": 8.608,
+      "text": "goals and policies into everyday\noperations."
+     },
+     {
+      "start": 8.608,
+      "end": 10.987,
+      "text": "Managers are accountable for them."
+     },
+     {
+      "start": 10.987,
+      "end": 14.206,
+      "text": "That is home ground for procedural\nleadership."
+     },
+     {
+      "start": 14.533,
+      "end": 19.985,
+      "text": "Write language access, plain language and\naccessibility checks into standard"
+     },
+     {
+      "start": 19.985,
+      "end": 20.712,
+      "text": "workflows."
+     },
+     {
+      "start": 20.712,
+      "end": 25.044,
+      "text": "Then they happen every time, not only when\nsomeone remembers."
+     },
+     {
+      "start": 25.333,
+      "end": 30.319,
+      "text": "The same tools that hold a routine in\nplace can hold equity in place."
+     }
+    ]
+   },
+   {
+    "id": "audl04s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/example.mp3",
+    "type": "audio/mpeg",
+    "bytes": 95653,
+    "seconds": 9.561
+   },
+   {
+    "id": "capl04s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.262,
+      "text": "Now it's your turn."
+     },
+     {
+      "start": 1.262,
+      "end": 3.919,
+      "text": "Open the example for the role you chose."
+     },
+     {
+      "start": 3.919,
+      "end": 8.701,
+      "text": "You can also choose another role, to see\nhow the same ideas apply there."
+     }
+    ]
+   },
+   {
+    "id": "audl04s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/tomorrow.mp3",
+    "type": "audio/mpeg",
+    "bytes": 241678,
+    "seconds": 24.163
+   },
+   {
+    "id": "capl04s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 9.363,
+      "text": "Pick one procedure your team uses every\nday, like a form, a deadline or an intake"
+     },
+     {
+      "start": 9.363,
+      "end": 9.771,
+      "text": "step."
+     },
+     {
+      "start": 9.771,
+      "end": 11.607,
+      "text": "Ask one plain question."
+     },
+     {
+      "start": 11.607,
+      "end": 15.359,
+      "text": "Who might this screen out, slow down or\nburden?"
+     },
+     {
+      "start": 15.672,
+      "end": 20.866,
+      "text": "Write down what you find, and share it\nwith whoever can change it."
+     },
+     {
+      "start": 20.866,
+      "end": 23.305,
+      "text": "Small, documented fixes add up."
+     }
+    ]
+   },
+   {
+    "id": "audl04s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/commit.mp3",
+    "type": "audio/mpeg",
+    "bytes": 144241,
+    "seconds": 14.42
+   },
+   {
+    "id": "capl04s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.541,
+      "text": "Choose one of these to keep this week."
+     },
+     {
+      "start": 2.541,
+      "end": 5.952,
+      "text": "Pick the one that fits a procedure you\ntouch often."
+     },
+     {
+      "start": 6.267,
+      "end": 11.347,
+      "text": "A small change, written down and shared,\nis how procedural leadership turns a"
+     },
+     {
+      "start": 11.347,
+      "end": 13.553,
+      "text": "better idea into the way we work."
+     }
+    ]
+   },
+   {
+    "id": "audl04s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/closing.mp3",
+    "type": "audio/mpeg",
+    "bytes": 331539,
+    "seconds": 33.149
+   },
+   {
+    "id": "capl04s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 1,
+      "end": 3.327,
+      "text": "Here is one idea to carry with you."
+     },
+     {
+      "start": 3.327,
+      "end": 8.374,
+      "text": "Good procedure protects people, and the\nbest procedural leaders keep asking"
+     },
+     {
+      "start": 8.374,
+      "end": 11.238,
+      "text": "whether each rule still serves its\npurpose."
+     },
+     {
+      "start": 11.238,
+      "end": 13.698,
+      "text": "Keep the rules that protect fairness."
+     },
+     {
+      "start": 14.022,
+      "end": 17.248,
+      "text": "Open the steps that only protect the\nroutine."
+     },
+     {
+      "start": 17.248,
+      "end": 21.406,
+      "text": "And when you find a better way, write it\ndown so it lasts."
+     },
+     {
+      "start": 21.711,
+      "end": 26.514,
+      "text": "Thank you for taking this time, and for\nthe care you bring to public service."
+     }
+    ]
+   },
+   {
+    "id": "audl04s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/end.mp3",
+    "type": "audio/mpeg",
+    "bytes": 93825,
+    "seconds": 9.378
+   },
+   {
+    "id": "capl04s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.536,
+      "text": "You've reached the end."
+     },
+     {
+      "start": 1.536,
+      "end": 6.845,
+      "text": "You can hear two colleagues talk about\nthis style, open the Resources, or start"
+     },
+     {
+      "start": 6.845,
+      "end": 8.547,
+      "text": "again from the beginning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-all-staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 169057,
+    "seconds": 16.901
+   },
+   {
+    "id": "capl05s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.972,
+      "text": "You are helping a new coworker learn your\nteam's procedures."
+     },
+     {
+      "start": 3.972,
+      "end": 7.283,
+      "text": "They are Deaf and use an interpreter for\nmeetings."
+     },
+     {
+      "start": 7.283,
+      "end": 12.248,
+      "text": "The onboarding checklist includes several\ntraining videos without captions."
+     },
+     {
+      "start": 12.578,
+      "end": 16.039,
+      "text": "Everyone is expected to finish it in the\nfirst week."
+     }
+    ]
+   },
+   {
+    "id": "audl05s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-admin-support.mp3",
+    "type": "audio/mpeg",
+    "bytes": 181335,
+    "seconds": 18.129
+   },
+   {
+    "id": "capl05s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.919,
+      "text": "You prepare and send materials for a large\npublic meeting."
+     },
+     {
+      "start": 3.919,
+      "end": 8.783,
+      "text": "Your team's checklist covers layout and\ndeadlines but not accessibility."
+     },
+     {
+      "start": 9.111,
+      "end": 14.24,
+      "text": "A participant who uses a screen reader\nasks for the materials a few days early."
+     },
+     {
+      "start": 14.24,
+      "end": 17.291,
+      "text": "They need a format that works with their\ntools."
+     }
+    ]
+   },
+   {
+    "id": "audl05s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-data-research.mp3",
+    "type": "audio/mpeg",
+    "bytes": 174282,
+    "seconds": 17.424
+   },
+   {
+    "id": "capl05s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.453,
+      "text": "You produce a monthly report on how\nquickly applications are processed."
+     },
+     {
+      "start": 4.453,
+      "end": 8.906,
+      "text": "The approved method leaves out records\nwith missing demographic fields."
+     },
+     {
+      "start": 9.2,
+      "end": 13.588,
+      "text": "You notice that many of those records come\nfrom people who used an interpreter."
+     },
+     {
+      "start": 13.588,
+      "end": 16.587,
+      "text": "Leaving them out may hide longer waits for\nthat group."
+     }
+    ]
+   },
+   {
+    "id": "audl05s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-eligibility-public.mp3",
+    "type": "audio/mpeg",
+    "bytes": 170886,
+    "seconds": 17.084
+   },
+   {
+    "id": "capl05s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.683,
+      "text": "A caller tells you they missed a deadline\nto return documents by two days because"
+     },
+     {
+      "start": 4.683,
+      "end": 6.205,
+      "text": "they were in the hospital."
+     },
+     {
+      "start": 6.205,
+      "end": 9.422,
+      "text": "Your procedure says cases close when\ndocuments are late."
+     },
+     {
+      "start": 9.733,
+      "end": 12.241,
+      "text": "They are worried about losing coverage."
+     },
+     {
+      "start": 12.241,
+      "end": 16.227,
+      "text": "You want to be fair to them and consistent\nwith everyone else."
+     }
+    ]
+   },
+   {
+    "id": "audl05s14",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-enterprise-services.mp3",
+    "type": "audio/mpeg",
+    "bytes": 181335,
+    "seconds": 18.129
+   },
+   {
+    "id": "capl05s14",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.841,
+      "text": "You help run the process for public\ncomplaints about services."
+     },
+     {
+      "start": 3.841,
+      "end": 7.743,
+      "text": "Complaints are accepted only through an\nonline form in English."
+     },
+     {
+      "start": 8.044,
+      "end": 14.134,
+      "text": "A community partner tells you many people\nthey serve cannot use the form."
+     },
+     {
+      "start": 14.134,
+      "end": 17.304,
+      "text": "Their concerns never reach the agency."
+     }
+    ]
+   },
+   {
+    "id": "audl05s17",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-executive.mp3",
+    "type": "audio/mpeg",
+    "bytes": 182380,
+    "seconds": 18.233
+   },
+   {
+    "id": "capl05s17",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.252,
+      "text": "Community partners tell you a barrier in\nthe online application has kept people"
+     },
+     {
+      "start": 5.252,
+      "end": 7.272,
+      "text": "from applying for over a year."
+     },
+     {
+      "start": 7.272,
+      "end": 9.321,
+      "text": "Staff found the fix months ago."
+     },
+     {
+      "start": 9.644,
+      "end": 15.025,
+      "text": "It is still waiting, because every change\nto the application moves through the same"
+     },
+     {
+      "start": 15.025,
+      "end": 17.387,
+      "text": "long chain of reviews and sign-offs."
+     }
+    ]
+   },
+   {
+    "id": "audl05s20",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-finance-contracts.mp3",
+    "type": "audio/mpeg",
+    "bytes": 193874,
+    "seconds": 19.383
+   },
+   {
+    "id": "capl05s20",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.515,
+      "text": "You are finalizing a contract with a\nvendor to build a public website for a"
+     },
+     {
+      "start": 5.515,
+      "end": 6.111,
+      "text": "program."
+     },
+     {
+      "start": 6.111,
+      "end": 10.84,
+      "text": "The standard contract template has no\naccessibility requirements."
+     },
+     {
+      "start": 11.156,
+      "end": 15.474,
+      "text": "The vendor says the site will be made\naccessible after launch."
+     },
+     {
+      "start": 15.474,
+      "end": 18.538,
+      "text": "The program team is eager to sign this\nweek."
+     }
+    ]
+   },
+   {
+    "id": "audl05s23",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-licensing-integrity.mp3",
+    "type": "audio/mpeg",
+    "bytes": 189433,
+    "seconds": 18.939
+   },
+   {
+    "id": "capl05s23",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.377,
+      "text": "You are scheduling a licensing review with\nthe owner of a small home and"
+     },
+     {
+      "start": 4.377,
+      "end": 6.349,
+      "text": "community-based services agency."
+     },
+     {
+      "start": 6.349,
+      "end": 8.889,
+      "text": "The owner's first language is not English."
+     },
+     {
+      "start": 9.2,
+      "end": 12.383,
+      "text": "Your notice letter and checklist are in\nEnglish only."
+     },
+     {
+      "start": 12.383,
+      "end": 17.475,
+      "text": "The owner asks whether someone can explain\nthe requirements in their language before"
+     },
+     {
+      "start": 17.475,
+      "end": 18.089,
+      "text": "the visit."
+     }
+    ]
+   },
+   {
+    "id": "audl05s26",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-managers.mp3",
+    "type": "audio/mpeg",
+    "bytes": 183163,
+    "seconds": 18.312
+   },
+   {
+    "id": "capl05s26",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.974,
+      "text": "You are filling a program consultant\nposition that works closely with community"
+     },
+     {
+      "start": 4.974,
+      "end": 5.548,
+      "text": "partners."
+     },
+     {
+      "start": 5.548,
+      "end": 9.85,
+      "text": "The posting your unit has used for years\nrequires a four-year degree."
+     },
+     {
+      "start": 10.178,
+      "end": 15.495,
+      "text": "A supervisor on your team says the best\nskills for this work often come from lived"
+     },
+     {
+      "start": 15.495,
+      "end": 17.464,
+      "text": "experience and community ties."
+     }
+    ]
+   },
+   {
+    "id": "audl05s29",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-policy-program.mp3",
+    "type": "audio/mpeg",
+    "bytes": 179767,
+    "seconds": 17.972
+   },
+   {
+    "id": "capl05s29",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.389,
+      "text": "You are drafting a new procedure for how\npeople apply for a program."
+     },
+     {
+      "start": 4.389,
+      "end": 9.668,
+      "text": "The draft form is long, written in dense\nEnglish, and needs a signature delivered"
+     },
+     {
+      "start": 9.668,
+      "end": 10.328,
+      "text": "in person."
+     },
+     {
+      "start": 10.622,
+      "end": 15.782,
+      "text": "Legal review of the content is done, and\nyour manager wants the procedure final by"
+     },
+     {
+      "start": 15.782,
+      "end": 17.12,
+      "text": "the end of the month."
+     }
+    ]
+   },
+   {
+    "id": "audl05s32",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/procedural/example-supervisors.mp3",
+    "type": "audio/mpeg",
+    "bytes": 168012,
+    "seconds": 16.797
+   },
+   {
+    "id": "capl05s32",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.852,
+      "text": "A caseworker on your team asks to start an\nhour later for three months, because of"
+     },
+     {
+      "start": 4.852,
+      "end": 5.99,
+      "text": "medical treatments."
+     },
+     {
+      "start": 5.99,
+      "end": 9.514,
+      "text": "Your unit's written schedule says core\nhours begin at eight."
+     },
+     {
+      "start": 9.822,
+      "end": 14.555,
+      "text": "Two other people have asked about later\nstarts before, and you want to handle this"
+     },
+     {
+      "start": 14.555,
+      "end": 15.957,
+      "text": "fairly and consistently."
+     }
+    ]
    },
    {
     "id": "audl06s01",

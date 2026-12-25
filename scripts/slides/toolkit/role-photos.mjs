@@ -1,12 +1,14 @@
 /**
  * The photograph of each role's own setting at work, by the role's id (all-staff, admin-support and so on): the same in
  * every course that has a part for each role, so a role's examples always show that role's work (program owner,
- * 2026-12-23: a picture matches its slide's people and topic). The photographs are in community-photos.mjs.
+ * 2026-12-23: a picture matches its slide's people and topic). The role photographs planned for this were never made,
+ * so each role uses the nearest workplace photograph the Toolkit already has (program owner, 2026-12-25). They are in
+ * photos.mjs.
  */
 export const ROLE_PICTURES = {
-  "all-staff": "ro-allstaff", "admin-support": "ro-admin", "data-research": "ro-data", "eligibility-public": "ro-eligible",
-  "enterprise-services": "ro-enterprise", executive: "ro-exec", "finance-contracts": "ro-finance", "licensing-integrity": "ro-licensing",
-  managers: "ro-manager", "policy-program": "ro-policy", supervisors: "ro-supervisor",
+  "all-staff": "14b", "admin-support": "front desk", "data-research": "05", "eligibility-public": "13b",
+  "enterprise-services": "copier", executive: "three talk", "finance-contracts": "figures", "licensing-integrity": "folder",
+  managers: "calendar", "policy-program": "two pages", supervisors: "listening",
 };
 
 /** Each training's own photograph for the start of each of its parts, in order. */

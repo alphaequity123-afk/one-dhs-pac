@@ -112,7 +112,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at adaptive and situational leadership, how it can advance equity, and where it can get in the way. At DHS, rules, funding and community needs keep changing, so the leaders who serve people best read each moment before they act."
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at adaptive and situational leadership, how it can advance equity, and where it can get in the way. At DHS, rules, funding and community needs keep changing, so the leaders who serve people best read each moment before they act.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
       }
      },
      {
@@ -467,7 +469,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff."
+       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
       }
      },
      {
@@ -607,7 +611,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "In the next few minutes, we’ll look at how to read a situation before you choose your approach. You’ll practice telling a known fix from a deeper challenge. You’ll check that your sense of someone’s readiness is fair. And you’ll see why urgent barriers should never wait."
+       "script": "In the next few minutes, we’ll look at how to read a situation before you choose your approach. You’ll practice telling a known fix from a deeper challenge. You’ll check that your sense of someone’s readiness is fair. And you’ll see why urgent barriers should never wait.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
       }
      }
     ]
@@ -968,14 +974,16 @@
        }
       ],
       "narration": {
-       "script": "Adaptive and situational leadership isn’t one fixed style. It’s the habit of reading the moment first. Two questions guide it. What kind of problem is this, a known fix or a challenge with no manual? And what does this person need on this task, more direction or more freedom? On hard problems, the leader also resists quick answers. They give the team time to learn and try things together."
+       "script": "Adaptive and situational leadership isn’t one fixed style. It’s the habit of reading the moment first. Two questions guide it. What kind of problem is this, a known fix or a challenge with no manual? And what does this person need on this task, more direction or more freedom? On hard problems, the leader also resists quick answers. They give the team time to learn and try things together.",
+       "media": "audl02s01",
+       "captions": "capl02s01"
       }
      },
      {
       "id": "l02s02sl",
       "number": 5,
       "title": "Diagnosis comes before action",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -993,12 +1001,12 @@
        {
         "kind": "shape",
         "id": "l02s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1007,42 +1015,88 @@
        {
         "kind": "text",
         "id": "l02s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Asks if it’s a known fix or deeper challenge"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Explains out loud when the approach shifts"
+            "text": "Asks if it’s a known fix or deeper challenge",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1160,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Explains out loud when the approach shifts",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1053,32 +1107,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto05c",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p009",
         "name": "Diagnosis comes before action (1 of 2)",
         "kind": "panel",
         "heading": "Diagnosis comes before action (1 of 2)",
@@ -1091,7 +1129,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1136,7 +1174,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b011",
           "name": "Next page",
           "box": {
            "x": 589,
@@ -1151,7 +1189,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p007"
              }
             ]
            }
@@ -1160,7 +1198,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p007",
         "name": "Diagnosis comes before action (2 of 2)",
         "kind": "panel",
         "heading": "Diagnosis comes before action (2 of 2)",
@@ -1173,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1204,7 +1242,9 @@
        }
       ],
       "narration": {
-       "script": "You can often spot this style by a pause. Before jumping in, the leader asks a question. Is this a fix the team already knows, or a challenge that means rethinking how we work? You’ll also hear the leader explain a shift. When they move from open discussion to clear direction, they say why. That makes the change feel purposeful, not erratic."
+       "script": "You can often spot this style by a pause. Before jumping in, the leader asks a question. Is this a fix the team already knows, or a challenge that means rethinking how we work? You’ll also hear the leader explain a shift. When they move from open discussion to clear direction, they say why. That makes the change feel purposeful, not erratic.",
+       "media": "audl02s02",
+       "captions": "capl02s02"
       }
      },
      {
@@ -1381,14 +1421,16 @@
        }
       ],
       "narration": {
-       "script": "For staff, this style can feel like being seen. A long-time employee learning a brand-new system gets steady guidance. A newer employee doing a task they’ve mastered gets room to work. Support follows the task, not seniority. There’s a catch, though. If readiness is judged through assumptions no one has checked, some staff get held back. So the fairness of that judgment matters a lot."
+       "script": "For staff, this style can feel like being seen. A long-time employee learning a brand-new system gets steady guidance. A newer employee doing a task they’ve mastered gets room to work. Support follows the task, not seniority. There’s a catch, though. If readiness is judged through assumptions no one has checked, some staff get held back. So the fairness of that judgment matters a lot.",
+       "media": "audl02s03",
+       "captions": "capl02s03"
       }
      },
      {
       "id": "l02s04sl",
       "number": 7,
       "title": "When the ground keeps shifting",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1404,30 +1446,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto13b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "100% 50%",
-        "alt": "Two people at work together."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1435,43 +1461,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Fits public services where rules and needs shift"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Builds problem-solving skill at every level"
+            "text": "Fits public services where rules and needs shift",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Builds problem-solving skill at every level",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1482,7 +1554,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -1491,7 +1563,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p009",
         "name": "When the ground keeps shifting (1 of 2)",
         "kind": "panel",
         "heading": "When the ground keeps shifting (1 of 2)",
@@ -1504,7 +1576,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1534,7 +1606,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b011",
           "name": "Next page",
           "box": {
            "x": 573,
@@ -1549,7 +1621,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p007"
              }
             ]
            }
@@ -1558,7 +1630,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p007",
         "name": "When the ground keeps shifting (2 of 2)",
         "kind": "panel",
         "heading": "When the ground keeps shifting (2 of 2)",
@@ -1571,7 +1643,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1603,7 +1675,9 @@
        }
       ],
       "narration": {
-       "script": "This style earns its place in settings like ours. Statutes, funding, community needs and staffing shift all the time, so one fixed approach can’t keep up. It meets people where they are. Used on purpose, it also saves effort and money. Leaders who can tell a surface problem from a deeper one stop buying new software to fix a trust problem. They build real problem-solving skill instead."
+       "script": "This style earns its place in settings like ours. Statutes, funding, community needs and staffing shift all the time, so one fixed approach can’t keep up. It meets people where they are. Used on purpose, it also saves effort and money. Leaders who can tell a surface problem from a deeper one stop buying new software to fix a trust problem. They build real problem-solving skill instead.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
       }
      },
      {
@@ -1869,7 +1943,9 @@
        }
       ],
       "narration": {
-       "script": "This style asks a lot. It takes self-awareness, sharp attention and the discipline to step outside your comfort zone. Shift without explaining why, and staff feel whiplash. They never know which version of you will show up. The most common failure is misdiagnosis. Treat a deep challenge like a checklist, and it falls flat. Treat a simple broken tool like a big debate, and people get frustrated."
+       "script": "This style asks a lot. It takes self-awareness, sharp attention and the discipline to step outside your comfort zone. Shift without explaining why, and staff feel whiplash. They never know which version of you will show up. The most common failure is misdiagnosis. Treat a deep challenge like a checklist, and it falls flat. Treat a simple broken tool like a big debate, and people get frustrated.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
       }
      }
     ]
@@ -1882,7 +1958,7 @@
       "id": "l03s01sl",
       "number": 9,
       "title": "How it can advance equity",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1900,12 +1976,12 @@
        {
         "kind": "shape",
         "id": "l03s01x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1914,42 +1990,88 @@
        {
         "kind": "text",
         "id": "l03s01x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 167,
+         "w": 1120,
+         "h": 129
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Treats systemic equity as an adaptive challenge"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Gives each person the support they need"
+            "text": "Treats systemic equity as an adaptive challenge",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Gives each person the support they need",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s01b015",
+        "id": "l03s01b018",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1960,32 +2082,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s01p012"
+            "panel": "l03s01p015"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x016",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople09",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
        }
       ],
       "panels": [
        {
-        "id": "l03s01p012",
+        "id": "l03s01p015",
         "name": "How it can advance equity (1 of 4)",
         "kind": "panel",
         "heading": "How it can advance equity (1 of 4)",
@@ -1998,7 +2104,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x013",
+          "id": "l03s01x016",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2028,7 +2134,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b014",
+          "id": "l03s01b017",
           "name": "Next page",
           "box": {
            "x": 653,
@@ -2043,7 +2149,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p009"
+              "panel": "l03s01p012"
              }
             ]
            }
@@ -2052,7 +2158,7 @@
         ]
        },
        {
-        "id": "l03s01p009",
+        "id": "l03s01p012",
         "name": "How it can advance equity (2 of 4)",
         "kind": "panel",
         "heading": "How it can advance equity (2 of 4)",
@@ -2065,7 +2171,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x010",
+          "id": "l03s01x013",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2095,7 +2201,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b011",
+          "id": "l03s01b014",
           "name": "Next page",
           "box": {
            "x": 653,
@@ -2110,7 +2216,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p006"
+              "panel": "l03s01p009"
              }
             ]
            }
@@ -2119,7 +2225,7 @@
         ]
        },
        {
-        "id": "l03s01p006",
+        "id": "l03s01p009",
         "name": "How it can advance equity (3 of 4)",
         "kind": "panel",
         "heading": "How it can advance equity (3 of 4)",
@@ -2132,7 +2238,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x007",
+          "id": "l03s01x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2162,7 +2268,7 @@
          },
          {
           "kind": "button",
-          "id": "l03s01b008",
+          "id": "l03s01b011",
           "name": "Next page",
           "box": {
            "x": 652,
@@ -2177,7 +2283,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l03s01p004"
+              "panel": "l03s01p007"
              }
             ]
            }
@@ -2186,7 +2292,7 @@
         ]
        },
        {
-        "id": "l03s01p004",
+        "id": "l03s01p007",
         "name": "How it can advance equity (4 of 4)",
         "kind": "panel",
         "heading": "How it can advance equity (4 of 4)",
@@ -2199,7 +2305,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x005",
+          "id": "l03s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2231,7 +2337,9 @@
        }
       ],
       "narration": {
-       "script": "This style fits equity work well. Some parts of equity are technical, like fixing screen reader tags on a document. But the core work is adaptive. It means shifting mindsets, sharing power and unlearning old habits. One webinar won’t do that. The situational side helps too. It favors fairness over sameness, which suits accommodations and different ways of learning. And it helps leaders hold steady when change gets uncomfortable."
+       "script": "This style fits equity work well. Some parts of equity are technical, like fixing screen reader tags on a document. But the core work is adaptive. It means shifting mindsets, sharing power and unlearning old habits. One webinar won’t do that. The situational side helps too. It favors fairness over sameness, which suits accommodations and different ways of learning. And it helps leaders hold steady when change gets uncomfortable.",
+       "media": "audl03s01",
+       "captions": "capl03s01"
       }
      },
      {
@@ -2483,7 +2591,9 @@
        }
       ],
       "narration": {
-       "script": "Two risks deserve attention. First, readiness is a judgment call. Without checking yourself, you might read an accent, cultural humility or a neurodivergent way of communicating as low readiness. Then someone stays under close direction for far too long. Second, patience can turn into delay. A disability accommodation or an inaccessible public website shouldn’t wait while we study the culture. Those are urgent fixes."
+       "script": "Two risks deserve attention. First, readiness is a judgment call. Without checking yourself, you might read an accent, cultural humility or a neurodivergent way of communicating as low readiness. Then someone stays under close direction for far too long. Second, patience can turn into delay. A disability accommodation or an inaccessible public website shouldn’t wait while we study the culture. Those are urgent fixes.",
+       "media": "audl03s02",
+       "captions": "capl03s02"
       }
      },
      {
@@ -2768,7 +2878,9 @@
        }
       ],
       "narration": {
-       "script": "Three habits make the difference. First, split the work. Fix technical barriers, like accessibility and compliance, without delay. Save slower learning for deeper culture change. Second, base readiness on evidence. Look at real task experience, and ask people what support would help. Third, narrate your shifts. When you move between clear direction and open exploration, say why. That feels fair, especially to people still learning how things work here."
+       "script": "Three habits make the difference. First, split the work. Fix technical barriers, like accessibility and compliance, without delay. Save slower learning for deeper culture change. Second, base readiness on evidence. Look at real task experience, and ask people what support would help. Third, narrate your shifts. When you move between clear direction and open exploration, say why. That feels fair, especially to people still learning how things work here.",
+       "media": "audl03s03",
+       "captions": "capl03s03"
       }
      },
      {
@@ -2871,7 +2983,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "CLAS Standards ask us to support a workforce that can respond to the people we serve. Situational leadership touches this every day. When readiness is judged fairly, staff from every background get the coaching and freedom they need to grow. When it’s judged through bias, some staff stay boxed in. So this style can build that workforce, or quietly hold it back."
+       "script": "CLAS Standards ask us to support a workforce that can respond to the people we serve. Situational leadership touches this every day. When readiness is judged fairly, staff from every background get the coaching and freedom they need to grow. When it’s judged through bias, some staff stay boxed in. So this style can build that workforce, or quietly hold it back.",
+       "media": "audl03s04",
+       "captions": "capl03s04"
       }
      }
     ]
@@ -3142,7 +3256,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there."
+       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there.",
+       "media": "audl04s01",
+       "captions": "capl04s01"
       }
      },
      {
@@ -3191,7 +3307,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here’s one small step. Tomorrow, pick one person and one task. Ask them what level of support would help most. Then listen, and compare it with what you assumed. You may find you were spot on. You may find a surprise. Either way, your next call gets fairer."
+       "script": "Here’s one small step. Tomorrow, pick one person and one task. Ask them what level of support would help most. Then listen, and compare it with what you assumed. You may find you were spot on. You may find a surprise. Either way, your next call gets fairer.",
+       "media": "audl04s02",
+       "captions": "capl04s02"
       }
      },
      {
@@ -3600,7 +3718,9 @@
        }
       ],
       "narration": {
-       "script": "Look over these three commitments. Pick the one you’ll actually keep this week, the one that fits the work in front of you. Small and real beats big and someday. Choose it, and give it a try.\n\nChoose one thing you will do this week.\n\nI will ask one team member what support would help on their task.\n\nI will name one current problem as a known fix or a deeper challenge.\n\nI will fix one accessibility barrier this week instead of waiting."
+       "script": "Look over these three commitments. Pick the one you’ll actually keep this week, the one that fits the work in front of you. Small and real beats big and someday. Choose it, and give it a try.\n\nChoose one thing you will do this week.\n\nI will ask one team member what support would help on their task.\n\nI will name one current problem as a known fix or a deeper challenge.\n\nI will fix one accessibility barrier this week instead of waiting.",
+       "media": "audl04s03",
+       "captions": "capl04s03"
       }
      },
      {
@@ -3679,7 +3799,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here’s the idea to carry with you. Read the moment before you lead it. Ask what kind of problem you’re facing, and what each person truly needs. Fix urgent barriers now, and give the deeper work the time it deserves. Thank you for your time, and for the care you bring to the people we serve."
+       "script": "Here’s the idea to carry with you. Read the moment before you lead it. Ask what kind of problem you’re facing, and what each person truly needs. Fix urgent barriers now, and give the deeper work the time it deserves. Thank you for your time, and for the care you bring to the people we serve.",
+       "media": "audl04s04",
+       "captions": "capl04s04"
       }
      },
      {
@@ -3773,7 +3895,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning."
+       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning.",
+       "media": "audl04s05",
+       "captions": "capl04s05"
       }
      },
      {
@@ -4595,7 +4719,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -4609,7 +4733,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -4631,21 +4755,23 @@
         "id": "l05s02x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto03",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "83% 50%",
+        "focus": "67% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "On your team, the accessible versions of public letters keep getting lost in a messy shared folder. Old versions get sent by mistake. At a team meeting, the talk turns into a long debate about trust and team culture. Nothing gets decided, and outdated letters keep going out."
+       "script": "On your team, the accessible versions of public letters keep getting lost in a messy shared folder. Old versions get sent by mistake. At a team meeting, the talk turns into a long debate about trust and team culture. Nothing gets decided, and outdated letters keep going out.",
+       "media": "audl05s02",
+       "captions": "capl05s02"
       }
      },
      {
@@ -5221,16 +5347,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto08",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
-        "focus": "3% 50%",
-        "alt": "Two people at work together."
+        "focus": "11% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A new coworker joins your support team. They have years of experience scheduling meetings for another agency and are quick and confident at it. They’re brand new to DHS records rules, though. Your supervisor asks you to help them settle in during their first month."
+       "script": "A new coworker joins your support team. They have years of experience scheduling meetings for another agency and are quick and confident at it. They’re brand new to DHS records rules, though. Your supervisor asks you to help them settle in during their first month.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
@@ -5806,16 +5934,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto04b",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "56% 50%",
+        "focus": "71% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your report shows that people who need an interpreter wait much longer for decisions than others. Program leaders ask you to suggest next steps. One leader wants a year-long study of the causes before changing anything. You can already see one clear cause. Interpreters aren’t booked at the first appointment."
+       "script": "Your report shows that people who need an interpreter wait much longer for decisions than others. Program leaders ask you to suggest next steps. One leader wants a year-long study of the causes before changing anything. You can already see one clear cause. Interpreters aren’t booked at the first appointment.",
+       "media": "audl05s08",
+       "captions": "capl05s08"
       }
      },
      {
@@ -6391,16 +6521,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto07b",
+        "media": "picphoto13b",
         "fit": "fill",
         "role": "picture",
-        "focus": "74% 50%",
+        "focus": "89% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Callers on your line often sound confused about a new renewal notice. Your team has ideas for explaining it more plainly, but no one knows what will work best. A coworker wants to wait for an official script. Another wants everyone to start using a new explanation tomorrow."
+       "script": "Callers on your line often sound confused about a new renewal notice. Your team has ideas for explaining it more plainly, but no one knows what will work best. A coworker wants to wait for an official script. Another wants everyone to start using a new explanation tomorrow.",
+       "media": "audl05s11",
+       "captions": "capl05s11"
       }
      },
      {
@@ -6935,7 +7067,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -6949,7 +7081,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -6971,21 +7103,23 @@
         "id": "l05s14x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto11b",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "52% 50%",
+        "focus": "15% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your team is about to launch an online course that all staff are asked to complete. A staff member who uses a screen reader tells you key parts of the course don’t work for them. A teammate suggests launching on time and talking about accessibility habits at next quarter’s planning."
+       "script": "Your team is about to launch an online course that all staff are asked to complete. A staff member who uses a screen reader tells you key parts of the course don’t work for them. A teammate suggests launching on time and talking about accessibility habits at next quarter’s planning.",
+       "media": "audl05s14",
+       "captions": "capl05s14"
       }
      },
      {
@@ -7561,16 +7695,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople02",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "23% 50%",
+        "focus": "0% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Staff surveys show growing concern that promotions at the agency aren’t fair. Your fellow senior leaders want a quick response. One proposal is a one-hour webinar for all staff next month. Another is a new memo on hiring practices. You sense the problem runs deeper than training or a memo."
+       "script": "Staff surveys show growing concern that promotions at the agency aren’t fair. Your fellow senior leaders want a quick response. One proposal is a one-hour webinar for all staff next month. Another is a new memo on hiring practices. You sense the problem runs deeper than training or a memo.",
+       "media": "audl05s17",
+       "captions": "capl05s17"
       }
      },
      {
@@ -8155,7 +8291,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "A budget request lands on your desk. Two units want new case software to fix delays in handing cases to each other. As you look into it, you learn the units already share a system that works. The delays come from the units not trusting each other’s work. People served feel the delay."
+       "script": "A budget request lands on your desk. Two units want new case software to fix delays in handing cases to each other. As you look into it, you learn the units already share a system that works. The delays come from the units not trusting each other’s work. People served feel the delay.",
+       "media": "audl05s20",
+       "captions": "capl05s20"
       }
      },
      {
@@ -8731,16 +8869,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople12",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "96% 50%",
+        "focus": "14% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your unit’s backlog of investigations has grown for months, and stress is high. Some colleagues want to clear everything in a big push over the next two weeks. Others have stopped talking about the backlog at all. You’re a senior investigator, and people look to you for steady leadership."
+       "script": "Your unit’s backlog of investigations has grown for months, and stress is high. Some colleagues want to clear everything in a big push over the next two weeks. Others have stopped talking about the backlog at all. You’re a senior investigator, and people look to you for steady leadership.",
+       "media": "audl05s23",
+       "captions": "capl05s23"
       }
      },
      {
@@ -9316,16 +9456,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople17",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "6% 50%",
+        "focus": "87% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You’re choosing who will lead the rollout of a new procedure. A supervisor on your team suggests passing over a skilled analyst. The analyst speaks with an accent and is quiet in meetings. The supervisor says the analyst doesn’t seem ready. Yet the analyst’s record on similar projects is strong."
+       "script": "You’re choosing who will lead the rollout of a new procedure. A supervisor on your team suggests passing over a skilled analyst. The analyst speaks with an accent and is quiet in meetings. The supervisor says the analyst doesn’t seem ready. Yet the analyst’s record on similar projects is strong.",
+       "media": "audl05s26",
+       "captions": "capl05s26"
       }
      },
      {
@@ -9901,16 +10043,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople22",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
-        "focus": "6% 50%",
+        "focus": "23% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A community partner tells you that families stopped responding to your program’s outreach after a recent change. Some families feel the change was made without them. A colleague suggests reprinting the outreach flyer in more languages and sending it again. For now, the flyer is only in English."
+       "script": "A community partner tells you that families stopped responding to your program’s outreach after a recent change. Some families feel the change was made without them. A colleague suggests reprinting the outreach flyer in more languages and sending it again. For now, the flyer is only in English.",
+       "media": "audl05s29",
+       "captions": "capl05s29"
       }
      },
      {
@@ -10486,16 +10630,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto10",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
-        "focus": "58% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your team usually decides together how to share the work. This morning, a surge of urgent cases arrives that must be handled by the end of the day. There’s no time for a group discussion. You need to assign the cases yourself, and some staff may be surprised by the change."
+       "script": "Your team usually decides together how to share the work. This morning, a surge of urgent cases arrives that must be handled by the end of the day. There’s no time for a group discussion. You need to assign the cases yourself, and some staff may be surprised by the change.",
+       "media": "audl05s32",
+       "captions": "capl05s32"
       }
      },
      {
@@ -11013,8 +11159,8 @@
       "id": "l06s01sl",
       "number": 54,
       "title": "Hear it in conversation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "extra": true,
       "objects": [
        {
@@ -11030,28 +11176,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s01x003",
-        "name": "Words",
+        "id": "l06s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 243,
+         "w": 1120,
+         "h": 247
         },
         "paragraphs": [
          {
@@ -11064,24 +11196,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11138,14 +11254,34 @@
     "alt": "Two colleagues go over a one-page draft at a desk."
    },
    {
-    "id": "picphoto05c",
+    "id": "picphoto14b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-c.webp",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
     "type": "image/webp",
-    "bytes": 219444,
+    "bytes": 198474,
     "width": 2560,
     "height": 1440,
-    "alt": "A man listens to a young woman who has a tablet in front of her."
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "picpeople26",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/guatemalan.webp",
+    "type": "image/webp",
+    "bytes": 752628,
+    "width": 3840,
+    "height": 2160,
+    "alt": "A visitor asks about a page at a front desk."
+   },
+   {
+    "id": "picphoto05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-05-2560.webp",
+    "type": "image/webp",
+    "bytes": 202666,
+    "width": 2560,
+    "height": 1707,
+    "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
     "id": "picphoto13b",
@@ -11158,74 +11294,24 @@
     "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
-    "id": "picpeople09",
+    "id": "picpeople19",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/nigerian.webp",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
-    "bytes": 709330,
+    "bytes": 666104,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues compare documents at a desk."
+    "alt": "Two colleagues check a page beside a copier."
    },
    {
-    "id": "picphoto03",
+    "id": "picpeople03",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-03-trimmed.webp",
+    "src": "/equity-toolkit-player/people/american.webp",
     "type": "image/webp",
-    "bytes": 252106,
-    "width": 2504,
-    "height": 1707,
-    "alt": "Three colleagues plan an analysis around a laptop."
-   },
-   {
-    "id": "picphoto08",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-2560.webp",
-    "type": "image/webp",
-    "bytes": 171860,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Three colleagues talk at a table with a laptop and notebooks."
-   },
-   {
-    "id": "picphoto04b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-b.webp",
-    "type": "image/webp",
-    "bytes": 208560,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk over tea at a kitchen table during a home visit."
-   },
-   {
-    "id": "picphoto07b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-07-b.webp",
-    "type": "image/webp",
-    "bytes": 246750,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two people talk while they wait at a bus stop in winter."
-   },
-   {
-    "id": "picphoto11b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-11-b.webp",
-    "type": "image/webp",
-    "bytes": 173700,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues work through one page of a plan at a table."
-   },
-   {
-    "id": "picpeople02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/ethiopian.webp",
-    "type": "image/webp",
-    "bytes": 515014,
+    "bytes": 633870,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues compare two pages at a desk."
+    "alt": "Three colleagues talk at a table with notebooks."
    },
    {
     "id": "picpeople07",
@@ -11238,54 +11324,1327 @@
     "alt": "Two colleagues check figures on a page with a calculator."
    },
    {
-    "id": "picpeople12",
+    "id": "picpeople10",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/indian.webp",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
     "type": "image/webp",
-    "bytes": 507528,
+    "bytes": 660284,
     "width": 3840,
     "height": 2160,
-    "alt": "One colleague explains a point to another at a desk."
+    "alt": "Two people read a folder together."
    },
    {
-    "id": "picpeople17",
+    "id": "picpeople05",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/arabic-speaking.webp",
+    "src": "/equity-toolkit-player/people/mexican.webp",
     "type": "image/webp",
-    "bytes": 734788,
+    "bytes": 765454,
     "width": 3840,
     "height": 2160,
-    "alt": "One colleague shares a page with another."
+    "alt": "Two colleagues plan over a calendar."
    },
    {
-    "id": "picpeople22",
+    "id": "picpeople02",
     "kind": "picture",
-    "src": "/equity-toolkit-player/people/oromo.webp",
+    "src": "/equity-toolkit-player/people/ethiopian.webp",
     "type": "image/webp",
-    "bytes": 590834,
+    "bytes": 515014,
     "width": 3840,
     "height": 2160,
-    "alt": "Two colleagues talk over a page at a desk."
+    "alt": "Two colleagues compare two pages at a desk."
    },
    {
-    "id": "picphoto10",
+    "id": "picpeople08",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-2560.webp",
+    "src": "/equity-toolkit-player/people/bosnian.webp",
     "type": "image/webp",
-    "bytes": 168154,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues review notes together at a desk."
+    "bytes": 626238,
+    "width": 3840,
+    "height": 2160,
+    "alt": "One person explains while another listens and takes notes."
    },
    {
-    "id": "picphoto02",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
-    "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/cover.mp3",
+    "type": "audio/mpeg",
+    "bytes": 356094,
+    "seconds": 35.605
+   },
+   {
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 6,
+      "end": 7.344,
+      "text": "Hello, and welcome."
+     },
+     {
+      "start": 7.344,
+      "end": 12.893,
+      "text": "I'm the Equity and Inclusion Operations\nConsultant here at DHS, working in the"
+     },
+     {
+      "start": 12.893,
+      "end": 14.983,
+      "text": "Disability Services Division."
+     },
+     {
+      "start": 15.789,
+      "end": 20.545,
+      "text": "In this short course, we'll look at\nadaptive and situational leadership, how"
+     },
+     {
+      "start": 20.545,
+      "end": 23.969,
+      "text": "it can advance equity, and where it can\nget in the way."
+     },
+     {
+      "start": 24.278,
+      "end": 30.665,
+      "text": "At DHS, rules, funding and community needs\nkeep changing, so the leaders who serve"
+     },
+     {
+      "start": 30.665,
+      "end": 34.134,
+      "text": "people best read each moment before they\nact."
+     }
+    ]
+   },
+   {
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/role.mp3",
+    "type": "audio/mpeg",
+    "bytes": 129090,
+    "seconds": 12.904
+   },
+   {
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.877,
+      "text": "Before we begin, choose the role closest\nto your work."
+     },
+     {
+      "start": 3.877,
+      "end": 7.108,
+      "text": "The example later in this course will fit\nit."
+     },
+     {
+      "start": 7.422,
+      "end": 12.039,
+      "text": "If you lead without a title, or your role\nis not listed, choose All staff."
+     }
+    ]
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/objectives.mp3",
+    "type": "audio/mpeg",
+    "bytes": 177939,
+    "seconds": 17.789
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.61,
+      "text": "In the next few minutes, we'll look at how\nto read a situation before you choose your"
+     },
+     {
+      "start": 5.61,
+      "end": 6.211,
+      "text": "approach."
+     },
+     {
+      "start": 6.211,
+      "end": 10.134,
+      "text": "You'll practice telling a known fix from a\ndeeper challenge."
+     },
+     {
+      "start": 10.444,
+      "end": 13.893,
+      "text": "You'll check that your sense of someone's\nreadiness is fair."
+     },
+     {
+      "start": 13.893,
+      "end": 16.94,
+      "text": "And you'll see why urgent barriers should\nnever wait."
+     }
+    ]
+   },
+   {
+    "id": "audl02s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/brief.mp3",
+    "type": "audio/mpeg",
+    "bytes": 318478,
+    "seconds": 31.843
+   },
+   {
+    "id": "capl02s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 6.856,
+      "text": "Adaptive and situational leadership isn't\none fixed style."
+     },
+     {
+      "start": 6.856,
+      "end": 9.843,
+      "text": "It's the habit of reading the moment\nfirst."
+     },
+     {
+      "start": 9.843,
+      "end": 11.441,
+      "text": "Two questions guide it."
+     },
+     {
+      "start": 11.761,
+      "end": 16.599,
+      "text": "What kind of problem is this, a known fix\nor a challenge with no manual?"
+     },
+     {
+      "start": 16.599,
+      "end": 21.706,
+      "text": "And what does this person need on this\ntask, more direction or more freedom?"
+     },
+     {
+      "start": 22.027,
+      "end": 26.468,
+      "text": "On hard problems, the leader also resists\nquick answers."
+     },
+     {
+      "start": 26.468,
+      "end": 30.988,
+      "text": "They give the team time to learn and try\nthings together."
+     }
+    ]
+   },
+   {
+    "id": "audl02s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/notice.mp3",
+    "type": "audio/mpeg",
+    "bytes": 252910,
+    "seconds": 25.287
+   },
+   {
+    "id": "capl02s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.681,
+      "text": "You can often spot this style by a pause."
+     },
+     {
+      "start": 2.681,
+      "end": 5.689,
+      "text": "Before jumping in, the leader asks a\nquestion."
+     },
+     {
+      "start": 6,
+      "end": 11.619,
+      "text": "Is this a fix the team already knows, or a\nchallenge that means rethinking how we"
+     },
+     {
+      "start": 11.619,
+      "end": 11.97,
+      "text": "work?"
+     },
+     {
+      "start": 11.97,
+      "end": 14.99,
+      "text": "You'll also hear the leader explain a\nshift."
+     },
+     {
+      "start": 15.289,
+      "end": 20.547,
+      "text": "When they move from open discussion to\nclear direction, they say why."
+     },
+     {
+      "start": 20.547,
+      "end": 24.434,
+      "text": "That makes the change feel purposeful, not\nerratic."
+     }
+    ]
+   },
+   {
+    "id": "audl02s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 282429,
+    "seconds": 28.238
+   },
+   {
+    "id": "capl02s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.078,
+      "text": "For staff, this style can feel like being\nseen."
+     },
+     {
+      "start": 3.078,
+      "end": 7.662,
+      "text": "A long-time employee learning a brand-new\nsystem gets steady guidance."
+     },
+     {
+      "start": 7.662,
+      "end": 11.918,
+      "text": "A newer employee doing a task they've\nmastered gets room to work."
+     },
+     {
+      "start": 12.222,
+      "end": 15.268,
+      "text": "Support follows the task, not seniority."
+     },
+     {
+      "start": 15.268,
+      "end": 17.095,
+      "text": "There's a catch, though."
+     },
+     {
+      "start": 17.095,
+      "end": 23.406,
+      "text": "If readiness is judged through assumptions\nno one has checked, some staff get held"
+     },
+     {
+      "start": 23.406,
+      "end": 23.796,
+      "text": "back."
+     },
+     {
+      "start": 24.089,
+      "end": 27.378,
+      "text": "So the fairness of that judgment matters a\nlot."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/helps.mp3",
+    "type": "audio/mpeg",
+    "bytes": 279555,
+    "seconds": 27.951
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.573,
+      "text": "This style earns its place in settings\nlike ours."
+     },
+     {
+      "start": 3.573,
+      "end": 9.447,
+      "text": "Statutes, funding, community needs and\nstaffing shift all the time, so one fixed"
+     },
+     {
+      "start": 9.447,
+      "end": 11.157,
+      "text": "approach can't keep up."
+     },
+     {
+      "start": 11.157,
+      "end": 13.417,
+      "text": "It meets people where they are."
+     },
+     {
+      "start": 13.733,
+      "end": 16.912,
+      "text": "Used on purpose, it also saves effort and\nmoney."
+     },
+     {
+      "start": 16.912,
+      "end": 22.313,
+      "text": "Leaders who can tell a surface problem\nfrom a deeper one stop buying new software"
+     },
+     {
+      "start": 22.313,
+      "end": 23.866,
+      "text": "to fix a trust problem."
+     },
+     {
+      "start": 24.178,
+      "end": 27.115,
+      "text": "They build real problem-solving skill\ninstead."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/fallsShort.mp3",
+    "type": "audio/mpeg",
+    "bytes": 283996,
+    "seconds": 28.395
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.493,
+      "text": "This style asks a lot."
+     },
+     {
+      "start": 1.493,
+      "end": 6.971,
+      "text": "It takes self-awareness, sharp attention\nand the discipline to step outside your"
+     },
+     {
+      "start": 6.971,
+      "end": 7.873,
+      "text": "comfort zone."
+     },
+     {
+      "start": 7.873,
+      "end": 11.538,
+      "text": "Shift without explaining why, and staff\nfeel whiplash."
+     },
+     {
+      "start": 11.867,
+      "end": 15.326,
+      "text": "They never know which version of you will\nshow up."
+     },
+     {
+      "start": 15.326,
+      "end": 18.094,
+      "text": "The most common failure is misdiagnosis."
+     },
+     {
+      "start": 18.094,
+      "end": 22.176,
+      "text": "Treat a deep challenge like a checklist,\nand it falls flat."
+     },
+     {
+      "start": 22.489,
+      "end": 27.557,
+      "text": "Treat a simple broken tool like a big\ndebate, and people get frustrated."
+     }
+    ]
+   },
+   {
+    "id": "audl03s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/advances.mp3",
+    "type": "audio/mpeg",
+    "bytes": 347996,
+    "seconds": 34.795
+   },
+   {
+    "id": "capl03s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 5.434,
+      "text": "This style fits equity work well."
+     },
+     {
+      "start": 5.434,
+      "end": 11.831,
+      "text": "Some parts of equity are technical, like\nfixing screen reader tags on a document."
+     },
+     {
+      "start": 11.831,
+      "end": 14.201,
+      "text": "But the core work is adaptive."
+     },
+     {
+      "start": 14.516,
+      "end": 19.889,
+      "text": "It means shifting mindsets, sharing power\nand unlearning old habits."
+     },
+     {
+      "start": 19.889,
+      "end": 21.944,
+      "text": "One webinar won't do that."
+     },
+     {
+      "start": 21.944,
+      "end": 24.393,
+      "text": "The situational side helps too."
+     },
+     {
+      "start": 24.694,
+      "end": 29.608,
+      "text": "It favors fairness over sameness, which\nsuits accommodations and different ways of"
+     },
+     {
+      "start": 29.608,
+      "end": 30.154,
+      "text": "learning."
+     },
+     {
+      "start": 30.154,
+      "end": 33.953,
+      "text": "And it helps leaders hold steady when\nchange gets uncomfortable."
+     }
+    ]
+   },
+   {
+    "id": "audl03s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/getsInWay.mp3",
+    "type": "audio/mpeg",
+    "bytes": 317955,
+    "seconds": 31.791
+   },
+   {
+    "id": "capl03s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.164,
+      "text": "Two risks deserve attention."
+     },
+     {
+      "start": 2.164,
+      "end": 4.947,
+      "text": "First, readiness is a judgment call."
+     },
+     {
+      "start": 4.947,
+      "end": 10.803,
+      "text": "Without checking yourself, you might read\nan accent, cultural humility or a"
+     },
+     {
+      "start": 10.803,
+      "end": 14.918,
+      "text": "neurodivergent way of communicating as low\nreadiness."
+     },
+     {
+      "start": 15.244,
+      "end": 19.095,
+      "text": "Then someone stays under close direction\nfor far too long."
+     },
+     {
+      "start": 19.095,
+      "end": 21.552,
+      "text": "Second, patience can turn into delay."
+     },
+     {
+      "start": 21.552,
+      "end": 26.563,
+      "text": "A disability accommodation or an\ninaccessible public website shouldn't wait"
+     },
+     {
+      "start": 26.563,
+      "end": 28.391,
+      "text": "while we study the culture."
+     },
+     {
+      "start": 28.711,
+      "end": 30.933,
+      "text": "Those are urgent fixes."
+     }
+    ]
+   },
+   {
+    "id": "audl03s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/whatToDo.mp3",
+    "type": "audio/mpeg",
+    "bytes": 365759,
+    "seconds": 36.571
+   },
+   {
+    "id": "capl03s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.728,
+      "text": "Three habits make the difference."
+     },
+     {
+      "start": 2.728,
+      "end": 4.547,
+      "text": "First, split the work."
+     },
+     {
+      "start": 4.547,
+      "end": 10.582,
+      "text": "Fix technical barriers, like accessibility\nand compliance, without delay."
+     },
+     {
+      "start": 10.582,
+      "end": 14.468,
+      "text": "Save slower learning for deeper culture\nchange."
+     },
+     {
+      "start": 14.468,
+      "end": 17.361,
+      "text": "Second, base readiness on evidence."
+     },
+     {
+      "start": 17.644,
+      "end": 22.947,
+      "text": "Look at real task experience, and ask\npeople what support would help."
+     },
+     {
+      "start": 22.947,
+      "end": 25.023,
+      "text": "Third, narrate your shifts."
+     },
+     {
+      "start": 25.023,
+      "end": 30.249,
+      "text": "When you move between clear direction and\nopen exploration, say why."
+     },
+     {
+      "start": 30.578,
+      "end": 35.726,
+      "text": "That feels fair, especially to people\nstill learning how things work here."
+     }
+    ]
+   },
+   {
+    "id": "audl03s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/clas.mp3",
+    "type": "audio/mpeg",
+    "bytes": 256567,
+    "seconds": 25.652
+   },
+   {
+    "id": "capl03s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.142,
+      "text": "CLAS Standards ask us to support a\nworkforce that can respond to the people"
+     },
+     {
+      "start": 5.142,
+      "end": 5.768,
+      "text": "we serve."
+     },
+     {
+      "start": 5.768,
+      "end": 8.889,
+      "text": "Situational leadership touches this every\nday."
+     },
+     {
+      "start": 9.2,
+      "end": 14.722,
+      "text": "When readiness is judged fairly, staff\nfrom every background get the coaching and"
+     },
+     {
+      "start": 14.722,
+      "end": 16.517,
+      "text": "freedom they need to grow."
+     },
+     {
+      "start": 16.517,
+      "end": 20.311,
+      "text": "When it's judged through bias, some staff\nstay boxed in."
+     },
+     {
+      "start": 20.622,
+      "end": 24.802,
+      "text": "So this style can build that workforce, or\nquietly hold it back."
+     }
+    ]
+   },
+   {
+    "id": "audl04s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/example.mp3",
+    "type": "audio/mpeg",
+    "bytes": 95653,
+    "seconds": 9.561
+   },
+   {
+    "id": "capl04s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.262,
+      "text": "Now it's your turn."
+     },
+     {
+      "start": 1.262,
+      "end": 3.919,
+      "text": "Open the example for the role you chose."
+     },
+     {
+      "start": 3.919,
+      "end": 8.701,
+      "text": "You can also choose another role, to see\nhow the same ideas apply there."
+     }
+    ]
+   },
+   {
+    "id": "audl04s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/tomorrow.mp3",
+    "type": "audio/mpeg",
+    "bytes": 222086,
+    "seconds": 22.204
+   },
+   {
+    "id": "capl04s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 4.401,
+      "text": "Here's one small step."
+     },
+     {
+      "start": 4.401,
+      "end": 7.192,
+      "text": "Tomorrow, pick one person and one task."
+     },
+     {
+      "start": 7.192,
+      "end": 10.555,
+      "text": "Ask them what level of support would help\nmost."
+     },
+     {
+      "start": 10.555,
+      "end": 14.133,
+      "text": "Then listen, and compare it with what you\nassumed."
+     },
+     {
+      "start": 14.427,
+      "end": 16.667,
+      "text": "You may find you were spot on."
+     },
+     {
+      "start": 16.667,
+      "end": 18.46,
+      "text": "You may find a surprise."
+     },
+     {
+      "start": 18.46,
+      "end": 21.372,
+      "text": "Either way, your next call gets fairer."
+     }
+    ]
+   },
+   {
+    "id": "audl04s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/commit.mp3",
+    "type": "audio/mpeg",
+    "bytes": 150249,
+    "seconds": 15.02
+   },
+   {
+    "id": "capl04s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.36,
+      "text": "Look over these three commitments."
+     },
+     {
+      "start": 2.36,
+      "end": 7.972,
+      "text": "Pick the one you'll actually keep this\nweek, the one that fits the work in front"
+     },
+     {
+      "start": 7.972,
+      "end": 8.469,
+      "text": "of you."
+     },
+     {
+      "start": 8.469,
+      "end": 11.038,
+      "text": "Small and real beats big and someday."
+     },
+     {
+      "start": 11.333,
+      "end": 14.182,
+      "text": "Choose it, and give it a try."
+     }
+    ]
+   },
+   {
+    "id": "audl04s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/closing.mp3",
+    "type": "audio/mpeg",
+    "bytes": 276159,
+    "seconds": 27.611
+   },
+   {
+    "id": "capl04s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 1,
+      "end": 3.302,
+      "text": "Here's the idea to carry with you."
+     },
+     {
+      "start": 3.302,
+      "end": 5.672,
+      "text": "Read the moment before you lead it."
+     },
+     {
+      "start": 5.672,
+      "end": 10.615,
+      "text": "Ask what kind of problem you're facing,\nand what each person truly needs."
+     },
+     {
+      "start": 10.911,
+      "end": 15.792,
+      "text": "Fix urgent barriers now, and give the\ndeeper work the time it deserves."
+     },
+     {
+      "start": 15.792,
+      "end": 20.949,
+      "text": "Thank you for your time, and for the care\nyou bring to the people we serve."
+     }
+    ]
+   },
+   {
+    "id": "audl04s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/end.mp3",
+    "type": "audio/mpeg",
+    "bytes": 93825,
+    "seconds": 9.378
+   },
+   {
+    "id": "capl04s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.536,
+      "text": "You've reached the end."
+     },
+     {
+      "start": 1.536,
+      "end": 6.845,
+      "text": "You can hear two colleagues talk about\nthis style, open the Resources, or start"
+     },
+     {
+      "start": 6.845,
+      "end": 8.547,
+      "text": "again from the beginning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-all-staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 207196,
+    "seconds": 20.715
+   },
+   {
+    "id": "capl05s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.72,
+      "text": "On your team, the accessible versions of\npublic letters keep getting lost in a"
+     },
+     {
+      "start": 5.72,
+      "end": 7.205,
+      "text": "messy shared folder."
+     },
+     {
+      "start": 7.205,
+      "end": 9.607,
+      "text": "Old versions get sent by mistake."
+     },
+     {
+      "start": 9.911,
+      "end": 15.742,
+      "text": "At a team meeting, the talk turns into a\nlong debate about trust and team culture."
+     },
+     {
+      "start": 15.742,
+      "end": 19.867,
+      "text": "Nothing gets decided, and outdated letters\nkeep going out."
+     }
+    ]
+   },
+   {
+    "id": "audl05s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-admin-support.mp3",
+    "type": "audio/mpeg",
+    "bytes": 186821,
+    "seconds": 18.678
+   },
+   {
+    "id": "capl05s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.697,
+      "text": "A new coworker joins your support team."
+     },
+     {
+      "start": 2.697,
+      "end": 8.411,
+      "text": "They have years of experience scheduling\nmeetings for another agency and are quick"
+     },
+     {
+      "start": 8.411,
+      "end": 9.821,
+      "text": "and confident at it."
+     },
+     {
+      "start": 9.821,
+      "end": 13.072,
+      "text": "They're brand new to DHS records rules,\nthough."
+     },
+     {
+      "start": 13.378,
+      "end": 17.822,
+      "text": "Your supervisor asks you to help them\nsettle in during their first month."
+     }
+    ]
+   },
+   {
+    "id": "audl05s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-data-research.mp3",
+    "type": "audio/mpeg",
+    "bytes": 211637,
+    "seconds": 21.159
+   },
+   {
+    "id": "capl05s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.321,
+      "text": "Your report shows that people who need an\ninterpreter wait much longer for decisions"
+     },
+     {
+      "start": 5.321,
+      "end": 6.091,
+      "text": "than others."
+     },
+     {
+      "start": 6.091,
+      "end": 8.979,
+      "text": "Program leaders ask you to suggest next\nsteps."
+     },
+     {
+      "start": 9.289,
+      "end": 14.326,
+      "text": "One leader wants a year-long study of the\ncauses before changing anything."
+     },
+     {
+      "start": 14.326,
+      "end": 16.776,
+      "text": "You can already see one clear cause."
+     },
+     {
+      "start": 16.776,
+      "end": 20.315,
+      "text": "Interpreters aren't booked at the first\nappointment."
+     }
+    ]
+   },
+   {
+    "id": "audl05s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-eligibility-public.mp3",
+    "type": "audio/mpeg",
+    "bytes": 179767,
+    "seconds": 17.972
+   },
+   {
+    "id": "capl05s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.343,
+      "text": "Callers on your line often sound confused\nabout a new renewal notice."
+     },
+     {
+      "start": 4.343,
+      "end": 9.623,
+      "text": "Your team has ideas for explaining it more\nplainly, but no one knows what will work"
+     },
+     {
+      "start": 9.623,
+      "end": 9.945,
+      "text": "best."
+     },
+     {
+      "start": 10.267,
+      "end": 13.178,
+      "text": "A coworker wants to wait for an official\nscript."
+     },
+     {
+      "start": 13.178,
+      "end": 17.121,
+      "text": "Another wants everyone to start using a\nnew explanation tomorrow."
+     }
+    ]
+   },
+   {
+    "id": "audl05s14",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-enterprise-services.mp3",
+    "type": "audio/mpeg",
+    "bytes": 197792,
+    "seconds": 19.775
+   },
+   {
+    "id": "capl05s14",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.818,
+      "text": "Your team is about to launch an online\ncourse that all staff are asked to"
+     },
+     {
+      "start": 4.818,
+      "end": 5.42,
+      "text": "complete."
+     },
+     {
+      "start": 5.733,
+      "end": 10.936,
+      "text": "A staff member who uses a screen reader\ntells you key parts of the course don't"
+     },
+     {
+      "start": 10.936,
+      "end": 11.87,
+      "text": "work for them."
+     },
+     {
+      "start": 12.178,
+      "end": 17.668,
+      "text": "A teammate suggests launching on time and\ntalking about accessibility habits at next"
+     },
+     {
+      "start": 17.668,
+      "end": 18.925,
+      "text": "quarter's planning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s17",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-executive.mp3",
+    "type": "audio/mpeg",
+    "bytes": 209808,
+    "seconds": 20.976
+   },
+   {
+    "id": "capl05s17",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.223,
+      "text": "Staff surveys show growing concern that\npromotions at the agency aren't fair."
+     },
+     {
+      "start": 5.223,
+      "end": 8.547,
+      "text": "Your fellow senior leaders want a quick\nresponse."
+     },
+     {
+      "start": 8.547,
+      "end": 12.617,
+      "text": "One proposal is a one-hour webinar for all\nstaff next month."
+     },
+     {
+      "start": 12.933,
+      "end": 15.959,
+      "text": "Another is a new memo on hiring practices."
+     },
+     {
+      "start": 15.959,
+      "end": 20.138,
+      "text": "You sense the problem runs deeper than\ntraining or a memo."
+     }
+    ]
+   },
+   {
+    "id": "audl05s20",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-finance-contracts.mp3",
+    "type": "audio/mpeg",
+    "bytes": 200927,
+    "seconds": 20.088
+   },
+   {
+    "id": "capl05s20",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.443,
+      "text": "A budget request lands on your desk."
+     },
+     {
+      "start": 2.443,
+      "end": 7.736,
+      "text": "Two units want new case software to fix\ndelays in handing cases to each other."
+     },
+     {
+      "start": 8.044,
+      "end": 13.097,
+      "text": "As you look into it, you learn the units\nalready share a system that works."
+     },
+     {
+      "start": 13.097,
+      "end": 17.274,
+      "text": "The delays come from the units not\ntrusting each other's work."
+     },
+     {
+      "start": 17.274,
+      "end": 19.228,
+      "text": "People served feel the delay."
+     }
+    ]
+   },
+   {
+    "id": "audl05s23",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-licensing-integrity.mp3",
+    "type": "audio/mpeg",
+    "bytes": 194657,
+    "seconds": 19.461
+   },
+   {
+    "id": "capl05s23",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.291,
+      "text": "Your unit's backlog of investigations has\ngrown for months, and stress is high."
+     },
+     {
+      "start": 5.291,
+      "end": 10.582,
+      "text": "Some colleagues want to clear everything\nin a big push over the next two weeks."
+     },
+     {
+      "start": 10.889,
+      "end": 14.088,
+      "text": "Others have stopped talking about the\nbacklog at all."
+     },
+     {
+      "start": 14.088,
+      "end": 18.615,
+      "text": "You're a senior investigator, and people\nlook to you for steady leadership."
+     }
+    ]
+   },
+   {
+    "id": "audl05s26",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-managers.mp3",
+    "type": "audio/mpeg",
+    "bytes": 213465,
+    "seconds": 21.342
+   },
+   {
+    "id": "capl05s26",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.007,
+      "text": "You're choosing who will lead the rollout\nof a new procedure."
+     },
+     {
+      "start": 4.007,
+      "end": 8.343,
+      "text": "A supervisor on your team suggests passing\nover a skilled analyst."
+     },
+     {
+      "start": 8.667,
+      "end": 12.897,
+      "text": "The analyst speaks with an accent and is\nquiet in meetings."
+     },
+     {
+      "start": 12.897,
+      "end": 16.553,
+      "text": "The supervisor says the analyst doesn't\nseem ready."
+     },
+     {
+      "start": 16.553,
+      "end": 20.496,
+      "text": "Yet the analyst's record on similar\nprojects is strong."
+     }
+    ]
+   },
+   {
+    "id": "audl05s29",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-policy-program.mp3",
+    "type": "audio/mpeg",
+    "bytes": 197531,
+    "seconds": 19.749
+   },
+   {
+    "id": "capl05s29",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.268,
+      "text": "A community partner tells you that\nfamilies stopped responding to your"
+     },
+     {
+      "start": 4.268,
+      "end": 6.803,
+      "text": "program's outreach after a recent change."
+     },
+     {
+      "start": 6.803,
+      "end": 9.962,
+      "text": "Some families feel the change was made\nwithout them."
+     },
+     {
+      "start": 10.267,
+      "end": 15.15,
+      "text": "A colleague suggests reprinting the\noutreach flyer in more languages and"
+     },
+     {
+      "start": 15.15,
+      "end": 16.319,
+      "text": "sending it again."
+     },
+     {
+      "start": 16.319,
+      "end": 18.874,
+      "text": "For now, the flyer is only in English."
+     }
+    ]
+   },
+   {
+    "id": "audl05s32",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/adaptive-situational/example-supervisors.mp3",
+    "type": "audio/mpeg",
+    "bytes": 180551,
+    "seconds": 18.051
+   },
+   {
+    "id": "capl05s32",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.749,
+      "text": "Your team usually decides together how to\nshare the work."
+     },
+     {
+      "start": 3.749,
+      "end": 9.064,
+      "text": "This morning, a surge of urgent cases\narrives that must be handled by the end of"
+     },
+     {
+      "start": 9.064,
+      "end": 9.602,
+      "text": "the day."
+     },
+     {
+      "start": 9.911,
+      "end": 12.201,
+      "text": "There's no time for a group discussion."
+     },
+     {
+      "start": 12.201,
+      "end": 17.192,
+      "text": "You need to assign the cases yourself, and\nsome staff may be surprised by the change."
+     }
+    ]
    },
    {
     "id": "audl06s01",

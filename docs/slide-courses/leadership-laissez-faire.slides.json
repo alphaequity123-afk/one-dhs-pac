@@ -9,8 +9,8 @@
   "minutes": 15,
   "language": "en",
   "cover": {
-   "media": "picphoto12b",
-   "alt": "Two people at work together."
+   "media": "picphoto02b",
+   "alt": "A person at work."
   },
   "look": "dhs-1",
   "resume": "offer",
@@ -45,11 +45,11 @@
          "w": 640,
          "h": 720
         },
-        "media": "picphoto12b",
+        "media": "picphoto02b",
         "fit": "fill",
         "role": "picture",
-        "focus": "8% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        },
        {
         "kind": "title",
@@ -112,7 +112,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at laissez-faire leadership, how it can advance equity, and where it can get in the way. When we are stretched thin, stepping back can feel like trust, but without support it leaves people on their own."
+       "script": "Hello, and welcome. I’m the Equity and Inclusion Operations Consultant here at DHS, working in the Disability Services Division.\n\nIn this short course, we’ll look at laissez-faire leadership, how it can advance equity, and where it can get in the way. When we are stretched thin, stepping back can feel like trust, but without support it leaves people on their own.",
+       "media": "audl01s01",
+       "captions": "capl01s01"
       }
      },
      {
@@ -467,7 +469,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff."
+       "script": "Before we begin, choose the role closest to your work. The example later in this course will fit it. If you lead without a title, or your role is not listed, choose All staff.",
+       "media": "audl01s02",
+       "captions": "capl01s02"
       }
      },
      {
@@ -607,7 +611,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here is our plan. First, we will look at what this style is and how staff feel it. Then we will look honestly at how it quietly works against equity. Last, you will try an example from your own role and choose one step for this week."
+       "script": "Here is our plan. First, we will look at what this style is and how staff feel it. Then we will look honestly at how it quietly works against equity. Last, you will try an example from your own role and choose one step for this week.",
+       "media": "audl01s03",
+       "captions": "capl01s03"
       }
      }
     ]
@@ -645,11 +651,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto05",
+        "media": "picphoto12",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
-        "alt": "Three people at work together."
+        "focus": "91% 50%",
+        "alt": "Two people at work together."
        },
        {
         "kind": "shape",
@@ -968,14 +974,16 @@
        }
       ],
       "narration": {
-       "script": "Laissez-faire is French for let do. In practice, it means hands-off. Direction, feedback and decisions are scarce. This is not the same as empowering delegation, which sets clear goals, offers resources and stays available. Here, the work of leading is simply set down. It often grows from overload or a wish to avoid conflict, not from indifference. That is why noticing it early helps everyone."
+       "script": "Laissez-faire is French for let do. In practice, it means hands-off. Direction, feedback and decisions are scarce. This is not the same as empowering delegation, which sets clear goals, offers resources and stays available. Here, the work of leading is simply set down. It often grows from overload or a wish to avoid conflict, not from indifference. That is why noticing it early helps everyone.",
+       "media": "audl02s01",
+       "captions": "capl02s01"
       }
      },
      {
       "id": "l02s02sl",
       "number": 5,
       "title": "Signs of hands-off drift",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -993,12 +1001,12 @@
        {
         "kind": "shape",
         "id": "l02s02x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1007,42 +1015,88 @@
        {
         "kind": "text",
         "id": "l02s02x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Unclear priorities and no feedback"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Conflicts left for staff to work out"
+            "text": "Unclear priorities and no feedback",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Conflicts left for staff to work out",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s02x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s02b009",
+        "id": "l02s02b012",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1053,32 +1107,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s02p006"
+            "panel": "l02s02p009"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l02s02x010",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "57% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l02s02p006",
+        "id": "l02s02p009",
         "name": "Signs of hands-off drift (1 of 2)",
         "kind": "panel",
         "heading": "Signs of hands-off drift (1 of 2)",
@@ -1091,7 +1129,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x007",
+          "id": "l02s02x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1136,7 +1174,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s02b008",
+          "id": "l02s02b011",
           "name": "Next page",
           "box": {
            "x": 701,
@@ -1151,7 +1189,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s02p004"
+              "panel": "l02s02p007"
              }
             ]
            }
@@ -1160,7 +1198,7 @@
         ]
        },
        {
-        "id": "l02s02p004",
+        "id": "l02s02p007",
         "name": "Signs of hands-off drift (2 of 2)",
         "kind": "panel",
         "heading": "Signs of hands-off drift (2 of 2)",
@@ -1173,7 +1211,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s02x005",
+          "id": "l02s02x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1204,7 +1242,9 @@
        }
       ],
       "narration": {
-       "script": "You might notice that people are not sure what matters most or what good work looks like. Strong work goes unthanked, and harmful behavior goes unaddressed. Requests for decisions sit unanswered. When friction comes up, staff are told to work it out among themselves. Then a crisis or complaint arrives, and the leader suddenly steps in hard. After so little oversight, that whiplash is real."
+       "script": "You might notice that people are not sure what matters most or what good work looks like. Strong work goes unthanked, and harmful behavior goes unaddressed. Requests for decisions sit unanswered. When friction comes up, staff are told to work it out among themselves. Then a crisis or complaint arrives, and the leader suddenly steps in hard. After so little oversight, that whiplash is real.",
+       "media": "audl02s02",
+       "captions": "capl02s02"
       }
      },
      {
@@ -1381,14 +1421,16 @@
        }
       ],
       "narration": {
-       "script": "Power does not disappear when a leader steps back. It moves. The loudest voices, the longest-serving staff or the best connected people start setting the norms and the workload. No one checks their influence. Staff without that insider knowledge are left guessing at unwritten rules. High performers grow resentful, and newer staff struggle without mentoring."
+       "script": "Power does not disappear when a leader steps back. It moves. The loudest voices, the longest-serving staff or the best connected people start setting the norms and the workload. No one checks their influence. Staff without that insider knowledge are left guessing at unwritten rules. High performers grow resentful, and newer staff struggle without mentoring.",
+       "media": "audl02s03",
+       "captions": "capl02s03"
       }
      },
      {
       "id": "l02s04sl",
       "number": 7,
       "title": "Where stepping back can help",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1404,30 +1446,14 @@
         "role": "title"
        },
        {
-        "kind": "picture",
+        "kind": "shape",
         "id": "l02s04x002",
-        "name": "Photograph",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto02b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
-       },
-       {
-        "kind": "shape",
-        "id": "l02s04x003",
-        "name": "Field",
-        "box": {
-         "x": 680,
-         "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1435,43 +1461,89 @@
        },
        {
         "kind": "text",
-        "id": "l02s04x004",
-        "name": "Words",
+        "id": "l02s04x003",
+        "name": "Words 1",
         "box": {
-         "x": 736,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "x": 80,
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "Seasoned experts with clear standards"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Little need to coordinate with others"
+            "text": "Seasoned experts with clear standards",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 412,
+         "w": 1184,
+         "h": 115
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Little need to coordinate with others",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l02s04x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l02s04b010",
+        "id": "l02s04b012",
         "name": "Learn more",
         "box": {
-         "x": 736,
-         "y": 612,
+         "x": 80,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1482,7 +1554,7 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l02s04p007"
+            "panel": "l02s04p009"
            }
           ]
          }
@@ -1491,7 +1563,7 @@
       ],
       "panels": [
        {
-        "id": "l02s04p007",
+        "id": "l02s04p009",
         "name": "Where stepping back can help (1 of 2)",
         "kind": "panel",
         "heading": "Where stepping back can help (1 of 2)",
@@ -1504,7 +1576,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x008",
+          "id": "l02s04x010",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1534,7 +1606,7 @@
          },
          {
           "kind": "button",
-          "id": "l02s04b009",
+          "id": "l02s04b011",
           "name": "Next page",
           "box": {
            "x": 597,
@@ -1549,7 +1621,7 @@
             "then": [
              {
               "do": "show-panel",
-              "panel": "l02s04p005"
+              "panel": "l02s04p007"
              }
             ]
            }
@@ -1558,7 +1630,7 @@
         ]
        },
        {
-        "id": "l02s04p005",
+        "id": "l02s04p007",
         "name": "Where stepping back can help (2 of 2)",
         "kind": "panel",
         "heading": "Where stepping back can help (2 of 2)",
@@ -1571,7 +1643,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l02s04x006",
+          "id": "l02s04x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -1603,7 +1675,9 @@
        }
       ],
       "narration": {
-       "script": "There is a narrow place where a hands-off posture works. Think of a seasoned expert with deep mastery, clear outside standards and almost no need to coordinate with others. Giving that person room can prevent needless interference. But that is rare. More often, this style is a signal for the organization to step in. The goal is to learn what is behind it and move toward supported delegation."
+       "script": "There is a narrow place where a hands-off posture works. Think of a seasoned expert with deep mastery, clear outside standards and almost no need to coordinate with others. Giving that person room can prevent needless interference. But that is rare. More often, this style is a signal for the organization to step in. The goal is to learn what is behind it and move toward supported delegation.",
+       "media": "audl02s04",
+       "captions": "capl02s04"
       }
      },
      {
@@ -1869,7 +1943,9 @@
        }
       ],
       "narration": {
-       "script": "In most public service teams, this style is linked to the lowest job satisfaction, productivity and role clarity. Shared work breaks down because no one is clearing roadblocks. In a regulated agency like ours, unmonitored work also brings real risk. Deadlines set in law get missed. Eligibility decisions become inconsistent. And unaddressed hostility leads to formal grievances."
+       "script": "In most public service teams, this style is linked to the lowest job satisfaction, productivity and role clarity. Shared work breaks down because no one is clearing roadblocks. In a regulated agency like ours, unmonitored work also brings real risk. Deadlines set in law get missed. Eligibility decisions become inconsistent. And unaddressed hostility leads to formal grievances.",
+       "media": "audl02s05",
+       "captions": "capl02s05"
       }
      }
     ]
@@ -1882,7 +1958,7 @@
       "id": "l03s01sl",
       "number": 9,
       "title": "Why it works against equity",
-      "design": "words-on-navy",
+      "design": "title-and-text",
       "background": "white",
       "objects": [
        {
@@ -1900,12 +1976,12 @@
        {
         "kind": "shape",
         "id": "l03s01x002",
-        "name": "Field",
+        "name": "Band 1",
         "box": {
          "x": 0,
          "y": 112,
-         "w": 600,
-         "h": 608
+         "w": 1280,
+         "h": 238
         },
         "shape": "rectangle",
         "fill": "white",
@@ -1914,42 +1990,88 @@
        {
         "kind": "text",
         "id": "l03s01x003",
-        "name": "Words",
+        "name": "Words 1",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 456
+         "y": 198,
+         "w": 1120,
+         "h": 67
         },
         "paragraphs": [
          {
           "style": "body",
           "runs": [
            {
-            "text": "This style quietly works against equity"
-           }
-          ]
-         },
-         {
-          "style": "body",
-          "runs": [
-           {
-            "text": "Step back from methods, never from goals"
+            "text": "This style quietly works against equity",
+            "strong": true
            }
           ]
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x004",
+        "name": "Band 2",
+        "box": {
+         "x": 0,
+         "y": 350,
+         "w": 1280,
+         "h": 238
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "stroke": 1
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x005",
+        "name": "Words 2",
+        "box": {
+         "x": 48,
+         "y": 381,
+         "w": 1160,
+         "h": 177
+        },
+        "shape": "rectangle",
+        "fill": "light",
+        "paragraphs": [
+         {
+          "style": "body",
+          "runs": [
+           {
+            "text": "Step back from methods, never from goals",
+            "strong": true
+           }
+          ]
+         }
+        ],
+        "role": "second",
+        "size": 52
+       },
+       {
+        "kind": "shape",
+        "id": "l03s01x006",
+        "name": "Foot",
+        "box": {
+         "x": 0,
+         "y": 588,
+         "w": 1280,
+         "h": 132
+        },
+        "shape": "rectangle",
+        "fill": "white",
+        "stroke": 1
        },
        {
         "kind": "button",
-        "id": "l03s01b006",
+        "id": "l03s01b009",
         "name": "Learn more",
         "box": {
          "x": 80,
-         "y": 612,
+         "y": 620,
          "w": 360,
          "h": 68
         },
@@ -1960,32 +2082,16 @@
           "then": [
            {
             "do": "show-panel",
-            "panel": "l03s01p004"
+            "panel": "l03s01p007"
            }
           ]
          }
         ]
-       },
-       {
-        "kind": "picture",
-        "id": "l03s01x007",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picphoto10b",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
        }
       ],
       "panels": [
        {
-        "id": "l03s01p004",
+        "id": "l03s01p007",
         "name": "Why it works against equity",
         "kind": "panel",
         "heading": "Why it works against equity",
@@ -1998,7 +2104,7 @@
         "objects": [
          {
           "kind": "text",
-          "id": "l03s01x005",
+          "id": "l03s01x008",
           "name": "Words",
           "box": {
            "x": 48,
@@ -2022,7 +2128,9 @@
        }
       ],
       "narration": {
-       "script": "Let’s be plain. This style works against equity, access and inclusion. That is about the approach, not about any person. Because it rarely looks hostile, the harm is easy to miss until people leave or service gaps appear. Equity does not happen by accident. Giving a seasoned expert room on how they work can still serve people. Stepping back from goals, standards and barriers never does."
+       "script": "Let’s be plain. This style works against equity, access and inclusion. That is about the approach, not about any person. Because it rarely looks hostile, the harm is easy to miss until people leave or service gaps appear. Equity does not happen by accident. Giving a seasoned expert room on how they work can still serve people. Stepping back from goals, standards and barriers never does.",
+       "media": "audl03s01",
+       "captions": "capl03s01"
       }
      },
      {
@@ -2475,7 +2583,9 @@
        }
       ],
       "narration": {
-       "script": "Here is how the harm adds up. Informal cliques take over, and staff from underrepresented groups get sidelined from key projects and mentoring. Microaggressions go unchallenged, and the person harmed is told to sort it out alone. Newer and neurodivergent staff guess at rules no one explained. Accommodation requests stall in queues. And equity goals, like accessible documents, quietly gather dust."
+       "script": "Here is how the harm adds up. Informal cliques take over, and staff from underrepresented groups get sidelined from key projects and mentoring. Microaggressions go unchallenged, and the person harmed is told to sort it out alone. Newer and neurodivergent staff guess at rules no one explained. Accommodation requests stall in queues. And equity goals, like accessible documents, quietly gather dust.",
+       "media": "audl03s02",
+       "captions": "capl03s02"
       }
      },
      {
@@ -2784,7 +2894,9 @@
        }
       ],
       "narration": {
-       "script": "Because this style usually comes from avoidance, not ill will, the answer is clear minimums. Set baselines for every unit, like regular one-on-ones, written role expectations, timely feedback and active handling of accommodation requests. Teach the difference between delegation and abandonment. And watch unit patterns, like turnover spikes or accommodation delays, to catch drift early."
+       "script": "Because this style usually comes from avoidance, not ill will, the answer is clear minimums. Set baselines for every unit, like regular one-on-ones, written role expectations, timely feedback and active handling of accommodation requests. Teach the difference between delegation and abandonment. And watch unit patterns, like turnover spikes or accommodation delays, to catch drift early.",
+       "media": "audl03s03",
+       "captions": "capl03s03"
       }
      },
      {
@@ -2887,7 +2999,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "CLAS Standard nine asks for goals, policies and management accountability built into daily operations. This style puts that at risk. In a hands-off unit, equity goals exist on paper, but no one sets expectations, checks progress or models the commitment. Systems drift back to old patterns. Clear supervisory basics bring accountability back, so the goals reach the people we serve."
+       "script": "CLAS Standard nine asks for goals, policies and management accountability built into daily operations. This style puts that at risk. In a hands-off unit, equity goals exist on paper, but no one sets expectations, checks progress or models the commitment. Systems drift back to old patterns. Clear supervisory basics bring accountability back, so the goals reach the people we serve.",
+       "media": "audl03s04",
+       "captions": "capl03s04"
       }
      }
     ]
@@ -3158,7 +3272,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there."
+       "script": "Now it’s your turn. Open the example for the role you chose. You can also choose another role, to see how the same ideas apply there.",
+       "media": "audl04s01",
+       "captions": "capl04s01"
       }
      },
      {
@@ -3207,7 +3323,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here is one small step. Think of a decision, an answer or some feedback that someone is waiting on from you. Give it to them tomorrow. Even a short, clear answer helps. It shows that stepping back from the details does not mean stepping away from people."
+       "script": "Here is one small step. Think of a decision, an answer or some feedback that someone is waiting on from you. Give it to them tomorrow. Even a short, clear answer helps. It shows that stepping back from the details does not mean stepping away from people.",
+       "media": "audl04s02",
+       "captions": "capl04s02"
       }
      },
      {
@@ -3616,7 +3734,9 @@
        }
       ],
       "narration": {
-       "script": "Look over these three commitments. Pick the one you can keep this week. Each one is small, but each one tells people that you are present, and that you have not stepped away.\n\nChoose one thing you will do this week.\n\nI will give one person specific feedback on their recent work.\n\nI will answer one decision request that has been waiting on me.\n\nI will write down what success looks like for one shared task."
+       "script": "Look over these three commitments. Pick the one you can keep this week. Each one is small, but each one tells people that you are present, and that you have not stepped away.\n\nChoose one thing you will do this week.\n\nI will give one person specific feedback on their recent work.\n\nI will answer one decision request that has been waiting on me.\n\nI will write down what success looks like for one shared task.",
+       "media": "audl04s03",
+       "captions": "capl04s03"
       }
      },
      {
@@ -3648,11 +3768,11 @@
          "w": 680,
          "h": 608
         },
-        "media": "picphoto12b",
+        "media": "picphoto02b",
         "fit": "fill",
         "role": "picture",
-        "focus": "68% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        },
        {
         "kind": "shape",
@@ -3695,7 +3815,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "Here is one idea to carry with you. Stepping back can be a gift when goals are clear and support is close. Without that, it leaves people on their own, and those with the least insider knowledge carry the most. Stay present on goals, feedback and barriers. Thank you for taking this time, and for showing up for your team."
+       "script": "Here is one idea to carry with you. Stepping back can be a gift when goals are clear and support is close. Without that, it leaves people on their own, and those with the least insider knowledge carry the most. Stay present on goals, feedback and barriers. Thank you for taking this time, and for showing up for your team.",
+       "media": "audl04s04",
+       "captions": "capl04s04"
       }
      },
      {
@@ -3789,7 +3911,9 @@
       ],
       "panels": [],
       "narration": {
-       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning."
+       "script": "You’ve reached the end. You can hear two colleagues talk about this style, open the Resources, or start again from the beginning.",
+       "media": "audl04s05",
+       "captions": "capl04s05"
       }
      },
      {
@@ -4611,7 +4735,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -4625,7 +4749,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -4647,21 +4771,23 @@
         "id": "l05s02x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picpeople20",
+        "media": "picphoto14b",
         "fit": "fill",
         "role": "picture",
-        "focus": "84% 50%",
+        "focus": "67% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are on a hiring panel for a role on your team. No one has set the questions or what a strong answer looks like. Panel members plan to talk with each candidate and go with their gut. The first interview is tomorrow."
+       "script": "You are on a hiring panel for a role on your team. No one has set the questions or what a strong answer looks like. Panel members plan to talk with each candidate and go with their gut. The first interview is tomorrow.",
+       "media": "audl05s02",
+       "captions": "capl05s02"
       }
      },
      {
@@ -5237,16 +5363,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople25",
+        "media": "picpeople26",
         "fit": "fill",
         "role": "picture",
-        "focus": "10% 50%",
+        "focus": "11% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You share a busy inbox and phone line with three colleagues. There is no agreement on who handles what. A newer colleague keeps ending up with the hardest requests, including calls that need an interpreter, and is falling behind. No one has said anything."
+       "script": "You share a busy inbox and phone line with three colleagues. There is no agreement on who handles what. A newer colleague keeps ending up with the hardest requests, including calls that need an interpreter, and is falling behind. No one has said anything.",
+       "media": "audl05s05",
+       "captions": "capl05s05"
       }
      },
      {
@@ -5822,16 +5950,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto13",
+        "media": "picphoto05",
         "fit": "fill",
         "role": "picture",
-        "focus": "5% 50%",
+        "focus": "71% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You lead a data report on how long people wait for a service. Each analyst on the project defines wait time their own way, and no one has set a standard. The report is due in two weeks, and the numbers do not line up."
+       "script": "You lead a data report on how long people wait for a service. Each analyst on the project defines wait time their own way, and no one has set a standard. The report is due in two weeks, and the numbers do not line up.",
+       "media": "audl05s08",
+       "captions": "capl05s08"
       }
      },
      {
@@ -6407,16 +6537,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto04",
+        "media": "picphoto13b",
         "fit": "fill",
         "role": "picture",
-        "focus": "60% 50%",
+        "focus": "89% 50%",
         "alt": "Two people at work together."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are the lead worker who helps new staff on an eligibility team. A new colleague is three weeks in. No one has explained the unwritten steps your team relies on, and their first case reviews come back with errors. They look discouraged."
+       "script": "You are the lead worker who helps new staff on an eligibility team. A new colleague is three weeks in. No one has explained the unwritten steps your team relies on, and their first case reviews come back with errors. They look discouraged.",
+       "media": "audl05s11",
+       "captions": "capl05s11"
       }
      },
      {
@@ -6951,7 +7083,7 @@
         "box": {
          "x": 0,
          "y": 112,
-         "w": 760,
+         "w": 840,
          "h": 608
         },
         "shape": "rectangle",
@@ -6965,7 +7097,7 @@
         "box": {
          "x": 80,
          "y": 136,
-         "w": 624,
+         "w": 704,
          "h": 560
         },
         "paragraphs": [
@@ -6987,21 +7119,23 @@
         "id": "l05s14x004",
         "name": "Photograph",
         "box": {
-         "x": 760,
+         "x": 840,
          "y": 112,
-         "w": 520,
+         "w": 440,
          "h": 608
         },
-        "media": "picphoto09",
+        "media": "picpeople19",
         "fit": "fill",
         "role": "picture",
-        "focus": "45% 50%",
-        "alt": "Two people at work together."
+        "focus": "15% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You lead a communications team. The agency has accessible document standards, but no one on your team knows who checks documents before they go out. Two recent public notices cannot be read with a screen reader, and a community partner raises it with your team."
+       "script": "You lead a communications team. The agency has accessible document standards, but no one on your team knows who checks documents before they go out. Two recent public notices cannot be read with a screen reader, and a community partner raises it with your team.",
+       "media": "audl05s14",
+       "captions": "capl05s14"
       }
      },
      {
@@ -7577,16 +7711,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto05b",
+        "media": "picpeople03",
         "fit": "fill",
         "role": "picture",
-        "focus": "19% 50%",
-        "alt": "Two people at work together."
+        "focus": "0% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Your agency has equity goals for accessible documents and fairer hiring panels. A year in, the progress updates are thin. Leaders who report to you say they assumed each unit would handle the goals in its own way. No one owns them."
+       "script": "Your agency has equity goals for accessible documents and fairer hiring panels. A year in, the progress updates are thin. Leaders who report to you say they assumed each unit would handle the goals in its own way. No one owns them.",
+       "media": "audl05s17",
+       "captions": "capl05s17"
       }
      },
      {
@@ -8162,16 +8298,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto08b",
+        "media": "picpeople07",
         "fit": "fill",
         "role": "picture",
-        "focus": "18% 50%",
-        "alt": "Two people at work together."
+        "focus": "83% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A culturally specific community partner is waiting on your answer about a contract amendment. Their questions have sat in your inbox for three weeks while you handle larger contracts. Their staff are now working without a signed amendment, and their lead has emailed twice."
+       "script": "A culturally specific community partner is waiting on your answer about a contract amendment. Their questions have sat in your inbox for three weeks while you handle larger contracts. Their staff are now working without a signed amendment, and their lead has emailed twice.",
+       "media": "audl05s20",
+       "captions": "capl05s20"
       }
      },
      {
@@ -8747,16 +8885,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picphoto12b",
+        "media": "picpeople10",
         "fit": "fill",
         "role": "picture",
-        "focus": "59% 50%",
-        "alt": "Two people at work together."
+        "focus": "14% 50%",
+        "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You are the lead investigator on a small team. In meetings, a long-time investigator often talks over a colleague with a disability and jokes about how slowly they work. The colleague comes to you and asks for help. Everyone else stays quiet."
+       "script": "You are the lead investigator on a small team. In meetings, a long-time investigator often talks over a colleague with a disability and jokes about how slowly they work. The colleague comes to you and asks for help. Everyone else stays quiet.",
+       "media": "audl05s23",
+       "captions": "capl05s23"
       }
      },
      {
@@ -9332,16 +9472,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople03",
+        "media": "picpeople05",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
+        "focus": "87% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "Two supervisors who report to you disagree about which unit owns a shared intake step. Cases are slipping between the units, and some people are waiting longer for services. Both supervisors have asked you to decide. You are hoping they will settle it themselves."
+       "script": "Two supervisors who report to you disagree about which unit owns a shared intake step. Cases are slipping between the units, and some people are waiting longer for services. Both supervisors have asked you to decide. You are hoping they will settle it themselves.",
+       "media": "audl05s26",
+       "captions": "capl05s26"
       }
      },
      {
@@ -9917,16 +10059,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople08",
+        "media": "picpeople02",
         "fit": "fill",
         "role": "picture",
-        "focus": "0% 50%",
+        "focus": "23% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "You lead a cross-team policy project. Meetings drift, and no one is sure who drafts which section. The longest-serving member has started making calls for everyone. A newer colleague, who had strong ideas early on, has stopped speaking in meetings."
+       "script": "You lead a cross-team policy project. Meetings drift, and no one is sure who drafts which section. The longest-serving member has started making calls for everyone. A newer colleague, who had strong ideas early on, has stopped speaking in meetings.",
+       "media": "audl05s29",
+       "captions": "capl05s29"
       }
      },
      {
@@ -10502,16 +10646,18 @@
          "w": 520,
          "h": 608
         },
-        "media": "picpeople13",
+        "media": "picpeople08",
         "fit": "fill",
         "role": "picture",
-        "focus": "17% 50%",
+        "focus": "0% 50%",
         "alt": "A person at work."
        }
       ],
       "panels": [],
       "narration": {
-       "script": "A worker on your team asked for an accommodation three weeks ago, including accessible software and a quieter workspace. The request is stuck between two offices. You are swamped with a backlog, and the worker has stopped bringing it up."
+       "script": "A worker on your team asked for an accommodation three weeks ago, including accessible software and a quieter workspace. The request is stuck between two offices. You are swamped with a backlog, and the worker has stopped bringing it up.",
+       "media": "audl05s32",
+       "captions": "capl05s32"
       }
      },
      {
@@ -11029,8 +11175,8 @@
       "id": "l06s01sl",
       "number": 54,
       "title": "Hear it in conversation",
-      "design": "words-on-navy",
-      "background": "white",
+      "design": "title-and-text",
+      "background": "navy",
       "extra": true,
       "objects": [
        {
@@ -11046,28 +11192,14 @@
         "role": "title"
        },
        {
-        "kind": "shape",
-        "id": "l06s01x002",
-        "name": "Field",
-        "box": {
-         "x": 0,
-         "y": 112,
-         "w": 600,
-         "h": 608
-        },
-        "shape": "rectangle",
-        "fill": "white",
-        "stroke": 1
-       },
-       {
         "kind": "text",
-        "id": "l06s01x003",
-        "name": "Words",
+        "id": "l06s01x002",
+        "name": "Statement",
         "box": {
          "x": 80,
-         "y": 136,
-         "w": 464,
-         "h": 560
+         "y": 282,
+         "w": 1120,
+         "h": 169
         },
         "paragraphs": [
          {
@@ -11080,24 +11212,8 @@
          }
         ],
         "role": "body",
-        "size": 52,
-        "ruled": true
-       },
-       {
-        "kind": "picture",
-        "id": "l06s01x004",
-        "name": "Photograph",
-        "box": {
-         "x": 600,
-         "y": 112,
-         "w": 680,
-         "h": 608
-        },
-        "media": "picpeople18",
-        "fit": "fill",
-        "role": "picture",
-        "focus": "0% 50%",
-        "alt": "A person at work."
+        "size": 72,
+        "align": "center"
        }
       ],
       "panels": [],
@@ -11134,14 +11250,44 @@
   ],
   "media": [
    {
-    "id": "picphoto12b",
+    "id": "picphoto02b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-12-b.webp",
+    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
     "type": "image/webp",
-    "bytes": 175806,
+    "bytes": 127964,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member talks with two people on a sofa in their living room."
+    "alt": "A staff member speaks to a laptop in a room of empty chairs."
+   },
+   {
+    "id": "picphoto12",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-12-2560.webp",
+    "type": "image/webp",
+    "bytes": 224768,
+    "width": 2560,
+    "height": 1707,
+    "alt": "Three colleagues talk around a table with a laptop."
+   },
+   {
+    "id": "picphoto14b",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/photos/lesson-14-b.webp",
+    "type": "image/webp",
+    "bytes": 198474,
+    "width": 2560,
+    "height": 1440,
+    "alt": "Three colleagues laugh together as they leave a building in the snow."
+   },
+   {
+    "id": "picpeople26",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/guatemalan.webp",
+    "type": "image/webp",
+    "bytes": 752628,
+    "width": 3840,
+    "height": 2160,
+    "alt": "A visitor asks about a page at a front desk."
    },
    {
     "id": "picphoto05",
@@ -11154,104 +11300,24 @@
     "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
    },
    {
-    "id": "picphoto02",
+    "id": "picphoto13b",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-2560.webp",
+    "src": "/equity-toolkit-player/photos/lesson-13-b.webp",
     "type": "image/webp",
-    "bytes": 201844,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work through a document together."
-   },
-   {
-    "id": "picphoto02b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-02-b.webp",
-    "type": "image/webp",
-    "bytes": 127964,
+    "bytes": 176890,
     "width": 2560,
     "height": 1440,
-    "alt": "A staff member speaks to a laptop in a room of empty chairs."
+    "alt": "A staff member makes a call while a visitor points to a letter."
    },
    {
-    "id": "picphoto10b",
+    "id": "picpeople19",
     "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-10-b.webp",
+    "src": "/equity-toolkit-player/people/ukrainian.webp",
     "type": "image/webp",
-    "bytes": 199232,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues talk over coffee by a library window."
-   },
-   {
-    "id": "picpeople20",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/latino.webp",
-    "type": "image/webp",
-    "bytes": 724540,
+    "bytes": 666104,
     "width": 3840,
     "height": 2160,
-    "alt": "Three people read a leaflet together."
-   },
-   {
-    "id": "picpeople25",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/lebanese.webp",
-    "type": "image/webp",
-    "bytes": 610056,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One colleague explains a point while another listens."
-   },
-   {
-    "id": "picphoto13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-13-2560.webp",
-    "type": "image/webp",
-    "bytes": 176948,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues plan next steps together at a table."
-   },
-   {
-    "id": "picphoto04",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-04-2560.webp",
-    "type": "image/webp",
-    "bytes": 109284,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues write a list together at a table."
-   },
-   {
-    "id": "picphoto09",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-09-2560.webp",
-    "type": "image/webp",
-    "bytes": 139230,
-    "width": 2560,
-    "height": 1707,
-    "alt": "Two colleagues work together at a laptop."
-   },
-   {
-    "id": "picphoto05b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-05-b.webp",
-    "type": "image/webp",
-    "bytes": 222764,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues sort cards into groups on a big table."
-   },
-   {
-    "id": "picphoto08b",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/photos/lesson-08-b.webp",
-    "type": "image/webp",
-    "bytes": 153050,
-    "width": 2560,
-    "height": 1440,
-    "alt": "Two colleagues go over a one-page draft at a desk."
+    "alt": "Two colleagues check a page beside a copier."
    },
    {
     "id": "picpeople03",
@@ -11264,6 +11330,46 @@
     "alt": "Three colleagues talk at a table with notebooks."
    },
    {
+    "id": "picpeople07",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/thai.webp",
+    "type": "image/webp",
+    "bytes": 839548,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues check figures on a page with a calculator."
+   },
+   {
+    "id": "picpeople10",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/puerto-rican.webp",
+    "type": "image/webp",
+    "bytes": 660284,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two people read a folder together."
+   },
+   {
+    "id": "picpeople05",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/mexican.webp",
+    "type": "image/webp",
+    "bytes": 765454,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues plan over a calendar."
+   },
+   {
+    "id": "picpeople02",
+    "kind": "picture",
+    "src": "/equity-toolkit-player/people/ethiopian.webp",
+    "type": "image/webp",
+    "bytes": 515014,
+    "width": 3840,
+    "height": 2160,
+    "alt": "Two colleagues compare two pages at a desk."
+   },
+   {
     "id": "picpeople08",
     "kind": "picture",
     "src": "/equity-toolkit-player/people/bosnian.webp",
@@ -11274,24 +11380,1252 @@
     "alt": "One person explains while another listens and takes notes."
    },
    {
-    "id": "picpeople13",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/liberian.webp",
-    "type": "image/webp",
-    "bytes": 560354,
-    "width": 3840,
-    "height": 2160,
-    "alt": "Two colleagues talk by an elevator, one with a folder."
+    "id": "audl01s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/cover.mp3",
+    "type": "audio/mpeg",
+    "bytes": 325792,
+    "seconds": 32.575
    },
    {
-    "id": "picpeople18",
-    "kind": "picture",
-    "src": "/equity-toolkit-player/people/kenyan.webp",
-    "type": "image/webp",
-    "bytes": 684820,
-    "width": 3840,
-    "height": 2160,
-    "alt": "One person hands another a card across a desk."
+    "id": "capl01s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 6,
+      "end": 7.344,
+      "text": "Hello, and welcome."
+     },
+     {
+      "start": 7.344,
+      "end": 12.893,
+      "text": "I'm the Equity and Inclusion Operations\nConsultant here at DHS, working in the"
+     },
+     {
+      "start": 12.893,
+      "end": 14.983,
+      "text": "Disability Services Division."
+     },
+     {
+      "start": 15.789,
+      "end": 20.443,
+      "text": "In this short course, we'll look at\nlaissez-faire leadership, how it can"
+     },
+     {
+      "start": 20.443,
+      "end": 23.524,
+      "text": "advance equity, and where it can get in\nthe way."
+     },
+     {
+      "start": 23.833,
+      "end": 29.15,
+      "text": "When we are stretched thin, stepping back\ncan feel like trust, but without support"
+     },
+     {
+      "start": 29.15,
+      "end": 31.119,
+      "text": "it leaves people on their own."
+     }
+    ]
+   },
+   {
+    "id": "audl01s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/role.mp3",
+    "type": "audio/mpeg",
+    "bytes": 129090,
+    "seconds": 12.904
+   },
+   {
+    "id": "capl01s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.877,
+      "text": "Before we begin, choose the role closest\nto your work."
+     },
+     {
+      "start": 3.877,
+      "end": 7.108,
+      "text": "The example later in this course will fit\nit."
+     },
+     {
+      "start": 7.422,
+      "end": 12.039,
+      "text": "If you lead without a title, or your role\nis not listed, choose All staff."
+     }
+    ]
+   },
+   {
+    "id": "audl01s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/objectives.mp3",
+    "type": "audio/mpeg",
+    "bytes": 160959,
+    "seconds": 16.091
+   },
+   {
+    "id": "capl01s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.141,
+      "text": "Here is our plan."
+     },
+     {
+      "start": 1.141,
+      "end": 5.434,
+      "text": "First, we will look at what this style is\nand how staff feel it."
+     },
+     {
+      "start": 5.434,
+      "end": 9.862,
+      "text": "Then we will look honestly at how it\nquietly works against equity."
+     },
+     {
+      "start": 10.178,
+      "end": 14.929,
+      "text": "Last, you will try an example from your\nown role and choose one step for this"
+     },
+     {
+      "start": 14.929,
+      "end": 15.242,
+      "text": "week."
+     }
+    ]
+   },
+   {
+    "id": "audl02s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/brief.mp3",
+    "type": "audio/mpeg",
+    "bytes": 341727,
+    "seconds": 34.168
+   },
+   {
+    "id": "capl02s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 5.793,
+      "text": "Laissez-faire is French for let do."
+     },
+     {
+      "start": 5.793,
+      "end": 8.505,
+      "text": "In practice, it means hands-off."
+     },
+     {
+      "start": 8.505,
+      "end": 12.319,
+      "text": "Direction, feedback and decisions are\nscarce."
+     },
+     {
+      "start": 12.649,
+      "end": 18.085,
+      "text": "This is not the same as empowering\ndelegation, which sets clear goals, offers"
+     },
+     {
+      "start": 18.085,
+      "end": 20.23,
+      "text": "resources and stays available."
+     },
+     {
+      "start": 20.23,
+      "end": 23.389,
+      "text": "Here, the work of leading is simply set\ndown."
+     },
+     {
+      "start": 23.716,
+      "end": 29.851,
+      "text": "It often grows from overload or a wish to\navoid conflict, not from indifference."
+     },
+     {
+      "start": 29.851,
+      "end": 33.302,
+      "text": "That is why noticing it early helps\neveryone."
+     }
+    ]
+   },
+   {
+    "id": "audl02s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/notice.mp3",
+    "type": "audio/mpeg",
+    "bytes": 274331,
+    "seconds": 27.429
+   },
+   {
+    "id": "capl02s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.405,
+      "text": "You might notice that people are not sure\nwhat matters most or what good work looks"
+     },
+     {
+      "start": 5.405,
+      "end": 5.734,
+      "text": "like."
+     },
+     {
+      "start": 5.734,
+      "end": 9.987,
+      "text": "Strong work goes unthanked, and harmful\nbehavior goes unaddressed."
+     },
+     {
+      "start": 9.987,
+      "end": 12.435,
+      "text": "Requests for decisions sit unanswered."
+     },
+     {
+      "start": 12.756,
+      "end": 17.364,
+      "text": "When friction comes up, staff are told to\nwork it out among themselves."
+     },
+     {
+      "start": 17.364,
+      "end": 22.166,
+      "text": "Then a crisis or complaint arrives, and\nthe leader suddenly steps in hard."
+     },
+     {
+      "start": 22.489,
+      "end": 26.585,
+      "text": "After so little oversight, that whiplash\nis real."
+     }
+    ]
+   },
+   {
+    "id": "audl02s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 238282,
+    "seconds": 23.824
+   },
+   {
+    "id": "capl02s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.175,
+      "text": "Power does not disappear when a leader\nsteps back."
+     },
+     {
+      "start": 3.175,
+      "end": 3.746,
+      "text": "It moves."
+     },
+     {
+      "start": 3.746,
+      "end": 8.85,
+      "text": "The loudest voices, the longest-serving\nstaff or the best connected people start"
+     },
+     {
+      "start": 8.85,
+      "end": 11.111,
+      "text": "setting the norms and the workload."
+     },
+     {
+      "start": 11.422,
+      "end": 13.359,
+      "text": "No one checks their influence."
+     },
+     {
+      "start": 13.359,
+      "end": 18.136,
+      "text": "Staff without that insider knowledge are\nleft guessing at unwritten rules."
+     },
+     {
+      "start": 18.136,
+      "end": 22.978,
+      "text": "High performers grow resentful, and newer\nstaff struggle without mentoring."
+     }
+    ]
+   },
+   {
+    "id": "audl02s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/helps.mp3",
+    "type": "audio/mpeg",
+    "bytes": 308029,
+    "seconds": 30.798
+   },
+   {
+    "id": "capl02s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.952,
+      "text": "There is a narrow place where a hands-off\nposture works."
+     },
+     {
+      "start": 3.952,
+      "end": 9.123,
+      "text": "Think of a seasoned expert with deep\nmastery, clear outside standards and"
+     },
+     {
+      "start": 9.123,
+      "end": 12.068,
+      "text": "almost no need to coordinate with others."
+     },
+     {
+      "start": 12.4,
+      "end": 17.333,
+      "text": "Giving that person room can prevent\nneedless interference."
+     },
+     {
+      "start": 17.333,
+      "end": 18.779,
+      "text": "But that is rare."
+     },
+     {
+      "start": 18.779,
+      "end": 24.477,
+      "text": "More often, this style is a signal for the\norganization to step in."
+     },
+     {
+      "start": 24.8,
+      "end": 29.951,
+      "text": "The goal is to learn what is behind it and\nmove toward supported delegation."
+     }
+    ]
+   },
+   {
+    "id": "audl02s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/fallsShort.mp3",
+    "type": "audio/mpeg",
+    "bytes": 269367,
+    "seconds": 26.932
+   },
+   {
+    "id": "capl02s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.235,
+      "text": "In most public service teams, this style\nis linked to the lowest job satisfaction,"
+     },
+     {
+      "start": 5.235,
+      "end": 7.175,
+      "text": "productivity and role clarity."
+     },
+     {
+      "start": 7.175,
+      "end": 11.111,
+      "text": "Shared work breaks down because no one is\nclearing roadblocks."
+     },
+     {
+      "start": 11.422,
+      "end": 16.721,
+      "text": "In a regulated agency like ours,\nunmonitored work also brings real risk."
+     },
+     {
+      "start": 16.721,
+      "end": 19.077,
+      "text": "Deadlines set in law get missed."
+     },
+     {
+      "start": 19.077,
+      "end": 22.168,
+      "text": "Eligibility decisions become inconsistent."
+     },
+     {
+      "start": 22.168,
+      "end": 26.069,
+      "text": "And unaddressed hostility leads to formal\ngrievances."
+     }
+    ]
+   },
+   {
+    "id": "audl03s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/advances.mp3",
+    "type": "audio/mpeg",
+    "bytes": 331016,
+    "seconds": 33.097
+   },
+   {
+    "id": "capl03s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 4.004,
+      "text": "Let's be plain."
+     },
+     {
+      "start": 4.004,
+      "end": 8.242,
+      "text": "This style works against equity, access\nand inclusion."
+     },
+     {
+      "start": 8.242,
+      "end": 12.087,
+      "text": "That is about the approach, not about any\nperson."
+     },
+     {
+      "start": 12.383,
+      "end": 17.939,
+      "text": "Because it rarely looks hostile, the harm\nis easy to miss until people leave or"
+     },
+     {
+      "start": 17.939,
+      "end": 19.363,
+      "text": "service gaps appear."
+     },
+     {
+      "start": 19.363,
+      "end": 21.806,
+      "text": "Equity does not happen by accident."
+     },
+     {
+      "start": 22.116,
+      "end": 27.578,
+      "text": "Giving a seasoned expert room on how they\nwork can still serve people."
+     },
+     {
+      "start": 27.578,
+      "end": 32.259,
+      "text": "Stepping back from goals, standards and\nbarriers never does."
+     }
+    ]
+   },
+   {
+    "id": "audl03s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/getsInWay.mp3",
+    "type": "audio/mpeg",
+    "bytes": 302804,
+    "seconds": 30.276
+   },
+   {
+    "id": "capl03s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.962,
+      "text": "Here is how the harm adds up."
+     },
+     {
+      "start": 1.962,
+      "end": 7.747,
+      "text": "Informal cliques take over, and staff from\nunderrepresented groups get sidelined from"
+     },
+     {
+      "start": 7.747,
+      "end": 9.607,
+      "text": "key projects and mentoring."
+     },
+     {
+      "start": 9.911,
+      "end": 15.693,
+      "text": "Microaggressions go unchallenged, and the\nperson harmed is told to sort it out"
+     },
+     {
+      "start": 15.693,
+      "end": 16.144,
+      "text": "alone."
+     },
+     {
+      "start": 16.144,
+      "end": 20.763,
+      "text": "Newer and neurodivergent staff guess at\nrules no one explained."
+     },
+     {
+      "start": 20.763,
+      "end": 23.623,
+      "text": "Accommodation requests stall in queues."
+     },
+     {
+      "start": 23.911,
+      "end": 29.436,
+      "text": "And equity goals, like accessible\ndocuments, quietly gather dust."
+     }
+    ]
+   },
+   {
+    "id": "audl03s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/whatToDo.mp3",
+    "type": "audio/mpeg",
+    "bytes": 276943,
+    "seconds": 27.69
+   },
+   {
+    "id": "capl03s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 6.284,
+      "text": "Because this style usually comes from\navoidance, not ill will, the answer is"
+     },
+     {
+      "start": 6.284,
+      "end": 7.541,
+      "text": "clear minimums."
+     },
+     {
+      "start": 7.867,
+      "end": 12.547,
+      "text": "Set baselines for every unit, like regular\none-on-ones, written role expectations,"
+     },
+     {
+      "start": 12.547,
+      "end": 16.071,
+      "text": "timely feedback and active handling of\naccommodation requests."
+     },
+     {
+      "start": 16.071,
+      "end": 19.24,
+      "text": "Teach the difference between delegation\nand abandonment."
+     },
+     {
+      "start": 19.556,
+      "end": 25.885,
+      "text": "And watch unit patterns, like turnover\nspikes or accommodation delays, to catch"
+     },
+     {
+      "start": 25.885,
+      "end": 26.859,
+      "text": "drift early."
+     }
+    ]
+   },
+   {
+    "id": "audl03s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/clas.mp3",
+    "type": "audio/mpeg",
+    "bytes": 289482,
+    "seconds": 28.944
+   },
+   {
+    "id": "capl03s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.488,
+      "text": "CLAS Standard nine asks for goals,\npolicies and management accountability"
+     },
+     {
+      "start": 5.488,
+      "end": 7.623,
+      "text": "built into daily operations."
+     },
+     {
+      "start": 7.623,
+      "end": 9.79,
+      "text": "This style puts that at risk."
+     },
+     {
+      "start": 10.089,
+      "end": 16.234,
+      "text": "In a hands-off unit, equity goals exist on\npaper, but no one sets expectations,"
+     },
+     {
+      "start": 16.234,
+      "end": 19.464,
+      "text": "checks progress or models the commitment."
+     },
+     {
+      "start": 19.464,
+      "end": 22.176,
+      "text": "Systems drift back to old patterns."
+     },
+     {
+      "start": 22.489,
+      "end": 26.827,
+      "text": "Clear supervisory basics bring\naccountability back, so the goals reach"
+     },
+     {
+      "start": 26.827,
+      "end": 28.084,
+      "text": "the people we serve."
+     }
+    ]
+   },
+   {
+    "id": "audl04s01",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/example.mp3",
+    "type": "audio/mpeg",
+    "bytes": 95653,
+    "seconds": 9.561
+   },
+   {
+    "id": "capl04s01",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.262,
+      "text": "Now it's your turn."
+     },
+     {
+      "start": 1.262,
+      "end": 3.919,
+      "text": "Open the example for the role you chose."
+     },
+     {
+      "start": 3.919,
+      "end": 8.701,
+      "text": "You can also choose another role, to see\nhow the same ideas apply there."
+     }
+    ]
+   },
+   {
+    "id": "audl04s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/tomorrow.mp3",
+    "type": "audio/mpeg",
+    "bytes": 204323,
+    "seconds": 20.428
+   },
+   {
+    "id": "capl04s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 2.827,
+      "end": 4.4,
+      "text": "Here is one small step."
+     },
+     {
+      "start": 4.4,
+      "end": 9.867,
+      "text": "Think of a decision, an answer or some\nfeedback that someone is waiting on from"
+     },
+     {
+      "start": 9.867,
+      "end": 10.147,
+      "text": "you."
+     },
+     {
+      "start": 10.147,
+      "end": 11.857,
+      "text": "Give it to them tomorrow."
+     },
+     {
+      "start": 11.857,
+      "end": 14.115,
+      "text": "Even a short, clear answer helps."
+     },
+     {
+      "start": 14.427,
+      "end": 19.152,
+      "text": "It shows that stepping back from the\ndetails does not mean stepping away from"
+     },
+     {
+      "start": 19.152,
+      "end": 19.587,
+      "text": "people."
+     }
+    ]
+   },
+   {
+    "id": "audl04s03",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/commit.mp3",
+    "type": "audio/mpeg",
+    "bytes": 116551,
+    "seconds": 11.651
+   },
+   {
+    "id": "capl04s03",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.028,
+      "text": "Look over these three commitments."
+     },
+     {
+      "start": 2.028,
+      "end": 4.175,
+      "text": "Pick the one you can keep this week."
+     },
+     {
+      "start": 4.489,
+      "end": 9.413,
+      "text": "Each one is small, but each one tells\npeople that you are present, and that you"
+     },
+     {
+      "start": 9.413,
+      "end": 10.802,
+      "text": "have not stepped away."
+     }
+    ]
+   },
+   {
+    "id": "audl04s04",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/closing.mp3",
+    "type": "audio/mpeg",
+    "bytes": 288176,
+    "seconds": 28.813
+   },
+   {
+    "id": "capl04s04",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 1,
+      "end": 3.462,
+      "text": "Here is one idea to carry with you."
+     },
+     {
+      "start": 3.462,
+      "end": 8.385,
+      "text": "Stepping back can be a gift when goals are\nclear and support is close."
+     },
+     {
+      "start": 8.689,
+      "end": 13.57,
+      "text": "Without that, it leaves people on their\nown, and those with the least insider"
+     },
+     {
+      "start": 13.57,
+      "end": 15.176,
+      "text": "knowledge carry the most."
+     },
+     {
+      "start": 15.176,
+      "end": 18.01,
+      "text": "Stay present on goals, feedback and\nbarriers."
+     },
+     {
+      "start": 18.333,
+      "end": 22.155,
+      "text": "Thank you for taking this time, and for\nshowing up for your team."
+     }
+    ]
+   },
+   {
+    "id": "audl04s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/shared/end.mp3",
+    "type": "audio/mpeg",
+    "bytes": 93825,
+    "seconds": 9.378
+   },
+   {
+    "id": "capl04s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 1.536,
+      "text": "You've reached the end."
+     },
+     {
+      "start": 1.536,
+      "end": 6.845,
+      "text": "You can hear two colleagues talk about\nthis style, open the Resources, or start"
+     },
+     {
+      "start": 6.845,
+      "end": 8.547,
+      "text": "again from the beginning."
+     }
+    ]
+   },
+   {
+    "id": "audl05s02",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-all-staff.mp3",
+    "type": "audio/mpeg",
+    "bytes": 159131,
+    "seconds": 15.909
+   },
+   {
+    "id": "capl05s02",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.394,
+      "text": "You are on a hiring panel for a role on\nyour team."
+     },
+     {
+      "start": 3.394,
+      "end": 7.738,
+      "text": "No one has set the questions or what a\nstrong answer looks like."
+     },
+     {
+      "start": 8.044,
+      "end": 12.838,
+      "text": "Panel members plan to talk with each\ncandidate and go with their gut."
+     },
+     {
+      "start": 12.838,
+      "end": 15.062,
+      "text": "The first interview is tomorrow."
+     }
+    ]
+   },
+   {
+    "id": "audl05s05",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-admin-support.mp3",
+    "type": "audio/mpeg",
+    "bytes": 180551,
+    "seconds": 18.051
+   },
+   {
+    "id": "capl05s05",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.918,
+      "text": "You share a busy inbox and phone line with\nthree colleagues."
+     },
+     {
+      "start": 3.918,
+      "end": 6.66,
+      "text": "There is no agreement on who handles what."
+     },
+     {
+      "start": 6.978,
+      "end": 12.558,
+      "text": "A newer colleague keeps ending up with the\nhardest requests, including calls that"
+     },
+     {
+      "start": 12.558,
+      "end": 15.488,
+      "text": "need an interpreter, and is falling\nbehind."
+     },
+     {
+      "start": 15.488,
+      "end": 17.19,
+      "text": "No one has said anything."
+     }
+    ]
+   },
+   {
+    "id": "audl05s08",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-data-research.mp3",
+    "type": "audio/mpeg",
+    "bytes": 146853,
+    "seconds": 14.681
+   },
+   {
+    "id": "capl05s08",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 3.6,
+      "text": "You lead a data report on how long people\nwait for a service."
+     },
+     {
+      "start": 3.6,
+      "end": 8.427,
+      "text": "Each analyst on the project defines wait\ntime their own way, and no one has set a"
+     },
+     {
+      "start": 8.427,
+      "end": 8.97,
+      "text": "standard."
+     },
+     {
+      "start": 9.289,
+      "end": 13.824,
+      "text": "The report is due in two weeks, and the\nnumbers do not line up."
+     }
+    ]
+   },
+   {
+    "id": "audl05s11",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-eligibility-public.mp3",
+    "type": "audio/mpeg",
+    "bytes": 163572,
+    "seconds": 16.353
+   },
+   {
+    "id": "capl05s11",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 5.014,
+      "text": "You are the lead worker who helps new\nstaff on an eligibility team."
+     },
+     {
+      "start": 5.014,
+      "end": 7.559,
+      "text": "A new colleague is three weeks in."
+     },
+     {
+      "start": 7.867,
+      "end": 12.54,
+      "text": "No one has explained the unwritten steps\nyour team relies on, and their first case"
+     },
+     {
+      "start": 12.54,
+      "end": 14.271,
+      "text": "reviews come back with errors."
+     },
+     {
+      "start": 14.271,
+      "end": 15.518,
+      "text": "They look discouraged."
+     }
+    ]
+   },
+   {
+    "id": "audl05s14",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-enterprise-services.mp3",
+    "type": "audio/mpeg",
+    "bytes": 178723,
+    "seconds": 17.868
+   },
+   {
+    "id": "capl05s14",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.027,
+      "text": "You lead a communications team."
+     },
+     {
+      "start": 2.027,
+      "end": 6.951,
+      "text": "The agency has accessible document\nstandards, but no one on your team knows"
+     },
+     {
+      "start": 6.951,
+      "end": 9.612,
+      "text": "who checks documents before they go out."
+     },
+     {
+      "start": 9.911,
+      "end": 14.897,
+      "text": "Two recent public notices cannot be read\nwith a screen reader, and a community"
+     },
+     {
+      "start": 14.897,
+      "end": 17.034,
+      "text": "partner raises it with your team."
+     }
+    ]
+   },
+   {
+    "id": "audl05s17",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-executive.mp3",
+    "type": "audio/mpeg",
+    "bytes": 162788,
+    "seconds": 16.274
+   },
+   {
+    "id": "capl05s17",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.944,
+      "text": "Your agency has equity goals for\naccessible documents and fairer hiring"
+     },
+     {
+      "start": 4.944,
+      "end": 5.438,
+      "text": "panels."
+     },
+     {
+      "start": 5.438,
+      "end": 8.261,
+      "text": "A year in, the progress updates are thin."
+     },
+     {
+      "start": 8.578,
+      "end": 13.829,
+      "text": "Leaders who report to you say they assumed\neach unit would handle the goals in its"
+     },
+     {
+      "start": 13.829,
+      "end": 14.347,
+      "text": "own way."
+     },
+     {
+      "start": 14.347,
+      "end": 15.425,
+      "text": "No one owns them."
+     }
+    ]
+   },
+   {
+    "id": "audl05s20",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-finance-contracts.mp3",
+    "type": "audio/mpeg",
+    "bytes": 178723,
+    "seconds": 17.868
+   },
+   {
+    "id": "capl05s20",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.935,
+      "text": "A culturally specific community partner is\nwaiting on your answer about a contract"
+     },
+     {
+      "start": 4.935,
+      "end": 5.544,
+      "text": "amendment."
+     },
+     {
+      "start": 5.544,
+      "end": 10.239,
+      "text": "Their questions have sat in your inbox for\nthree weeks while you handle larger"
+     },
+     {
+      "start": 10.239,
+      "end": 10.849,
+      "text": "contracts."
+     },
+     {
+      "start": 11.156,
+      "end": 16.08,
+      "text": "Their staff are now working without a\nsigned amendment, and their lead has"
+     },
+     {
+      "start": 16.08,
+      "end": 17.024,
+      "text": "emailed twice."
+     }
+    ]
+   },
+   {
+    "id": "audl05s23",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-licensing-integrity.mp3",
+    "type": "audio/mpeg",
+    "bytes": 163572,
+    "seconds": 16.353
+   },
+   {
+    "id": "capl05s23",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.922,
+      "text": "You are the lead investigator on a small\nteam."
+     },
+     {
+      "start": 2.922,
+      "end": 7.61,
+      "text": "In meetings, a long-time investigator\noften talks over a colleague with a"
+     },
+     {
+      "start": 7.61,
+      "end": 10.67,
+      "text": "disability and jokes about how slowly they\nwork."
+     },
+     {
+      "start": 10.978,
+      "end": 13.848,
+      "text": "The colleague comes to you and asks for\nhelp."
+     },
+     {
+      "start": 13.848,
+      "end": 15.506,
+      "text": "Everyone else stays quiet."
+     }
+    ]
+   },
+   {
+    "id": "audl05s26",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-managers.mp3",
+    "type": "audio/mpeg",
+    "bytes": 174282,
+    "seconds": 17.424
+   },
+   {
+    "id": "capl05s26",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.936,
+      "text": "Two supervisors who report to you disagree\nabout which unit owns a shared intake"
+     },
+     {
+      "start": 4.936,
+      "end": 5.248,
+      "text": "step."
+     },
+     {
+      "start": 5.248,
+      "end": 9.934,
+      "text": "Cases are slipping between the units, and\nsome people are waiting longer for"
+     },
+     {
+      "start": 9.934,
+      "end": 10.496,
+      "text": "services."
+     },
+     {
+      "start": 10.8,
+      "end": 13.562,
+      "text": "Both supervisors have asked you to decide."
+     },
+     {
+      "start": 13.562,
+      "end": 16.587,
+      "text": "You are hoping they will settle it\nthemselves."
+     }
+    ]
+   },
+   {
+    "id": "audl05s29",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-policy-program.mp3",
+    "type": "audio/mpeg",
+    "bytes": 172453,
+    "seconds": 17.241
+   },
+   {
+    "id": "capl05s29",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 2.291,
+      "text": "You lead a cross-team policy project."
+     },
+     {
+      "start": 2.291,
+      "end": 6.006,
+      "text": "Meetings drift, and no one is sure who\ndrafts which section."
+     },
+     {
+      "start": 6.006,
+      "end": 10.031,
+      "text": "The longest-serving member has started\nmaking calls for everyone."
+     },
+     {
+      "start": 10.356,
+      "end": 15.736,
+      "text": "A newer colleague, who had strong ideas\nearly on, has stopped speaking in"
+     },
+     {
+      "start": 15.736,
+      "end": 16.408,
+      "text": "meetings."
+     }
+    ]
+   },
+   {
+    "id": "audl05s32",
+    "kind": "audio",
+    "src": "/learning-media/leadership-courses/laissez-faire/example-supervisors.mp3",
+    "type": "audio/mpeg",
+    "bytes": 157563,
+    "seconds": 15.752
+   },
+   {
+    "id": "capl05s32",
+    "kind": "captions",
+    "type": "text/vtt",
+    "bytes": 0,
+    "cues": [
+     {
+      "start": 0,
+      "end": 4.952,
+      "text": "A worker on your team asked for an\naccommodation three weeks ago, including"
+     },
+     {
+      "start": 4.952,
+      "end": 7.83,
+      "text": "accessible software and a quieter\nworkspace."
+     },
+     {
+      "start": 7.83,
+      "end": 10.505,
+      "text": "The request is stuck between two offices."
+     },
+     {
+      "start": 10.8,
+      "end": 14.894,
+      "text": "You are swamped with a backlog, and the\nworker has stopped bringing it up."
+     }
+    ]
    },
    {
     "id": "audl06s01",
