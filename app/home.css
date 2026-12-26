@@ -227,24 +227,74 @@ main .dsd-home a.pilot-primary[href], main .dsd-home a.pilot-primary[href]:hover
 
 @media (min-width:650px){.od .home-open{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;align-items:center!important}.od .home-open-picture{min-width:0}.od .home-hero-image{width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important}}
 
-/* Home banner (owner, 2026-12-05): the whole team photo, never cropped, with the title, tagline and introduction beside
-   it on soft silver-gray in navy type, centered on the photo's middle. Replaces the 12-04 full-width photo with the title
-   over it, which hid the bottom of the picture. Phones stack the photo above the text. */
-.od .pac-fullhero{position:relative;width:100%;margin:0 0 8px;padding:0;background:#eef2f6;border-bottom:0}
-.od .pac-fullhero-image{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/2;object-fit:contain}
-.od .pac-fullhero-title{padding:20px 20px 0}
-.od .pac-fullhero-lead{padding:14px 20px 24px}
-.od .pac-fullhero h1{color:var(--r-navy);margin:0;font-size:clamp(2rem,3.2vw,2.7rem);font-weight:600;line-height:1.1}
-.od .pac-fullhero .home-tagline{color:var(--r-navy);margin:0;font-weight:600}
-.od .pac-fullhero-lead p{color:#1d2b3a;margin:0;max-width:34ch}
-/* Outweighs the site-wide paragraph spacing (seven ids against its six) for this one line only. */
-html body:not(#u1):not(#u2):not(#u3):not(#u4):not(#u5):not(#u6):not(#u7) .pac-fullhero .home-tagline{margin-top:.5rem!important}
-@media (min-width:821px){
-  /* Text column on the left, photo on the right; the text block sits at the photo's vertical middle. The photo is as
-     large as the screen allows: never taller than the screen below the header, never wider than about 62% of it. */
-  .od .pac-fullhero{display:grid;grid-template-columns:minmax(300px,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:40px;padding-left:max(24px,calc((100% - 1280px)/2 + 32px))}
-  .od .pac-fullhero-photo{display:contents}
-  .od .pac-fullhero-image{grid-column:2;grid-row:1 / -1;width:auto;height:min(calc(100svh - 172px), calc(62vw * 2 / 3))}
-  .od .pac-fullhero-title{grid-column:1;grid-row:2;padding:0}
-  .od .pac-fullhero-lead{grid-column:1;grid-row:3;padding:14px 0 0}
+/* The opening and the links beneath it share one left edge. Keep the whole portrait visible. */
+.od.dsd-home { --home-gutter: clamp(20px, 4vw, 60px); --home-width: 1350px; }
+.od .pac-fullhero {
+  display: grid; grid-template-columns: minmax(0, 51fr) minmax(0, 49fr); align-items: center;
+  max-width: calc(var(--home-width) + 2 * var(--home-gutter)); margin: 0 auto;
+  background: #eef2f6 linear-gradient(125deg, #f6f9fc, #eaf1f6 52%, #eef2f6);
+}
+.od .pac-fullhero-copy { padding: clamp(28px, 2.7vw, 44px) 2.3vw clamp(28px, 2.7vw, 44px) var(--home-gutter); overflow-wrap: anywhere; }
+.od .pac-fullhero-image { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: contain; }
+.od #home-title { display: flex; align-items: center; gap: .8rem; text-transform: uppercase; color: #245f49; }
+.od #home-title::before { content: ""; flex: 0 0 36px; height: 4px; border-radius: 3px; background: #709c26; }
+.od .pac-fullhero .home-tagline { color: #003865; text-wrap: balance; }
+.od .pac-fullhero .home-introduction { color: #1d2b3a; }
+.od .home-start { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem clamp(14px, 1.7vw, 26px); }
+.od .home-start a { display: inline-flex; align-items: center; min-height: 44px; color: #003865; text-decoration: underline; font-weight: 600; }
+.od .home-start a.home-task-link {
+  min-height: 48px; padding: 12px 20px; border-radius: 12px; text-decoration: none; color: white;
+  background: #005ea5 linear-gradient(180deg, #0669ad, #00599d);
+  box-shadow: inset 0 1px 0 #ffffff32, 0 1px 2px #00386520;
+}
+.od .home-start a.home-task-link:hover { background: #003865; }
+.od .home-tasks {
+  box-sizing: content-box; max-width: var(--home-width); margin: 0 auto;
+  padding: clamp(29px, 2.76vw, 46px) var(--home-gutter); overflow-wrap: anywhere;
+}
+.od .home-tasks #tasks { margin: 0 0 clamp(20px, 1.9vw, 31px); color: #003865; scroll-margin-top: 1.5rem; }
+.od .home-tasks .landing-related summary { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+
+/* Scope corrections for the older site's important text and task-chip rules to these two sections. */
+@layer home-opening {
+  @media screen {
+    .pac-fullhero #home-title {
+      margin: 0 0 clamp(12px, 1.32vw, 22px) !important; font-size: clamp(.8rem, 1.1vw, .9rem) !important;
+      font-weight: 740 !important; letter-spacing: .095em !important; line-height: 1.35 !important;
+    }
+    .pac-fullhero .home-tagline {
+      margin: 0 !important; max-width: 17ch !important; font-size: clamp(2.2rem, 4.36vw, 3.78rem) !important;
+      font-weight: 710 !important; line-height: 1.055 !important; letter-spacing: -.038em !important;
+    }
+    .pac-fullhero .home-introduction {
+      max-width: 39ch !important; margin: clamp(16px, 1.6vw, 24px) 0 clamp(20px, 2vw, 32px) !important;
+      font-size: clamp(1rem, 1.39vw, 1.16rem) !important; line-height: 1.47 !important;
+    }
+    .home-tasks #tasks { font-size: clamp(1.65rem, 2.52vw, 2.15rem) !important; font-weight: 690 !important; letter-spacing: -.028em !important; }
+    .home-tasks .landing-actions {
+      max-width: none !important; margin: 0 !important; padding: 0 !important; border: none !important;
+      background: transparent !important;
+    }
+    .home-tasks .task-finder-chips { padding: 0 !important; gap: 0 clamp(21px, 2.45vw, 38px) !important; }
+    .home-tasks a.task-chip {
+      margin: 0 !important; min-height: clamp(61px, 5.6vw, 81px) !important; padding: 15px 0 !important;
+      border: 0 !important; border-top: 1px solid #d6e0e8 !important; border-radius: 0 !important;
+      background: transparent !important; box-shadow: none !important; color: #005ea5 !important;
+      font-size: clamp(1rem, 1.35vw, 1.115rem) !important; line-height: 1.4 !important;
+    }
+    .home-tasks .task-chip span:last-child { color: inherit !important; font-size: inherit !important; text-decoration: underline !important; text-underline-offset: .18em; }
+    .home-tasks .landing-action-arrow { display: none !important; }
+    .home-tasks a.task-chip::after { color: inherit !important; }
+    .home-tasks a.task-chip:is(:hover, :focus-visible) { color: #003865 !important; background: #eff5fa !important; }
+    .home-tasks .landing-related { box-shadow: none !important; background: transparent !important; }
+  }
+  @media screen and (max-width: 680px) {
+    .pac-fullhero .home-tagline { font-size: clamp(2rem, 7.9vw, 2.72rem) !important; }
+    .home-tasks a.task-chip { min-height: 54px !important; padding-block: 12px !important; }
+  }
+}
+@media (max-width: 680px) {
+  .od .pac-fullhero { grid-template-columns: minmax(0, 1fr); }
+  .od .pac-fullhero-copy { padding: 26px var(--home-gutter); }
+  .od .pac-fullhero-image { grid-row: 1; max-height: 345px; }
 }

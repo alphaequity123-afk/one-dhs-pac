@@ -7,6 +7,7 @@ import "./calm-theme.css";
 import "./finish.css";
 import "./print.css";
 import "../public/personal.css";
+import "./satin.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { currentOwner } from "@/lib/auth";

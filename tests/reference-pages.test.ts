@@ -5,7 +5,7 @@
  */
 import { describe, expect, it, vi } from "vitest";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 // @ts-expect-error Next ships this matcher without types; it is the one Next applies to `source`.
 import { pathToRegexp } from "next/dist/compiled/path-to-regexp";
 import { carriesOwnerName } from "@/lib/owner-name";
@@ -22,7 +22,7 @@ vi.mock("server-only", () => ({}));
 const ROOT = join(__dirname, "..");
 const DATA = join(ROOT, "data/reference-pages");
 const docs = new Map<string, ReferenceDoc>(referencePageFiles(DATA)
-  .map(file => [file.slice(DATA.length).replace(/\.json$/, ""), JSON.parse(readFileSync(file, "utf8"))] as const)
+  .map(file => [file.slice(DATA.length).split(sep).join("/").replace(/\.json$/, ""), JSON.parse(readFileSync(file, "utf8"))] as const)
   .filter((entry): entry is readonly [string, ReferenceDoc] => Array.isArray((entry[1] as ReferenceDoc).blocks)));
 
 const catalog: CatalogRow[] = readFileSync(join(ROOT, "data/kb/resources.jsonl"), "utf8").split("\n").filter(Boolean)

@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit && node scripts/browser/build.mjs --typecheck",
     "pretest": "npm run kb:build",
     "test": "vitest run",
+    "test:navigation": "node scripts/verify-staff-navigation.mjs",
     "kb:build": "node scripts/trainings/knowledge-manifest.ts && node scripts/leadership/development-manifest.ts && node scripts/kb/build-import.ts && node scripts/kb/build-rise.ts",
     "kb:load": "node --env-file-if-exists=.env.local scripts/kb/load.ts",
     "kb:blocks": "node --env-file-if-exists=.env.local scripts/kb/load-blocks.ts && node --env-file-if-exists=.env.local scripts/workforce/load.ts",
