@@ -1,4 +1,5 @@
 import { briefGoals } from "./brief-goals.ts";
+import { insidePhotos } from "./inside-photos.ts";
 import { application } from "./application.ts";
 import { startDecision } from "./start-decision.ts";
 import { posterUrl, resizedSet } from "../poster-image.ts";
@@ -315,8 +316,8 @@ export function render(view: View, options: Options = {}) {
     <a href="#take-part">Explore Inside DSD</a>
    </div>
   </div>
-  <div class="inside-mosaic">${["lead", "community", "group", "meeting"].map((image) =>
-    `<img src="/essentials/${image}.avif" srcset="${bannerSet(image)}" sizes="(max-width: 740px) 47vw, 25vw" width="888" height="592" alt="">`).join("")}</div>
+  <div class="inside-mosaic">${insidePhotos.map(({ src, width, height, alt }) =>
+    `<img src="${src}" width="${width}" height="${height}" alt="${esc(alt)}">`).join("")}</div>
  </div>
 </section>
 <section class="wrap section" id="take-part" tabindex="-1" aria-labelledby="take-part-title">
