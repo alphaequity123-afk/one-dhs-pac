@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -7,7 +8,7 @@ import { describe, expect, it } from "vitest";
  * posters or a promise of them. The recordings, captions and transcripts stay in place for possible reuse as
  * audio-only introductions; docs/RETIRED-AVATAR-VIDEOS.md lists them.
  */
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const has = (path: string) => existsSync(join(root, path));
 function files(dir: string, keep: (name: string) => boolean): string[] {

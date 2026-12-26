@@ -6,7 +6,7 @@ import {
   recordings,
 } from "../lib/media/protected-recordings";
 import { readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join } from "node:path/posix";
 import { GET } from "../app/recording-file/[id]/route";
 import { proxy } from "../proxy";
 import { NextRequest } from "next/server";

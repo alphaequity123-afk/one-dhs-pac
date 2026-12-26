@@ -65,7 +65,8 @@ describe("best bets for common searches", () => {
     expect(list).toContain('<a href="/learn/leadership?full=1#find-a-style">Find your leadership style</a>');
     // Each page is listed once.
     expect(list.match(/href="\/calendar"/g)).toHaveLength(1);
-    expect(list.match(/href="\/community-briefs"/g)).toHaveLength(1);
+    expect(list.match(/href="\/community-briefs#directory"/g)).toHaveLength(1);
+    expect(list).not.toContain('href="/community-briefs"');
     const script = readFileSync("public/essentials/app.js", "utf8");
     expect(script).toContain("li.dataset.exact");
     expect(script).toContain("location.assign(page ? page.href : byId(\"more-search\").href)");

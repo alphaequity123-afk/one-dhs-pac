@@ -100,7 +100,7 @@ describe("One DHS Essentials", () => {
   });
   it("keeps all pages directly accessible and assets local", () => {
     for (const [i, html] of pages.entries()) {
-      expect(html.match(/<h1>/g)).toHaveLength(1);
+      expect(html.match(/<h1(?:\s[^>]*)?>/g)).toHaveLength(1);
       const full =
         views[i] === "communities"
           ? "/library?collection=minnesota-communities"
@@ -256,12 +256,27 @@ it("keeps the full landing image, round header controls and credit on the compac
   }
 });
 
-it("lays the nine navigation links out in even rows on narrow screens (finish pass, 2026-12-20)", () => {
+it("keeps the agency navigation and community directory on narrow screens", () => {
   expect(navigation).toHaveLength(9);
   const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
-  // Phones: three by three. The earlier placement of the last two links left "Communities" alone on a fourth row.
-  expect(css).toContain("grid-template-columns: 0.88fr 1fr 1.22fr;");
-  expect(css).not.toMatch(/\.nav a:nth-last-child/);
-  // Small tablets: five and four.
-  expect(css).toContain("grid-template-columns: repeat(5, minmax(0, 1fr));");
+  expect(css).toContain('.nav a[href*="#directory"]');
+  expect(css).toMatch(/\.mast \.nav\s*\{[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+});
+
+it("leads directly to the directory from every hub, the menu and the home card", () => {
+  const destination = 'href="' + paths.communities + '#directory"';
+  for (const view of views) {
+    const page = render(view);
+    const nav = page.split('<nav aria-label="Main navigation">')[1].split("</nav>")[0];
+    const menu = page.split('<dialog id="program-menu"')[1].split("</dialog>")[0];
+    expect(nav).toContain(destination);
+    expect(menu).toContain(destination);
+  }
+  const home = render("home").split("<main")[1].split("</main>")[0];
+  expect(home).toContain(destination);
+  expect(render("communities", { communities })).toContain('id="directory" tabindex="-1"');
+  const choices = render("inside").split('id="take-part"')[1].split("</section>")[0];
+  for (const url of ["/one-dsd/team", paths.amplify, "/learn/leadership/team-kits"]) {
+    expect(choices).toContain('href="' + url + '"');
+  }
 });

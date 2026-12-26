@@ -1,0 +1,224 @@
+/* Full Next pages. The compact hubs render their own document and stylesheet. */
+@media screen {
+  :root {
+    --staff-navy: #003865;
+    --staff-gloss: linear-gradient(115deg, transparent 16%, #a6ddff0d 39%, transparent 61%),
+                   linear-gradient(180deg, #ffffff12, transparent 44%, #00112330);
+    --sheen-satin: linear-gradient(156deg, #fff 0%, #f2f6fa 55%, #fbfdff 100%);
+    --sheen-face: linear-gradient(175deg, #fff 0%, #fff 35%, #f5f9fc 100%);
+    --sheen-line: #d6e0e8;
+    --sheen-shadow: inset 0 1px #fff, 0 1px 2px rgb(0 38 62 / 5%), 0 7px 17px -12px rgb(0 38 62 / 20%);
+  }
+
+  html body .site-header.staff-header,
+  html body .pac-footer {
+    color: white;
+    background: var(--staff-gloss), var(--staff-navy);
+  }
+  html body .site-header.staff-header {
+    border-bottom: 2px solid #b88a35;
+    box-shadow: inset 0 1px rgb(255 255 255 / 11%);
+  }
+  .staff-header .staff-wrap {
+    box-sizing: border-box;
+    width: min(calc(100% - 2 * clamp(1rem, 4vw, 3.75rem)), 84.375rem);
+    margin: 0 auto;
+    padding: 0;
+  }
+  .staff-header .staff-row,
+  .staff-header .staff-brand,
+  .staff-header .staff-tools {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .staff-header .staff-row {
+    justify-content: space-between;
+    padding-block: clamp(.9375rem, 1.38vw, 1.375rem);
+  }
+  .staff-header .staff-brand {
+    color: white;
+    gap: clamp(.8rem, 1.8vw, 1.68rem);
+    flex-wrap: nowrap;
+    text-decoration: none;
+  }
+  .staff-header .staff-logo {
+    flex: none;
+    width: clamp(8.375rem, 14vw, 10.75rem);
+    height: auto;
+    background: white;
+    box-sizing: border-box;
+    padding: .65rem .75rem;
+    border-radius: .5rem;
+  }
+  .staff-header .staff-name {
+    display: grid;
+    border-inline-start: 1px solid rgb(255 255 255 / 40%);
+    padding-inline-start: clamp(.8rem, 1.8vw, 1.68rem);
+    overflow-wrap: anywhere;
+  }
+  .staff-header .staff-title {
+    font-size: clamp(1.25rem, 1.85vw, 1.46rem);
+    font-weight: 720;
+    line-height: 1.22;
+  }
+  .staff-header .staff-tools {
+    gap: clamp(.5rem, 1vw, 1rem);
+  }
+  .staff-header .staff-tools > :is(a, button) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    min-width: 44px;
+    background: linear-gradient(rgb(255 255 255 / 6%), transparent);
+    border: 1px solid rgb(255 255 255 / 60%);
+    border-radius: 100px;
+    color: white;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 610;
+    padding: .4rem 1rem;
+    cursor: pointer;
+  }
+  .staff-header .staff-tools .staff-listen {
+    border-color: transparent;
+    padding-inline: .25rem;
+    background: transparent;
+  }
+  .staff-header .staff-tools .staff-ask {
+    padding-inline: 1.45rem;
+    color: var(--staff-navy);
+    background: linear-gradient(#fff, #e5f2fb);
+    border-color: white;
+    box-shadow: 0 2px 5px rgb(0 25 46 / 13%);
+    font-weight: 700;
+  }
+  .staff-header .staff-tools > :is(a, button):is(:hover, [aria-expanded="true"]) {
+    background: #e5f2fd;
+    color: var(--staff-navy);
+    border-color: white;
+  }
+  .staff-header .staff-tools a[aria-current],
+  .staff-header nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: .23em;
+    text-decoration-thickness: 2px;
+  }
+  .staff-header nav {
+    border-top: 1px solid rgb(255 255 255 / 20%);
+  }
+  .staff-header nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    justify-content: space-between;
+  }
+  .staff-header nav li { margin: 0; min-width: 0; }
+  .staff-header nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: .375rem .125rem;
+    border-block: 4px solid transparent;
+    color: white;
+    font-weight: 610;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .staff-header nav a[aria-current] { border-bottom-color: #a2dc51; font-weight: 700; }
+  .staff-header .staff-menu { background: rgb(0 24 45 / 26%); }
+  .staff-header .staff-menu[hidden] { display: none; }
+  .staff-header .staff-menu ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    padding-block: .5rem;
+  }
+  html body .staff-header.site-header :is(a, button):focus-visible,
+  html body .pac-footer a:focus-visible {
+    outline: 3px solid #ffdf62;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #00263e;
+  }
+  html body .staff-header.site-header nav a:focus-visible {
+    outline-offset: -3px;
+    box-shadow: none;
+  }
+  .staff-header .skip:focus { z-index: 10; background: white; color: var(--staff-navy); }
+
+  @media (width > 48rem) {
+    .staff-header .staff-menu .in-quick-row { display: none; }
+  }
+  @media (max-width: 62rem) {
+    .staff-header .staff-primary ul {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0 .35rem;
+    }
+    .staff-header .staff-primary a {
+      min-height: 44px;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+  @media (max-width: 48rem) {
+    .staff-header .staff-primary ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .staff-header .staff-primary li:nth-child(n+6):not(:has(a[href$="#directory"])) { display: none; }
+    .staff-header .staff-row { gap: .75rem; justify-content: center; }
+    .staff-header .staff-tools {
+      flex: 1 1 100%;
+      justify-content: center;
+      gap: .375rem;
+    }
+    .staff-header .staff-tools > :is(a, button) { padding-inline: clamp(.6rem, 3vw, 1rem); }
+    .staff-header .staff-tools .staff-listen { padding-inline: .125rem; }
+    .staff-header .staff-logo { width: min(32vw, 8.375rem); padding: .5rem; }
+  }
+}
+
+/* A scoped layer gives these few declarations priority over the earlier full-page
+   themes' important rules without increasing selector specificity. Leave course
+   players, alerts and specialized feedback states in their own palettes. */
+@layer staff-surfaces {
+  @media screen and (max-width: 48rem) {
+    .staff-header .staff-primary a,
+    .staff-header .staff-tools > * {
+      font-size: clamp(.875rem, 3.9vw, .95rem) !important;
+      line-height: 1.3 !important;
+    }
+  }
+  @media screen and (forced-colors: none) {
+    main :is(.card, .panel, .reading-panel, .learning-search, .discovery-card, .leadership-card, .workplace-featured article, .page-ask):not(.rise *, .theme-plain, [aria-selected], [aria-pressed]) {
+      border-radius: .9rem !important;
+      border-color: var(--sheen-line) !important;
+      box-shadow: var(--sheen-shadow) !important;
+    }
+    main :is(.button, .chip-button, button[type=submit], input[type=submit]):not(.rise *, .danger, .linklike, [disabled], [aria-disabled=true]) {
+      border-radius: .75rem !important;
+      background-image: linear-gradient(175deg, rgb(255 255 255 / 7%), transparent 60%, rgb(0 38 62 / 4%)) !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .staff-header *, main :is(.card, .button, .chip-button, .discovery-card, .leadership-card) {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+  @media (forced-colors: active) {
+    .staff-header, .staff-header .staff-tools > *, .pac-footer {
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+    .staff-header .staff-tools > * { border-color: ButtonText !important; }
+    .staff-header nav a[aria-current] { border-bottom-color: Highlight !important; text-decoration: underline !important; }
+    .staff-header :focus-visible, .pac-footer :focus-visible {
+      outline: 3px solid Highlight !important;
+      box-shadow: none !important;
+    }
+  }
+}
