@@ -179,6 +179,10 @@
     .staff-header .staff-tools .staff-listen { padding-inline: .125rem; }
     .staff-header .staff-logo { width: min(32vw, 8.375rem); padding: .5rem; }
   }
+  @media (max-width: 26rem) {
+    /* Give Communities room without shrinking the text or the tap targets. */
+    .staff-header .staff-primary ul { grid-template-columns: .8fr 1fr 1.2fr; }
+  }
 }
 
 /* A scoped layer gives these few declarations priority over the earlier full-page
