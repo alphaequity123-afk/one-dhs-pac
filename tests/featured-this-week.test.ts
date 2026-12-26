@@ -59,8 +59,8 @@ describe("landing cards, one per section", () => {
     expect(html.match(/class="tile section-tile"/g)).toHaveLength(8);
     expect(html).toContain('<p class="tile-section">Leadership</p>');
     expect(html).toContain("For anyone who leads a team, a meeting or a project");
-    expect(html).toMatch(/href="[^"]*#welcome"/);
-    expect(html).toContain('href="/program-introduction">New here? <strong>Start with the introduction</strong></a>');
+    expect(html).toMatch(/href="[^"]*#directory"/);
+    expect(html).toContain('href="/program-introduction">Read the introduction</a>');
     expect(html).not.toContain("briefs-circle");
     expect(html).not.toContain("home-communities");
     // All twelve tasks are still there: six in view and six one press away.

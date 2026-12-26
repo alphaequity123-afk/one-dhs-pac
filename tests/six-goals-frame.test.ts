@@ -38,13 +38,14 @@ describe("the landing band: what we're working toward together", () => {
   const home = render("home");
   const band = home.slice(home.indexOf('id="working-toward"'), home.indexOf("</section>", home.indexOf('id="working-toward"')));
 
-  it("sits below the eight section cards and above the task list", () => {
+  it("keeps tasks before the eight section cards and the goals below them", () => {
     const cards = home.indexOf('class="tiles"');
     const at = home.indexOf('id="working-toward"');
     const tasks = home.indexOf('id="tasks"');
     expect(cards).toBeGreaterThan(-1);
     expect(at).toBeGreaterThan(cards);
-    expect(tasks).toBeGreaterThan(at);
+    expect(tasks).toBeGreaterThan(-1);
+    expect(tasks).toBeLessThan(cards);
     // Still eight cards: the band is not a ninth card.
     expect(home.match(/class="tile section-tile"/g)?.length).toBe(8);
   });
@@ -246,7 +247,7 @@ describe("the owner's By goal totals", () => {
       for (const name of readdirSync(dir)) {
         const file = join(dir, name);
         if (statSync(file).isDirectory()) walk(file);
-        else if (/\.(ts|tsx|mjs|js)$/.test(name) && /goal-map/.test(readFileSync(file, "utf8"))) readers.push(file);
+        else if (/\.(ts|tsx|mjs|js)$/.test(name) && /goal-map/.test(readFileSync(file, "utf8"))) readers.push(file.replaceAll("\\", "/"));
       }
     };
     for (const dir of ["app", "components", "lib"]) walk(dir);

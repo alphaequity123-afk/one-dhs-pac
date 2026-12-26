@@ -29,7 +29,7 @@ describe("One DSD Essentials", () => {
       // Owner, 2026-12-21: celebration belongs on the landing page too, so Amplify Equity has a card in the top row.
       expect(visible).toContain('<p class="tile-section">Amplify Equity</p>');
       expect(visible).toContain("Find help by task");
-      expect(visible.indexOf("What’s here for you")).toBeLessThan(
+      expect(visible.indexOf("What’s here for you")).toBeGreaterThan(
         visible.indexOf("What are you working on?"),
       );
       expect([...visible.matchAll(/<p class="tile-section">([^<]+)<\/p>/g)].map(m => m[1]))
@@ -49,7 +49,8 @@ describe("One DSD Essentials", () => {
     expect(engagement).toContain('class="primary" href="/inside.html"');
     const inside = render("inside", { portable: true });
     expect(inside).toContain('href="/amplify.html">Amplify Equity');
-    expect(inside).toContain('aria-current="true">Workplace');
+    expect(inside).toContain('aria-current="page">Inside DSD');
+    expect(inside).toContain('href="https://dsd.peopleaccessculture.com/one-dsd/team"');
     expect(inside).toContain('id="idea-form"');
   });
   it("includes all department areas and the five equity values", () => {
@@ -141,7 +142,7 @@ describe("One DSD Essentials", () => {
   });
   it("keeps all pages directly accessible and assets local", () => {
     for (const [i, html] of pages.entries()) {
-      expect(html.match(/<h1>/g)).toHaveLength(1);
+      expect(html.match(/<h1(?:\s[^>]*)?>/g)).toHaveLength(1);
       const full = views[i] === "areas" ? agencyDirectory : paths[views[i]] + "?full=1";
       expect(html).toContain('href="' + full + '">Full page');
       expect(html).toContain('href="#main"');
@@ -280,12 +281,29 @@ it("keeps the full landing image, round header controls and credit on the compac
   }
 });
 
-it("lays the nine navigation links out in even rows on narrow screens (finish pass, 2026-12-20)", () => {
-  expect(navigation).toHaveLength(9);
+it("keeps Inside DSD and the community directory directly accessible on small screens", () => {
+  expect(navigation).toHaveLength(10);
+  expect(navigation[1]).toEqual(["inside", "Inside DSD"]);
   const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
-  // Phones: three by three. The earlier placement of the last two links left "Communities" alone on a fourth row.
-  expect(css).toContain("grid-template-columns: 0.88fr 1fr 1.22fr;");
-  expect(css).not.toMatch(/\.nav a:nth-last-child/);
-  // Small tablets: five and four.
-  expect(css).toContain("grid-template-columns: repeat(5, minmax(0, 1fr));");
+  expect(css).toContain(".nav a[href*=\"#directory\"]");
+  // Small tablets use two rows of five.
+  expect(css).toMatch(/\.mast \.nav\s*\{[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+});
+
+it("leads directly to the directory from every hub, the menu and the home card", () => {
+  const destination = 'href="' + paths.communities + '#directory"';
+  for (const view of views) {
+    const page = render(view);
+    const nav = page.split('<nav aria-label="Main navigation">')[1].split("</nav>")[0];
+    const menu = page.split('<dialog id="program-menu"')[1].split("</dialog>")[0];
+    expect(nav).toContain(destination);
+    expect(menu).toContain(destination);
+  }
+  const home = render("home").split("<main")[1].split("</main>")[0];
+  expect(home).toContain(destination);
+  expect(render("communities", { communities })).toContain('id="directory" tabindex="-1"');
+  const choices = render("inside").split('id="take-part"')[1].split("</section>")[0];
+  for (const url of ["/one-dsd/team", paths.amplify, "/learn/leadership/team-kits"]) {
+    expect(choices).toContain('href="' + url + '"');
+  }
 });

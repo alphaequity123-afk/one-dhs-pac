@@ -53,7 +53,7 @@ const UNRELATED = [
   new RegExp(`${LAST} take deposits`, "g"),
 ];
 /** The raw export, and the only records in it that carry the name (checked below, so a new one is noticed). */
-const RAW_EXPORT = "data/kb/source/one-dsd-export.jsonl.gz";
+const RAW_EXPORT = join("data", "kb", "source", "one-dsd-export.jsonl.gz");
 const RAW_EXPORT_RECORDS = [
   "asset-program-ded7d5489f58bf438e308aac", // /courses/the-record: the export's page text; readers get the reviewed course reading instead
   "asset-program-17a8019122ef1d6132d83bd0", // /learn/equity-toolkit#podcast-equity-toolkit: a site page, never imported
