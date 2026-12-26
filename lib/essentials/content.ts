@@ -20,7 +20,7 @@ export const views = Object.keys(paths) as View[];
 export const viewOf = (path: string) =>
   views.find((key) => paths[key] === path);
 export const navigation: [View, string][] = [
-  ["home", "Home"], ["learn", "Learn"], ["practice", "Practice"], ["work", "Act"],
+  ["home", "Home"], ["inside", "Inside DSD"], ["learn", "Learn"], ["practice", "Practice"], ["work", "Act"],
   ["areas", "Across DHS"], ["leadership", "Leadership"], ["workplace", "Workplace"],
   ["communities", "Communities"], ["topics", "Topics A–Z"],
 ];
@@ -164,7 +164,7 @@ export const hubs: Record<View, Hub> = {
     cards: [
       ["Your work", "Find practical tools for your role.", paths.work, "plan"],
       ["Learn", "Choose a course or learning pathway.", paths.learn, "learn"],
-      ["Minnesota Communities", "Meet the community briefs, starting with a short film.", paths.communities + "#welcome", "community"],
+      ["Minnesota Communities", "Find a brief by community or place.", paths.communities + "#directory", "community"],
     ],
   },
   areas: {

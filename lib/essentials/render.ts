@@ -91,10 +91,11 @@ export function render(view: View, options: Options = {}) {
   const hub = hubs[view],
     path = paths[view];
   const href = (url: string) => {
-    const key = viewOf(url);
+    const [destination, fragment] = url.split("#", 2);
+    const key = viewOf(destination);
     return esc(
       portable && key
-        ? portablePath(key)
+        ? portablePath(key) + (fragment ? "#" + fragment : "")
         : portable && url.startsWith("/")
           ? original + safe(url)
           : safe(url),
@@ -199,7 +200,7 @@ export function render(view: View, options: Options = {}) {
       })
       .join("");
   const catalog = directory
-    ? `<section class="section" id="directory">
+    ? `<section class="section" id="directory" tabindex="-1">
  <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
  ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
  <label for="filter">${view === "areas" ? "Find an area" : view === "topics" ? "Find a topic" : "Find a community"}</label><input id="filter" type="search" aria-describedby="filter-note" placeholder="${view === "areas" ? "Try housing" : view === "topics" ? "Try language access" : "Try Somali"}">
@@ -219,7 +220,7 @@ export function render(view: View, options: Options = {}) {
       : "";
   const tasks =
     view === "home"
-      ? `<section class="section" id="tasks"><h2>What are you working on?</h2>${taskRows(rows, [
+      ? `<section class="section" id="tasks" tabindex="-1"><h2>What are you working on?</h2>${taskRows(rows, [
             ["Plan a community meeting", "/minnesota-communities/prepare"],
             ["Write a notice", "/practice/plain-language"],
             ["Support my team", paths.leadership],
@@ -253,11 +254,14 @@ export function render(view: View, options: Options = {}) {
    )
    .join("")}</div></section>${waysIn}`
     : "";
+  const navPath = (key: View) => paths[key] + (key === "communities" ? "#directory" : "");
   const menu = dialog(
     "program-menu",
     "Menu",
     `<nav aria-label="Program"><ul class="results">${rows([
-      ...navigation.map(([key, label]) => [label, paths[key]]),
+      ...navigation.map(([key, label]) => [label, navPath(key)]),
+      ["One DSD Team", "/one-dsd/team"],
+      ["Amplify Equity", paths.amplify],
       ["Begin with equity", paths.start],
       ["Navigator", "/culture-navigator"],
       ["Audio library", "/audio-library"],
@@ -270,7 +274,7 @@ export function render(view: View, options: Options = {}) {
     `<p class="note">Choose a recording or open a course for videos, audio and transcripts.</p><ul class="results">${rows(recordings)}</ul>`,
   );
   const resources = [
-    ...views.map((k) => [hubs[k].title, paths[k]]),
+    ...views.map((k) => [hubs[k].title, navPath(k)]),
     ...views.flatMap((k) => hubs[k].cards.map(([title, , u]) => [title, u])),
     ...reference,
     ...recordings,
@@ -283,7 +287,7 @@ export function render(view: View, options: Options = {}) {
   );
   // Best bets come first (data/search/best-bets.json): "CADI" or "waiver" finds the HCBS pages, "community briefs"
   // finds Minnesota Communities, and Enter on a page's exact name ("Culture Calendar") opens that page.
-  const bets = quickEntries(UNIT);
+  const bets = quickEntries(UNIT).map((b) => b.href === paths.communities ? { ...b, href: navPath("communities") } : b);
   const betUrls = new Set(bets.map((b) => b.href));
   const quickRows =
     bets
@@ -300,13 +304,31 @@ export function render(view: View, options: Options = {}) {
     '<p class="note">Your choices stay in this browser.</p><p id="saved-empty">Select Save on a resource to find it here.</p><ul class="results" id="saved-list"></ul><p role="status"></p>',
   );
   const [cta, target] = hub.action;
-  const subnav =
-    view === "inside"
-      ? link("Amplify Equity", paths.amplify)
-      : hub.section === "One DSD Workplace"
-        ? link(hub.section, paths.workplace)
-        : esc(hub.section);
-  const inWorkplace = view === "inside" || view === "amplify";
+  const insideWelcome = view === "inside" ? `<section class="inside-welcome" aria-labelledby="inside-heading">
+ <div class="wrap inside-grid">
+  <div class="inside-copy">
+   <h1 id="inside-heading">${esc(hub.title)}</h1>
+   <p class="tagline">Find your place in One DSD.</p>
+   <p>${esc(hub.lead)}</p>
+   <div class="welcome-actions">
+    <a class="primary" href="${full}#inside-idea" data-open="idea" aria-haspopup="dialog">${esc(cta)}</a>
+    <a href="#take-part">Explore Inside DSD</a>
+   </div>
+  </div>
+  <div class="inside-mosaic">${["lead", "community", "group", "meeting"].map((image) =>
+    `<img src="/essentials/${image}.avif" srcset="${bannerSet(image)}" sizes="(max-width: 740px) 47vw, 25vw" width="888" height="592" alt="">`).join("")}</div>
+ </div>
+</section>
+<section class="wrap section" id="take-part" tabindex="-1" aria-labelledby="take-part-title">
+ <h2 id="take-part-title">Where would you like to start?</h2>
+ <ul class="inside-paths">
+  <li>${link("One DSD Team", "/one-dsd/team")}<p>Meet the division’s equity team and explore its work and resources.</p></li>
+  <li>${link("Amplify Equity", paths.amplify)}<p>Join a gathering, find a mentor or connect with colleagues.</p></li>
+  <li>${link("Team discussions", "/learn/leadership/team-kits")}<p>Try a 20-minute activity at your next meeting.</p></li>
+ </ul>
+</section>` : "";
+  const subnav = hub.section === "One DSD Workplace" ? link(hub.section, paths.workplace) : esc(hub.section);
+  const inWorkplace = view === "amplify";
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
@@ -321,22 +343,22 @@ export function render(view: View, options: Options = {}) {
  <a class="tool ask-link" href="${href("/ask")}">Ask</a>
  <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">Search</a>
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
-  <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(paths[key])}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
+  <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
  <img class="team-photo" ${portable ? `src="${TEAM_PHOTO}"` : `src="${esc(posterUrl(TEAM_PHOTO))}" srcset="${esc(resizedSet(TEAM_PHOTO))}" sizes="(max-width: 820px) 100vw, 60vw"`} width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, practice and act.</p>
- <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
- <a class="primary" href="${href(target)}">${cta}</a>
- <p class="intro-link"><a href="${href("/program-introduction")}">New here? <strong>Start with the introduction</strong></a></p>
+ <p>Use practical tools to bring equity into your work with colleagues and Minnesotans.</p>
+ <div class="welcome-actions"><a class="primary" href="${href(target)}">${cta}</a>
+ <p class="intro-link"><a href="${href("/program-introduction")}">Read the introduction</a></p></div>
 </div>
- </section>${portable ? "" : '<div id="personal-welcome" data-private></div>'}` : `<div class="banner"><div class="wrap hero">
+ </section>` : view === "inside" ? insideWelcome : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${view === "inside" ? full + "#inside-idea" : href(target)}"${view === "inside" ? ' data-open="idea" aria-haspopup="dialog"' : ""}>${cta}</a>${goalsLine(view, "dsd", href, esc)}</div>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${href(target)}">${cta}</a>${goalsLine(view, "dsd", href, esc)}</div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dsd", href, esc) : ""}${tasks}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
+ <div class="wrap content">${tasks}${view === "home" && !portable ? '<div id="personal-welcome" data-private></div>' : ""}${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dsd", href, esc) : ""}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
@@ -367,7 +389,7 @@ const guides: Partial<Record<View | "decision" | "assessment",string>> = {
 /**
  * Each hub's guided example (a short film or a written scenario) opens from one titled line rather than filling the
  * page (owner, 2026-12-21: calm pages with nothing removed). The landing page has none: its Communities card leads to
- * the Communities page, which opens with its welcome film in view.
+ * the directory on the Communities page. The introduction remains above it.
  */
 function guidedLabel(guide: string): string {
   const film = /<strong>([^<]+)<\/strong> · ([0-9:]+)/.exec(guide);
@@ -382,8 +404,7 @@ function guidedVideo(view: View, communities: string, portable?: boolean) {
   if (view === "practice") after = guides.decision || "";
   if (view === "learn") after = '<h3>MnCHOICES assessment</h3>' + guides.assessment;
   const example = `<details class="guided-open"><summary>${guidedLabel(guide)}</summary>${guide}${after}</details>`;
-  // Owner, 2026-12-21: the landing page's Communities card opens this page at its welcome film, in the
-  // program owner's voice, with the briefs below. The 1:13 lead-in film ("What happens next?") is removed everywhere.
+  // The owner’s welcome film remains available above the directory. The 1:13 lead-in film ("What happens next?") is removed everywhere.
   if (view === "communities") return `<section class="pac-guidance" id="welcome" aria-labelledby="welcome-title"><h2 id="welcome-title">Welcome to Minnesota Communities</h2>${guide}${after}</section>`;
   if (view === "home") return "";
   return '<section class="pac-guidance" aria-label="Guided examples">' + example + '</section>';

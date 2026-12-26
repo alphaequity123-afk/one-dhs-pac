@@ -122,7 +122,7 @@ export function sections(unit: Unit): Section[] {
           title: "Meet the community briefs",
           short:
             "Learn about Minnesota’s communities, and find a better question to bring to your work.",
-          href: paths.communities + "#welcome",
+          href: paths.communities + "#directory",
         },
       ],
     },

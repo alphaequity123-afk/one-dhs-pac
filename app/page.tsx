@@ -12,27 +12,34 @@ import { PersonalWelcome } from "@/components/personal-welcome";
 export const dynamic = "force-dynamic";
 
 /**
- * Preserve the approved landing imagery. Owner clarification 2026-11-16:
- * show the navigation beneath the agency banner.
- * Owner approved design 2026-11-29: title and tagline first, then the table picture, then the introduction.
- * Each application's landing was approved separately (2026-12-03); what differs is in HOME below.
+ * Keep the two applications' destinations and introductory copy distinct.
+ * The same complete group portrait sits beside the opening on both sites.
  */
-type Home = { hero: { src: string; alt: string; sizes: string }; secondDoor: { href: string; title: string; text: string }; practice: { href: string; action: string }; communities: string };
+type Home = { introduction: string; secondDoor: { href: string; title: string; text: string }; practice: { href: string; action: string }; communities: string };
 const HOME: Record<"dhs" | "dsd", Home> = {
   dhs: {
-    hero: { src: "/images/home/people-access-culture-hero-team-4k.jpg", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
+    introduction: "Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.",
     secondDoor: { href: "/areas", title: "Across DHS", text: "People, programs and partnerships across the agency." },
     // One DHS: the practice guides are written for the Disability Services Division, so "Apply a tool" opens the
     // agency's own Tools for your work (2026-12-07).
     practice: { href: "/learn/tools", action: "Open tools" },
-    communities: "/library?collection=minnesota-communities",
+    communities: "/community-briefs#directory",
   },
   dsd: {
-    hero: { src: "/images/home/people-access-culture-hero-team-4k.jpg", alt: "Nine colleagues of different ages and backgrounds smile together around a conference table.", sizes: "100vw" },
+    introduction: "Use practical tools to bring equity into your work with colleagues and Minnesotans.",
     secondDoor: { href: "/start", title: "Begin with equity", text: "A starting point for equity in everyday practice." },
     practice: { href: "/practice/disability", action: "Open Practice" },
-    communities: "/minnesota-communities",
+    communities: "/minnesota-communities#directory",
   },
+};
+
+// Mirror the short labels on the compact home without replacing either unit's recommended links.
+const taskLabels: Record<string, string> = {
+  meeting: "Plan a community meeting",
+  notice: "Write a notice",
+  lead: "Support my team",
+  decision: "Review a decision for equity",
+  question: "Ask a question",
 };
 
 const pathways = (home: Home) => [
@@ -46,23 +53,28 @@ export default function HomePage() {
   const upcoming = upcomingObservances();
   const unit = currentUnit();
   const home = byUnit(HOME, unit.id);
-  const heroImage = <Image className="pac-fullhero-image" src={home.hero.src} width={3840} height={2560} alt={home.hero.alt} priority quality={90} sizes={home.hero.sizes} />;
+  const tasks = finderTasks(unit).map(task => ({ ...task, label: taskLabels[task.id] ?? task.label }));
+  const heroImage = <Image className="pac-fullhero-image" src="/images/home/people-access-culture-hero-team-4k.jpg"
+    alt="Nine colleagues of different ages and backgrounds smile together around a conference table."
+    width={3840} height={2560} preload quality={90} sizes="(max-width: 680px) 100vw, (max-width: 1470px) 49vw, 720px" />;
   return <div className="dsd-home od" data-unit={unit.id}>
-    {/* Owner, 2026-12-05: the whole team photo, with the title beside it on silver-gray (styles in home.css). */}
     <section className="home-hero pac-fullhero" aria-labelledby="home-title">
-      <div className="pac-fullhero-photo">
-        {heroImage}
-        <div className="pac-fullhero-title">
-          <h1 id="home-title">People, Access and Culture</h1>
-          <p className="home-tagline">A place to learn, practice and act.</p>
+      <div className="pac-fullhero-copy">
+        <h1 id="home-title">People, Access and Culture</h1>
+        <p className="home-tagline">A place to learn, practice and act.</p>
+        <p className="home-introduction">{home.introduction}</p>
+        <div className="home-start">
+          <a className="home-task-link" href="#tasks">Find help by task</a>
+          <Link href="/program-introduction">Read the introduction</Link>
         </div>
       </div>
-      <div className="pac-fullhero-lead">
-        <p>Learning, guidance and practical tools to support equity in how we work together and serve Minnesotans.</p>
-      </div>
+      {heroImage}
     </section>
+    <div className="home-tasks">
+      <h2 id="tasks" tabIndex={-1}>What are you working on?</h2>
+      <LandingActions tasks={tasks} />
+    </div>
     <PersonalWelcome unit={unit.id} />
-    <LandingActions tasks={finderTasks(unit)} />
     <div className="pilot-wrap">
       <div className="home-first"><ul className="home-doors">
         <li><Link href="/work"><strong>Your work</strong><span>Learning and resources for your role.</span></Link></li>
@@ -81,7 +93,7 @@ export default function HomePage() {
           <div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-            <Link className="pilot-secondary" href={item.href}>{item.action}</Link>
+            <a className="pilot-secondary" href={item.href}>{item.action}</a>
           </div>
         </li>)}</ul>
       </section>
