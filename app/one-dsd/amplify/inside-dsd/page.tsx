@@ -1,17 +1,11 @@
 import Image from "next/image";
+import { insidePhotos } from "@/lib/essentials/inside-photos";
 import "./inside-dsd.css";
 import { InsideDsdIdeaForm } from "@/components/inside-dsd-idea-form";
 import { databaseConfigured, sql } from "@/lib/db";
 import { insideDsdSections, type InsideUpdate } from "@/lib/inside-dsd";
 
 export const metadata = { title: "Inside DSD", description: "Stories, ideas and connections from across the Disability Services Division." };
-
-const photos = [
-  ["lead", "Colleagues sharing ideas by a window."],
-  ["community", "People sharing a meal at a community gathering."],
-  ["group", "A group in conversation around a table."],
-  ["meeting", "A team reviewing a project together."],
-] as const;
 
 const waysIn = [
   ["One DSD Team", "Meet the division’s equity team and explore its work and resources.", "/one-dsd/team"],
@@ -38,8 +32,7 @@ export default async function InsideDSD() {
           </div>
         </div>
         <div className="inside-mosaic">
-          {photos.map(([name, alt]) => <Image key={name} src={`/essentials/${name}.avif`} alt={alt}
-            width={888} height={592} loading="eager" sizes="(max-width: 680px) 51vw, (max-width: 1470px) 26vw, 375px" />)}
+          {insidePhotos.map(photo => <Image key={photo.src} {...photo} loading="eager" unoptimized />)}
         </div>
       </div>
     </div>

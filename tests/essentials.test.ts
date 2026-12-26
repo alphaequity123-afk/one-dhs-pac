@@ -7,6 +7,7 @@ import { render } from "../lib/essentials/render";
 import { navigation, paths, views } from "../lib/essentials/content";
 import { situations } from "../lib/essentials/application";
 import { WORKPLACE_PRACTICES } from "../lib/workplace-practice/practices";
+import { insidePhotos } from "../lib/essentials/inside-photos";
 import { JOB_FAMILIES } from "../lib/workforce/matrix";
 import topics from "../data/discovery/topics.json";
 import briefs from "../data/blocks/ref-community-briefs.json";
@@ -17,6 +18,19 @@ const communities = briefs.items.map((c) => ({
 }));
 const pages = views.map((v) => render(v, { communities, available: true }));
 afterEach(() => vi.unstubAllEnvs());
+it("keeps four distinct scenes exclusive to the Inside DSD opening", () => {
+  const hero = render("inside").split('class="inside-mosaic">')[1].split("</div>")[0];
+  expect(hero.match(/<img /g)).toHaveLength(4);
+  const otherPages = views.filter(view => view !== "inside").map(view => render(view)).join("");
+  const files = new Set<string>();
+  for (const { src, alt } of insidePhotos) {
+    expect(hero).toContain('src="' + src + '"');
+    expect(hero).toContain('alt="' + alt + '"');
+    expect(otherPages).not.toContain(src);
+    files.add(readFileSync("public" + src, "base64"));
+  }
+  expect(files.size).toBe(4);
+});
 describe("One DHS Essentials", () => {
   it("keeps the directory complete, including Tribal Nations, and the practice choices intact", () => {
     const places = render("communities", { communities });
