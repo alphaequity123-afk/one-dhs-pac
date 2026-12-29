@@ -1,0 +1,970 @@
+{
+ "schemaVersion": 1,
+ "id": "program-walkthrough",
+ "title": "A walk through the program",
+ "eyebrow": "One DSD People, Access and Culture",
+ "summary": "The front page, top to bottom, in twelve stops: what each part is, when you might want it, and one thing to try.",
+ "description": [
+  "A guided tour of the front page of One DSD People, Access and Culture, from top to bottom. It follows the introduction, which says why the program exists. This one shows where things are.",
+  "Each stop takes a few minutes: what that part of the page is, when you might want it, a situation to try and one thing to open. Nothing is scored. Take the stops in order, or open the one you need."
+ ],
+ "outcomes": [
+  "Find the task on the front page that is closest to the work on your desk.",
+  "Choose between Ask, Search, the Menu and the ten doors of the main menu for what you need.",
+  "Say what the program remembers about you, and where that is kept.",
+  "Pick the equity goal closest to your work and see what’s here for it."
+ ],
+ "sections": [
+  {
+   "title": "The front door",
+   "lessons": [
+    {
+     "id": "pull-up-a-chair",
+     "title": "Pull up a chair",
+     "summary": "What this half hour is for, what the front page says about itself, and why using the program is your choice.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 1 of 12.</strong> On the front page: the name of the program, the words in the middle of the page and the two buttons under them.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Pull up a chair",
+       "html": "<p><em>I’m glad we have a little time.</em></p><p>Hello again, and welcome back to One DSD, People, Access and Culture.</p><p>Pull up a chair. I’m glad we have a little time together.</p><p>If you’ve been through the introduction, you know why this program exists. It’s here so that people with disabilities are treated with dignity and have a fair say in the supports that shape their lives. And it’s here for you, the person doing that work on an ordinary Tuesday.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "One page, twelve stops",
+       "html": "<p><em>Let me show you around.</em></p><p>This time I’d like to do something simpler. I’d like to show you around.</p><p>We’re going to take one page, the front page, and walk it from top to bottom. Twelve stops. At each one I’ll tell you what’s there, when you might want it, and one thing to try.</p><p>You don’t need to remember all of it. Nobody does. What I hope you’ll remember is where to start when something lands on your desk.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Learn, practice, act",
+       "html": "<p><em>Three words, in that order.</em></p><p>So let’s look.</p><p>Right in the middle, the page says what this place is. A place to learn, practice and act. Three words, and they’re in that order on purpose. You learn something. You try it where a mistake costs nothing. Then you use it on real work, with real people.</p><p>Under those words are two buttons. One says Find help by task. That’s the one most people want, and we’ll get there in a few minutes. The other says Read the introduction, for the day you’d like to hear the why again.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Your choice",
+       "html": "<p><em>Open it when it helps.</em></p><p>One more thing before we move.</p><p>Using this program is your choice. There’s no account to set up and nothing to sign in to. Nothing here is graded.</p><p>You can come in with eleven minutes before a meeting, find one thing, use it, and close the page. That’s a complete visit.</p><p>All right. Let’s start at the very top.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "You can come in with eleven minutes before a meeting, find one thing, use it, and close the page. That’s a complete visit."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "Eleven minutes",
+       "setup": "You have eleven minutes before a meeting. On your desk is a letter to families that you’d like to make clearer. You open the front page.",
+       "question": "Where would you start?",
+       "options": [
+        {
+         "text": "Select Find help by task.",
+         "feedback": "<p><strong>The quick way in.</strong> It takes you straight to the six tasks, and Write a notice is one of them.</p>",
+         "best": true
+        },
+        {
+         "text": "Select Read the introduction.",
+         "feedback": "<p><strong>Good for another day.</strong> The introduction says why the program exists. With eleven minutes and a letter on your desk, start with the task.</p>"
+        },
+        {
+         "text": "Read the page from top to bottom first.",
+         "feedback": "<p><strong>You can, and this tour does.</strong> The page is built so you don’t have to. Start with the work on your desk, and take the tour when you have half an hour.</p>"
+        },
+        {
+         "text": "Close the page and come back when there’s a free hour.",
+         "feedback": "<p><strong>A free hour is hard to find.</strong> A visit can be eleven minutes: find one thing, use it, close the page.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "The front page starts with your work, not with a list of courses.",
+        "A visit can be a few minutes long.",
+        "Using the program is your choice. Nothing here is graded."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>What’s on your desk this week?</strong></p><p><strong>Something to try.</strong> Before the next stop, think of one piece of work you have coming up: a meeting, a notice or a decision.</p><p><strong>A way to follow up.</strong> Keep it in mind. At each stop, ask whether this is where you’d go for it.</p><p><a href=\"/program-introduction\">An introduction to the program</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "the-top-of-the-page",
+     "title": "The top of the page",
+     "summary": "The name that takes you home, and four tools that stay in the same place on every page.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 2 of 12.</strong> On the front page: the name, and the four tools at the top right: Watch and listen, Ask, Search and Menu.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Your way home",
+       "html": "<p><em>The name is a link.</em></p><p>Start at the top left corner. There’s the Department’s mark, and beside it the name. One DSD. People, Access and Culture.</p><p>That name is a link. Wherever you wander in this program, and I hope you do wander, selecting the name brings you back to this page.</p><p>And if you move through a page with a keyboard or a screen reader, the very first link you’ll meet is Skip to main content. It does just what it says.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Watch and listen",
+       "html": "<p><em>Hear it, or read along.</em></p><p>Now look to the right. Four tools sit up there, and they stay with you on every page.</p><p>The first is Watch and listen. On some pages it’s simply called Listen. It opens a list of recordings. Some are conversations. Some are whole courses you can hear over lunch. Each one comes with its words written out, so you can read along, or read without listening at all.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Ask and Search",
+       "html": "<p><em>A question, or a name.</em></p><p>Next to it is Ask. Ask is for a question in your own words. How do I prepare for a meeting with an interpreter? What would make this letter easier to read?</p><p>It answers from what’s in this program, and it shows you the source behind what it says, so you can check it yourself. Leave out names and case details. It doesn’t need them.</p><p>Then Search. Search is for the times you already know the name of the thing. A checklist. A policy. A community brief. Type a word or two, and it looks through the whole Library.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Menu",
+       "html": "<p><em>Everything, in one list.</em></p><p>The last one is Menu. Open it and you’ll find every part of the program in a single list, including a few that aren’t on the bar below.</p><p>That bar is the main menu. Ten doors, from Home to Topics A to Z. We’ll open each of them a little later.</p><p>For now, just notice that these four tools never move. If you’re ever turned around, look up and to the right.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "If you’re ever turned around, look up and to the right."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "You know the name",
+       "setup": "A colleague mentioned the plain language checklist, and you’d like to find it before you send a draft out for review.",
+       "question": "Where would you start?",
+       "options": [
+        {
+         "text": "Ask",
+         "feedback": "<p><strong>It can get you there.</strong> Ask can point you to the checklist if you describe what you need. When you already know the name, Search is quicker.</p>"
+        },
+        {
+         "text": "Search",
+         "feedback": "<p><strong>The direct way.</strong> You know the name of the thing. Type a word or two, and Search looks through the whole Library.</p>",
+         "best": true
+        },
+        {
+         "text": "Watch and listen",
+         "feedback": "<p><strong>Not for this.</strong> Watch and listen holds recordings. A checklist is something to read and use.</p>"
+        },
+        {
+         "text": "Menu",
+         "feedback": "<p><strong>A longer way round.</strong> Menu lists the parts of the program, not single documents. You’d still have to look inside one of them.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "The program’s name is a link. It takes you home from any page.",
+        "Use Ask for a question in your own words. Use Search when you know the name.",
+        "Watch and listen, Ask, Search and Menu are in the same place on every page."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>Would you rather ask, search or listen?</strong></p><p><strong>Something to try.</strong> Open Watch and listen and look at what’s there. Choose one recording to hear later.</p><p><strong>A way to follow up.</strong> The next time a question comes up midweek, try Ask first. See whether the source it shows is one you’d trust.</p><p><a href=\"/audio-library\">Audio library</a></p><p><a href=\"/ask\">Ask</a></p><p><a href=\"/library\">Library</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "what-are-you-working-on",
+     "title": "What are you working on?",
+     "summary": "Six tasks that start with the work on your desk.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 3 of 12.</strong> On the front page: the six tasks under “What are you working on?”</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The question in the middle",
+       "html": "<p><em>What are you working on?</em></p><p>Come back to the middle of the page.</p><p>There’s a question there, and I think it’s the most useful one on the site. What are you working on?</p><p>Most of us don’t sit down in the morning thinking, today I’d like to study equity. We sit down with a meeting to plan, or a letter that has to go out by Friday. So this page starts where you start. Six tasks. Pick the one closest to your day.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A meeting and a notice",
+       "html": "<p><em>Start with the work on your desk.</em></p><p>The first is Plan a community meeting. It opens a short planner. What’s the conversation for? Which community are you preparing to meet? What access and language arrangements might be needed? By the end you have a plan to carry into the room.</p><p>The second is Write a notice. It puts a real service notice in front of you and invites you to rewrite it, so the person who receives it can use it. It’s practice, and it isn’t graded.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A team and a decision",
+       "html": "<p><em>Who does this decision reach?</em></p><p>Third, Support my team. That goes to Leadership, where you can try a situation or pick up a discussion to lead at your next meeting. You don’t need a title to use it.</p><p>Fourth, Review a decision for equity. That opens the DHS Equity Analysis Toolkit. It helps you look at who a decision affects, and how, while there’s still time to change it.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Your role, and your question",
+       "html": "<p><em>Pick the one closest to your day.</em></p><p>Fifth, Find learning for my role. Choose your role, or a decision you’re facing, and it offers a practical step and a way to check whether it helped.</p><p>And sixth, Ask a question, which takes you to the same Ask we met at the top.</p><p>Six ways in. You may use one of them all year and never touch the others. That’s fine. The page isn’t keeping score.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "What are you working on?"
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "A change on the way",
+       "setup": "Your team is about to change how people ask for a different appointment time. Before it’s settled, you’d like to know who the change might leave out.",
+       "question": "Where would you start?",
+       "options": [
+        {
+         "text": "Write a notice",
+         "feedback": "<p><strong>A good second step.</strong> That helps once the change is decided and you need to tell people. First, look at who it reaches.</p>"
+        },
+        {
+         "text": "Find learning for my role",
+         "feedback": "<p><strong>Useful, and slower.</strong> It offers learning by role. For a decision that’s still open, there’s a more direct task.</p>"
+        },
+        {
+         "text": "Review a decision for equity",
+         "feedback": "<p><strong>The direct way.</strong> It opens the DHS Equity Analysis Toolkit, which helps you look at who a decision affects, and how, while there’s still time to change it.</p>",
+         "best": true
+        },
+        {
+         "text": "Plan a community meeting",
+         "feedback": "<p><strong>It may come next.</strong> If the toolkit shows you need to hear from the people affected, this is where you’d plan that conversation.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Start with the task closest to your day.",
+        "Each task opens something you can use right away.",
+        "You don’t need all six."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>Which of the six is closest to your week?</strong></p><p><strong>Something to try.</strong> Choose one task and open it. Give it five minutes.</p><p><strong>A way to follow up.</strong> Afterward, ask yourself what you’d do differently on the real thing.</p><p><a href=\"/minnesota-communities/prepare\">Prepare for a conversation</a></p><p><a href=\"/practice/plain-language\">Rewrite it in plain language</a></p><p><a href=\"/learn/leadership\">Leadership</a></p><p><a href=\"/learn/equity-toolkit\">Equity Analysis Toolkit</a></p><p><a href=\"/work\">Your work</a></p><p><a href=\"/ask\">Ask</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "more-things-you-can-do",
+     "title": "More things you can do",
+     "summary": "Six more places to begin, from a new role to the research behind the work.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 4 of 12.</strong> On the front page: the line “More things you can do” under the six tasks, opened.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A drawer worth opening",
+       "html": "<p><em>Six more places to begin.</em></p><p>Just under the six tasks is a line that’s easy to pass. More things you can do.</p><p>Open it. It’s a little like the kitchen drawer where the useful things end up. You don’t need it every day. But when you need the tape, you know right where to look.</p><p>There are six more places to begin in here.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "New here?",
+       "html": "<p><em>Start a new role.</em></p><p>The first is Start a new role. If you’re new to the division, there’s a guide to your first two weeks. If you’re welcoming someone, there’s one for supervisors that runs from day one to day ninety, and one for the team.</p><p>They print, so you can have a copy on the desk when the new person walks in. Most of us remember our own first day, and how much it meant when somebody was ready for us.</p><p>The second is Read the introduction, the same one the button points to.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Getting ready",
+       "html": "<p><em>Before the meeting, not after.</em></p><p>Third, Find a planning tool. That’s a shelf of tools for your work: for examining a decision, for gathering evidence, for checking results.</p><p>Fourth, Prepare for a conversation. This opens the Culture Navigator. Bring a situation you’re trying to make sense of. It helps you think it through, practice an approach and find a next step.</p><p>Fifth, Check the Culture Calendar. Before you set a date, look at what else falls on that day for the people you hope will come.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "How do we know?",
+       "html": "<p><em>What kind of evidence is this?</em></p><p>And sixth, Find research and evidence. This is where the studies, the data, the laws and the community background live. Each one is labeled, so you can tell a study from a statute from a community’s own account.</p><p>Those are different kinds of knowing, and it helps to be clear about which one you’re holding. That’s worth having on the day someone asks you, how do we know?</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "Before you set a date, look at what else falls on that day for the people you hope will come."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "Monday’s new colleague",
+       "setup": "A new colleague joins your team on Monday, and you’re their supervisor. You have an hour on Friday to get ready.",
+       "question": "Where would you start?",
+       "options": [
+        {
+         "text": "Start a new role",
+         "feedback": "<p><strong>The direct way.</strong> It has a guide for supervisors that runs from day one to day ninety, and one for the team. They print.</p>",
+         "best": true
+        },
+        {
+         "text": "Read the introduction",
+         "feedback": "<p><strong>Good to share next week.</strong> The introduction is worth passing along during their first week. For your own preparation, start with the supervisor guide.</p>"
+        },
+        {
+         "text": "Find a planning tool",
+         "feedback": "<p><strong>Not for this.</strong> The planning tools are for examining a decision, gathering evidence and checking results.</p>"
+        },
+        {
+         "text": "Check the Culture Calendar",
+         "feedback": "<p><strong>A thoughtful extra.</strong> It’s worth a look if you’re choosing a day for a welcome lunch. The guide for the first weeks is under Start a new role.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "More things you can do holds six more starting points.",
+        "The guides for a new role print, for new employees, supervisors and teams.",
+        "Research and evidence labels what kind of evidence each source is."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>What do you wish you’d had on your first day?</strong></p><p><strong>Something to try.</strong> Open the Culture Calendar and look at next month.</p><p><strong>A way to follow up.</strong> The next time you schedule something, check the date there first.</p><p><a href=\"/onboarding\">New employee onboarding</a></p><p><a href=\"/program-introduction\">An introduction to the program</a></p><p><a href=\"/learn/tools\">Tools for your work</a></p><p><a href=\"/culture-navigator\">Culture Navigator</a></p><p><a href=\"/calendar\">Culture Calendar</a></p><p><a href=\"/research-and-evidence\">Research and evidence</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "your-corner-of-the-page",
+     "title": "Your corner of the page",
+     "summary": "The greeting, your journal and what this browser remembers. There’s no account and no sign-in.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 5 of 12.</strong> On the front page: the greeting, “Your journal”, “Your name and privacy” and “Pick up where you left off”.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Good to see you",
+       "html": "<p><em>A greeting, if you’d like one.</em></p><p>A little farther down, the page may greet you by name. Good to see you.</p><p>It only does that if you’ve given it a name. And here’s the part I want you to hear clearly. There’s no account behind that greeting. No sign-in. The name stays in the browser, on the device you’re using. It isn’t sent anywhere.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Where you left off",
+       "html": "<p><em>Pick up where you left off.</em></p><p>Beside the greeting you may see Pick up where you left off, with the last place you visited. One click, and you’re back.</p><p>Sometimes there’s a suggestion too, based on that last place. You can turn it off if you’d rather not have it.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Your journal",
+       "html": "<p><em>Private. On this device.</em></p><p>Then there’s Your journal. It’s a private place for reflections, notes and practice drafts.</p><p>What you write is kept in this browser, on this device, encrypted. It doesn’t travel to another computer, and it doesn’t go to a server. If you want to keep an entry, download a copy.</p><p>Even Ask can’t read it. An entry goes to Ask only if you place it there yourself and press Send.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Your name and privacy",
+       "html": "<p><em>You decide what this browser remembers.</em></p><p>The link beside it, Your name and privacy, is where you decide all of this. You can be greeted by name. You can clear your name. And if you share a computer, you can set it as a shared device. Then it keeps no name, and it doesn’t remember where you left off.</p><p>The program does count how often each page is opened in a month. It counts pages. It never counts people.</p><p>One last thing. You’ll see a small Save on the cards farther down. Save keeps a page on a short list for you, in this browser, so you can find it again.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "There’s no account behind that greeting. No sign-in."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "A shared computer",
+       "setup": "You’re using a computer that three people share during the week. You open the front page for the first time.",
+       "question": "What would you do first?",
+       "options": [
+        {
+         "text": "Type your name so the page can greet you.",
+         "feedback": "<p><strong>Not on this computer.</strong> The name stays in this browser, so the next person to sit down would see it.</p>"
+        },
+        {
+         "text": "Start a journal entry.",
+         "feedback": "<p><strong>Not on this computer.</strong> The journal opens for whoever uses this browser on this device. That’s why a shared device keeps no journal.</p>"
+        },
+        {
+         "text": "Open Your name and privacy and set this as a shared device.",
+         "feedback": "<p><strong>The right first step.</strong> A shared device keeps no name and doesn’t remember where you left off. Everything else on the site still works.</p>",
+         "best": true
+        },
+        {
+         "text": "Nothing. The site can tell the three of you apart.",
+         "feedback": "<p><strong>It can’t.</strong> There’s no account and no sign-in, so the site has no way to tell one person from another in the same browser.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "There’s no account and no sign-in.",
+        "Your name, your place and your journal stay in this browser, on this device.",
+        "On a computer you share, set it as a shared device."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>What would you want a program like this to remember, and what would you rather it didn’t?</strong></p><p><strong>Something to try.</strong> Open Your name and privacy and read the choices.</p><p><strong>A way to follow up.</strong> If you share a computer, set it as a shared device.</p><p><a href=\"/journal\">Your journal</a></p><p><a href=\"/personal-settings\">Your name and privacy</a></p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The ten doors",
+   "lessons": [
+    {
+     "id": "learn-practice-act",
+     "title": "Learn, Practice, Act",
+     "summary": "Three doors that belong together: take something in, rehearse it, then use it.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 6 of 12.</strong> On the front page: the main menu: Home, Learn, Practice and Act.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Back to the bar",
+       "html": "<p><em>Ten doors.</em></p><p>Now let’s go back up to that bar across the top. The main menu. Ten doors.</p><p>The first is Home, and you’re standing in it. I’d like to take the next few out of order, because three of them belong together. Learn. Practice. Act. The same three words from the middle of the page.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Learn",
+       "html": "<p><em>Learning for the work you do.</em></p><p>Learn is where the courses are, and it’s arranged the way you’d really look for something. By task. By role. Or by course, if you know the one you want.</p><p>Say you’ve just been asked to work with an interpreter for the first time, and the meeting is Thursday. You don’t need a semester. You need twenty good minutes before Thursday. That’s the kind of learning this is.</p><p>Some courses are narrated, with a story to follow. Some are short readings. Take one in a sitting, or a lesson at a time between other things. They’ll be there when you come back.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Practice",
+       "html": "<p><em>Try a decision before it counts.</em></p><p>Practice is where you try a decision before it counts.</p><p>You’ll find situations from services, from partnerships and from the workplace. A meeting that isn’t working for everyone. A hiring judgment that deserves a second look. You choose a response, and then you see how that choice lands on the people involved.</p><p>There’s no score. The point is to have thought it through once before it happens for real.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Act",
+       "html": "<p><em>A practical step, and a way to check.</em></p><p>And Act. This door opens a page called Your work.</p><p>Choose your role, or choose a decision. It offers a practical step you can take and a way to check whether it helped. If you’re new to the division, there’s a path for your first weeks. If your work touches home and community-based services, contracts and grants, or hiring, there’s a way in for each.</p><p>Learn, practice, act. You don’t have to go in order. Most days you’ll only need one.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "Learn, practice, act. You don’t have to go in order."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "Before Thursday",
+       "setup": "You’ve read about running a meeting that works for everyone in the room. Thursday you’re chairing one, and you’d like to rehearse first.",
+       "question": "Where would you start?",
+       "options": [
+        {
+         "text": "Learn",
+         "feedback": "<p><strong>You’ve done this part.</strong> Learn is where you’d go to take something in. You’ve read it. Now try it.</p>"
+        },
+        {
+         "text": "Practice",
+         "feedback": "<p><strong>The direct way.</strong> Practice gives you a situation, lets you choose a response and shows how that choice lands on the people involved.</p>",
+         "best": true
+        },
+        {
+         "text": "Act",
+         "feedback": "<p><strong>Close.</strong> Act offers a practical step for your role and a way to check whether it helped. It’s a good place to go after you’ve rehearsed.</p>"
+        },
+        {
+         "text": "Home",
+         "feedback": "<p><strong>A longer way round.</strong> You’re already there. The door you want is on the bar above.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Learn is for taking something in. Practice is for rehearsing it. Act is for using it.",
+        "Practice has no score.",
+        "You don’t have to go in order. Most days you’ll need only one."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>Which do you need this week: to learn something, to rehearse it or to use it?</strong></p><p><strong>Something to try.</strong> Open Practice and choose one situation.</p><p><strong>A way to follow up.</strong> Tell a colleague what you chose, and why.</p><p><a href=\"/learn\">Learn</a></p><p><a href=\"/one-dsd/workplace/practice\">Everyday practice</a></p><p><a href=\"/work\">Your work</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "the-place-you-work",
+     "title": "The place you work",
+     "summary": "Inside DSD, Workplace and Leadership: the place you work and the people you work beside.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 7 of 12.</strong> On the front page: the main menu: Inside DSD, Workplace and Leadership.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Three doors about us",
+       "html": "<p><em>How we work together.</em></p><p>Three more doors are about the place where you work, and the people you work beside.</p><p>Think about the last team you joined. Somebody showed you where the coffee was. Somebody else, sooner or later, showed you how things really get decided. Both of those are part of the work. These three doors are about the second one.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Inside DSD",
+       "html": "<p><em>Stories, ideas and connections.</em></p><p>Inside DSD is the division talking with itself, in the best sense. Stories and ideas from colleagues across our units. If something went well on your team, you can share it there. If you have a suggestion, there’s room for that too.</p><p>It’s part of Amplify Equity, our employee engagement space, where you can also join a gathering or look into mentoring. All of it is voluntary. Come when you’d like to. Bring a colleague if you can.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Workplace",
+       "html": "<p><em>Start with a situation you recognize.</em></p><p>Workplace is about the everyday experience of working here. How a meeting is run. Whether it’s easy to speak up. What happens after a disagreement.</p><p>It starts with situations you’ll recognize, and it gives a team something to work on together.</p><p>One piece I’d point you to is called The water we swim in. It’s about the everyday habits that shape who takes part. The habits are easy to miss when they’re yours. A new colleague can usually name them by the end of the first week.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Leadership",
+       "html": "<p><em>You don’t need a title.</em></p><p>And Leadership. Don’t walk past this one because of the name. It’s for anyone who leads a team, a meeting or a project, and that’s most of us at one time or another.</p><p>You can see how different ways of leading affect the people around you. There are sixteen styles to compare, and six quick situations to help you find the ones you reach for.</p><p>And there are discussion kits, ready to print, for a twenty-minute conversation at your next team meeting.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "It’s for anyone who leads a team, a meeting or a project, and that’s most of us at one time or another."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "Next week’s team meeting",
+       "setup": "You’ve been asked to lead a short conversation at next week’s team meeting about how the team works together. You have twenty minutes on the agenda.",
+       "question": "Where would you start?",
+       "options": [
+        {
+         "text": "Inside DSD",
+         "feedback": "<p><strong>Not for this.</strong> Inside DSD is for stories and ideas from across the division. It’s a good place to share how your conversation went afterward.</p>"
+        },
+        {
+         "text": "Leadership",
+         "feedback": "<p><strong>The direct way.</strong> It has discussion kits, ready to print, for a twenty-minute conversation at a team meeting. You don’t need a title to use them.</p>",
+         "best": true
+        },
+        {
+         "text": "Workplace",
+         "feedback": "<p><strong>Close.</strong> Workplace has situations a team can work through together. The ready-made twenty-minute kits are under Leadership.</p>"
+        },
+        {
+         "text": "Across DHS",
+         "feedback": "<p><strong>Not for this.</strong> Across DHS is a directory of who is responsible for what in the Department.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Inside DSD and Amplify Equity are voluntary.",
+        "Workplace starts with situations you’ll recognize.",
+        "Leadership is for anyone who leads a team, a meeting or a project."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>What’s one habit on your team that a new person would notice first?</strong></p><p><strong>Something to try.</strong> Open Leadership and look at the team discussion kits.</p><p><strong>A way to follow up.</strong> Bring one kit to your next team meeting, and ask who’d like to lead it.</p><p><a href=\"/one-dsd/amplify/inside-dsd\">Inside DSD</a></p><p><a href=\"/one-dsd/amplify\">Amplify Equity</a></p><p><a href=\"/one-dsd/workplace\">One DSD Workplace</a></p><p><a href=\"/one-dsd/workplace/water-we-swim-in\">The water we swim in</a></p><p><a href=\"/learn/leadership\">Leadership</a></p><p><a href=\"/learn/leadership/team-kits\">Team discussion kits</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "communities",
+     "title": "Communities",
+     "summary": "Community briefs, and the tools for getting ready before a meeting.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 8 of 12.</strong> On the front page: the main menu: Communities.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "People and place",
+       "html": "<p><em>Minnesota Communities.</em></p><p>The next door is Communities, and I’ll admit it’s one of my favorites.</p><p>It opens a directory of community briefs. Each brief introduces Minnesotans through their histories, their traditions and what they’ve contributed to this state. You can find one by community or by place.</p><p>Say you’ve been asked to hold a listening session next month with families you haven’t met. You’d like to walk in knowing a little more than you do today. This is where you’d come first.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A better question",
+       "html": "<p><em>A brief doesn’t speak for a person.</em></p><p>Let me say what a brief is for, and what it isn’t.</p><p>A brief won’t tell you what the person in front of you wants. Only that person can tell you. What it gives you is enough background to ask a better question, and to notice what you might have assumed.</p><p>Two people from the same community may want very different things. So let people tell you what matters to them. The brief just helps you listen.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Before the meeting",
+       "html": "<p><em>Prepare. Check. Plan.</em></p><p>Around the directory are tools for getting ready.</p><p>Prepare together helps you plan your questions and the access arrangements. Check assumptions walks through twelve common ones, and what tends to be true instead. The Culture Calendar is here again, for choosing a date. And Community outreach helps you find organizations and plan an engagement.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A look through the window",
+       "html": "<p><em>We’ll be back here soon.</em></p><p>You’ll be spending more time here soon. After this walkthrough comes What Brings Us Here. It’s a story about the way we work, and about Minnesota culture. After that, the community briefs themselves, one at a time.</p><p>So think of this stop as a look through the window. We’ll go in shortly.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "Let people tell you what matters to them. The brief just helps you listen."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "A listening session",
+       "setup": "Next month you’re holding a listening session with families from a community you haven’t worked with before.",
+       "question": "How would you get ready?",
+       "options": [
+        {
+         "text": "Skip the brief. You’ll learn by listening.",
+         "feedback": "<p><strong>Listening is the point.</strong> A little background still helps. It lets you ask better questions and plan the access arrangements before you walk in.</p>"
+        },
+        {
+         "text": "Read the brief, then plan the session around what it says the community wants.",
+         "feedback": "<p><strong>Half right.</strong> A brief gives background. It doesn’t speak for the people in the room. Use it to prepare your questions, then let people tell you what matters to them.</p>"
+        },
+        {
+         "text": "Check the Culture Calendar and stop there.",
+         "feedback": "<p><strong>A good start.</strong> The calendar helps you choose the date. You’ll also want the brief and Prepare together.</p>"
+        },
+        {
+         "text": "Open the community’s brief, then use Prepare together.",
+         "feedback": "<p><strong>A sound way to get ready.</strong> The brief gives you background and better questions. Prepare together helps you plan those questions and the access arrangements.</p>",
+         "best": true
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "A brief gives you background. It doesn’t speak for a person.",
+        "Prepare together, Check assumptions and the Culture Calendar help before a meeting.",
+        "Let people tell you what matters to them."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>Which community do you serve that you know the least about?</strong></p><p><strong>Something to try.</strong> Open the directory and find one brief.</p><p><strong>A way to follow up.</strong> Write down one question the brief made you want to ask.</p><p><a href=\"/minnesota-communities#directory\">Minnesota Communities</a></p><p><a href=\"/minnesota-communities/prepare\">Prepare for a conversation</a></p><p><a href=\"/minnesota-communities/assumptions\">Check your assumptions</a></p><p><a href=\"/calendar\">Culture Calendar</a></p><p><a href=\"/community-outreach\">Community outreach</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "finding-it-by-name",
+     "title": "Finding it by name",
+     "summary": "Across DHS, Topics A–Z and the Library, for the days you know the name or need to know whose job it is.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 9 of 12.</strong> On the front page: the main menu: Across DHS and Topics A–Z, and the Library behind Search.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Across DHS",
+       "html": "<p><em>Who does what?</em></p><p>Two doors are left on the bar.</p><p>Across DHS is a directory of the Department. Administrations, offices and divisions, with what each one is responsible for and the resources that support its work.</p><p>It’s for the day you need to know who handles something. Where does a question about relations with Tribal Nations go? Who works on equity and inclusion for the whole agency?</p><p>In a department this size, half of getting something done is finding the right door to knock on. You’ll also find DHS news and provider information there.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Topics A to Z",
+       "html": "<p><em>Start with a word.</em></p><p>The last door is Topics A to Z.</p><p>Sometimes all you have is a word. Somebody says intersectionality in a meeting, or plain language, and you’d like to catch up without raising your hand.</p><p>Find the word, and the topic gathers its readings, its tools and its courses in one place.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The Library",
+       "html": "<p><em>Check the original.</em></p><p>While we’re talking about finding things, remember Search, up at the top. It opens the Library, and the Library holds the courses, the readings, the recordings, the policies and the practical guides.</p><p>One habit I’d ask of you. When you’re about to act on a policy, check the original source. The Library points you to it. A summary is a good place to start. It isn’t the last word.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Ten doors",
+       "html": "<p><em>You don’t have to open them all.</em></p><p>So that’s the bar. Home. Inside DSD. Learn, Practice and Act. Across DHS. Leadership and Workplace. Communities. Topics A to Z.</p><p>Ten doors is a lot. You don’t have to open them all. Find the two or three that fit your work, and let the rest wait until you need them.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "A summary is a good place to start. It isn’t the last word."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "Whose job is it?",
+       "setup": "A county partner asks you who at the Department works on relations with Tribal Nations. You’re not sure.",
+       "question": "Where would you start?",
+       "options": [
+        {
+         "text": "Across DHS",
+         "feedback": "<p><strong>The direct way.</strong> It’s a directory of administrations, offices and divisions, with what each one is responsible for.</p>",
+         "best": true
+        },
+        {
+         "text": "Topics A–Z",
+         "feedback": "<p><strong>Useful for something else.</strong> A topic gathers readings, tools and courses about an idea. To find who is responsible, use the directory.</p>"
+        },
+        {
+         "text": "Search",
+         "feedback": "<p><strong>It may find documents.</strong> Search looks through the Library. It can turn up guidance, but the directory names the area responsible.</p>"
+        },
+        {
+         "text": "Ask",
+         "feedback": "<p><strong>It can help.</strong> Ask can point you to sources on the question. Across DHS is the direct path to who does what.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Across DHS shows who is responsible for what.",
+        "Topics A–Z starts from a word and gathers its readings, tools and courses.",
+        "Check the original source before you act on a policy."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>When did you last need to know whose job something was?</strong></p><p><strong>Something to try.</strong> Open Topics A–Z and look up one word you’ve heard lately.</p><p><strong>A way to follow up.</strong> Share what you found with the person who used it.</p><p><a href=\"/across-dhs\">Across DHS</a></p><p><a href=\"/topics\">Topics A–Z</a></p><p><a href=\"/library\">Library</a></p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What it adds up to",
+   "lessons": [
+    {
+     "id": "whats-here-for-you",
+     "title": "What’s here for you",
+     "summary": "Eight cards, one from each part of the program, with a new pick every Monday.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 10 of 12.</strong> On the front page: the eight cards under “What’s here for you”, and “Saved”.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "New every Monday",
+       "html": "<p><em>One pick from each part.</em></p><p>Scroll down past your greeting and you’ll come to a row of cards, under the words What’s here for you.</p><p>There are eight cards, one from each part of the program. And they change. Every Monday there’s a new pick in each one.</p><p>I like that. It means the page you open next week won’t be quite the page you opened today.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Eight parts",
+       "html": "<p><em>Who is each one for?</em></p><p>Each card says which part it comes from and who it’s for. Let me read you those, because together they’re a fair picture of the whole program.</p><p>Leadership, for anyone who leads a team, a meeting or a project. Amplify Equity, for everyone who makes DSD a better place to work. Communities, for anyone who serves Minnesotans. Act, for your next decision at work.</p><p>Learn, for staff in every role. Workplace, for every member of a team, whatever the role. Practice, for staff and leaders, alone or with your team. And Begin with equity, for everyone, and the place to start.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Begin with equity",
+       "html": "<p><em>An opportunity has to be usable.</em></p><p>That last one deserves a moment.</p><p>Begin with equity opens with a plain example. If an online form doesn’t work with someone’s assistive technology, the opportunity is still out of reach. So what would make the next step usable?</p><p>From there it sets out five values for everyday decisions, with examples you’ll recognize. If you only have time for one page after this tour, that’s a good one.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Save it for later",
+       "html": "<p><em>Monday morning, one card.</em></p><p>And here’s that Save I mentioned. If a card catches your eye and it’s not the day for it, save it. It’ll be waiting under Saved, at the top of the row.</p><p>One pick, once a week, is a fine way to use this program. Monday morning, one card, ten minutes.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "Monday morning, one card, ten minutes."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "Monday morning",
+       "setup": "It’s Monday. You have ten minutes and nothing particular in mind.",
+       "question": "What would you do?",
+       "options": [
+        {
+         "text": "Open all eight picks, one after another.",
+         "feedback": "<p><strong>More than ten minutes.</strong> One is enough. The others will keep.</p>"
+        },
+        {
+         "text": "Look at this week’s cards and open the one closest to your work.",
+         "feedback": "<p><strong>A fine way to use the program.</strong> One pick, once a week. If another card catches your eye, save it for later.</p>",
+         "best": true
+        },
+        {
+         "text": "Wait until something is assigned to you.",
+         "feedback": "<p><strong>Nothing here is assigned.</strong> The program is yours to open when it helps. A card that fits your week is a good reason.</p>"
+        },
+        {
+         "text": "Save all eight for later.",
+         "feedback": "<p><strong>It’s allowed.</strong> Save works best for the one or two you mean to come back to. A long list is easy to ignore.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "There’s one pick from each of eight parts, new every Monday.",
+        "Each card says which part it comes from and who it’s for.",
+        "Save keeps a page for later, in this browser."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>Which of the eight parts sounds most like you?</strong></p><p><strong>Something to try.</strong> Open this week’s pick from that part.</p><p><strong>A way to follow up.</strong> Next Monday, look again.</p><p><a href=\"/start\">Begin with equity</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "what-were-working-toward-together",
+     "title": "What we’re working toward together",
+     "summary": "The six equity goals, in the words on the page, and how to pick the one closest to your work.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 11 of 12.</strong> On the front page: the six equity goals.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Why all of this",
+       "html": "<p><em>Six equity goals.</em></p><p>Farther down is a section called What we’re working toward together.</p><p>The Aging and Disability Services Administration set six equity goals, and our division has made them its plan. Much of what you’ve seen today connects to one of them, from a team conversation to a contract review.</p><p>You don’t need to memorize them. I’ll say that again, because people worry about it. You don’t need to memorize them.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The first three",
+       "html": "<p><em>Before it’s settled.</em></p><p>Here they are, in the words on the page.</p><p>Eliminate disparities. Look for who a decision might leave behind, before it’s settled.</p><p>Community engagement. Bring people in while the decision can still change.</p><p>Hiring and retention. Help make your team a place people want to join and stay.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The other three",
+       "html": "<p><em>Find, understand and use.</em></p><p>Learning and development. Learn something, then try it on real work.</p><p>Contracts and procurement. Open contracts and grants to more providers.</p><p>And communication and accessibility. Share information people can find, understand and use.</p><p>Notice how close to ordinary work they are. The notice you might rewrite at stop three is communication and accessibility. The planner for a community meeting is community engagement. The guide for a new colleague’s first two weeks is hiring and retention.</p><p>Each one can begin with a little more care in something you already do.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Pick one",
+       "html": "<p><em>The one closest to your work.</em></p><p>So pick one. The one closest to your work. Select it, and you’ll see what’s here for it.</p><p>At the bottom of the section there’s a link to the six goals and the work plan, for the day you’d like the whole picture.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "You don’t need to memorize them."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "A grant announcement",
+       "setup": "Your unit is rewriting a grant announcement so that more providers can apply, including smaller ones that haven’t applied before.",
+       "question": "Which goal is closest to this work?",
+       "options": [
+        {
+         "text": "Learning and development",
+         "feedback": "<p><strong>Not the closest.</strong> That goal is about learning something and trying it on real work. It may help you get ready, but it isn’t what this work is for.</p>"
+        },
+        {
+         "text": "Community engagement",
+         "feedback": "<p><strong>It may come into it.</strong> If you ask providers what kept them from applying, that’s engagement. The work itself sits under another goal.</p>"
+        },
+        {
+         "text": "Communication and accessibility",
+         "feedback": "<p><strong>Also in play.</strong> An announcement has to be found, understood and used, so this goal is part of it. Two goals often meet in one piece of work.</p>"
+        },
+        {
+         "text": "Contracts and procurement",
+         "feedback": "<p><strong>The closest.</strong> In the words on the page: open contracts and grants to more providers.</p>",
+         "best": true
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "The administration set six equity goals, and the division has made them its plan.",
+        "You don’t need to memorize them.",
+        "Pick the one closest to your work and see what’s here for it."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>Which goal is closest to what you did last week?</strong></p><p><strong>Something to try.</strong> Select that goal and open one resource under it.</p><p><strong>A way to follow up.</strong> Name the goal the next time your team talks about its plans.</p><p><a href=\"/learn/equity-toolkit/goals\">Six goals and work plan</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "where-would-you-like-to-begin",
+     "title": "Where would you like to begin?",
+     "summary": "Ask about this page, Support, Accessibility and All resources. Then one thing to do this week.",
+     "minutes": 3,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>Stop 12 of 12.</strong> On the front page: “Ask about this page”, the last lines of the page and “All resources”.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Ask about this page",
+       "html": "<p><em>Edit the question, or write your own.</em></p><p>We’re near the bottom now.</p><p>There’s a box called Ask about this page, and you’ll find one like it on most pages. It offers a question to get you started. On this page it’s about making a service notice easier to understand.</p><p>You can edit that question or write your own. Nothing goes anywhere until you’ve looked it over and sent it.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "If something gets in your way",
+       "html": "<p><em>Support and Accessibility.</em></p><p>Under that are the last few lines of the page. It’s small print, and it matters.</p><p>Support is for when a page, a document or an activity keeps you from doing your work. Accessibility explains the different ways to move through the site and learn from it, and how to report a barrier or ask for another format.</p><p>If something here doesn’t work for you, please say so. That’s how it gets better.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Everything else",
+       "html": "<p><em>All resources.</em></p><p>Two more things down here. Full page opens a longer version of this same front page, with more on it.</p><p>And All resources is the whole list. The glossary. The site map. The program charter. A page on how to use this site. If you’ve lost track of something, it’s in there.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Where would you like to begin?",
+       "html": "<p><em>One thing. This week.</em></p><p>So that’s the front page, top to bottom. Twelve stops.</p><p>Here’s all I’d ask. Go back to the question in the middle. What are you working on? Choose one thing this week, and let the program help with it. Then notice how it went, for you and for the person on the other side of the work.</p><p>Next is What Brings Us Here, a story about the way we work. It starts close to home. I’ll see you there.</p><p>Thanks for pulling up a chair.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "Choose one thing this week, and let the program help with it."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "A document that won’t open",
+       "setup": "A document on one of the pages won’t work with your screen reader, and you need it for your work this week.",
+       "question": "Where would you start?",
+       "options": [
+        {
+         "text": "Ask about this page",
+         "feedback": "<p><strong>Not for this.</strong> Ask answers questions about what’s on a page. It isn’t where a barrier gets reported.</p>"
+        },
+        {
+         "text": "Accessibility",
+         "feedback": "<p><strong>The direct way.</strong> It explains how to report a barrier or ask for another format. Support, beside it, is for anything that keeps you from doing your work.</p>",
+         "best": true
+        },
+        {
+         "text": "All resources",
+         "feedback": "<p><strong>A longer way round.</strong> The list includes Accessibility and Support, so it gets you there in two steps.</p>"
+        },
+        {
+         "text": "Keep trying, and say nothing.",
+         "feedback": "<p><strong>Please don’t.</strong> If something here doesn’t work for you, say so. That’s how it gets better, for you and for the next person.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Ask about this page is on most pages. Nothing is sent until you send it.",
+        "Support and Accessibility are for when something gets in your way.",
+        "Start with one thing this week."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Try it",
+       "html": "<p><strong>Where will you begin?</strong></p><p><strong>Something to try.</strong> Choose one task under “What are you working on?” and open it before the day ends.</p><p><strong>A way to follow up.</strong> Come back next Monday and see what’s new.</p><p><a href=\"/ask\">Ask</a></p><p><a href=\"/support\">Support</a></p><p><a href=\"/accessibility\">Accessibility</a></p><p><a href=\"/glossary\">Glossary</a></p><p><a href=\"/site-map\">Site map</a></p><p><a href=\"/user-guide\">How to use this site</a></p>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
