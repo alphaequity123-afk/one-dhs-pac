@@ -66,6 +66,8 @@ A course written after the One DSD export is a JSON file in `data/kb/source/adde
 
 Part 2 of Assertive Communication includes eight illustrated teaching chapters based on the established Water We Swim In visual pattern. The eight original portraits in `public/images/learning-guides` are recurring visual guides, not research participants or community spokespeople. Each chapter's `teaching` object carries its questions, actions, practice feedback, and annotated source links. These fields are included in the searchable course text so Ask can retrieve the same guidance learners see. The written lesson does not mark an unrecorded video as ready. Keep research findings, limitations, and practice inferences distinct when revising it.
 
+A course written here in the Rise format (story, practice situations, checks) is one JSON file in `data/kb/source/authored-courses/`, registered in `lib/kb/authored-courses.ts`. See "Courses written in this repository" in `docs/RISE-COURSE-FORMAT.md`.
+
 ## Course media
 
 A course's video and audio are listed in `data/media/<course>.json`. Each part has a `ready` flag, and the page shows the player only for ready parts, so the course is complete before the recordings exist. When the finished files are in a folder with `v1`, `v2` and so on, run `node scripts/media/mark-ready.ts <course> --from <folder> --base <where the files are served>` to copy in the chapters and mark the parts ready (`--check` reports without writing). The large files are not kept in this repository; `public/media/` is ignored by git.

@@ -163,6 +163,8 @@ deciding. Nothing here was changed; the code has no access to these settings.
 `data/kb/resources.jsonl` into `resources` and splits changed resources into `passages` **without vectors**
 (`kb:load -- --no-embed`), loads blocks and workforce tags, and then **fails** if any passage lacks a vector
 (`kb:embed -- --check-only`). Making the vectors is a separate, paid, authorized step: `npm run kb:embed`.
+A release the owner has authorized to index runs `npm run deploy:prepare -- --index` instead, which makes the
+missing vectors before that check (`docs/TECHNICAL-REQUIREMENTS.md`, section 7).
 
 So a deployment that skips `deploy:prepare` leaves new resources out of the database entirely, and a deployment
 that runs it but not `kb:embed` leaves new passages findable by keyword only. On Railway only the `web` service

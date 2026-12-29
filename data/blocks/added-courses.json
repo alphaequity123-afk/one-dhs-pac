@@ -130,6 +130,63 @@
      "note": "Speaking up clearly and respectfully."
     }
    ]
+  },
+  {
+   "id": "what-brings-us-here",
+   "legacy_id": "added-pack:what-brings-us-here",
+   "kind": "course",
+   "title": "What Brings Us Here",
+   "level": "foundational",
+   "topic": "person-centered-practice-and-informed-choice",
+   "competency": "leading-with-deai",
+   "skill": "noticing and checking assumptions",
+   "priority": "important",
+   "alignment": "aligns",
+   "sequence": 3,
+   "all_job_families": true,
+   "job_families": [],
+   "links": [
+    {
+     "to": "dc-s21-person-centered-practices-in-minnesota",
+     "kind": "next_step",
+     "note": "Lessons 2 and 3 ask what a person wants to do and keep; this course goes deeper on person-centered practice."
+    },
+    {
+     "to": "dhs-equity-analysis-toolkit",
+     "kind": "next_step",
+     "note": "Lessons 3, 4 and 9 point to the toolkit for a decision that is still open."
+    },
+    {
+     "to": "dhs-equity-policy",
+     "kind": "cites",
+     "note": "The department expectations the story refers to."
+    },
+    {
+     "to": "dc-i60-the-national-clas-standards",
+     "kind": "next_step",
+     "note": "Lesson 10 uses the standards for information a person can use."
+    },
+    {
+     "to": "community-minnesota",
+     "kind": "related",
+     "note": "Background for lessons 5, 6 and 7 on everyday customs and Minnesota Nice."
+    },
+    {
+     "to": "dc-i33-direct-and-indirect-communication",
+     "kind": "related",
+     "note": "Lesson 7 is about an indirect answer; this course goes deeper."
+    },
+    {
+     "to": "dc-s27-dignity-of-risk",
+     "kind": "related",
+     "note": "Lesson 8 is about help that takes a decision out of someone’s hands."
+    },
+    {
+     "to": "bf-03-say-what-happened",
+     "kind": "related",
+     "note": "Lesson 11 closes the loop on a change; this course practices saying what happened."
+    }
+   ]
   }
  ]
 }
