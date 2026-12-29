@@ -34,6 +34,9 @@ const block = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("continue") }).strict(),
 ]);
 const lesson = z.object({ id, title: words, summary: words, minutes: z.number().int().positive(), blocks: z.array(block).min(1) }).strict();
+/** One lesson in the Rise format. A course shown outside the catalog is held to the same shape (lib/program/walkthrough.ts). */
+export const AuthoredLessonSchema = lesson;
+export type AuthoredLesson = z.infer<typeof AuthoredLessonSchema>;
 export const AuthoredCourseSchema = z.object({
   schemaVersion: z.literal(1),
   courseId: id,
@@ -50,8 +53,12 @@ export type AuthoredCourse = z.infer<typeof AuthoredCourseSchema>;
 
 /** What a course file must hold beyond its shape. Returns every problem found; an empty list means the course can load. */
 export function authoredCourseProblems(course: AuthoredCourse): string[] {
+  return authoredLessonProblems(course.sections.flatMap(section => section.lessons));
+}
+
+/** The same checks for any list of lessons in the Rise format. */
+export function authoredLessonProblems(lessons: AuthoredLesson[]): string[] {
   const problems: string[] = [];
-  const lessons = course.sections.flatMap(section => section.lessons);
   const seen = new Set<string>(), titles = new Set<string>();
   for (const item of lessons) {
     if (seen.has(item.id)) problems.push(`Two lessons share the id ${item.id}.`);

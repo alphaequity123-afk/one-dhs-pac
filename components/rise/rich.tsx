@@ -1,5 +1,6 @@
 import { createElement, type ReactNode } from "react";
 import { isBlockElement, parseSafeHtml, type SafeNode } from "@/lib/rise/html";
+import { isApplicationPage } from "@/lib/kb/application-pages";
 
 /**
  * Authored course wording, shown through the allow-list in lib/rise/html.ts. Nothing is set as raw HTML:
@@ -7,7 +8,9 @@ import { isBlockElement, parseSafeHtml, type SafeNode } from "@/lib/rise/html";
  *
  * `level` is the heading level for the shallowest heading inside the text, so a lesson's headings never skip
  * a level. `links` maps this site's own older paths to current pages; a path with no current page stays as
- * text, as it does in the reading view. With `inline`, block elements become lines inside the parent element.
+ * text, as it does in the reading view. A link is followed when it leads to a published record (`/r/…`) or to one
+ * of the listed pages of this application (lib/kb/application-pages.ts). With `inline`, block elements become
+ * lines inside the parent element.
  */
 export type RichLinks = Record<string, string>;
 
@@ -28,7 +31,7 @@ export function Rich({ html, level = 3, links = {}, inline = false }: { html: st
       const href = node.href ?? "";
       if (/^(?:https?:\/\/|mailto:)/i.test(href)) return <a key={key} href={href} rel="noreferrer">{children}</a>;
       const current = href.startsWith("/") ? links[href] : undefined;
-      if (current?.startsWith("/r/")) return <a key={key} href={current}>{children}</a>;
+      if (current && (current.startsWith("/r/") || isApplicationPage(current))) return <a key={key} href={current}>{children}</a>;
       return <span key={key}>{children}{href.startsWith("/") ? ` (${href})` : null}</span>;
     }
     if (/^h[2-6]$/.test(node.tag)) {

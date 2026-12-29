@@ -5,6 +5,7 @@ import short from "@/data/program-introduction-short.json";
 import { MediaFailure } from "@/components/media-failure";
 import { EquityChain } from "@/components/equity-toolkit/ecosystem-chain";
 import { SixGoalsLine } from "@/components/six-goals-line";
+import { IntroductionPath, nextIntroductionPart } from "@/components/introduction-path";
 import "./program-introduction.css";
 
 export const metadata = {
@@ -19,6 +20,7 @@ export const metadata = {
  */
 export default function ProgramIntroductionPage() {
   const unit = currentUnit();
+  const next = nextIntroductionPart("introduction");
   return <div className="shell introduction-page">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › An introduction to the program</nav>
     <header>
@@ -38,6 +40,8 @@ export default function ProgramIntroductionPage() {
       </details>
       <p className="introduction-short-next">The full introduction follows, in eleven short parts.</p>
     </section>
+    {/* One DSD's four parts, in the owner's order (2026-12-29). Outside the narrated segments, like the notes below. */}
+    {unit.id === "dsd" ? <IntroductionPath current="introduction" /> : null}
     {/* Outside the narrated segments, so no approved recording or transcript changes (docs/MAPPING.md). */}
     <details className="introduction-note introduction-chain" id="where-this-program-sits">
       <summary>Where this program sits</summary>
@@ -55,5 +59,6 @@ export default function ProgramIntroductionPage() {
       </section>
     ) : null}
     <ProgramIntroduction />
+    {unit.id === "dsd" && next ? <p className="introduction-next"><Link href={next.href}>Next: {next.title}</Link> <span>{next.line}</span></p> : null}
   </div>;
 }
