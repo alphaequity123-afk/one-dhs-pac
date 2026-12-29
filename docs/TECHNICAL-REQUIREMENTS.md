@@ -164,6 +164,11 @@ and makes no paid call, so filling vectors is always a separate, authorized act.
 at step 4 has already applied its migrations and loaded its catalog**; the steps before the failure
 happened.
 
+When the owner has authorized indexing for a release, that release's pre-deploy command is
+`npm run deploy:prepare -- --index` (`lib/deploy/prepare-steps.ts`). It runs the same steps under the same
+lock and, after step 3, makes the missing vectors with `kb:embed`; step 4 then has to pass as usual. Set
+the command back to `npm run deploy:prepare` afterwards, so later releases stop at the cost gate again.
+
 `GET /api/health/index` (no sign-in, counts only) reports whether every published resource has passages and
 every passage has a vector, the newest applied migration and the build that is answering; see
 `docs/PERFORMANCE.md`, which also records the December 20, 2026 measurements and what was changed.
