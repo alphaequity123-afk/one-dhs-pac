@@ -18,6 +18,7 @@ import { readingGuide } from "@/lib/legacy-readings";
 import ReadingPathwaysPage from "@/app/learn/readings/pathways/page";
 import ServiceNoticePractice from "@/app/learn/readings/practice/service-notice/page";
 import { namesWorkingGroup } from "@/lib/kb/working-group-wording";
+import { authoredPackCourses } from "@/lib/kb/authored-courses";
 import sourceReadings from "@/data/legacy/source-readings.json";
 
 /**
@@ -352,8 +353,12 @@ describe.runIf(existsSync(resourcesFile) && existsSync("data/rise/_videos.json")
   const added = imported().filter(r => r.legacy_id.startsWith("added-pack:"));
 
   it("imports the 56 courses the export lacked or held in an earlier version, with their 246 lessons", () => {
-    expect(added.filter(r => r.kind === "course")).toHaveLength(56);
-    expect(added.filter(r => r.kind === "lesson")).toHaveLength(246);
+    // A course written in this repository joins the catalog the same way (lib/kb/authored-courses.ts) and is not one of the 56.
+    const written = authoredPackCourses().map(course => `added-pack:${course.courseId}`);
+    const fromOriginal = added.filter(r => !written.some(id => r.legacy_id === id || r.legacy_id.startsWith(`${id}/`)));
+    expect(added.length - fromOriginal.length).toBe(13);
+    expect(fromOriginal.filter(r => r.kind === "course")).toHaveLength(56);
+    expect(fromOriginal.filter(r => r.kind === "lesson")).toHaveLength(246);
     for (const id of ["ls-01-authoritarian", "ls-16-inclusive", "cn-what-a-navigator-does", "cw-workload-burnout", "bf-07-when-to-stop-and-route-it", "cpn-06-awareness-to-action", "gc-mhra-public-services", "wsc-01-what-this-framework-is", "dc-s3-equity-vs-equality"]) {
       expect(resolve(`/courses/${id}`, records), id).toMatch(/^\/r\//);
     }

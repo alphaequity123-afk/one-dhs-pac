@@ -24,7 +24,8 @@ describe.runIf(existsSync(resourcesFile))("every top-level resource sits in a bl
     const tags = JSON.parse(readFileSync("data/workforce/tags.json", "utf8")).items as Record<string, { competencies: string[] }>;
     const areas = JSON.parse(readFileSync("data/workforce/areas.json", "utf8")).items as Record<string, string[]>;
     const added = items.filter(item => item.legacy_id?.startsWith("added-pack:") || item.legacy_id?.startsWith("community-outreach-policy:"));
-    expect(added).toHaveLength(63);
+    // 55 courses and 8 policy summaries from one-codebase step 4, and the course written here (lib/kb/authored-courses.ts).
+    expect(added).toHaveLength(64);
     for (const item of added) {
       expect(tags[item.id]?.competencies.length, item.id).toBeGreaterThan(0);
       expect(Array.isArray(areas[item.id]), item.id).toBe(true);

@@ -28,6 +28,7 @@ import type { RiseBlock, RiseSource } from "../../lib/rise/types.ts";
 import type { CourseFormat } from "../../lib/rise/classify.ts";
 import type { RiseCourseFile } from "../../lib/rise/page.ts";
 import type { AddedPackCourse } from "../../lib/kb/added-pack-courses.ts";
+import { authoredPackCourses } from "../../lib/kb/authored-courses.ts";
 
 export type SnapshotLesson = { id: string; legacyId: string; href: string; title: string; summary: string; minutes: number; sourceSha256: string; readingSha256: string; blocks: RiseBlock[] };
 export type SnapshotCourse = { courseId: string; href: string; title: string; description: string; scope: string; hero: { src: string; alt: string }; sources: RiseSource[]; lessons: SnapshotLesson[] };
@@ -94,6 +95,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // snapshot, which replaces any earlier version of the same course.
   const addedPath = `${root}data/kb/source/added-pack-courses.json.gz`;
   const added = existsSync(addedPath) ? JSON.parse(gunzipSync(readFileSync(addedPath)).toString("utf8")) as { courses: AddedPackCourse[]; videos: Record<string, unknown> } : { courses: [], videos: {} };
+  // Courses written in this repository in the Rise format (lib/kb/authored-courses.ts) are prepared the same way.
+  added.courses.push(...authoredPackCourses());
   const addedIds = new Set(added.courses.map(course => course.courseId));
   snapshot.courses = [...snapshot.courses.filter(course => !addedIds.has(course.courseId)), ...added.courses.map(course => ({
     courseId: course.courseId, href: `/courses/${course.courseId}`, title: course.title, description: course.summary, scope: course.scope, hero: course.hero, sources: course.sources,
