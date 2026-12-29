@@ -1,0 +1,1834 @@
+{
+ "schemaVersion": 1,
+ "courseId": "what-brings-us-here",
+ "title": "What Brings Us Here",
+ "eyebrow": "Where our stories meet",
+ "summary": "Follow one request at a neighborhood library, and practice four moves for the moment a reasonable decision is about to rest on an assumption.",
+ "description": [
+  "Pat wants to record her neighbors’ memories of a corner store, and she calls her case manager about moving an afternoon visit. Over eleven short lessons the conversation travels from a room request to a written record, a purchasing decision and a second booking. Pat, Jo and Lee are fictional, and so are the practice situations.",
+  "Each lesson has a few minutes of story, a situation from everyday work with a response to every choice, and one step you can try this week. Nothing is scored. Take the lessons in order, or open the one closest to the decision in front of you."
+ ],
+ "cover": {
+  "src": "/images/courses/what-brings-us-here/cover.webp",
+  "alt": "Pat, a young Latina wheelchair user in a burgundy sweater, points out a route to Jo and Lee at the library."
+ },
+ "outcomes": [
+  "Notice the assumption you’re about to act on. Catch the moment a reasonable-looking decision is about to rest on an assumption.",
+  "Ask the person, or look at what actually happened. Choose a question that lets a person say what they want to do, what they want to keep and which part of an offer would help.",
+  "Adapt the practice, not the person. Change the note, the form or the arrangement so a person’s own words and role carry forward.",
+  "Review the effect, especially the second time. Check how a change worked the second time, and plan one change within your reach."
+ ],
+ "sources": [],
+ "sections": [
+  {
+   "title": "What brings us here?",
+   "lessons": [
+    {
+     "id": "wbuh-01",
+     "title": "Why this work matters",
+     "summary": "Two people ask for the same kind of change. One gets a conversation and the other gets a letter. Practice noticing who has to start over.",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: notice.</strong> Spot where a process makes some people start over.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "What brings us here?",
+       "html": "<p><em>Dignity, choice and a meaningful say in everyday life.</em></p><p>Hello, and welcome to One DSD, People, Access and Culture.</p><p>Minnesotans with disabilities have ambitions for their lives, responsibilities to people they love, and something to contribute to the communities they call home. The purpose of this work is to make sure people are treated with dignity and have a fair opportunity to shape the services and supports that help them live the lives they choose.</p><p>Where a person lives, the color of their skin, the language they speak, or the way they communicate can influence how readily they’re heard. Those differences in experience deserve our attention.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Where do experiences differ?",
+       "html": "<p><em>Look at who gets heard and what changes as a result.</em></p><p>Consider two people who ask for a change in their supports. One gets a chance to explain what’s happening at home. The other gets a letter explaining how to make the request again.</p><p>If that happens repeatedly, who keeps having to start over? Are there racial disparities in whose requests move forward? Where in the process do those differences begin?</p><p>Addressing inequities like these is part of the work of the Disability Services Division. It takes careful attention to the decisions people make every day, and a willingness to hear from the communities most affected by those decisions.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "An invitation",
+       "html": "<p><em>Bring a decision that people still have time to influence.</em></p><p>That’s where One DSD can help.</p><p>You’re invited to explore the experiences of Minnesota communities, work through the equity questions behind a policy or a practice, and learn with colleagues who see a different part of the same issue.</p><p>Take the time you need. Follow a question from a community story into the Equity Analysis Toolkit. Bring what you learn to a conversation with your team. And when something changes, make it a point to find out how it worked for the person who asked.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Where our stories meet",
+       "html": "<p><em>What difference did the person’s own words make?</em></p><p>That last question can take you somewhere you didn’t expect.</p><p>Consider what happened when a young woman called her case manager about moving an appointment. By the time they were through, the conversation had reached all the way back to a little corner store that nobody could quite remember.</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Where do people have to start over?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>Which request could be handled without another referral?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Check how many people had to repeat the request.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "If that happens repeatedly, who keeps having to start over?"
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The letter",
+       "setup": "You’re looking back at requests for a change in supports from the last three months. Most were settled in one contact. A smaller group got a letter explaining how to submit the request again. A colleague says those requests were incomplete, so the process is working the way it should.",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Agree and move on. The letter tells people exactly what was missing.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that an incomplete request is the requester’s doing. It costs nothing today. It also means nobody finds out whether the same people keep starting over, or what the form never asked them for.</p>"
+        },
+        {
+         "text": "Rewrite the letter in plainer language.",
+         "feedback": "<p><strong>This move changes the practice before you know what’s wrong with it.</strong> A clearer letter is worth having. It still sends the same people back to the start. If the difference is that some people get a conversation and others get a letter, better wording won’t reach it.</p>"
+        },
+        {
+         "text": "Look at who got the letter and what was missing, then ask a few of them what happened.",
+         "feedback": "<p><strong>This move looks at what actually happened.</strong> This is the move. It costs an afternoon with the records and a handful of calls, with the authorization and privacy safeguards that apply. The answer is often plain. People who phoned got a chance to explain. People who wrote got a letter. None of that shows in a count of completed requests.</p>",
+         "best": true
+        },
+        {
+         "text": "Propose that everyone gets a phone call from now on.",
+         "feedback": "<p><strong>This move changes the practice for everyone.</strong> It’s generous, and it rests on a new assumption: that a call works for everyone. For a person who uses a communication device, or who needs an interpreter, a call may be the harder route. Find out what happened first.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>Who keeps having to start over?</li><li>What was missing, and did we ever ask for it?</li><li>Who got a chance to explain, and how?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>Count how many people you asked to repeat a request this week. What did each one have to do again?</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>Ask your team which requests most often come back a second time, and who they come back from.</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Find one place where your process sends a letter and not a conversation. Who gets which?</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Look at one form or screen you maintain. What does it reject as incomplete, and what does the person see next?</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "A count of completed requests can’t show who had to ask twice.",
+        "Find out what happened before you change the letter or the process.",
+        "A fix that works for most people can be the harder route for some."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Pick one kind of request you handle. Find out how many people had to make it more than once last month.</p><p><a href=\"/learn/leadership/development/trace-a-service-barrier\">Trace a barrier through the whole service journey</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "wbuh-02",
+     "title": "Pat’s invitation",
+     "summary": "Pat wants to record her neighbors’ stories at the library. Practice asking what a person sees themselves doing before you arrange anything.",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: ask.</strong> Ask what a person sees themselves doing before you arrange anything.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The library table",
+       "html": "<p><em>Pat has a question about one corner of the neighborhood.</em></p><p>Meet Pat. She’s the young woman in the burgundy sweater in the opening photograph. Beside her is Jo, her case manager. Across the table is Lee, an intern at the library.</p><p>They’ve been looking at a street map. Pat wants to know what used to be on the corner just down the block.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Three memories of one place",
+       "html": "<p><em>A grocery store, a shoe repair shop and a bakery.</em></p><p>One neighbor remembers buying groceries there. Another remembers taking in a pair of shoes to be repaired. And Pat’s aunt is absolutely certain it was the best place in town to get a birthday cake.</p><p>Pat has a theory. All three of them could be right.</p><p>She’d like to invite people to the library, spread out the photographs and, with their permission, record the conversations. That way, years from now, somebody new to the neighborhood could hear the people who lived there tell the story in their own words.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Who tells the story?",
+       "html": "<p><em>Pat wants to choose the questions and lead the interviews.</em></p><p>Pat is a young Latina woman in her early twenties. She uses a wheelchair. She’s also the person her family turns to when there’s a story worth getting down before somebody forgets it.</p><p>She has a knack for waiting. Just about the time a guest says, “Oh, there’s really nothing to tell,” Pat settles in. Usually, that’s when the story gets good.</p><p>Lee has found a room and a portable recorder. The trouble is where the equipment is kept. The recorder sits in a high cabinet. The microphone stand is heavy. Whoever sets up the room also needs time to put things away.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "An afternoon appointment",
+       "html": "<p><em>What would moving the visit change at home?</em></p><p>The person who assists Pat at home usually leaves about the time the group would be setting up. So Pat called Jo to ask about moving that afternoon visit.</p><p>Jo could hear paper rustling in the background. Pat was already working on the invitations.</p><p>“Tell me about that first afternoon,” Jo asked. “What do you see yourself doing?”</p><p>Pat didn’t hesitate.</p><p>“I’m the one who’s going to ask the questions.”</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "What would change if Pat were the host?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>What part of the interview would you like to lead?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Ask Pat whether she got to lead the interview.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "“I’m the one who’s going to ask the questions.”"
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The garden",
+       "setup": "Sam tells you he wants to get back to the community garden this spring. The plan has a field for community activities. You have ten minutes before your next call.",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Ask, “Tell me about a good day at the garden. What do you see yourself doing?”",
+         "feedback": "<p><strong>This move asks the person.</strong> This is the move, and it costs about a minute. It’s the question Jo asked Pat. Sam might want to teach the children’s group. He might want to sit in the sun with people he knows. Either way, the plan starts from his answer.</p>",
+         "best": true
+        },
+        {
+         "text": "Enter “Attend community garden weekly” and start arranging a ride.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that the goal is being there. It’s quick, and it may even be right. But if Sam ran the tomato beds for years and wants them back, a ride gets him to the garden as a visitor.</p>"
+        },
+        {
+         "text": "Leave the field blank until the next visit, when there’s more time.",
+         "feedback": "<p><strong>This move waits.</strong> It’s honest about the ten minutes. It costs Sam a month of the growing season, and a blank field has a way of being filled in by someone else’s best guess.</p>"
+        },
+        {
+         "text": "Call the garden coordinator to ask what would work for Sam.",
+         "feedback": "<p><strong>This move asks someone else.</strong> The coordinator will matter when it’s time to sort out the details. Asked first, the coordinator ends up answering for Sam. The call also tells someone that Sam uses services before he has said what he wants shared.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>What do you see yourself doing?</li><li>Which part would you like to lead?</li><li>Who would you like to have there?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>In your next conversation about an activity, ask about the person’s role before the logistics.</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>Listen to how your team records goals. How often does the first verb say attend, receive or participate?</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Check one program description or guide. Does its example goal describe a person doing something, or being somewhere?</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Look at the activity field in a form you support. Is there room for what the person wants to do there?</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Attending and hosting are different goals.",
+        "Ask about the person’s role before you ask about logistics.",
+        "Check what the person wants shared before you call anyone else."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>In your next conversation about an activity, ask one question about the person’s role before you ask about logistics.</p><p><a href=\"/courses/dc-s21-person-centered-practices-in-minnesota\">Person-centered practices in Minnesota</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "wbuh-03",
+     "title": "What matters to Pat",
+     "summary": "Jo asks what Pat wants to keep, then reads the note back. Practice writing a goal the person would recognize.",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: ask.</strong> Find out what a person wants to keep, and write the goal so they’d recognize it.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Home and community-based services",
+       "html": "<p><em>Start with what Pat wants to do.</em></p><p>There’s quite a difference between arranging for Pat to attend an activity and helping her host it.</p><p>In home and community-based services, often called HCBS, people may receive assistance with daily routines, developing skills, or taking part in community life. What’s available to a particular person depends on their circumstances, their program and the services authorized in their plan.</p><p>That’s part of what Jo needs to sort through with Pat. And it helps to know what kind of change Pat actually wants.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Plan · Learn · Act",
+       "html": "<p><em>Who belongs in each conversation?</em></p><p>As they plan, Jo asks who Pat would like to have there. Pat wants Lee involved in the conversation about the room. She wants to talk about her supports at home privately with Jo.</p><p>So they make room for both conversations. Jo checks with Pat about what she wants shared and follows the privacy requirements that apply.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "What would you keep?",
+       "html": "<p><em>Pat explains how the afternoon works at home.</em></p><p>When they’re alone, Jo asks a question that’s easy to overlook when somebody’s asking for a change.</p><p>“What would you like to keep just the way it is?”</p><p>Pat thinks about that. The afternoon routine at home took quite a while to work out. The person who assists her knows it well. Moving the whole visit later would bring back a problem Pat has already solved once.</p><p>What Jo learns changes the next step. She’ll check what flexibility there is under the existing arrangement. Pat will show Lee what she needs to reach. They’ll compare what they find before Pat decides whether to pursue a change.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Reading the note back",
+       "html": "<p><em>Would Pat recognize her goal?</em></p><p>Before they finish, Jo reads the first line of the note aloud.</p><p>“Pat would like to attend a neighborhood activity.”</p><p>There’s a little silence.</p><p>“Well,” Pat says, “if I just attend, who’s going to do the interviews?”</p><p>Jo tries again.</p><p>“Pat wants to lead a neighborhood interview group. She’s looking for help with setup and cleanup while keeping her afternoon routine at home.”</p><p>“Now,” Pat says, “that sounds like me.”</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The same note, twice",
+       "html": "<h4>First line, as drafted</h4><p>“Pat would like to attend a neighborhood activity.”</p><h4>After Pat heard it</h4><p>“Pat wants to lead a neighborhood interview group. She’s looking for help with setup and cleanup while keeping her afternoon routine at home.”</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "What does Pat want to keep?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>What has taken time to get right at home?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Check whether her afternoon routine still works.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "There’s quite a difference between arranging for Pat to attend an activity and helping her host it."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The first line",
+       "setup": "Maria wants to cook Sunday dinner for her sisters again. She’d like help with the shopping and the cleanup. She also mentions that Saturday mornings with her current worker are finally going well. After the call you draft the first line of the note: “Maria would like more weekend support hours.”",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "File it as written. Hours are what will need to be authorized.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that the service is the goal. The next reader will ask whether the hours were delivered, not whether dinner happened. And “more weekend hours” gives no one a reason to protect Saturday morning.</p>"
+        },
+        {
+         "text": "Keep the line and put Maria’s own words in the comments.",
+         "feedback": "<p><strong>This move keeps her words, somewhere.</strong> Her words are on file, which is better than not. Whether anyone reads them depends on where comments go. In the next lesson, they stay behind when the summary prints.</p>"
+        },
+        {
+         "text": "Read the line back to Maria and ask, “Does that sound like you?”",
+         "feedback": "<p><strong>This move asks the person.</strong> This is the move. It costs a minute and the small discomfort of being corrected. Pat’s answer to Jo was, “If I just attend, who’s going to do the interviews?” Maria may have one like it.</p>",
+         "best": true
+        },
+        {
+         "text": "Rewrite it yourself: “Maria wants to cook Sunday dinner for her sisters. She’s looking for help with shopping and cleanup while keeping her Saturday morning routine.”",
+         "feedback": "<p><strong>This move changes the note.</strong> It’s a much better record. It names what Maria wants to do, the help she’s asking for and what she wants to keep. It’s still your wording until she has heard it. Pair it with reading it back.</p>",
+         "best": true
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Now you write it",
+       "html": "<p>Rewrite the first line of the note so Maria would recognize it.</p><p>“Maria would like more weekend support hours.”</p><p>Write your own version before you open the one below.</p>"
+      },
+      {
+       "kind": "accordion",
+       "heading": "",
+       "items": [
+        {
+         "title": "One way to write it",
+         "body": "<p>“Maria wants to cook Sunday dinner for her sisters. She’s looking for help with shopping and cleanup while keeping her Saturday morning routine.”</p><p>It does three things.</p><ul><li>It says what Maria wants to do.</li><li>It names the help she’s asking for.</li><li>It says what she wants to keep.</li></ul><p>Then read it back to her. It’s her line to correct.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>What would you like to keep just the way it is?</li><li>Does this sound like you?</li><li>What did I leave out?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>Read the first line of your next note back to the person and ask whether it sounds like them.</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>In your next case review, pick one note and ask whether the person would recognize their goal in the first line.</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Find where your guidance asks staff to record what a person wants to keep. If it doesn’t, who could add it?</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Check whether a note template you support has a place for what should stay the same.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Ask what the person wants to keep, not only what they want to change.",
+        "Read the first line back. It’s theirs to correct.",
+        "A good first line names what the person wants to do, the help they want and what stays the same."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Take one note you wrote this week. Would the person recognize their goal in the first line?</p><p><a href=\"/equity-policy\">DHS Equity Policy</a></p><p><a href=\"/courses/dhs-equity-analysis-toolkit\">DHS Equity Analysis Toolkit</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "wbuh-04",
+     "title": "What the record carries forward",
+     "summary": "A goal can change on its way from a conversation to a summary. Practice tracing whether a person’s own words survive the handoff.",
+     "minutes": 6,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: review.</strong> Trace whether a person’s own words survive the handoff.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "How does a host become a guest?",
+       "html": "<p><em>Follow the goal through the record.</em></p><p>The difference between those two sentences can travel a long way.</p><p>Imagine the next person opening a summary. If the goal is attendance, a perfectly reasonable question might be whether Pat got to the library. If the goal is hosting, there’s a great deal more to ask.</p><p>Could she get the equipment ready? Did she lead the conversation? Could she do it again?</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A question for the team",
+       "html": "<p><em>Where does the person’s own description go?</em></p><p>Someone who designs a form or prepares a report may never meet Pat. Yet that person has a hand in which of those questions gets asked.</p><p>Suppose there’s a field for the activity and a field for the provider. The person’s own description goes into a comment box. And when the summary prints, the comments stay behind.</p><p>That can happen to a careful writer on a good day.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Where the words go",
+       "html": "<p>An illustration of the form the story describes.</p><h4>What gets entered</h4><ul><li>Activity: neighborhood activity</li><li>Provider: the provider’s name</li><li>Comments: “I’m the one who’s going to ask the questions.”</li></ul><h4>What the summary prints</h4><ul><li>Activity: neighborhood activity</li><li>Provider: the provider’s name</li></ul>"
+      },
+      {
+       "kind": "html",
+       "heading": "Looking for disparities",
+       "html": "<p><em>Whose priorities survive the handoff?</em></p><p>One story can point to a question. To understand how widespread the problem is, a team needs other kinds of evidence.</p><p>With appropriate authorization and privacy safeguards, a team could examine whether the priorities people describe make it through to the plan. Are there differences by race, language or location? Who’s missing from the information altogether?</p><p>A difference in the numbers deserves attention. Understanding what produced it takes more work.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Community engagement",
+       "html": "<p><em>Let people shape the question while it’s still open.</em></p><p>Ask people who use the service what they look for when they read a plan. Invite them to help decide what a useful summary would include. Try the change together. Report back on what changed and where there’s still disagreement.</p><p>That’s how two of the Aging and Disability Services Administration’s equity goals meet in practice. Community engagement helps a team understand what it needs to do to eliminate disparities.</p><p>And there’s something else worth considering. Long before anybody writes a note, people have already formed an impression of what it means to be helpful.</p><p>Where does that come from?</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "What information gets left out of the summary?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>Where can a person correct the description?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Read the summary back and invite corrections.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "Someone who designs a form or prepares a report may never meet Pat. Yet that person has a hand in which of those questions gets asked."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The comment box",
+       "setup": "Your team is updating the plan summary template. Today the person’s own description of their goal goes in a comment box, and comments don’t print on the summary that goes out. The update is due Friday. A teammate suggests a line in the staff guide: “Remember to copy key comments into the goal field.”",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Run a report on how often the comment box is used, and for whom.",
+         "feedback": "<p><strong>This move looks at what actually happened.</strong> Good evidence to have, with the authorization and safeguards that apply. It can show whether there are differences by race, language or location, and who’s missing from the information altogether. A count won’t say what was in those comments or what people look for when they read a plan. That takes asking.</p>"
+        },
+        {
+         "text": "Add the reminder to the staff guide.",
+         "feedback": "<p><strong>This move asks people to adapt, not the practice.</strong> It’s the cheapest fix and it will work some of the time. It depends on every writer remembering on every busy day. As the story puts it, losing those words can happen to a careful writer on a good day.</p>"
+        },
+        {
+         "text": "Ship the template on Friday and raise the comment box at next year’s review.",
+         "feedback": "<p><strong>This move waits.</strong> It meets the deadline. It also means a year of summaries without the person’s own words. If the date can’t move, say what’s missing, who can change it and when it will be looked at again.</p>"
+        },
+        {
+         "text": "Give the person’s own description a field that prints, and try the draft with a few people who read their own plans.",
+         "feedback": "<p><strong>This move changes the practice.</strong> This is the move. It may cost the Friday deadline, or a request for a few more days. In return the words travel without anyone having to remember, and the people who use the summary help decide what a useful one includes.</p>",
+         "best": true
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>Where does the person’s own description go, and does it print?</li><li>What do you look for when you read your plan?</li><li>Who’s missing from the information altogether?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>Open a summary you sent this month. Is the person’s own description on the page the next reader sees?</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>Ask your team where a person’s own words go in your system, and whether anyone downstream sees them.</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Before your next form or report change is final, ask a few people who read their own plans what they look for.</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Trace one comment field from entry to printout. Where does it stop?</p>"
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "Here are two first lines for the same note. A: “Pat would like to attend a neighborhood activity.” B: “Pat wants to lead a neighborhood interview group. She’s looking for help with setup and cleanup while keeping her afternoon routine at home.” What does B give the next reader that A doesn’t?",
+       "options": [
+        {
+         "text": "The service that needs to be authorized."
+        },
+        {
+         "text": "More detail about the library’s equipment."
+        },
+        {
+         "text": "Pat’s role, the help she’s asking for and what she wants to keep.",
+         "correct": true
+        },
+        {
+         "text": "A more formal description of the activity."
+        }
+       ],
+       "right": "B says what Pat wants to do, what help she’s looking for and what stays as it is. With A, a perfectly reasonable follow-up is whether Pat got to the library. With B, you’d ask whether she led the conversation and whether she could do it again.",
+       "wrong": "Look at what each line would lead the next reader to ask. One of them names what Pat wants to do, the help she’s looking for and what stays as it is."
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "With the right authorization and privacy safeguards, a team checks whether the priorities people describe make it through to their plans. They find a difference by language. What does that number tell them?",
+       "options": [
+        {
+         "text": "Where to look. Understanding what produced the difference takes more work, including asking people who use the service.",
+         "correct": true
+        },
+        {
+         "text": "That staff who work with interpreters need retraining."
+        },
+        {
+         "text": "That language is the cause."
+        },
+        {
+         "text": "Nothing yet. One difference isn’t worth acting on."
+        }
+       ],
+       "right": "A difference in the numbers deserves attention. Understanding what produced it takes more work. Ask people who use the service what they look for when they read a plan, try the change together, and report back on what changed and where there’s still disagreement.",
+       "wrong": "The story treats a difference in the numbers as a place to look, not as an explanation. Understanding what produced it takes more work, including asking the people who use the service."
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "Pat wants Lee involved in the conversation about the room. She wants to talk about her supports at home privately with Jo. What does Jo do?",
+       "options": [
+        {
+         "text": "Holds one meeting with everyone to save time."
+        },
+        {
+         "text": "Asks Pat’s family who should be in the room."
+        },
+        {
+         "text": "Briefs Lee afterward on what was decided about Pat’s supports."
+        },
+        {
+         "text": "Makes room for both conversations and checks with Pat about what she wants shared.",
+         "correct": true
+        }
+       ],
+       "right": "They make room for both conversations. Jo checks with Pat about what she wants shared and follows the privacy requirements that apply. Who belongs in each conversation is Pat’s call.",
+       "wrong": "Pat said who she wanted in each conversation. Jo’s part was to make room for both and to check what Pat wanted shared."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "The first line of a record shapes the questions the next reader asks.",
+        "Words that depend on someone remembering to copy them get lost on a busy day.",
+        "A difference in the numbers shows where to look. Asking people shows what produced it."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Open one form or template you use. Follow a person’s own words from the first entry to the page the next reader sees.</p><p><a href=\"/equity-policy\">DHS Equity Policy</a></p><p><a href=\"/courses/dhs-equity-analysis-toolkit\">DHS Equity Analysis Toolkit</a></p><p><a href=\"/learn/leadership/development/engage-before-design\">Invite community influence while choices are open</a></p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Minnesota, close to home",
+   "lessons": [
+    {
+     "id": "wbuh-05",
+     "title": "Do you have a culture?",
+     "summary": "A custom you never had to explain can shape what helpful means. Practice asking which part of an offer would help.",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: notice.</strong> Notice your own idea of helpful, and ask which part would help.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Do you have a culture?",
+       "html": "<p><em>Think about the last time you tried to leave a gathering.</em></p><p>Do you have a culture?</p><p>Give that a little thought.</p><p>How did people in your household know when company was getting ready to leave?</p><p>In one home, somebody might put both hands on their knees, lean forward and say, “Well.”</p><p>Everybody gets up. Somebody finds the coats. And then there’s another conversation at the door that lasts almost as long as the visit.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A Minnesota goodbye",
+       "html": "<p><em>When does kindness mean staying a little longer?</em></p><p>Some Minnesotans are smiling right about now. And somebody else is thinking, “Well, if they said they needed to go, why would you keep them standing there?”</p><p>Both responses make sense. In one household, staying a little longer tells a guest how much their company means. In another, helping someone leave when they say they need to go is how you show respect for their time.</p><p>Most people can remember learning a custom like that without anybody ever explaining it.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Below the surface",
+       "html": "<p><em>What does the gesture mean to each person?</em></p><p>That’s one way to picture culture as an iceberg. Above the waterline is the part you can see. Someone reaches for a coat. Below it are the expectations that give the gesture meaning.</p><p>Those expectations come along to work.</p><p>At the library, Lee has an idea. A staff member who knows the equipment could set everything up, greet the guests, and even get the first interview going.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Above and below the waterline",
+       "html": "<h4>What you can see</h4><p>Someone reaches for a coat.</p><h4>What gives it meaning</h4><ul><li>In one household, staying a little longer tells a guest how much their company means.</li><li>In another, helping someone leave when they say they need to go is how you show respect for their time.</li></ul>"
+      },
+      {
+       "kind": "html",
+       "heading": "An offer of help",
+       "html": "<p><em>Which part would Pat welcome?</em></p><p>Pat listens. Then she says, “Sounds like you could have the whole thing without me.”</p><p>Lee looks a little surprised. He’d spent a good part of the morning tracking down somebody who was free.</p><p>“What part would actually help?” he asks.</p><p>“The cabinet,” Pat says. “Have you seen how high that top shelf is?”</p><p>They both look up.</p><p>“Oh,” Lee says. “That cabinet.”</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "How could Lee check his offer?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>Which part would actually help?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Try the setup with Pat.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "“Sounds like you could have the whole thing without me.”"
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The tracker",
+       "setup": "Dee joined your unit last month. She uses a screen reader. The team’s weekly tracker is a color-coded spreadsheet. To make things easier, the team lead suggests that a colleague update Dee’s rows for her each week.",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Leave it. Dee will say something if she needs it.",
+         "feedback": "<p><strong>This move waits.</strong> Sometimes that’s true. As the newest person in the room, Dee may still be working out when it’s safe to speak up. Silence doesn’t tell you the tracker works.</p>"
+        },
+        {
+         "text": "Ask Dee, “Which part of the tracker actually gets in your way?”",
+         "feedback": "<p><strong>This move asks the person.</strong> This is the move. It’s Lee’s question, and it costs one conversation. The answer may be small and specific, like a status column that only uses color. For Pat it was the cabinet.</p>",
+         "best": true
+        },
+        {
+         "text": "Thank the lead and set it up. It saves Dee the trouble.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that being helpful means taking the task off her hands. It’s kindly meant. It also makes Dee the one person whose work reaches the team through somebody else. Pat’s version was, “Sounds like you could have the whole thing without me.”</p>"
+        },
+        {
+         "text": "Rebuild the tracker in a new format for the whole team.",
+         "feedback": "<p><strong>This move changes the practice before asking.</strong> You may end up here, and everyone may benefit. Done first, it’s a guess about which part is the barrier. Lee spent a good part of a morning finding someone to run the room when the trouble was a high shelf.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>What part would actually help?</li><li>What would you rather keep doing yourself?</li><li>What have I assumed about what helpful means here?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>Before you do something for a person this week, ask which part they’d welcome.</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>Think of an arrangement you set up to make things easier for a staff member. Did you ask which part would help?</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Find a rule that was written to make things easier for people. Who was asked whether it does?</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>When you’re asked to build a workaround for someone, ask them first what actually gets in the way.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Everyone learned customs nobody explained, and those customs come along to work.",
+        "An offer of help is a guess until you ask which part would help.",
+        "Quiet from the newest person in the room doesn’t mean the arrangement works."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>The next time you’re about to do something for someone, ask which part they’d welcome.</p><p><a href=\"/r/community-minnesota\">Minnesota culture, a community brief</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "wbuh-06",
+     "title": "A sense of place",
+     "summary": "A question about a place can open very different stories. Practice using what you know about a community to ask, not to answer for people.",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: ask.</strong> Use what you know about a community to ask a better question, not to answer for people.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Places people count on",
+       "html": "<p><em>An invitation can carry a long history.</em></p><p>There’s a reason Pat wants to start with a place. Ask about an old building and pretty soon people are telling you who went there, who felt welcome, and how things got done.</p><p>On the Iron Range, Finnish immigrants and their descendants built halls where neighbors gathered for performances, meals and debates about working conditions. People with a shared language and history sometimes disagreed sharply enough to organize different halls.</p><p>A family name alone wouldn’t tell you which door someone walked through.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "What used to be here?",
+       "html": "<p><em>Who decides where a neighborhood story begins?</em></p><p>In Saint Paul’s Rondo neighborhood, Black-owned businesses, churches, newspapers and social clubs sustained connections across generations. The construction of Interstate 94 displaced homes and businesses and disrupted those ties.</p><p>For one neighbor, a question about a corner store might bring back the taste of something wonderful. For another, it might bring back the day the family had to move. Somebody else may want to talk about what neighbors are building today.</p><p>Pat leaves space on her interview sheet for a question she hadn’t planned on asking.</p><p>“Where would you like to begin?”</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Who has a voice in a decision?",
+       "html": "<p><em>Relationships carry different responsibilities.</em></p><p>That question has a place in public service, too. And some relationships carry distinct responsibilities. Minnesota is home to eleven sovereign Tribal Nations, four Dakota communities and seven Ojibwe bands, each with its own government and priorities. State agencies have government-to-government responsibilities. The Tribal Collective brings expertise to that work within the administration.</p><p>All across Minnesota, people find their way into community life through different doors. A market in Saint Paul. A soccer field in Greater Minnesota. A gathering at a local library.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Learning the unwritten rules",
+       "html": "<p><em>Who gets invited into the conversation?</em></p><p>Think about how a new colleague finds their way into a workplace. Who explains an unfamiliar term? Who mentions that a group is looking for someone to help with a project?</p><p>Sometimes an opportunity travels over lunch. It’s easy to see how that works for the people sitting at the table. It takes a little more thought to see who never heard about it.</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Who finds out about an opportunity?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>How do people hear about their first assignment?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Check who participated and who was overlooked.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "“Where would you like to begin?”"
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The profile",
+       "setup": "Tomorrow you’ll meet with a community group about a change to a local service. A colleague hands you a one-page profile of the community. “Read this first,” she says, “so you’ll know what they want.”",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Read the profile and build the agenda around the concerns it lists.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that a shared background tells you what people want. On the Iron Range, people with a shared language and history disagreed sharply enough to organize different halls. A family name alone wouldn’t tell you which door someone walked through.</p>"
+        },
+        {
+         "text": "Call the one person you know from that community and ask what the group thinks.",
+         "feedback": "<p><strong>This move asks one person to speak for many.</strong> It feels like asking. One person’s account isn’t a group’s view, and the call puts them in the position of answering for neighbors who may see it differently. Ask what they think, and who else you should hear from.</p>"
+        },
+        {
+         "text": "Skip the profile. You don’t want to stereotype anyone.",
+         "feedback": "<p><strong>This move avoids the assumption, and the history with it.</strong> The caution is sound. Going in without the history has a cost too. For a neighbor in Rondo, a question about a corner store might bring back the day the family had to move. Knowing that helps you listen.</p>"
+        },
+        {
+         "text": "Read it as background. Open with “Where would you like to begin?” and leave time for what you hear.",
+         "feedback": "<p><strong>This move asks the people in the room.</strong> This is the move. Background can suggest a better question. The answer belongs to the people across the table. It costs you some control of the agenda, and you may leave with a different meeting than the one you planned.</p>",
+         "best": true
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>Where would you like to begin?</li><li>Who else should we hear from?</li><li>What should we know about how this has gone before?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>With the next person you meet, try opening with “Where would you like to begin?”</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>Think of the last opportunity that traveled by word of mouth on your team. Who never heard about it?</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Before your next community meeting, list what you’re assuming people want. Then plan a question that could prove you wrong.</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Look at how new colleagues find out how things work in your area. What is written down, and what travels over lunch?</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "A shared background doesn’t tell you what a person wants.",
+        "Background helps you ask a better question. The answer belongs to the person across from you.",
+        "Ask who never heard about an opportunity, not only who took it."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Think of the last opportunity that traveled by word of mouth on your team. Who never heard about it?</p><p><a href=\"/r/community-minnesota\">Minnesota culture, a community brief</a></p><p><a href=\"/courses/dc-l43-meaningful-community-engagement-for-leaders\">Meaningful community engagement for leaders</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "wbuh-07",
+     "title": "Minnesota Nice",
+     "summary": "“Tuesday might be a little tough” can mean maybe or no. Practice asking about what happened without assigning a motive.",
+     "minutes": 7,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: ask.</strong> Ask about what happened without assigning a motive.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Minnesota Nice",
+       "html": "<p><em>A warm welcome can make room for a candid answer.</em></p><p>There’s a generosity in the way many Minnesotans look out for one another. A neighbor clears the walk before anyone asks. A colleague stays behind to help put a room back together.</p><p>Sometimes the same instinct to keep things pleasant makes it hard to say that an arrangement isn’t working.</p><p>“Tuesday might be a little tough.”</p><p>One person hears a possibility. The other has just said no as clearly as they know how.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "What goes unsaid",
+       "html": "<p><em>Can someone disagree and still be heard?</em></p><p>Indirect language can be a courtesy. It can also be a way of testing whether it’s safe to disagree. And when someone says yes in the room, then quietly blocks the decision afterward, colleagues may experience that as passive aggression.</p><p>There’s a useful distinction here. You can ask about what happened without assigning a motive.</p><p>“Yesterday it sounded like the room was available. Today the reservation is on hold. What’s still open for discussion?”</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Intersectionality",
+       "html": "<p><em>Who gets recognized as the person in charge?</em></p><p>For Pat, there’s another layer. She’s noticed that people sometimes turn to the person beside her to ask what she wants. At other times they assume she’s there to translate for a relative. And when she introduces herself as the interviewer, someone occasionally asks when the person running things will arrive.</p><p>She’s a young woman, she’s Latina, and she has a disability. She experiences all of that at once. The word intersectionality gives us a way to consider how expectations about age, gender, race, ethnicity and disability can work together in a single encounter.</p><p>Pat doesn’t have to sort out which assumption came first to say what she wants done differently.</p><p>“Put my name on the invitation,” she tells Lee. “Right where it says host.”</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Whose way feels familiar?",
+       "html": "<p><em>A person can choose how much to share.</em></p><p>Jo is a Black woman who grew up in Haiti. She knows what it’s like to adjust her phrasing from one setting to another. That experience gives her a reason to pay attention when someone seems to be choosing words carefully. It still takes a question to learn what Pat means.</p><p>Lee is Asian American. He’s also gay. When his partner asks how the internship is going, Lee talks about the effort it takes to decide when to speak up as the newest person in the room. He knows how much easier it is when somebody asks for his judgment and gives him time to answer.</p><p>These three people bring different experiences to the table. Each has something to teach the others. Pat is the authority on what she wants to do.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The lower shelf",
+       "html": "<p><em>Can Pat reach the recorder herself?</em></p><p>Back at the cabinet, Lee finds a lower shelf that can be secured. Pat tries it. She can reach the recorder and still has a clear path back to the table.</p><p>The stand will take a little more thought. For now, Lee brings it over.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A sound check",
+       "html": "<p><em>The host takes the controls.</em></p><p>Pat puts on the headphones and invites Jo into the guest seat.</p><p>“Say something.”</p><p>Jo leans toward the microphone. “What used to be here?”</p><p>Pat laughs. “Now try it with the door closed.”</p><p>On the first recording, you can hear half a conversation from the hallway.</p><p>They’d checked the width of the doorway. It took Pat doing the interview to notice what came through it.</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "What would make disagreement easier?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>What is still open for discussion?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Tell people how their feedback changed the decision.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "You can ask about what happened without assigning a motive."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "Tuesday",
+       "setup": "You offer a caller a Tuesday appointment. She says, “Tuesday might be a little tough.” Two other calls are waiting.",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "“No problem. How about Friday?”",
+         "feedback": "<p><strong>This move acts on a different assumption.</strong> It’s considerate, and it decides that she declined. If the trouble with Tuesday was the location or the ride home, Friday has the same problem.</p>"
+        },
+        {
+         "text": "“Great, I’ll put you down for Tuesday. Call us if it doesn’t work.”",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that you heard a maybe. She may have just said no as clearly as she knows how. If she doesn’t come, the record will show a missed appointment, not a call that ended too soon.</p>"
+        },
+        {
+         "text": "“What would make Tuesday work? Or would another day be better?”",
+         "feedback": "<p><strong>This move asks the person.</strong> This is the move, and it costs about twenty seconds. The question leaves room for either answer. Tuesday may work closer to home. Or she may need another day.</p>",
+         "best": true
+        },
+        {
+         "text": "Book Tuesday and add a note: “Caller seemed reluctant to schedule.”",
+         "feedback": "<p><strong>This move assigns a motive.</strong> The note turns a guess into a record. The next person to open it meets a judgment about her before they meet her. You can describe what happened without saying why: “Said Tuesday might be tough. Didn’t get to ask what would work.”</p>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Now you write it",
+       "html": "<p>A colleague’s note reads as below. Rewrite it so it records what happened, not why.</p><p>“Caller seemed reluctant to schedule.”</p><p>Write your own version before you open the one below.</p>"
+      },
+      {
+       "kind": "accordion",
+       "heading": "",
+       "items": [
+        {
+         "title": "One way to write it",
+         "body": "<p>“Offered Tuesday. Caller said Tuesday might be a little tough. I didn’t ask what would work. Calling back to ask.”</p><p>It does three things.</p><ul><li>It records what was said or done.</li><li>It leaves out a guess about why.</li><li>It says what still needs to be asked.</li></ul><p>The next person to open the record meets what happened, not a judgment.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>What would make that work?</li><li>What’s still open for discussion?</li><li>What did I actually see or hear?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>The next time you hear “might be tough” or “we’ll see,” ask one question that leaves room for either answer.</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>In your next meeting, when the room goes quiet after a proposal, ask what’s still open for discussion.</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Reread one note or report you wrote. Where did you record a motive when you could have recorded what happened?</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Check a status list you maintain. Is there anything between accepted and declined for a request that’s still being worked out?</p>"
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "Somebody puts both hands on their knees, leans forward and says, “Well.” In the picture of culture as an iceberg, what sits below the waterline?",
+       "options": [
+        {
+         "text": "The gesture itself."
+        },
+        {
+         "text": "A rule about when guests should leave."
+        },
+        {
+         "text": "The expectations that give the gesture meaning.",
+         "correct": true
+        },
+        {
+         "text": "Whether the host is being polite or rude."
+        }
+       ],
+       "right": "Above the waterline is the part you can see. Someone reaches for a coat. Below it are the expectations that give the gesture meaning. In one household, staying a little longer tells a guest how much their company means. In another, helping someone leave shows respect for their time. Both make sense, and those expectations come along to work.",
+       "wrong": "The gesture is the part you can see. The iceberg puts something else below the waterline: the expectations that give the gesture meaning."
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "Yesterday it sounded like the room was available. Today the reservation is on hold. Which response asks about what happened without assigning a motive?",
+       "options": [
+        {
+         "text": "“I guess the room was never really available.”"
+        },
+        {
+         "text": "“Why did you change your mind about the room?”"
+        },
+        {
+         "text": "“It seems like you weren’t comfortable saying no yesterday.”"
+        },
+        {
+         "text": "“Yesterday it sounded like the room was available. Today the reservation is on hold. What’s still open for discussion?”",
+         "correct": true
+        }
+       ],
+       "right": "It says what was heard and what changed, then asks what’s still open. The other three guess at why.",
+       "wrong": "That response guesses at a reason. Look for the one that says what was heard and what changed, then asks what’s still open."
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "A proposed change would affect services for members of a Tribal Nation. What does the lesson say is distinct about that relationship?",
+       "options": [
+        {
+         "text": "Minnesota’s eleven Tribal Nations are sovereign, each with its own government and priorities, and state agencies have government-to-government responsibilities.",
+         "correct": true
+        },
+        {
+         "text": "Tribal Nations are consulted the same way as any community group."
+        },
+        {
+         "text": "The responsibility belongs to county offices, not state agencies."
+        },
+        {
+         "text": "The four Dakota communities and seven Ojibwe bands share a single government."
+        }
+       ],
+       "right": "Minnesota is home to eleven sovereign Tribal Nations, four Dakota communities and seven Ojibwe bands, each with its own government and priorities. State agencies have government-to-government responsibilities. The Tribal Collective brings expertise to that work within the administration.",
+       "wrong": "Minnesota is home to eleven sovereign Tribal Nations, each with its own government and priorities. State agencies have government-to-government responsibilities."
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "When Pat introduces herself as the interviewer, someone asks when the person running things will arrive. What does the idea of intersectionality add here?",
+       "options": [
+        {
+         "text": "It shows the person meant no harm."
+        },
+        {
+         "text": "It gives a way to consider how expectations about age, gender, race, ethnicity and disability can work together in a single encounter.",
+         "correct": true
+        },
+        {
+         "text": "It ranks which part of Pat’s identity matters most."
+        },
+        {
+         "text": "It tells Pat which assumption to correct first."
+        }
+       ],
+       "right": "Pat is a young woman, she’s Latina and she has a disability. She experiences all of that at once. She doesn’t have to sort out which assumption came first to say what she wants done differently: “Put my name on the invitation. Right where it says host.”",
+       "wrong": "Intersectionality doesn’t rank or sort the assumptions. It gives a way to consider how expectations about age, gender, race, ethnicity and disability can work together in a single encounter."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "An indirect answer may be a courtesy, a way of testing whether it’s safe to disagree, or a no.",
+        "Record what was said and done, not a guess about why.",
+        "Some things only show up when the person tries the arrangement themselves."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>The next time you hear “might be tough,” “we’ll see,” or nothing at all, ask one question that leaves room for either answer.</p><p><a href=\"/learn/leadership/development/observe-before-interpreting\">Separate the observation from the story</a></p><p><a href=\"/courses/dc-i33-direct-and-indirect-communication\">Direct and indirect communication</a></p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Where our stories meet",
+   "lessons": [
+    {
+     "id": "wbuh-08",
+     "title": "Listening across communities",
+     "summary": "Help can take a decision out of someone’s hands. Practice finding out who a person wants involved, and when.",
+     "minutes": 4,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: notice.</strong> Recognize when help takes a decision out of someone’s hands.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Listen for the click",
+       "html": "<p><em>Who starts the recording?</em></p><p>There’s another sound at the beginning of that recording. Just before Jo speaks, there’s a little click.</p><p>That’s Pat pressing the record button.</p><p>It would be easy to miss how much that matters. The first arrangement Lee had in mind would have put somebody else in charge of the interview.</p><p>There’s a word for what can happen when a well-intended effort to help takes a decision out of somebody’s hands. Paternalism. It can be particularly hard to recognize when everyone involved is trying to be kind.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Minnesota Communities",
+       "html": "<p><em>Whose idea of independence is shaping the plan?</em></p><p>Consider what independence means in your own life. For some people it’s doing something on their own. For others it’s deciding who they want beside them, and when.</p><p>This is a good place to explore Minnesota Communities. The forty-two briefs offer different ways into questions like this. Choose a community you know well, then spend time with one whose experience is less familiar.</p><p>Listen for who people turn to when a decision matters. Pay attention to where two people with similar backgrounds describe very different ideas about family, privacy or trust.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A question worth bringing back",
+       "html": "<p><em>Who would you like involved, and when?</em></p><p>A story can suggest a better question for the next conversation. The answer belongs to the person sitting across from you.</p><p>There’s a place for learning with colleagues, too. Amplify Equity offers a voluntary space for peers to explore questions together. The One DSD team brings staff together for facilitated discussion and shared work on equity across the division.</p><p>The Equity Inclusion Operations Consultant supports staff and leaders in applying that learning to decisions about services and workplace practices.</p><p>A question like “How do we make sure the person’s own goal survives a handoff?” gives colleagues something concrete to work on together. A fictional example can open that discussion while protecting the privacy of the people involved.</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "Whose definition of independence matters?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>Who would you like to include?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Confirm what can be shared before inviting anyone.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "For some people independence is doing something on their own. For others it’s deciding who they want beside them, and when."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The planning meeting",
+       "setup": "Ray is planning a move to a new apartment. His sister has always handled his paperwork. In the planning meeting she answers most of the questions put to Ray, and Ray lets her. A colleague leans over and says the sister should step out so Ray can be independent.",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Carry on. Ray seems comfortable, and his sister knows him best.",
+         "feedback": "<p><strong>This move acts on an assumption too.</strong> The assumption is that quiet means agreement. However kind the sister is, the decisions are passing through someone else’s hands, and nobody has asked Ray whether that’s how he wants it.</p>"
+        },
+        {
+         "text": "Ask Ray, privately if that’s easier, who he’d like involved in which parts, and when.",
+         "feedback": "<p><strong>This move asks the person.</strong> This is the move. It costs a few minutes and perhaps an awkward pause. Ray may want his sister for the paperwork and not for the conversation about roommates. Confirm what he wants shared before anyone is invited back in.</p>",
+         "best": true
+        },
+        {
+         "text": "Ask the sister to step out so Ray can answer for himself.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that independence means doing it alone. For some people it is. For others it’s deciding who they want beside them, and when. Sending her out may remove support Ray chose.</p>"
+        },
+        {
+         "text": "Send Ray the questions afterward so he can answer on his own.",
+         "feedback": "<p><strong>This move changes the practice before asking.</strong> A written route could be exactly right if Ray likes time to think. Chosen for him, it’s one more decision made on his behalf. Offer it and let him pick.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>Who would you like involved, and when?</li><li>What do you want to do on your own?</li><li>What’s all right to share, and with whom?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>Ask one person this week who they’d like involved in a decision, and when.</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>Think of a decision you made for a staff member to spare them trouble. Was it theirs to make?</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Read one Minnesota Communities brief about a community you know less well. Listen for who people turn to when a decision matters.</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Look at a process you support. Where does someone else enter or approve something a person could do for themselves?</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Help that takes a decision out of someone’s hands is still a decision made for them.",
+        "Independence can mean choosing who is beside you.",
+        "Ask who the person wants involved, in which parts, and when."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Open Minnesota Communities. Read one brief about a community you know well, then one that’s less familiar. Listen for who people turn to when a decision matters.</p><p><a href=\"/courses/dc-s27-dignity-of-risk\">Dignity of risk</a></p><p><a href=\"/r/community-minnesota\">Minnesota culture, a community brief</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "wbuh-09",
+     "title": "The next person who books the room",
+     "summary": "A form with a missing question becomes a chance to learn on the job. Practice changing the form and the assignment, not the person.",
+     "minutes": 7,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: adapt.</strong> Change the form and the assignment, so the next person doesn’t depend on luck.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "A missing question",
+       "html": "<p><em>What will the person leading the gathering need to do?</em></p><p>Lee pulls up the library’s room request. There’s a place for the number of chairs. There’s a space for the person responsible. Pat’s name is right there.</p><p>What’s missing is a question about what the person leading the gathering needs to be able to do.</p><p>Lee brings that observation to the colleague supervising his internship. She asks him to try out a question with Pat and bring back what he learns. She also makes sure he’s included when the staff discuss the change.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The room request",
+       "html": "<p>An illustration of the request Lee pulls up.</p><ul><li>Number of chairs: 12</li><li>Person responsible: Pat</li></ul><p>Not on the form: what the person leading the gathering needs to be able to do.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Learning on the job",
+       "html": "<p><em>Who gets to propose a change and see it through?</em></p><p>That’s a meaningful assignment for someone starting out. It’s also a good example of how learning and development connect to hiring and retention.</p><p>Consider the path from a job posting to a first assignment, a mentor, and eventually a chance to lead. When the experiences that prepare people for advancement are offered informally, who hears about them? Who gets time to participate? Who gets credit for the idea?</p><p>A team can make those opportunities visible, explain how people are selected, and look at who actually gets to take part. That gives people a way to see a future for themselves in the work.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Policy and practice",
+       "html": "<p><em>Follow the answer from the form to the decision.</em></p><p>There’s a parallel in disability services. Suppose a team is revising the questions sent out before a planning meeting. This is where the DHS Equity Policy and the Equity Analysis Toolkit can be used together.</p><p>Read the policy for the department’s expectations. Then use the toolkit to examine a decision that’s still open. Ask people who use the form where they put the things that matter most. Follow those answers into the summary. If an answer disappears, find out why.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Contracts and procurement",
+       "html": "<p><em>What must a new system be able to do?</em></p><p>Sometimes the answer takes a team all the way to a contract. If a new system is being purchased, the people writing the requirements can ask vendors to demonstrate how a person’s own words travel from the original entry to the final plan.</p><p>Invite people who use assistive technology to try the process. Find out whether they can review and correct what’s recorded. It’s much easier to address a barrier while the requirements are still being written.</p>"
+      },
+      {
+       "kind": "numbered",
+       "heading": "Follow the answer",
+       "items": [
+        "The form. Where do people put the things that matter most?",
+        "The summary. Follow those answers into it.",
+        "The decision. If an answer disappears, find out why.",
+        "The contract. Ask vendors to demonstrate how a person’s own words travel from the original entry to the final plan."
+       ]
+      },
+      {
+       "kind": "tabs",
+       "heading": "Who could test the proposed change?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>Who uses this form with assistive technology?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Test the final summary with people who use the service.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "It’s much easier to address a barrier while the requirements are still being written."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The assignment",
+       "setup": "On your team, the newest scheduler points out that the visit form records a request for another time as a refusal. Everyone agrees it should be fixed. You’re the supervisor. Your first instinct is to hand the fix to your most experienced person so it gets done right.",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Ask the scheduler what part they want to play, and pair them with the experienced colleague.",
+         "feedback": "<p><strong>This move asks the person.</strong> This is the move. It costs some of your time and some of your experienced colleague’s. It’s what Lee’s supervisor did. She asked him to try out a question with Pat and bring back what he learned, and she made sure he was included when the staff discussed the change.</p>",
+         "best": true
+        },
+        {
+         "text": "Give it to your most experienced person. Getting it right matters most.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that the idea and the chance to lead it can be separated at no cost. The form will get fixed. The scheduler learns that noticing a problem is how someone else gets an assignment.</p>"
+        },
+        {
+         "text": "Thank the scheduler at the next team meeting.",
+         "feedback": "<p><strong>This move gives credit without the opportunity.</strong> Credit matters, and plenty of people don’t get it. The experience that prepares someone to advance comes from doing the work: a first assignment, a mentor and eventually a chance to lead.</p>"
+        },
+        {
+         "text": "Make it a rule: whoever spots a problem owns the fix.",
+         "feedback": "<p><strong>This move changes the practice with a blunt tool.</strong> It’s clear. It may also teach people to stop pointing things out when they don’t have time to own them. The story suggests something steadier. Make opportunities visible, explain how people are selected, and look at who actually gets to take part.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The requirement",
+       "setup": "Your division is buying a new planning system. The vendor’s demonstration ends on a clean, readable summary page. Requirements close in two weeks. After that, additions become change requests.",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Accept what you saw. The summary is clear and the schedule is tight.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that a clean page carries what matters. Nobody has yet followed a person’s own words from the first entry to that page.</p>"
+        },
+        {
+         "text": "Go ahead, and plan to fix problems in a later release.",
+         "feedback": "<p><strong>This move waits.</strong> Sometimes it’s the only choice. Later means a change request, a cost, and every record written in the meantime.</p>"
+        },
+        {
+         "text": "Add a requirement: the vendor shows how a person’s own words travel from the original entry to the final plan, and how the person can review and correct them.",
+         "feedback": "<p><strong>This move changes the practice.</strong> This is a move worth making now. It costs a paragraph in the requirements and a harder demonstration for the vendor. It’s much easier to address a barrier while the requirements are still being written.</p>",
+         "best": true
+        },
+        {
+         "text": "Invite people who use assistive technology to try the process before requirements close.",
+         "feedback": "<p><strong>This move asks the people who’ll use it.</strong> This is a move worth making now too. It costs a week of scheduling. People who use the system with a screen reader or a communication device will find what a demonstration doesn’t show. It works best alongside a written requirement.</p>",
+         "best": true
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>What does the person leading this need to be able to do?</li><li>Who hears about the chance to lead, and how are people chosen?</li><li>Can you show me how a person’s own words get from the first entry to the final plan?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>Pick one form you fill out with people. What does it never ask that you always end up needing to know?</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>List the last three stretch assignments on your team. How did people hear about them, and who got them?</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>For the next thing your area buys or builds, add one requirement: show how a person’s own words get from the first entry to the final plan.</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Ask someone who uses one of your forms with assistive technology to show you how it goes.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "A missing question on a form is a gap in the form, not in the person.",
+        "Credit matters. The chance to do the work is what prepares someone to advance.",
+        "Requirements are easiest to change while they’re still being written."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Pick one form your team owns. Ask someone who uses it with assistive technology to show you how it goes.</p><p><a href=\"/equity-policy\">DHS Equity Policy</a></p><p><a href=\"/courses/dhs-equity-analysis-toolkit\">DHS Equity Analysis Toolkit</a></p><p><a href=\"/learn/leadership/development/offer-real-opportunity\">Who gets to lead the next project?</a></p><p><a href=\"/courses/dc-l66-accessible-procurement-of-technology-and-service\">Accessible procurement of technology and services</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "wbuh-10",
+     "title": "An answer someone can use",
+     "summary": "An answer only helps in a form the person can use. Practice following a message to the point where someone has to reply.",
+     "minutes": 5,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: adapt.</strong> Give an answer in a form the person can use, and follow it to the point of reply.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Communication and accessibility",
+       "html": "<p><em>How would you like to receive the answer?</em></p><p>When Jo calls Pat back, she has information about the current support arrangement. Before they get into the details, she asks how Pat would like to go over the options.</p><p>Pat likes talking things through. She’d also like a short written summary she can look at later. And she wants to know whether she can try the library setup before deciding about any change at home.</p><p>There’s no reason to assume what language Pat prefers because she’s Latina. There’s every reason to ask her what works.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Room for a reply",
+       "html": "<p><em>A conversation can take different forms.</em></p><p>Someone who uses a communication device may be composing a response while the conversation has already moved on to the next question. A person reading a letter with a screen reader may hear a list of options in an order that makes very little sense.</p><p>And a person who requests language assistance needs to know how to get it. A relative may be there to offer support and have no wish to interpret a conversation about private matters.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "National CLAS Standards",
+       "html": "<p><em>Can someone find, understand and respond to the information?</em></p><p>The National Standards for Culturally and Linguistically Appropriate Services in Health and Health Care, often called the CLAS Standards, offer guidance on language assistance, understandable information and working with communities.</p><p>Try looking at a message people receive when a decision has been made. Can they tell what changed? Is it clear how to request a qualified interpreter? If the only way to ask for help is to make a phone call, what happens to the person who can’t use that option?</p><p>That’s a practical way to examine communication and accessibility. Follow the message all the way to the point where someone needs to respond.</p><p>For Pat, the answer comes back in the form she asked for. She decides to keep her afternoon routine in place and try the library arrangement. Jo and Pat agree to talk again after the second interview.</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "What if a person cannot make a call?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>How would you like to receive the answer?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Verify that the alternate contact method works.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "There’s no reason to assume what language Pat prefers because she’s Latina. There’s every reason to ask her what works."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The last line",
+       "setup": "A decision letter is ready to go out to two hundred people. The last line reads: “Questions? Need this in another language or format? Call 555-0100, weekdays 8 to 4:30.”",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Before it goes out, ask three people who’d receive it to try replying. Include someone who uses a screen reader and someone who uses an interpreter.",
+         "feedback": "<p><strong>This move asks the people who’ll use it.</strong> This is a move worth making too. It costs a few days. It follows the message to the point where someone needs to respond, which is where a letter like this is tested. A person reading it with a screen reader may hear the options in an order that makes very little sense.</p>",
+         "best": true
+        },
+        {
+         "text": "Send it. It offers help and gives a number.",
+         "feedback": "<p><strong>This move acts on the assumption.</strong> The assumption is that everyone can make a phone call during the workday. If the only way to ask for help is a call, think about the person who can’t use that option.</p>"
+        },
+        {
+         "text": "Translate the letter into the language you expect most of these households to prefer.",
+         "feedback": "<p><strong>This move changes the practice on a guess.</strong> Translation may help some readers. It’s built on a guess about who they are. There’s no reason to assume what language Pat prefers because she’s Latina, and every reason to ask her what works. And if the only way to reply is still a weekday phone call, the translated letter stops at the same point.</p>"
+        },
+        {
+         "text": "Add a second way to reply, and say plainly how to request a qualified interpreter.",
+         "feedback": "<p><strong>This move changes the practice.</strong> This is a move worth making. It costs a line or two in the letter and someone to watch the second route. A person who requests language assistance needs to know how to get it.</p>",
+         "best": true
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Now you write it",
+       "html": "<p>Rewrite the last line of the letter so a person who can’t make a weekday phone call can still reply.</p><p>“Questions? Need this in another language or format? Call 555-0100, weekdays 8 to 4:30.”</p><p>Write your own version before you open the one below.</p>"
+      },
+      {
+       "kind": "accordion",
+       "heading": "",
+       "items": [
+        {
+         "title": "One way to write it",
+         "body": "<p>“To ask a question, request a qualified interpreter, or get this letter in another language or format, call 555-0100 or send back the enclosed reply form. Tell us how you’d like to hear from us.”</p><p>It does three things.</p><ul><li>It gives more than one way to reply.</li><li>It says plainly how to request a qualified interpreter.</li><li>It asks how the person wants to hear back.</li></ul><p>Then ask someone who’d receive it to try replying.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>How would you like to receive the answer?</li><li>Can you tell what changed?</li><li>How would you reply if you couldn’t make a call?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>Before you give your next answer, ask the person how they’d like to receive it.</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>Pick one message your unit sends when a decision is made. Try to reply to it without making a phone call.</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Check one notice you own against the CLAS Standards. Can a reader tell what changed and how to request a qualified interpreter?</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Listen to one letter or page you maintain with a screen reader. In what order does it read the options?</p>"
+        }
+       ]
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "Ask how the person wants to receive the answer before you give it.",
+        "A message isn’t finished until someone who needs it can reply to it.",
+        "Don’t guess a person’s language from their background. Ask what works."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Choose one message your team sends when a decision has been made. Follow it to the point where someone needs to respond.</p><p><a href=\"/courses/dc-i60-the-national-clas-standards\">The National CLAS Standards</a></p><p><a href=\"/library/ja-plain-language\">Plain language and accessible documents checklist</a></p>"
+      }
+     ]
+    },
+    {
+     "id": "wbuh-11",
+     "title": "The second invitation",
+     "summary": "The first time goes beautifully. The second time shows what the arrangement depended on. Practice building the fix into the practice.",
+     "minutes": 6,
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p><strong>The move in this lesson: review.</strong> Check what happened the second time, and build the fix into the practice.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The first afternoon",
+       "html": "<p><em>The room is ready. Pat leads the interview.</em></p><p>On the first afternoon, a library staff member brings over the heavy microphone stand. Pat takes the recorder from the lower shelf. Lee makes sure they’ve allowed time to put everything away.</p><p>The first interview goes beautifully.</p><p>The second time, the staff member who moved the stand is away.</p><p>It’s a good thing Jo and Pat decided to talk after the second interview.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "What happens the second time?",
+       "html": "<p><em>A request that travels with the room reservation.</em></p><p>The equipment is right where it belongs. Pat can reach it. But the only two people who knew about the stand were Lee and the person who was out that afternoon.</p><p>Pat has a suggestion.</p><p>“Can you put the stand on the reservation? Same place you put the extra chairs?”</p><p>Lee checks with the desk. They can. The person setting up the room gets the request, brings over the stand, and Pat gets on with the interview.</p><p>When Jo calls, Pat has news. The afternoon routine at home is working. She’s led both interviews. And she’s booked the room again.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The reservation",
+       "html": "<p>An illustration of the room reservation after Pat’s suggestion.</p><ul><li>Person responsible: Pat</li><li>Extra chairs: yes</li><li>Microphone stand: yes, added</li></ul>"
+      },
+      {
+       "kind": "html",
+       "heading": "From one experience to a better practice",
+       "html": "<p><em>What held up, and what depended on someone remembering?</em></p><p>That third booking tells Jo something important. Pat wants to keep doing this.</p><p>One experience can’t tell a division whether racial disparities have narrowed. It can show a team where to look. Whose requests depend on knowing the right person? Whose goals get carried forward? When a change is made, who benefits and who’s still waiting?</p><p>Those are questions that connect the administration’s six equity goals. The people invited to shape a service, the opportunities staff have to learn and advance, the agreements an agency makes, and the ways people can communicate all influence the choices available in everyday life.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "Where our stories meet",
+       "html": "<p><em>Take a question from your work into the next story.</em></p><p>There’s an invitation here for you.</p><p>Explore the community briefs. Listen for an experience that gives you a different way to understand a decision in your work. Bring that decision to the DHS Equity Policy and the Equity Analysis Toolkit. Use the CLAS Standards when you’re thinking through how someone will get information and have a voice in what happens next.</p><p>Choose something within your reach. Try it. Then make room to hear how it went, especially from the people who were least likely to be heard the first time.</p><p>That’s one way a commitment to dignity and fairness becomes something a person can experience.</p>"
+      },
+      {
+       "kind": "html",
+       "heading": "The corner store",
+       "html": "<p><em>What used to be here?</em></p><p>And that corner store?</p><p>Pat’s aunt has brought a photograph. There’s a little sign in the window that nobody can quite make out. Pat slides the picture across the table. Her aunt takes one look and starts to smile.</p><p>Pat checks the microphone.</p><p>“Where would you like to begin?”</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "What would tell Pat that the arrangement works?",
+       "items": [
+        {
+         "label": "A question to try",
+         "body": "<p>What happened on the second visit?</p>"
+        },
+        {
+         "label": "A way to follow up",
+         "body": "<p>Check whether the stand is included in the next booking.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "statement",
+       "text": "One experience can’t tell a division whether racial disparities have narrowed. It can show a team where to look."
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "scenario",
+       "title": "The second week",
+       "setup": "Three weeks ago your team made a change. One named person now confirms the interpreter the day before each home visit. The first week went well. This week that person was out. Two visits went ahead without an interpreter, and no one knew until a family called.",
+       "question": "Which move would you make?",
+       "options": [
+        {
+         "text": "Conclude the change didn’t work and go back to the old process.",
+         "feedback": "<p><strong>This move decides from one bad week.</strong> One week can’t tell you whether the change works. It can show you where to look. The first week showed the arrangement can hold. The second showed what it depended on.</p>"
+        },
+        {
+         "text": "Send a reminder about how important the confirmation is.",
+         "feedback": "<p><strong>This move asks people to adapt, not the practice.</strong> Everyone already agrees it’s important. The arrangement worked while one person remembered, and stopped the day they were away. In the story, the only two people who knew about the stand were Lee and the person who was out that afternoon.</p>"
+        },
+        {
+         "text": "Call the two families. Find out what the visit was like for them and what would have worked.",
+         "feedback": "<p><strong>This move asks the people affected.</strong> This is the move too, and it belongs with a fix to the practice. It costs two calls that may be uncomfortable. Make room to hear how it went, especially from the people who were least likely to be heard the first time.</p>",
+         "best": true
+        },
+        {
+         "text": "Put the confirmation in the scheduling step, where the visit is booked, so it travels with the appointment.",
+         "feedback": "<p><strong>This move changes the practice.</strong> This is the move. It costs a change to the booking step and someone with the authority to make it. It’s Pat’s suggestion to Lee: put the stand on the reservation, the same place as the extra chairs. Then it doesn’t matter who’s in that day.</p>",
+         "best": true
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Ask instead of assuming",
+       "html": "<ul><li>What happened the second time?</li><li>What depended on someone remembering?</li><li>Who benefits, and who’s still waiting?</li></ul>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "A step from your seat",
+       "items": [
+        {
+         "label": "Working directly with people",
+         "body": "<p>After the second time something new is tried, call one person back and ask what happened.</p>"
+        },
+        {
+         "label": "Leading or supervising",
+         "body": "<p>Name one arrangement on your team that works because a particular person remembers. Where could it live instead?</p>"
+        },
+        {
+         "label": "Policy, programs, data or money",
+         "body": "<p>Pick one change your area made this year. Who benefited, who’s still waiting, and how do you know?</p>"
+        },
+        {
+         "label": "Systems and services",
+         "body": "<p>Find one request that reaches you by word of mouth. Put it on the form, the same place as the extra chairs.</p>"
+        }
+       ]
+      },
+      {
+       "kind": "continue"
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "Which of these is the clearest example of paternalism as the lesson describes it?",
+       "options": [
+        {
+         "text": "A staff member asks Pat which part of the setup would help."
+        },
+        {
+         "text": "A staff member tells Pat the room is already booked that day."
+        },
+        {
+         "text": "A staff member finds a lower shelf Pat can reach."
+        },
+        {
+         "text": "A staff member, wanting to help, gets the first interview going so Pat doesn’t have to manage the equipment.",
+         "correct": true
+        }
+       ],
+       "right": "Paternalism is what can happen when a well-intended effort to help takes a decision out of somebody’s hands. It can be particularly hard to recognize when everyone involved is trying to be kind.",
+       "wrong": "Look for the example where a kind effort takes a decision out of Pat’s hands. Asking, finding a lower shelf and stating a fact all leave the decision with her."
+      },
+      {
+       "kind": "sorting",
+       "heading": "Which resource fits?",
+       "intro": "Place each need with the resource the story points to.",
+       "categories": [
+        "DHS Equity Policy",
+        "Equity Analysis Toolkit",
+        "National CLAS Standards",
+        "Minnesota Communities briefs"
+       ],
+       "items": [
+        {
+         "text": "You want to examine a decision that’s still open.",
+         "category": 1
+        },
+        {
+         "text": "You’re thinking through how someone will get information and have a voice in what happens next.",
+         "category": 2
+        },
+        {
+         "text": "You want the department’s expectations.",
+         "category": 0
+        },
+        {
+         "text": "You want a different way into a question, from the experience of a Minnesota community.",
+         "category": 3
+        }
+       ],
+       "done": "All of the items are sorted."
+      },
+      {
+       "kind": "check",
+       "heading": "Check your understanding",
+       "question": "Pat has led both interviews and booked the room a third time. What can that one experience tell the division?",
+       "options": [
+        {
+         "text": "Where to look: whose requests depend on knowing the right person, and whose goals get carried forward.",
+         "correct": true
+        },
+        {
+         "text": "That racial disparities have narrowed."
+        },
+        {
+         "text": "Nothing useful, because it’s one person."
+        },
+        {
+         "text": "That the library’s process now works for everyone."
+        }
+       ],
+       "right": "One experience can’t tell a division whether racial disparities have narrowed. It can show a team where to look. The third booking does tell Jo something important: Pat wants to keep doing this.",
+       "wrong": "One experience can’t settle whether disparities have narrowed, and it isn’t nothing either. It can show a team where to look."
+      },
+      {
+       "kind": "numbered",
+       "heading": "Keep these in mind",
+       "items": [
+        "The second time shows what the first time depended on.",
+        "If it works only when someone remembers, put it where the work is booked.",
+        "One good week or one bad week shows where to look. It doesn’t settle the question."
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Choose something within your reach. Try it. Then make room to hear how it went. The last lesson helps you plan it.</p><p><a href=\"/learn/leadership/development/evaluate-distribution\">Find out who benefited and who did not</a></p><p><a href=\"/courses/bf-03-say-what-happened\">Say what happened</a></p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Act",
+   "lessons": [
+    {
+     "id": "wbuh-12",
+     "title": "Your next move",
+     "minutes": 5,
+     "summary": "Choose one decision within your reach, plan how you’ll hear how it went, and take the conversation to your team.",
+     "blocks": [
+      {
+       "kind": "html",
+       "html": "<p>Choose something within your reach. Try it. Then make room to hear how it went, especially from the people who were least likely to be heard the first time.</p><p>That’s one way a commitment to dignity and fairness becomes something a person can experience.</p>"
+      },
+      {
+       "kind": "numbered",
+       "heading": "A plan in five lines",
+       "items": [
+        "The decision. What would you change, and who can do it? It might be a note, a form, a message, a meeting or an assignment.",
+        "Notice. What looks reasonable here that nobody has checked?",
+        "Ask. Who will you ask, and when? What will you ask?",
+        "Adapt. What could change in the practice, so it works without anyone having to remember?",
+        "Review. How will you hear how it went, especially the second time? Choose a date to check back."
+       ]
+      },
+      {
+       "kind": "html",
+       "html": "<p>Write the five lines somewhere you’ll see them again. Use invented details, and leave out names, case details, medical information and personnel records.</p>"
+      },
+      {
+       "kind": "tabs",
+       "heading": "The four moves",
+       "items": [
+        {
+         "label": "Notice",
+         "body": "<p><strong>Notice the assumption you’re about to act on.</strong></p><p>Catch the moment a reasonable-looking decision is about to rest on an assumption.</p><p>In the story:</p><ul><li>“Sounds like you could have the whole thing without me.”</li><li>The click of the record button.</li></ul>"
+        },
+        {
+         "label": "Ask",
+         "body": "<p><strong>Ask the person, or look at what actually happened.</strong></p><p>Choose a question that lets a person say what they want to do, what they want to keep and which part of an offer would help.</p><p>In the story:</p><ul><li>“What do you see yourself doing?”</li><li>“What would you like to keep just the way it is?”</li><li>“What part would actually help?”</li></ul>"
+        },
+        {
+         "label": "Adapt",
+         "body": "<p><strong>Adapt the practice, not the person.</strong></p><p>Change the note, the form or the arrangement so a person’s own words and role carry forward.</p><p>In the story:</p><ul><li>The recorder on a lower shelf.</li><li>Pat’s name where it says host.</li><li>The stand on the reservation.</li></ul>"
+        },
+        {
+         "label": "Review",
+         "body": "<p><strong>Review the effect, especially the second time.</strong></p><p>Check how a change worked the second time, and plan one change within your reach.</p><p>In the story:</p><ul><li>Reading the note back.</li><li>A sound check with the door closed.</li><li>A call after the second interview.</li></ul>"
+        }
+       ]
+      },
+      {
+       "kind": "accordion",
+       "heading": "Questions worth borrowing",
+       "items": [
+        {
+         "title": "Why this work matters",
+         "body": "<ul><li>Who keeps having to start over?</li><li>What was missing, and did we ever ask for it?</li><li>Who got a chance to explain, and how?</li></ul>"
+        },
+        {
+         "title": "Pat’s invitation",
+         "body": "<ul><li>What do you see yourself doing?</li><li>Which part would you like to lead?</li><li>Who would you like to have there?</li></ul>"
+        },
+        {
+         "title": "What matters to Pat",
+         "body": "<ul><li>What would you like to keep just the way it is?</li><li>Does this sound like you?</li><li>What did I leave out?</li></ul>"
+        },
+        {
+         "title": "What the record carries forward",
+         "body": "<ul><li>Where does the person’s own description go, and does it print?</li><li>What do you look for when you read your plan?</li><li>Who’s missing from the information altogether?</li></ul>"
+        },
+        {
+         "title": "Do you have a culture?",
+         "body": "<ul><li>What part would actually help?</li><li>What would you rather keep doing yourself?</li><li>What have I assumed about what helpful means here?</li></ul>"
+        },
+        {
+         "title": "A sense of place",
+         "body": "<ul><li>Where would you like to begin?</li><li>Who else should we hear from?</li><li>What should we know about how this has gone before?</li></ul>"
+        },
+        {
+         "title": "Minnesota Nice",
+         "body": "<ul><li>What would make that work?</li><li>What’s still open for discussion?</li><li>What did I actually see or hear?</li></ul>"
+        },
+        {
+         "title": "Listening across communities",
+         "body": "<ul><li>Who would you like involved, and when?</li><li>What do you want to do on your own?</li><li>What’s all right to share, and with whom?</li></ul>"
+        },
+        {
+         "title": "The next person who books the room",
+         "body": "<ul><li>What does the person leading this need to be able to do?</li><li>Who hears about the chance to lead, and how are people chosen?</li><li>Can you show me how a person’s own words get from the first entry to the final plan?</li></ul>"
+        },
+        {
+         "title": "An answer someone can use",
+         "body": "<ul><li>How would you like to receive the answer?</li><li>Can you tell what changed?</li><li>How would you reply if you couldn’t make a call?</li></ul>"
+        },
+        {
+         "title": "The second invitation",
+         "body": "<ul><li>What happened the second time?</li><li>What depended on someone remembering?</li><li>Who benefits, and who’s still waiting?</li></ul>"
+        }
+       ]
+      },
+      {
+       "kind": "html",
+       "heading": "Six equity goals, one story",
+       "html": "<p>Where each of the Aging and Disability Services Administration’s equity goals shows up in the lessons.</p><ul><li><strong>Community engagement.</strong> Let people shape the question while it’s still open.</li><li><strong>Eliminate disparities.</strong> Look at whose requests move forward, and whose priorities survive the handoff.</li><li><strong>Hiring and retention.</strong> Give people a way to see a future for themselves in the work.</li><li><strong>Learning and development.</strong> Make opportunities visible, explain how people are selected, and look at who takes part.</li><li><strong>Contracts and procurement.</strong> Ask vendors to show how a person’s own words travel from the original entry to the final plan.</li><li><strong>Communication and accessibility.</strong> Follow the message all the way to the point where someone needs to respond.</li></ul>"
+      },
+      {
+       "kind": "numbered",
+       "heading": "Bring it to your team",
+       "items": [
+        "Which of the four moves comes easiest to this team? Which one do we skip when we’re busy?",
+        "Think of one form, note or message we own. Where could a person’s own words drop out?",
+        "Who hears about our opportunities first? Who never hears?",
+        "What did we change in the last six months, and did anyone check how it went the second time?"
+       ]
+      },
+      {
+       "kind": "html",
+       "html": "<p>Fifteen minutes at your next meeting is enough. A fictional example can open the discussion while protecting the privacy of the people involved.</p>"
+      },
+      {
+       "kind": "statement",
+       "text": "“Where would you like to begin?”"
+      },
+      {
+       "kind": "html",
+       "heading": "Use it at work",
+       "html": "<p>Pick one of the five lines and write it today.</p><p><a href=\"/equity-policy\">DHS Equity Policy</a></p><p><a href=\"/courses/dhs-equity-analysis-toolkit\">DHS Equity Analysis Toolkit</a></p><p><a href=\"/courses/dc-i60-the-national-clas-standards\">The National CLAS Standards</a></p><p><a href=\"/r/community-minnesota\">Minnesota culture, a community brief</a></p><p><a href=\"/courses/bf-03-say-what-happened\">Say what happened</a></p>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

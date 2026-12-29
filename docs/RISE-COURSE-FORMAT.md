@@ -48,6 +48,26 @@ application's reading text was taken, from its commit `766b1831` of November 15,
 text exactly. Those 42 courses therefore show the wording this application already publishes; bringing the newer
 wording in is a separate import decision (it changes the reading snapshots and the reviewed editorial revisions).
 
+### Courses written in this repository
+
+A course can also be written here, straight in the Rise format, with no pack behind it. It is one JSON file in
+`data/kb/source/authored-courses/` (`lib/kb/authored-courses.ts` holds the schema and the loader): a title, a summary,
+a cover, what a person will be able to do, sources, and lessons made of the block kinds above. `npm run kb:build`
+adds it to the catalog the same way as an added pack course (`/courses/<id>`, shown at `/r/<slug>`), builds each
+lesson's reading from the very blocks it is shown with (the summary first), and prepares its file under `data/rise/`.
+
+To add one: write the file, register it in `lib/kb/authored-courses.ts`, place it in a block (`data/blocks/`), give it
+its workforce tags and area (`data/workforce/`), and, where a picture was made for a page, name it in
+`lib/kb/resource-images.ts`. The loader refuses markup outside the allow-list, a check without exactly one marked
+answer, a practice situation with no recommended response, and two lessons with one title. Links inside a lesson are
+followed only when they are the address of a published record (`lib/kb/source-links.ts`), so use those addresses.
+
+The first is "What Brings Us Here" (`what-brings-us-here`, December 29, 2026): eleven story lessons and a closing
+lesson, converted from the narrated lesson of the same name. Each story lesson holds the narration as written, one
+practice situation with a reply to every choice, questions to borrow, a step for four kinds of work and a step to
+try. The practice situations, checks and replies were written for this course and have not had program review yet.
+It has no narration: the catalog view has no player, and the recording stays with the narrated lesson.
+
 ### When a page uses the Rise view, and when it keeps the reading view
 
 A lesson is shown from its blocks only while the published text is exactly the text those blocks were checked
