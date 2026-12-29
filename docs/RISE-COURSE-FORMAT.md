@@ -68,6 +68,25 @@ practice situation with a reply to every choice, questions to borrow, a step for
 try. The practice situations, checks and replies were written for this course and have not had program review yet.
 It has no narration: the catalog view has no player, and the recording stays with the narrated lesson.
 
+### A course shown in the Rise view outside the catalog
+
+"A walk through the program" (December 29, 2026) is One DSD's front page in twelve stops. It is the second of the
+four parts that introduce the program, in the owner's order: the introduction, the walk through, "What Brings Us
+Here", and the community briefs (`components/introduction-path.tsx`, shown on `/program-introduction`).
+
+It is not a catalog record. Its pages are `/program-introduction/walkthrough` and one page for each stop, drawn
+with the same Rise components from `data/program-walkthrough-course.json` (`lib/program/walkthrough.ts`). Nothing
+is loaded into the database for it, so it needs no indexing, and it is One DSD's alone, like the tour at
+`/walkthrough`. Each stop holds the narration as written for recording, one practice situation with a reply to
+every choice, three points to keep and something to open.
+
+A tour has to point at the program's own pages. A lesson's links are otherwise followed only when they are a
+published record's address; `lib/kb/application-pages.ts` lists the pages of the application that are followed
+too, and a test holds that each one exists. Catalog lessons are unchanged: their links still come from published
+records alone.
+
+It has no narration yet. The words are the recording script, one take for each stop.
+
 ### When a page uses the Rise view, and when it keeps the reading view
 
 A lesson is shown from its blocks only while the published text is exactly the text those blocks were checked
