@@ -72,14 +72,14 @@ function Practice({ module: m, storage }: { module: DevelopmentModule; storage: 
     setNotice("This module's draft and returned feedback have been cleared from this tab.");
   }
   return <div>
-    <section id="practice"><h2>Try the decision</h2><p className="development-kicker">Fictional learning situation</p><p>{m.case}</p><p className="development-note">{m.dsd}</p>
+    <section id="practice"><h2>Try the decision</h2><p className="development-kicker">Fictional scenario</p><p>{m.case}</p><p className="development-note">{m.dsd}</p>
       <fieldset><legend>{m.question}</legend>{m.choices.map((c, i) => <label className="development-choice" key={c.text}><input type="radio" name={`${uid}-choice`} checked={draft.choice === i} onChange={() => update({ choice: i })} /><span>{c.text}</span></label>)}</fieldset>
-      {draft.choice !== null ? <div className="development-feedback" role="status"><h3>Consider this response</h3><p>{m.choices[draft.choice].feedback}</p><p>You can compare another response, too.</p></div> : null}
+      {draft.choice !== null ? <div className="development-feedback" role="status"><h3>Consider this response</h3><p>{m.choices[draft.choice].feedback}</p></div> : null}
       <button type="button" onClick={() => update({ revealed: !draft.revealed })} aria-expanded={draft.revealed} aria-controls={`${uid}-perspective`}>{draft.revealed ? "Hide the additional perspective" : "Consider another perspective"}</button>
       <div id={`${uid}-perspective`} hidden={!draft.revealed}><h3>What changes your judgment?</h3><p>{m.reveal}</p></div>
-      <label htmlFor={`${uid}-response`}>Rehearse and revise your response</label><p>{m.rehearsal}</p><textarea id={`${uid}-response`} maxLength={5000} value={draft.response} onChange={e => update({ response: e.target.value })} />
+      <label htmlFor={`${uid}-response`}>Try your wording</label><p>{m.rehearsal}</p><textarea id={`${uid}-response`} maxLength={5000} value={draft.response} onChange={e => update({ response: e.target.value })} />
     </section>
-    <section className="development-work" id="work-tool"><h2>{m.tool.title}</h2><p>Use an example without identifying details. {storage.shared ? "Download a copy before you leave if you’d like to keep this draft." : "Your draft stays in this browser tab. Keep it in your journal or download a copy."} If you choose feedback from Ask, you can review your draft before sending it.</p>
+    <section className="development-work" id="work-tool"><h2>{m.tool.title}</h2><p>Use an example without identifying details. {storage.shared ? "Download your draft before leaving to keep it." : "This tab holds your draft. Save it in your journal or download it."} Ask lets you review before sending.</p>
       <label htmlFor={`${uid}-role`}>Apply this at your level of responsibility</label><select id={`${uid}-role`} value={draft.role} onChange={e => update({ role: e.target.value })}>{RESPONSIBILITIES.map(r => <option key={r.id} value={r.id}>{r.title}</option>)}</select><p>{role.task}</p>
       {draft.role === "program" || draft.role === "executive" ? <p className="development-note"><strong>Extend the work:</strong> {m.advanced}</p> : null}
       <details><summary>See an example</summary><p>{m.tool.example}</p></details>
@@ -87,7 +87,7 @@ function Practice({ module: m, storage }: { module: DevelopmentModule; storage: 
       <h3>Use it in your work</h3><p>{m.transfer}</p><p>Confirm the required authority and support before changing an actual process.</p>
       <label htmlFor={`${uid}-review`}>Return to what happened</label><p>{m.review}</p><textarea id={`${uid}-review`} maxLength={5000} value={draft.review} onChange={e => update({ review: e.target.value })} />
       {feedback ? <details open><summary>Feedback brought back from Ask</summary><AskFeedbackContent feedback={feedback} /><p>Review suggestions against the relevant evidence and responsible decision process before acting.</p></details> : null}
-      <div className="development-actions"><button type="button" onClick={askForReview}>Ask for feedback on this draft</button>{storage.shared ? null : <button type="button" onClick={keepInJournal}>Keep in my journal</button>}<button type="button" onClick={downloadWord} disabled={exporting}>{exporting ? "Preparing Word draft…" : "Download Word draft"}</button><button type="button" onClick={() => download(new Blob([workText()], {type:"text/plain;charset=utf-8"}), `${m.id}-practice.txt`)}>Download text draft</button><button type="button" onClick={clear}>Clear this module's draft</button></div>
+      <div className="development-actions"><button type="button" onClick={askForReview}>Ask for feedback</button>{storage.shared ? null : <button type="button" onClick={keepInJournal}>Keep in my journal</button>}<button type="button" onClick={downloadWord} disabled={exporting}>{exporting ? "Preparing Word draft…" : "Download Word draft"}</button><button type="button" onClick={() => download(new Blob([workText()], {type:"text/plain;charset=utf-8"}), `${m.id}-practice.txt`)}>Download text draft</button><button type="button" onClick={clear}>Clear this draft</button></div>
       <p role="status">{notice}</p>
     </section>
   </div>;

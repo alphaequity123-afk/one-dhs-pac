@@ -1,3 +1,4 @@
+import { unitId } from "@/lib/unit";
 import type postgres from "postgres";
 
 /** Discovery policy only. Published status and source access stay intact.
@@ -13,6 +14,6 @@ export const BACKGROUND_COLLECTIONS = ["disability-services-policies", "program-
 // `includeReferences` is kept so existing callers compile; both settings now give the same full catalog.
 export function staffVisible(db: postgres.Sql, alias = "r", _includeReferences = false) {
   if (!/^[a-z_]+$/.test(alias)) throw new Error("Invalid resource alias");
-  return db.unsafe(`not exists (select 1 from resources staff_source
+  return db.unsafe(`${unitId()==="dsd" ? alias+".title !~* 'podcast transcript' and " : ""}not exists (select 1 from resources staff_source
     where staff_source.id = coalesce(${alias}.parent_id, ${alias}.id) and (staff_source.title ~* 'Water We Swim In' and staff_source.slug <> 'workplace-water-reflection'))`);
 }

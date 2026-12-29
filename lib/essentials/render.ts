@@ -215,21 +215,22 @@ export function render(view: View, options: Options = {}) {
   const waysIn = hub.waysIn?.length
     ? `<section class="section" id="ways-in"><h2>More ways in</h2><ul class="rows">${rows(hub.waysIn)}</ul></section>`
     : "";
+  const decisions = view === "work" ? `<section class="section" id="decisions" tabindex="-1"><h2>What do you need to decide?</h2><ul class="rows">${rows([["Case management · Follow up on a support request", "#pac-act-access"],["Policy · Review a proposed service change", "/equity-review"],["Supervision · Offer a chance to lead across shifts", "#pac-act-lead"]])}</ul><p>${link("Find another decision", "#start-decision")} · ${link("Choose a role", "#roles")}</p></section>` : "";
   const roles =
     view === "work"
-      ? `<section class="section" id="roles"><h2>Choose a role</h2><ul class="rows">${rows(JOB_FAMILIES.map((f) => [f.title, "/work?family=" + f.id]))}</ul></section>`
+      ? `<details class="section" id="roles"><summary>Choose a role</summary><ul class="rows">${rows(JOB_FAMILIES.map((f) => [f.title, "/work?family=" + f.id]))}</ul></details>`
       : "";
   const tasks =
     view === "home"
       ? `<section class="section" id="tasks" tabindex="-1"><h2>What are you working on?</h2>${taskRows(rows, [
+            ["Make a disability services decision", "/practice/disability"],
             ["Plan a community meeting", "/minnesota-communities/prepare"],
             ["Write a notice", "/practice/plain-language"],
             ["Support my team", paths.leadership],
-            ["Review a decision for equity", "/learn/equity-toolkit"],
-            ["Find learning for my role", paths.work],
+            ["Review a decision for equity", "/equity-review"],
+            ["Find learning for my role", "/learn?view=role#roles"],
             ["Ask a question", "/ask"],
             ["Start a new role", "/onboarding"],
-            ["Read the introduction", "/program-introduction"],
             ["Find a planning tool", "/learn/tools"],
             ["Prepare for a conversation", "/culture-navigator"],
             ["Check the Culture Calendar", "/calendar"],
@@ -260,14 +261,15 @@ export function render(view: View, options: Options = {}) {
     "program-menu",
     "Menu",
     `<nav aria-label="Program"><ul class="results">${rows([
-      ...navigation.map(([key, label]) => [label, navPath(key)]),
+      ["Begin with equity", paths.start],
+      ["Culture Navigator", "/culture-navigator"],
       ["One DSD Team", "/one-dsd/team"],
       ["Amplify Equity", paths.amplify],
-      ["Begin with equity", paths.start],
-      ["Navigator", "/culture-navigator"],
+      ["Culture Calendar", "/calendar"],
+      ["How to use this site", "/user-guide"],
       ["Audio library", "/audio-library"],
       ["Support", "/support"],
-    ])}</ul></nav>`,
+    ])}</ul><ul class="results menu-small">${rows(navigation.filter(([key]) => ["areas","leadership","workplace","topics"].includes(key)).map(([key,label]) => [label,navPath(key)]))}</ul><details><summary>Show main navigation</summary><ul class="results">${rows(navigation.map(([key,label]) => [label,navPath(key)]))}</ul></details></nav>`,
   );
   const media = dialog(
     "recordings",
@@ -359,7 +361,7 @@ export function render(view: View, options: Options = {}) {
  <p>${esc(hub.lead)}</p><a class="primary" href="${href(target)}">${cta}</a>${goalsLine(view, "dsd", href, esc)}</div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${tasks}${view === "home" && !portable ? '<div id="personal-welcome" data-private></div>' : ""}${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dsd", href, esc) : ""}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" ? application(view, true, href, esc) : ""}
+ <div class="wrap content">${tasks}${decisions}${view === "home" && !portable ? '<div id="personal-welcome" data-private></div>' : ""}${view === "learn" ? application(view, true, href, esc) : ""}${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dsd", href, esc) : ""}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" && view !== "learn" ? application(view, true, href, esc) : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>

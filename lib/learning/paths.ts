@@ -8,8 +8,8 @@ export type LearningPath = { id: string; title: string; summary: string; familie
 // Family examples come from data/workforce/dhs-workforce-and-job-competencies.txt.
 export const ROLE_TERMS: Record<JobFamilyId, string[]> = {
   "technology-partners": ["MNIT", "software engineer", "developer", "product", "UX", "designer", "IT", "security", "infrastructure", "accessibility"],
-  executive: ["commissioner", "deputy", "assistant commissioner", "inspector general"],
-  managers: ["Human Services Manager", "division director", "program manager"],
+  executive: unitId() === "dsd" ? ["DSD leadership", "division leadership"] : ["commissioner", "deputy", "assistant commissioner", "inspector general"],
+  managers: unitId() === "dsd" ? ["manager", "management", "program manager"] : ["Human Services Manager", "division director", "program manager"],
   supervisors: ["Human Services Supervisor", "program supervisor", "team supervisor"],
   "policy-program": ["policy analyst", "program analyst", "Human Services Program Representative", "Program Specialist", "Program Consultant"],
   "licensing-integrity": ["licensor", "investigator", "auditor", "background studies", "program integrity"],

@@ -64,11 +64,11 @@ export default function EquityToolkitResources() {
       <ul className="toolkit-resources">{resources.map(resource => <li key={resource.href}><h3><Link href={resource.href}>{resource.title}</Link></h3><p>{resource.text}</p></li>)}</ul>
     </section>
 
-    <section id="toolkit-podcast" className="toolkit-section" aria-labelledby="toolkit-podcast-title">
+    {!dsd && <section id="toolkit-podcast" className="toolkit-section" aria-labelledby="toolkit-podcast-title">
       <h2 id="toolkit-podcast-title">Listen to the companion</h2>
       <p className="reading">A conversation about the DHS Equity Policy and the toolkit, with a full transcript. It plays in the audio library.</p>
       <p><Link href="/audio-library#podcast-equity-toolkit">Listen to the companion podcast</Link></p>
-    </section>
+    </section>}
 
     <section id="toolkit-context" className="toolkit-section" aria-labelledby="toolkit-context-title">
       <h2 id="toolkit-context-title">Connect the analysis with your wider work</h2>

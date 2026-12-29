@@ -7,7 +7,7 @@ const text = (key: string) => { const value = PRACTICE_WORDING[key]; return type
 const list = (key: string) => { const value = PRACTICE_WORDING[key]; return Array.isArray(value) ? value : []; };
 
 /** A practice decision in five steps: choose an approach and see what it brings into view. Nothing is saved or sent. */
-export function ToolkitPractice() {
+export function ToolkitPractice({ dsd = false }: { dsd?: boolean }) {
   const prefix = useId();
   const stageHeading = useRef<HTMLHeadingElement>(null);
   const [stageIndex, setStageIndex] = useState(0);
@@ -26,7 +26,7 @@ export function ToolkitPractice() {
     <p>{text("roleIntro")}</p>
     <select aria-labelledby={`${prefix}-role`} value={role} onChange={event => setRole(event.target.value)} style={{ minHeight: 44, maxWidth: "100%" }}>
       <option value="">{text("noRoleLabel")}</option>
-      {WORK_ROLES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      {WORK_ROLES.map(([id, label]) => <option key={id} value={id}>{dsd && id === "leadership" ? "DSD Leadership Team" : dsd && id === "management" ? "DSD Management Team" : label}</option>)}
     </select>
     <div role="status" aria-live="polite">{role ? <p className="notice">{roleContext(role)}</p> : null}</div>
 

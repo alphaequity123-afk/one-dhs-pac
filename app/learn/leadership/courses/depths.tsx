@@ -21,8 +21,7 @@ export default function Depths({
     <section className="lo-depths" aria-labelledby={id}>
       <h2 id={id}>The lesson</h2>
       <p>
-        Start with the Brief reading. Working adds the evidence and how to
-        apply it. Full adds the limits, harder cases and the research detail.
+        Brief covers the essentials. Working adds evidence and practice. Full explores harder cases and research.
       </p>
       <div role="tablist" aria-label="Reading depth" className="lo-depth-tabs">
         {LEVELS.map(([key, label]) => (

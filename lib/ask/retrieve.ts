@@ -1,3 +1,4 @@
+import { unitId } from "@/lib/unit";
 import { namedPracticeEvidence } from "../workplace/named-practice-evidence";
 import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
 import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
@@ -80,6 +81,7 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     left join resources parent on parent.id = r.parent_id
     left join resource_catalog_classification classification on classification.resource_id=coalesce(r.parent_id,r.id)
     where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
+      and (${unitId()!=="dsd"} or r.title !~* 'podcast transcript')
       and ${db.unsafe(`not (${WATER_COURSE_SQL})`)}
     order by s.score desc`;
   const found: RetrievedPassage[] = rows.map(row => ({

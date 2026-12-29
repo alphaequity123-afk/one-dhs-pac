@@ -1,3 +1,4 @@
+import DsdOrientation from "./dsd";
 import Link from "next/link";
 import { ProgramIntroduction } from "@/components/program-introduction";
 import { currentUnit } from "@/lib/unit";
@@ -19,6 +20,7 @@ export const metadata = {
  */
 export default function ProgramIntroductionPage() {
   const unit = currentUnit();
+  if (unit.id === "dsd") return <DsdOrientation />;
   return <div className="shell introduction-page">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › An introduction to the program</nav>
     <header>
@@ -47,13 +49,6 @@ export default function ProgramIntroductionPage() {
     </details>
     {/* One plain line in view, outside the narrated segments and the closed note above (BLUEPRINT.md, move 3). */}
     <SixGoalsLine className="introduction-goals-line" />
-    {unit.id === "dsd" ? (
-      <section className="introduction-note" aria-labelledby="dsd-equity-practice">
-        <h2 id="dsd-equity-practice">Equity in practice</h2>
-        <p>A team reports that 90% finished online. Who is missing from that count? Examine the evidence and practice using the DHS Equity Analysis Toolkit.</p>
-        <p><a href="/dsd-equity-practice.html?v=20261220">Start the practice case</a> · About 20 minutes · Fictional data</p>
-      </section>
-    ) : null}
     <ProgramIntroduction />
   </div>;
 }

@@ -20,6 +20,7 @@ export default async function ToolkitPracticePage() {
   return <div className="shell">
     <p className="crumbs"><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> › Practice</p>
     <h1>Practice with the Equity Analysis Toolkit</h1>
+      {dsd ? <p><Link href="/equity-review">Review a decision</Link> · <Link href="/learn/equity-in-practice#quarterly-reporting">Connect findings to quarterly reporting</Link></p> : null}
     <p className="reading">Explore an example, or work through a question of your own. Keep your analysis, useful resources, and next steps together.</p>
     <ResourceDownloads slug="dhs-equity-analysis-toolkit" title="DHS Equity Analysis Toolkit" noun="toolkit" share="/learn/equity-toolkit/practice" />
     <details className="toolkit-supporting" open>
@@ -28,13 +29,12 @@ export default async function ToolkitPracticePage() {
     </details>
     <details className="toolkit-supporting" id="try-a-practice-decision">
       <summary>Try a practice decision</summary>
-      <ToolkitPractice />
+      <ToolkitPractice dsd={dsd} />
     </details>
     <details className="toolkit-supporting">
       <summary>Work through your decision</summary>
       <p className="reading">When you have a real decision in hand, choose a tool for the stage your work is at, record your notes and download a copy. Use a general description of the work and leave out names, case details and other confidential information.</p>
       <p><Link className="button" href="/practice/analysis-toolkit">Open the analysis toolkit</Link></p>
-      {dsd ? <p><Link href="/equity-review">Or choose an in-depth review in the One DSD equity review</Link></p> : null}
     </details>
     <details className="toolkit-supporting" id="toolkit-resources">
       <summary>Toolkit and related resources</summary>

@@ -8,7 +8,7 @@ import "@/components/equity-toolkit/equity-toolkit.css";
 
 export const metadata: Metadata = {
   title: "Review a policy, process, or service change",
-  description: "Understand who is affected, bring missing perspectives into the discussion, and compare practical options before deciding.",
+  description: "Every equity review considers intersectionality. How might disability, race, gender, language and other parts of a person’s life interact with this decision? Compare options with people affected, then check whose access improved and who still faces barriers.",
 };
 
 /** Addresses the original application still serves are plain links, so the browser opens them as whole pages. */
@@ -25,7 +25,7 @@ export default function EquityReviewPage() {
   return <article className="shell">
     <p className="crumbs"><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> › Equity review</p>
     <h1>Review a policy, process, or service change</h1>
-    <p className="reading">Understand who is affected, bring missing perspectives into the discussion, and compare practical options before deciding.</p>
+    <p className="reading">Every equity review considers intersectionality. How might disability, race, gender, language and other parts of a person’s life interact with this decision? Compare options with people affected, then check whose access improved and who still faces barriers.</p>
     <ResourceDownloads slug="equity-review" title="Review a policy, process, or service change" noun="page" download="/api/downloads/page?path=%2Fequity-review" share="/equity-review" />
     <section aria-labelledby="review-options">
       <h2 id="review-options">Choose a review</h2>

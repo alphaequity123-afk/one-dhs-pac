@@ -1,3 +1,4 @@
+import review from "@/lib/learning/dsd-review.json";
 import { BlackMinnesotans } from "@/components/black-minnesotans";
 import { InPractice } from "@/components/in-practice";
 import { BriefPractice } from "@/components/brief-practice";
@@ -71,7 +72,22 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   if (developmentHref) permanentRedirect(developmentHref);
   const leadership = deepCourse((await params).slug);
   if (leadership) permanentRedirect(leadershipCourseHref(leadership.id));
-  if (!databaseConfigured()) return <Unavailable what="This resource" />;
+  if (!databaseConfigured()) {
+    if (currentUnit().id === "dsd") {
+      const readings = (await import("@/data/reference-pages/dsd-course-excerpts.json")).default;
+      if (Object.hasOwn(readings, requestedSlug)) {
+        const entry = readings[requestedSlug as keyof typeof readings];
+        const collection = /^(dc-l31-|dc-s94-)/.test(requestedSlug) ? "policy-data-decisions" : /^(di-|dc-s1|ipe-19-)/.test(requestedSlug) ? "disability-access" : /^dc-s2/.test(requestedSlug) ? "services-choice-system" : "culture-language";
+        return <article className="shell">
+          <a href={"/learn/collections/" + collection}>Back to the collection</a>
+          <h1>{entry.title}</h1>
+          <p className="reading">Reading notes. The full interactive course requires the catalog connection.</p>
+          {entry.parts.map((text, index) => <p key={index} className="reading">{text}</p>)}
+        </article>;
+      }
+    }
+    return <Unavailable what="This resource" />;
+  }
   const loaded = await getPublishedResource((await params).slug);
   if (!loaded) notFound();
   if(loaded.slug!==requestedSlug)permanentRedirect(`/r/${loaded.slug}`);
@@ -110,7 +126,10 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const sourceLinks = await publishedSourceLinks(resource.body);
   // Catalog courses read as Rise-style lessons (owner direction 2026-12-20) while the published text is the text the
   // lesson blocks were checked against; an edited lesson, or one without blocks, keeps the reading view below.
-  const riseFile = !community && (resource.kind === "course" || resource.kind === "lesson") ? riseCourseFile(resource.legacy_href) : null;
+  const dsd = currentUnit().id==="dsd";
+  const decision = dsd && review.find(x=>x.slug===(resource.parent_slug||resource.slug));
+  const modules = dsd ? review.filter(x=>x.target===resource.slug && x.action==="Consolidate") : [];
+  const riseFile = !(decision && decision.action==="Read only") && !community && (resource.kind === "course" || resource.kind === "lesson") ? riseCourseFile(resource.legacy_href) : null;
   const riseParent = resource.kind === "lesson" ? resource.parent_id : resource.id;
   // If the lesson list cannot be read, the page stays in the reading view rather than failing.
   const riseLessons = riseFile && riseParent ? await publishedChildrenWithHash(riseParent).catch(() => []) : [];
@@ -174,7 +193,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
     <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
-    {resource.kind === "course" ? <CoursePodcast slug={resource.slug} title={resource.title} /> : null}
+    {!dsd && resource.kind === "course" ? <CoursePodcast slug={resource.slug} title={resource.title} /> : null}
     {resource.slug === "dc-t23-writing-a-team-agreement" && <AgreementSlips unit={currentUnit().id} />}
     {resource.slug === "dc-t14-welcoming-new-team-members" && <NewcomerConversations unit={currentUnit().id} />}
     {resource.parent_slug === "dc-t14-welcoming-new-team-members" && <p><Link href={`/r/dc-t14-welcoming-new-team-members${sequenceQuery}#newcomer-conversations`}>Use the newcomer conversations guide</Link></p>}
@@ -195,6 +214,8 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       : resource.kind === "course" || resource.kind === "lesson"
         ? <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} objectiveShown={!intro.rest} />
         : null}
+    {decision && (decision.target ? <p className="note">{decision.action==="Archive"?"Archived course. Current course":"Part of"} <Link href={"/r/"+decision.target}>{decision.name}</Link></p> : <p className="meta">Supporting reading</p>)}
+    {modules.length>0 && <details className="transcript"><summary>Related modules ({modules.length})</summary><ul>{modules.map(m=><li key={m.slug}><Link href={"/r/"+m.slug}>{m.title}</Link></li>)}</ul></details>}
     {riseCourse ? <RiseCourseOverview course={riseCourse} /> : children.length ? <>
       <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
       <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p></li>)}</ol>

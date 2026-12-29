@@ -224,8 +224,8 @@ export const hubs: Record<View, Hub> = {
     title: "Your work",
     section: "One DSD",
     image: "plan",
-    lead: "Choose a role or a decision. Find a practical step you can take and a way to check whether it helped.",
-    action: ["Choose a role", "#roles"],
+    lead: "Decide who will follow up. Check with the person whether support arrived and made a difference in daily life.",
+    action: ["Find a decision", "#decisions"],
     group: "Tools for everyday decisions",
     cards: [
       [
@@ -234,7 +234,6 @@ export const hubs: Record<View, Hub> = {
         "/onboarding",
         "team",
       ],
-      toolkit,
       [
         "Plain language",
         "Practice writing a notice people can use.",
@@ -251,10 +250,16 @@ export const hubs: Record<View, Hub> = {
     title: "Learn",
     section: "Learning pathways",
     image: "learn",
-    lead: "Learning for the work you do. Choose a task, a role or a course to practice a decision you face at work.",
+    lead: "Explore how disability, race, gender and culture intersect in access to services.",
     action: ["Browse all courses", "/learn?browse=all"],
     group: "Find your next course",
     cards: [
+      [
+        "Disability and access",
+        "Explore disability rights, inclusion and communication.",
+        "/learn/collections/disability-access",
+        "lead",
+      ],
       // The owner's narrated slide courses (2026-12-22; lib/courses/slides.ts).
       ["Cultural Humility", "Ask what an experience means to someone, and check your assumptions.", "/learn/cultural-humility", "listen"],
       ["DHS Equity Analysis Toolkit", "Follow one DHS team through the six steps, then use them yourself.", "/learn/equity-toolkit/course", "team"],
@@ -268,14 +273,8 @@ export const hubs: Record<View, Hub> = {
         "plan",
       ],
       [
-        "Disability and access",
-        "Explore disability rights, inclusion and communication.",
-        "/learn/collections/disability-access",
-        "lead",
-      ],
-      [
         "Racism and anti-racism",
-        "Examine patterns and practice a response.",
+        "Consider how racism can affect access to disability services.",
         "/learn/racism-and-antiracism",
         "conversation",
       ],
@@ -449,7 +448,7 @@ export const hubs: Record<View, Hub> = {
     title: "Everyday practice",
     section: "One DSD Workplace",
     image: "plan",
-    lead: "Try a decision about services, partnerships or your workplace. See how each choice affects the people involved.",
+    lead: "Compare ways to respond when a support plan misses what someone needs. See who gets a say and what each choice makes possible.",
     action: ["Choose a situation", "#apply-title"],
     group: "Practice a decision",
     cards: [],

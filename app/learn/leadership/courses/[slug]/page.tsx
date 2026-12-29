@@ -1,3 +1,4 @@
+import { unitId } from "@/lib/unit";
 import { InPractice } from "@/components/in-practice";
 import Image from "next/image";
 import Link from "next/link";
@@ -167,7 +168,7 @@ export default async function CoursePage({ params }: Props) {
               ))}
           </ul>
         </details>
-        {podcast && (
+        {unitId() !== "dsd" && podcast && (
           <section className="lo-band">
             <h2>Two perspectives</h2>
             <h3>{podcast.title}</h3>

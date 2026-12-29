@@ -15,19 +15,22 @@ export function briefGoals(view: View, division: boolean, href: (path: string) =
       AREAS.map(a => '<li><a href="' + target(a.id) + '">' + esc(a.title) + '</a></li>').join("") + '</ul></details>';
   }
   const ordered = [...AREAS].sort((a,b) => Number(b.id === focus) - Number(a.id === focus));
-  const rows = ordered.map(a => {
+  const areas = ordered.map(a => {
     const l = lenses[a.id];
     const examples = activities.filter(x => x[2] === a.id).map(([title, page,, status]) =>
       '<li>' + esc(title) + ' · ' + esc(status) + ' (p. ' + page + ')</li>').join("");
     return '<details><summary id="decision-' + a.id + '">' + esc(a.title) + '</summary><div class="case"><h3>Learn · ' +
       esc(l.value) + '</h3><p>' + esc(l.goals.map(g => goals[g]).join(" · ")) +
-      '</p><p><a href="' + href(paths.communities) + '">Explore community stories</a> and ask whose perspective is missing.</p><h3>Practice</h3><p>' +
+      '</p><h3>Practice</h3><p>' +
       esc(l.practice) + '</p><details class="choice"><summary>Compare your approach</summary><p>' + esc(l.act) +
-      '</p></details><h3>Act</h3><p>Agree on a next step, who will follow up and when. ' + esc(l.check) +
-      '</p><p><a href="' + href("/learn/equity-toolkit") + '">Use the Equity Analysis Toolkit</a> to examine options with the people affected.</p>' +
+      '</p></details><h3>Check the outcome</h3><p>' + esc(l.check) +
+      '</p>' +
       (examples ? '<details><summary>Related budget activities and handoffs</summary><ul>' + examples + '</ul></details>' : '') + '</div></details>';
-  }).join("");
+  });
+  const rows = division && areas.length > 1
+    ? areas[0] + '<details id="other-work-areas"><summary>Explore ' + (areas.length - 1) + ' other work areas</summary><div class="practice-list">' + areas.slice(1).join("") + '</div></details>'
+    : areas.join("");
   return '<section class="section" id="brief-goals"><h2>Bring a community brief to your work</h2><p>' + connection +
-    '</p><p>These examples connect agency goals to everyday decisions. Confirm your team’s priorities and check the <a href="https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf">DHS Equity Policy (PDF)</a> for required review.</p><div class="practice-list">' +
+    '</p><p><a href="' + href(paths.communities) + '">Explore community stories</a> and ask how disability, race, gender and other circumstances interact in this decision. Compare options with people affected using the <a href="' + href("/learn/equity-toolkit") + '">Equity Analysis Toolkit</a>. Record the agreed change, who will follow up and when.</p><div class="practice-list">' +
     rows + '</div><details><summary>How to use these connections</summary><p>These are suggested learning connections. They do not assign program ownership. Historical entries help with referrals. DCYF means the Department of Children, Youth, and Families.</p><p><a href="' + strategySource + '">Agency strategy (PDF)</a> · <a href="' + budgetSource + '">State budget activity descriptions (PDF)</a></p></details></section>';
 }

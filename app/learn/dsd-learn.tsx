@@ -1,3 +1,5 @@
+import pathways from "@/lib/learning/dsd-pathways.json";
+import review from "@/lib/learning/dsd-review.json";
 import { PageBand } from "@/components/page-band";
 import Link from "next/link";
 import { MovedNote, movedKind } from "@/components/moved-note";
@@ -17,11 +19,18 @@ import { learningCatalog, learningCounts, pathwayCourses, COURSE_PAGE_SIZE } fro
 export type Query = Record<string, string | string[] | undefined>;
 
 export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> }) {
-  if (!databaseConfigured()) return <><Unavailable what="The course catalog" /><div className="shell"><Link href="/learn/leadership">Open the leadership development program</Link></div></>;
   const params = await searchParams;
   const value = (key: string) => typeof params[key] === "string" ? params[key] as string : "";
   const family = JOB_FAMILIES.find(f => f.id === value("family"));
   const task = LEARNING_PATHS.find(p => p.id === value("task"));
+  if (!databaseConfigured()) return <div className="shell">
+    <h1>{task?.title ?? family?.title ?? "Learn"}</h1>
+    {task ? <><p>{task.summary}</p><ol>{task.steps.map(step => <li key={step.slug}>{step.purpose}</li>)}</ol>
+      <Link href={task.practice.href}>{task.practice.title}</Link></> :
+      value("view") === "role" && !family ? <LearningRoleFinder /> : <LearningPathways family={family?.id} />}
+    <Unavailable what="The course catalog" />
+    <Link href="/learn/leadership">Open the leadership development program</Link>
+  </div>;
   const tier = TIERS.find(t => t.id === value("tier"))?.id;
   const [areas, counts] = await Promise.all([outcomeAreas(), learningCounts()]);
   const area = areas.find(a => a.id === value("outcome"));
@@ -31,6 +40,13 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
   const view = value("view") === "role" ? "role" : value("view") === "topic" ? "topic" : "task";
   const invalid = Boolean(value("family") && !family || value("task") && !task || value("tier") && !tier || value("outcome") && !area);
   const selected = { family: family?.id, q, tier, outcome: area?.id, browse: "all" };
+  const grouped = new Map<string, typeof pathways>();
+  for(const item of [...pathways].reverse()){
+    if(q && !(item.group+" "+item.title).toLowerCase().includes(q.toLowerCase())) continue;
+    if(!grouped.has(item.group)) grouped.set(item.group,[]);
+    grouped.get(item.group)!.unshift(item);
+  }
+  const readings = review.filter(x=>x.action==="Read only" && (!q || (x.title+" "+x.topic).toLowerCase().includes(q.toLowerCase())));
   const catalog = browsing ? await learningCatalog({ q, tier, outcome: area?.id, family: family?.id, page: /^\d{1,6}$/.test(value("page")) ? Number(value("page")) : 1 }) : null;
   const steps = task ? await pathwayCourses(task.steps.map(s => s.slug)) : [];
   const heading = task?.title || (browsing ? area?.title || "Browse courses" : family?.title || "Learning that supports choice and belonging");
@@ -78,6 +94,10 @@ export async function DsdLearn({ searchParams }: { searchParams: Promise<Query> 
       <p className="meta">{[area?.title, tier ? tierLabel(tier) : "All levels", family ? `${family.title} recommendations first` : "All roles"].filter(Boolean).join(" · ")}</p>
       <p><Link href={learningHref({ family: family?.id, browse: "all" })}>Clear filters</Link> · <Link href="/learn">Choose a role or task</Link></p>
       <details className="learning-levels"><summary>Choosing a level for your learning</summary><p>Foundational courses introduce key concepts and context. Intermediate courses focus on applying those ideas in practice. Advanced courses examine complex decisions and organizational responsibilities. Choose the level that fits what you want to learn; it does not depend on your job title.</p></details>
+      {!area && !tier && grouped.size>0 ? <details className="transcript" open={!!q}><summary>Learning pathways and role examples</summary>
+        {Array.from(grouped,([group,items])=><details key={group}><summary>{group}</summary>{group==="Leadership styles and equity" ? <p><Link href="/learn/leadership?full=1#style-courses">Compare leadership styles</Link> when deciding who has a say in a change to disability supports. Check whose requests were acted on across disability, race and gender.</p> : null}<ul>{items.map(item=><li key={item.slug}><Link prefetch={false} href={item.href}>{item.title}</Link></li>)}</ul></details>)}
+      </details> : null}
+      {!family && !area && !tier && readings.length>0 ? <details className="transcript"><summary>Supporting readings ({readings.length})</summary><ul>{readings.map(x=><li key={x.slug}><Link href={"/r/"+x.slug}>{x.title}</Link></li>)}</ul></details> : null}
       {catalog.total ? <><p className="meta">Showing {(catalog.page - 1) * COURSE_PAGE_SIZE + 1}–{Math.min(catalog.page * COURSE_PAGE_SIZE, catalog.total)} of {catalog.total}</p><ul className="list">{catalog.courses.map(c => <li key={c.slug}><h3><Link href={`/r/${c.slug}`}>{c.title}</Link></h3><div>{c.tier ? <span className={`pill ${c.tier}`}>{tierLabel(c.tier)}</span> : null}{c.written_for && family ? <span className="pill">Written for {family.title}</span> : null}</div><p>{c.summary}</p></li>)}</ul>
       <nav className="learning-pagination" aria-label="Course result pages">{catalog.page > 1 ? <Link href={learningHref({ ...selected, page: String(catalog.page - 1) })}>Previous</Link> : <span />}<span>Page {catalog.page} of {catalog.pages}</span>{catalog.page < catalog.pages ? <Link href={learningHref({ ...selected, page: String(catalog.page + 1) })}>Next</Link> : <span />}</nav></> : <p>No courses match these filters. Try a broader term or clear the filters.</p>}
     </section> : !task ? <>{family ? <LearningPathways family={family.id} /> : <>{view === "role" ? <LearningRoleFinder /> : value("view") === "task" ? <LearningPathways /> : null}</>}

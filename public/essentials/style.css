@@ -1160,3 +1160,7 @@ fieldset label {
     margin-top: 0;
   }
 }
+
+#program-menu summary {cursor:pointer;padding-block:.8rem;font-weight:600}
+@media (width > 48rem) {#program-menu .menu-small {display:none}}
+@media (width <= 48rem) {#program-menu details li:has(a:is([href="/across-dhs"],[href="/learn/leadership"],[href="/one-dsd/workplace"],[href="/topics"])) {display:none}}

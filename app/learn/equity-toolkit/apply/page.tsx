@@ -1,3 +1,4 @@
+import { databaseConfigured } from "@/lib/db";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUnit } from "@/lib/unit";
@@ -21,10 +22,10 @@ const areas = [
 ] as const;
 
 const roles = [
-  ["Executive and Division Leadership", "Equity-Analysis-Toolkit-JF-Leadership-Node.html"],
+  ["DSD Leadership Team", "Equity-Analysis-Toolkit-JF-Leadership-Node.html"],
   ["Policy and Program Analysis", "Equity-Analysis-Toolkit-JF-Policy-Node.html"],
   ["Eligibility and Service Delivery", "Equity-Analysis-Toolkit-JF-Service-Node.html"],
-  ["Supervision and Management", "Equity-Analysis-Toolkit-JF-Management-Node.html"],
+  ["DSD Management Team", "Equity-Analysis-Toolkit-JF-Management-Node.html"],
   ["Hiring and Workforce Development", "Equity-Analysis-Toolkit-JF-Workforce-Node.html"],
   ["Budgets, Grants, and Contracts", "Equity-Analysis-Toolkit-JF-Fiscal-Node.html"],
   ["Data, Research, and Quality", "Equity-Analysis-Toolkit-JF-Data-Node.html"],
@@ -38,10 +39,11 @@ const roles = [
  * themselves are standalone pages still served by the original app under /toolkit-work/.
  */
 function ChoiceGroup({ title, description, items }: { title: string; description: string; items: readonly (readonly [string, string])[] }) {
+  const offline = !databaseConfigured();
   return <details className="apply-group">
     <summary>{title}</summary>
     <p>{description}</p>
-    <ul>{items.map(([label, file]) => <li key={file}><a href={`/toolkit-work/${file}`}>{label}</a></li>)}</ul>
+    <ul>{items.map(([label, file]) => <li key={file}><a href={offline && file.endsWith("-JF-Leadership-Node.html") ? "/work?family=executive" : offline && file.endsWith("-JF-Management-Node.html") ? "/work?family=managers" : `/toolkit-work/${file}`}>{label}</a></li>)}</ul>
   </details>;
 }
 
