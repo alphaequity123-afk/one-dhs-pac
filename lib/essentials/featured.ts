@@ -53,10 +53,10 @@ export function sections(unit: Unit): Section[] {
       image: "lead",
       picks: [
         {
-          title: "Find your leadership style",
+          title: "Explore 16 leadership styles",
           short:
             "Sixteen ways of leading, and how each one shapes the people you lead.",
-          href: paths.leadership + "?full=1#find-a-style",
+          href: paths.leadership + "?full=1#style-courses",
         },
         {
           title: "Lead a 20-minute team conversation",

@@ -1,0 +1,38 @@
+.leadership-film{max-width:54rem;width:100%;margin:1.25rem auto;scroll-margin-top:6rem;text-align:left}
+.leadership-film .dn-stage{position:relative;display:grid;place-items:center;overflow:hidden;text-align:center;box-sizing:border-box;width:100%}
+.leadership-film .dn-opening{box-sizing:border-box;width:100%;max-width:none;line-height:1.15}
+.leadership-film .dn-photo{width:100%;height:100%;margin:0;z-index:1;border-radius:0;object-position:center!important}
+.leadership-film .dn-goal{background:#003865}
+.leadership-film summary,.lead-extras>summary{cursor:pointer;min-height:44px;padding:.7rem 0;font-weight:650;color:#003865}
+.leadership-film>details{border-bottom:1px solid #c3d5e3;padding:.12rem .35rem;margin:0;background:#fff;color:#153652;border-radius:0}
+.leadership-film .lead-chapters button{display:block;width:100%;border:none;border-radius:.38rem;text-align:left;padding:.72rem .85rem;margin:0 0 .4rem;background:#ecf5fc;color:#003865;font:inherit;cursor:pointer}
+.leadership-film .lead-chapters button span{font-variant-numeric:tabular-nums;font-weight:700;padding-right:.55rem}
+.leadership-film .lead-chapters button:hover{background:#d4e9f7}
+.leadership-film :is(summary,button):focus-visible{outline:3px solid #00729c;outline-offset:3px}
+.leadership-film .welcome-buttons button:focus-visible{outline-color:#c1ed80}
+.leadership-film .narrated .dn-caption{background:#344f66;color:white}
+.leadership-film .narrated .welcome-buttons svg{width:21px;height:21px}
+.leadership-film .narrated .welcome-buttons{display:flex}
+.leadership-film .dn-opening strong{color:white}
+.lead-intro{max-width:54rem;margin:0 auto;padding-block:1.2rem;scroll-margin-top:5rem}
+.lead-intro h1{font-size:clamp(1.85rem,4.5vw,2.75rem);font-weight:650;color:#003865;margin:.35rem 0 .6rem;line-height:1.18;letter-spacing:-.028em}
+.lead-intro .lead-sub{font-weight:650;color:#386178;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;align-items:center}
+.lead-intro p,.lead-extras p,.leadership-film details p{max-width:68ch;font-size:1.06rem;line-height:1.56}
+.lead-links{display:flex;align-items:center;gap:.75rem 1.4rem;flex-wrap:wrap;margin:1rem 0}
+.lead-links a{color:#005a90;font-weight:600;text-underline-offset:.18em}
+.lead-extras{max-width:68rem;margin:1rem auto;padding:.55rem 1.1rem;border-block:1px solid #d1e1ed}
+.leadership-focus #styles,.leadership-focus #style-courses,.leadership-focus #find-a-style{scroll-margin-top:6rem}
+.lead-index{margin:0 auto;max-width:68rem}
+.lead-index h2{margin:.9rem 0 .3rem;color:#003865}
+.lead-index small{color:#315870}
+.lead-index .style-tile{display:flex;flex-direction:column}
+.lead-index .style-tile small{margin-top:auto;display:block;padding-top:.65rem;font-size:.92rem}
+.leadership-film .narrated .dn-stage img{max-width:none;width:100%;height:100%}
+@media(max-width:480px){.leadership-film .dn-stage{min-height:0}.lead-intro .lead-sub{font-size:.94rem}.leadership-film .narrated .welcome-captions{padding:.4rem .35rem}}
+@media print{.leadership-film .narrated,.leadership-film .lead-chapters{display:none}}
+
+.leadership-film{max-width:min(54rem,calc((100svh - 17rem) * 1.77));min-width:min(100%,31rem);scroll-margin-top:3.6rem}
+.lead-intro .lead-sub{line-height:1.4;margin-bottom:.75rem}
+.lead-intro>h1+P{margin-top:.5rem;margin-bottom:.85rem}
+.leadership-film .dn-stage .dn-opening strong{max-width:none}
+.leadership-film .dn-stage .dn-photo{display:block}
