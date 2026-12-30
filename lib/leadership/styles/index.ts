@@ -43,6 +43,6 @@ export function styleForScenario(id: string) {
 
 /** The whole guide as Word and PDF, one copy per application. */
 export function guideDownloads(unitId: "dhs" | "dsd") {
-  const base = `/downloads/leadership/${unitId === "dsd" ? "one-dsd" : "one-dhs"}-leadership-styles-guide`;
+  const base = `/downloads/leadership/${unitId === "dsd" ? "one-dsd" : "one-dhs"}-leadership-styles-practice-guide`;
   return { docx: `${base}.docx`, pdf: `${base}.pdf` };
 }

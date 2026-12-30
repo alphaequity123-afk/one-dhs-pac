@@ -107,6 +107,6 @@ for unit_id, unit in UNITS.items():
                 p.add_run("Often compared with: ").bold = True
                 p.add_run("; ".join(r["name"] for r in related) + ".")
 
-    path = os.path.join(OUT, f"{unit['file']}-leadership-styles-guide.docx")
+    path = os.path.join(OUT, f"{unit['file']}-leadership-styles-practice-guide.docx")
     d.save(path)
     print("wrote", path)
