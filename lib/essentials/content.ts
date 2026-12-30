@@ -284,10 +284,10 @@ export const hubs: Record<View, Hub> = {
     title: "Leadership",
     section: "One DSD",
     image: "lead",
-    lead: "See how different ways of leading affect your team. Choose a situation to practice or a discussion to lead.",
+    lead: "See how a leadership decision shapes what staff feel able to say and what changes for the people we serve.",
     action: [
-      "Explore leadership styles",
-      "/learn/leadership?full=1#find-a-style",
+      "Watch the leadership introduction",
+      "/learn/leadership?full=1#leadership-overview",
     ],
     group: "Support your team",
     cards: [

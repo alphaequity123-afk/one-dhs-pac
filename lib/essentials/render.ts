@@ -358,7 +358,7 @@ export function render(view: View, options: Options = {}) {
 </div>
  </section>` : view === "inside" ? insideWelcome : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${href(target)}">${cta}</a>${goalsLine(view, "dsd", href, esc)}</div>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${href(target)}">${cta}</a>${view === "leadership" ? '<p><a href="'+href("/learn/leadership?full=1&watch=styles#leadership-overview")+'">Choosing how to lead</a> · <a href="'+href("/learn/leadership?full=1#styles")+'">Explore all 16 styles</a></p>' : ""}${goalsLine(view, "dsd", href, esc)}</div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
  <div class="wrap content">${tasks}${decisions}${view === "home" && !portable ? '<div id="personal-welcome" data-private></div>' : ""}${view === "learn" ? application(view, true, href, esc) : ""}${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, true, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, true, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dsd", href, esc) : ""}${briefGoals(view, true, href, esc)}${view !== "practice" && view !== "communities" && view !== "learn" ? application(view, true, href, esc) : ""}

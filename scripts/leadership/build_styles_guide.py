@@ -19,6 +19,22 @@ SRC, OUT = sys.argv[1:3]
 
 # Ordered: the most specific phrases first.
 WORDING = [
+    # Teach through decisions and their effects while preserving source headings for import.
+    ("The structural weaknesses of authoritarianism compound over time.", "When disagreement carries a penalty, the costs build over time."),
+    ("The greatest threat of directive leadership is contextual blindness.", "A quick directive can miss important details about the work."),
+    ("The core weakness of bureaucratic leadership is rigidity in the face of complexity.", "Complex situations can call for more flexibility than a standard procedure allows."),
+    ("The core weakness of charismatic leadership is the gap between inspiration and execution.", "A promising idea needs a plan for delivery."),
+    ("The primary weakness of transformational leadership is operational and human overextension.", "Teams can run out of time and capacity when several changes arrive together."),
+    ("The most acute threat is institutional pushback and political vulnerability.", "Changes to long-standing rules can meet resistance, especially when resources are at stake."),
+    ("Two major threats can derail democratic leadership. The first is time-critical crisis: attempting to convene a consensus committee during an acute operational emergency or safety breach creates dangerous paralysis. The second, more corrosive threat is performative consultation (pseudo-participation). If a leader asks for staff input on a decision that has already been privately finalized, employees recognize it immediately. Once trust is broken by fake participation, staff disengage from future feedback channels entirely.", "Two questions can help a team decide how to involve people. How much time is available? Waiting for consensus during an emergency can delay action that protects people. What can participants still influence? Asking staff to weigh in after a decision is final can cost the team their trust and their input the next time."),
+    ("The primary threat is unequal or politicized delegation.", "Look at how the team distributes assignments that can open doors."),
+    ("Two major threats undermine distributed models.", "Shared leadership needs clear agreements about emergencies and who takes a turn leading."),
+    ("and treats burnout as a systemic risk rather than an individual weakness.", "and looks at workload and working conditions when signs of burnout appear."),
+    ("The primary structural weakness of servant leadership is boundary erosion.", "Supporting the team becomes harder when the boundaries of the role are unclear."),
+    ("The primary organizational threat is uneven access.", "Check who has regular access to coaching."),
+    ("The most subtle threat to ethical leadership is moral licensing and blind spots.", "Even a decision made with care can produce an unfair result."),
+    ("The greatest threat to inclusive leadership is performative tokenism.", "An invitation carries more weight when people can influence the outcome."),
+    ("Staff see unfair rules named and changed; without practical tools, middle managers can feel blamed rather than equipped.", "Staff can name unfair rules and help change them. Managers need practical tools and the authority to act on what staff identify."),
     ("Diversity, Equity, Inclusion, and Accessibility (DEIA)", "equity, access and inclusion"),
     ("Diversity, Equity, Inclusion, and Accessibility", "equity, access and inclusion"),
     ("diversity, equity, and inclusion", "equity, access and inclusion"),
