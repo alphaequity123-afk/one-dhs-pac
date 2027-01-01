@@ -1,0 +1,3669 @@
+[
+  {
+    "id": "ltss-demographic-dashboard",
+    "title": "LTSS demographic dashboard",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Dashboard",
+    "signal": "Breakdown",
+    "metric": "People receiving long-term services and supports by county and reported demographic group. Review program, age, race, ethnicity and language definitions in the glossary.",
+    "use": "Plan language access and ask which groups reach services. Compare with performance measures for the same years.",
+    "limit": "People already served exclude those still seeking support. A recorded language does not identify a cultural community or prove interpreter need.",
+    "programs": [
+      "hcbs-disability-waivers",
+      "elderly-waiver",
+      "alternative-care",
+      "home-care",
+      "clas",
+      "county-tribal-relations",
+      "indian-elder-desk",
+      "deaf-hard-of-hearing-services",
+      "essential-community-supports"
+    ],
+    "url": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/public-planning-performance-reporting/performance-reports/demographic-dashboard/index.jsp",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS LTTS LTSS demographics race ethnicity disability county waiver language"
+  },
+  {
+    "id": "ltss-program-performance-measures",
+    "title": "LTSS program performance measures",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Dashboard",
+    "signal": "Outcome",
+    "metric": "County and statewide trends in long-term supports and community living. Check the eligible population for each indicator.",
+    "use": "Compare community service use across lead agencies. Select a gap to investigate with residents and partners.",
+    "limit": "A county difference warrants review. The chart alone cannot explain the cause or establish a racial gap.",
+    "programs": [
+      "hcbs-disability-waivers",
+      "lead-agency-review",
+      "hcbs-settings",
+      "informed-choice",
+      "elderly-waiver",
+      "county-tribal-relations",
+      "long-term-care-consultation"
+    ],
+    "url": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/public-planning-performance-reporting/performance-reports/index.jsp",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS LTTS LTSS performance indicators HCBS dashboard"
+  },
+  {
+    "id": "ltss-statewide-and-county-demographic-profiles",
+    "title": "LTSS statewide and county demographic profiles",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Report",
+    "signal": "Historical",
+    "metric": "A fixed snapshot of service recipients, reported languages and the surrounding population. Includes population source notes.",
+    "use": "Compare how a staff language plan would differ using program records and household estimates.",
+    "limit": "Use the reference years on the sheets. Do not use these older totals for a current caseload or community ranking.",
+    "programs": [
+      "clas",
+      "community-relations-ceclc",
+      "resettlement",
+      "elderly-waiver"
+    ],
+    "url": "https://mn.gov/dhs/assets/statewide-demographic-dashboards_tcm1053-400877.pdf#page=1",
+    "access": "Responded",
+    "keywords": "DHS LTSS "
+  },
+  {
+    "id": "what-the-ltss-performance-measures-count",
+    "title": "What the LTSS performance measures count",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "A worked dashboard demonstration includes the share of older adults using publicly funded supports in the community.",
+    "use": "Check whether the denominator includes people in facilities before interpreting a shift in community use.",
+    "limit": "An earlier demonstration. Confirm current definitions in the performance portal.",
+    "programs": [
+      "elderly-waiver",
+      "nursing-facilities",
+      "lead-agency-review"
+    ],
+    "url": "https://mn.gov/dhs/assets/HCBS-PP-dashboard_tcm1053-376657.pdf#page=2",
+    "access": "Responded",
+    "keywords": "DHS LTSS "
+  },
+  {
+    "id": "mnchoices-assessment-tracking-and-review",
+    "title": "MnCHOICES assessment tracking and review",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Guide",
+    "signal": "Access check",
+    "metric": "DHS describes assessment reporting, pending criteria and role-dependent queries available to lead agencies.",
+    "use": "Request an authorized aggregate of overdue assessments by access need. Separate referral, completed assessment and first delivered service.",
+    "limit": "The bulletin is public. Access to participant records and staff reports depends on the user's role.",
+    "programs": [
+      "mnchoices",
+      "waiver-case-management",
+      "lead-agency-review",
+      "long-term-care-consultation"
+    ],
+    "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=mndhs-075229",
+    "access": "Responded",
+    "keywords": "DHS LTSS "
+  },
+  {
+    "id": "employment-first-dashboard-guide",
+    "title": "Employment First dashboard guide",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "How DHS follows employment for people with disabilities across service systems. Check group definitions and outcome windows.",
+    "use": "Agree with employment partners on what counts as paid work before comparing waiver and rehabilitation results.",
+    "limit": "Cohorts can overlap. Avoid adding counts from different systems.",
+    "programs": [
+      "employment-services",
+      "ma-epd",
+      "day-services",
+      "workforce-development"
+    ],
+    "url": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/employment-first/data-guidebook.jsp",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS "
+  },
+  {
+    "id": "employment-first-data-dashboards",
+    "title": "Employment First data dashboards",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Dashboard",
+    "signal": "Outcome",
+    "metric": "Employment and earnings for FY 2022–2024 by county, Tribal agency, provider, program and age. Compare employer types, monthly income and separate 14(c) subminimum wage reports.",
+    "use": "Ask whether a service change led to competitive work, sustained earnings and hours people chose.",
+    "limit": "Compare periods and definitions. A reported wage below minimum does not by itself describe individual preferences.",
+    "programs": [
+      "employment-services",
+      "day-services",
+      "dd-waiver",
+      "ma-epd",
+      "db101",
+      "informed-choice",
+      "olmstead-plan"
+    ],
+    "url": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/employment-first/employment-first-data-dashboards/",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS "
+  },
+  {
+    "id": "direct-support-workforce-survey-2025",
+    "title": "Direct support workforce survey 2025",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Survey",
+    "signal": "Experience",
+    "metric": "Experiences of people and families facing shortages, including delays in starting authorized services.",
+    "use": "Compare the accounts with authorization, first visit and unfilled hours. Ask which shifts and counties lack workers.",
+    "limit": "Voluntary responses identify problems to investigate. They cannot establish statewide prevalence.",
+    "programs": [
+      "direct-care-workforce",
+      "cfss",
+      "cdcs",
+      "home-care",
+      "evv",
+      "dwrs",
+      "waiver-case-management"
+    ],
+    "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_FILE&Rendition=Primary&RevisionSelectionMethod=LatestReleased&allowInterrupt=1&dDocName=MNDHS-086660",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS HCBS staffing workforce shortage waiting delays"
+  },
+  {
+    "id": "disability-waiver-rate-cost-reporting",
+    "title": "Disability waiver rate cost reporting",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "DWRS provider cost submissions and reporting requirements for waiver services.",
+    "use": "Check whether a workforce comparison covers the same services and labor cost definitions.",
+    "limit": "Cost reporting does not measure a person's unmet hours or a worker's take-home pay.",
+    "programs": [
+      "dwrs",
+      "direct-care-workforce",
+      "contracts-grants-procurement"
+    ],
+    "url": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/disability-waiver-rates-system/cost-reporting-overview.jsp",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS "
+  },
+  {
+    "id": "heard-ii-interviews-about-access-to-hcbs",
+    "title": "HEARD II interviews about access to HCBS",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Study",
+    "signal": "Experience",
+    "metric": "Perspectives on home and community-based services in interviews with U.S.-born Black, Hmong, Latinx and Somali Minnesotans.",
+    "use": "Test an outreach or assessment change with people who did and did not reach the program.",
+    "limit": "Study participation cannot establish a statewide ranking. Keep community identity separate from interpreter preference.",
+    "programs": [
+      "hcbs-disability-waivers",
+      "community-relations-ceclc",
+      "person-centered-practices",
+      "clas",
+      "disability-hub-mn",
+      "equity-policy-toolkit"
+    ],
+    "url": "https://www.norc.org/content/dam/norc-org/pdf2024/HEARD%20Phase%20II%20Final%20Report_8.27.2024.pdf#page=5",
+    "access": "Responded",
+    "keywords": "DHS LTSS HCBS access assessment barriers interviews"
+  },
+  {
+    "id": "hcbs-capacity-grants-and-community-partners",
+    "title": "HCBS capacity grants and community partners",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "GEAR round three descriptions show the populations and access barriers funded projects intended to reach.",
+    "use": "Compare intended reach with actual starts and retention before renewing an award.",
+    "limit": "Grant summaries describe intentions. Obtain outcome data separately.",
+    "programs": [
+      "contracts-grants-procurement",
+      "community-relations-ceclc",
+      "hcbs-disability-waivers"
+    ],
+    "url": "https://mn.gov/dhs/assets/gear-round-3-grantee-summaries_tcm1053-664033.pdf#page=1",
+    "access": "Responded",
+    "keywords": "DHS LTSS "
+  },
+  {
+    "id": "dsd-services-and-system-trends-in-2023",
+    "title": "DSD services and system trends in 2023",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Report",
+    "signal": "Historical",
+    "metric": "Biennial review of disability services, changes in the waiver system and implementation priorities.",
+    "use": "Check the prior service mix before attributing a change to a waiver redesign.",
+    "limit": "Use the dates within each table. Recheck implementation status separately.",
+    "programs": [
+      "waiver-reimagine",
+      "cadi-waiver",
+      "cac-waiver",
+      "bi-waiver",
+      "dd-waiver",
+      "family-support-grant",
+      "sils",
+      "icf-dd",
+      "intervention-respite-redesign"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2023/mandated/230409.pdf#page=13",
+    "access": "Responded",
+    "keywords": "DHS LTSS "
+  },
+  {
+    "id": "comprehensive-aging-survey",
+    "title": "Comprehensive aging survey",
+    "publisher": "DHS · Aging and adult protection",
+    "form": "Survey",
+    "signal": "Experience",
+    "metric": "Older Minnesotans’ experiences, service needs and preferences across aging and long-term supports.",
+    "use": "Compare community priorities with program reach and ask whose voice the survey missed.",
+    "limit": "Use published sampling and subgroup limits. Do not turn survey responses into enrollment counts.",
+    "programs": [
+      "senior-nutrition",
+      "essential-community-supports",
+      "alternative-care",
+      "elderly-waiver",
+      "indian-elder-desk"
+    ],
+    "url": "https://mn.gov/dhs/assets/Comprehensive%20Aging%20Survey%20Full%20Report_tcm1053-773208.pdf",
+    "access": "Responded",
+    "keywords": "DHS MBA "
+  },
+  {
+    "id": "adult-maltreatment-reporting-by-age-race-and-gender",
+    "title": "Adult maltreatment reporting by age, race and gender",
+    "publisher": "DHS · Aging and adult protection",
+    "form": "Report",
+    "signal": "Breakdown",
+    "metric": "MAARC public dashboard tables from 2022 through 2025 cover reports and screening decisions by demographic characteristics.",
+    "use": "Review where reports move to investigation. Compare like allegation types and responsible agencies.",
+    "limit": "Reports, people, findings and prevalence are different units. More reports may reflect better access to reporting.",
+    "programs": [
+      "adult-protection",
+      "maltreatment-investigations",
+      "licensing",
+      "positive-supports"
+    ],
+    "url": "https://mn.gov/dhs/assets/2022-2025%20VAM%20Public%20Dashboard_ARGD_tcm1053-746677.pdf#page=53",
+    "access": "Responded",
+    "keywords": "DHS MBA MAARC screening race"
+  },
+  {
+    "id": "nursing-home-quality-report-card",
+    "title": "Nursing home quality report card",
+    "publisher": "DHS · Aging and adult protection",
+    "form": "Scorecard",
+    "signal": "Outcome",
+    "metric": "Facility quality indicators and how clinical measures are constructed.",
+    "use": "Compare similar settings and review resident experience and community transition options.",
+    "limit": "A facility score cannot establish an individual’s choice or identify within-facility disparities.",
+    "programs": [
+      "nursing-facilities",
+      "relocation-service-coordination",
+      "informed-choice"
+    ],
+    "url": "https://nhreportcard.dhs.mn.gov/QualityMeasuresInfo.aspx",
+    "access": "Responded",
+    "keywords": "DHS MBA "
+  },
+  {
+    "id": "assisted-living-report-card-ratings",
+    "title": "Assisted living report card ratings",
+    "publisher": "DHS · Aging and adult protection",
+    "form": "Scorecard",
+    "signal": "Outcome",
+    "metric": "The public guide explains resident experience and quality ratings and the roles of state partners.",
+    "use": "Help a person compare facilities on the things that matter to them and check which sites lack data.",
+    "limit": "Confirm the rating period, participation and availability of comparable information.",
+    "programs": [
+      "elderly-waiver",
+      "housing-access-services",
+      "informed-choice"
+    ],
+    "url": "https://alreportcard.dhs.mn.gov/Assisted%20Living%20Report%20Card%20Ratings%20Guide%20v3.pdf#page=1",
+    "access": "Responded",
+    "keywords": "DHS MBA "
+  },
+  {
+    "id": "dhs-disparities-dashboard",
+    "title": "DHS Disparities Dashboard",
+    "publisher": "DHS · Health care",
+    "form": "Documentation",
+    "signal": "Access check",
+    "metric": "A Minnesota Senior Care Plus waiver renewal describes an internal clinic-level tool drawing from Minnesota Community Measurement health care disparities data.",
+    "use": "Ask the health care quality team for the current measures, comparison group, time period and an approved aggregate before using it in a decision.",
+    "limit": "DHS describes the clinic-level dashboard as internal. The public waiver document describes it. Confirm current access with the health care quality team.",
+    "programs": [
+      "managed-care",
+      "medical-assistance",
+      "equity-policy-toolkit",
+      "research-irb",
+      "strategy-performance"
+    ],
+    "url": "https://mn.gov/dhs/assets/msc-plus-waiver-and-budget-neutrality-spreadsheet_tcm1053-756124.pdf#page=63",
+    "access": "Responded",
+    "keywords": "DHS Medicaid MHCP DHS disparities dashboard clinic race health care disparity dashboard insurance type disparities"
+  },
+  {
+    "id": "medicaid-and-minnesotacare-population-health",
+    "title": "Medicaid and MinnesotaCare population health",
+    "publisher": "DHS · Health care",
+    "form": "Data portal",
+    "signal": "Breakdown",
+    "metric": "Enrollment data on people covered by Minnesota public health insurance programs and their distribution.",
+    "use": "Compare coverage and renewal patterns by geography. Confirm the group and time period before comparing with a population survey.",
+    "limit": "Enrollment does not establish appointment availability, continuity or adequacy of care.",
+    "programs": [
+      "medical-assistance",
+      "minnesotacare",
+      "application-help",
+      "health-care-renewals",
+      "managed-care",
+      "tefra"
+    ],
+    "url": "https://mn.gov/dhs/medicaid-matters/population-health/",
+    "access": "Automated check limited",
+    "keywords": "DHS Medicaid MHCP MA enrollment insurance population"
+  },
+  {
+    "id": "medical-assistance-renewal-and-disenrollment-review",
+    "title": "Medical Assistance renewal and disenrollment review",
+    "publisher": "DHS · Health care",
+    "form": "Report",
+    "signal": "Historical",
+    "metric": "Medicaid equity forum material on completed redeterminations, coverage losses and how outcomes are grouped.",
+    "use": "Check procedural loss separately from ineligibility. Compare reinstatements and language assistance before changing outreach.",
+    "limit": "The unwinding period was unusual. Use a current renewal cohort to measure present performance.",
+    "programs": [
+      "health-care-renewals",
+      "application-help",
+      "clas",
+      "public-communications"
+    ],
+    "url": "https://mn.gov/dhs/assets/DHS_Minnesota_Medicaid_Equity_Forum-In_Person_tcm1053-620867.pdf",
+    "access": "Responded",
+    "keywords": "DHS Medicaid MHCP "
+  },
+  {
+    "id": "managed-care-quality-and-disparity-strategy",
+    "title": "Managed care quality and disparity strategy",
+    "publisher": "DHS · Health care",
+    "form": "Plan",
+    "signal": "Method",
+    "metric": "Minnesota’s 2024 managed care quality strategy describes performance review, reporting and improvement activities.",
+    "use": "Identify the measure a health plan can act on, then check results and network access for affected enrollees.",
+    "limit": "A quality strategy describes planned activities. Obtain actual results and verify contract year.",
+    "programs": [
+      "managed-care",
+      "medical-assistance",
+      "behavioral-health-homes",
+      "contracts-grants-procurement"
+    ],
+    "url": "https://mn.gov/dhs/assets/2024-mn-medicaid-managed-care-comprehensive-quality-strategy_tcm1053-625886.pdf#page=68",
+    "access": "Responded",
+    "keywords": "DHS Medicaid MHCP "
+  },
+  {
+    "id": "quality-withhold-technical-specifications",
+    "title": "Quality withhold technical specifications",
+    "publisher": "DHS · Health care",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "Definitions for 2025 MHCP quality measures tied to plan payment.",
+    "use": "Check eligibility, exclusions and attribution before comparing plans or recommending payment changes.",
+    "limit": "Apply the specifications for the contract period being examined.",
+    "programs": [
+      "managed-care",
+      "contracts-grants-procurement",
+      "budget"
+    ],
+    "url": "https://mn.gov/dhs/assets/2025-quality-withhold-measures-technical-specifications_tcm1053-651528.pdf#page=7",
+    "access": "Responded",
+    "keywords": "DHS Medicaid MHCP "
+  },
+  {
+    "id": "medicaid-demonstration-quality-oversight",
+    "title": "Medicaid demonstration quality oversight",
+    "publisher": "DHS · Health care",
+    "form": "Plan",
+    "signal": "Method",
+    "metric": "Quality improvement, corrective action and remediation responsibilities in a Medicaid demonstration.",
+    "use": "Trace which partner receives a finding and check whether remediation resolved the person’s access problem.",
+    "limit": "Confirm the particular demonstration and reporting period. Avoid generalizing to every waiver.",
+    "programs": [
+      "lead-agency-review",
+      "county-tribal-relations",
+      "waiver-case-management",
+      "program-integrity"
+    ],
+    "url": "https://mn.gov/dhs/assets/reform-quality-improvement-strategy_tcm1053-713294.pdf#page=5",
+    "access": "Responded",
+    "keywords": "DHS Medicaid MHCP "
+  },
+  {
+    "id": "dhs-affirmative-action-and-retention-plan",
+    "title": "DHS affirmative action and retention plan",
+    "publisher": "DHS · Accountability and workforce",
+    "form": "Plan",
+    "signal": "Method",
+    "metric": "The July 2024 through June 2026 plan and workforce actions address representation, recruitment and retention.",
+    "use": "Compare DHS job groups and two-year retention with the statewide goal. Request a current aggregate for the same hiring cohorts.",
+    "limit": "Use the plan period and the relevant labor market. Protect small work units and voluntary disclosures.",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development",
+      "civil-rights-ada",
+      "agency-direction"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2025/mandated/250358.pdf",
+    "access": "Responded",
+    "keywords": "DHS "
+  },
+  {
+    "id": "inspector-general-oversight-and-reporting",
+    "title": "Inspector General oversight and reporting",
+    "publisher": "DHS · Accountability and workforce",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "DHS legislative reporting on investigations, oversight activity and responses to alleged mistreatment.",
+    "use": "Compare stages from referral to action. Examine whether language and disability supports are available during review.",
+    "limit": "Case volume alone cannot show risk, prevalence or discrimination. Confirm which entity handled each stage.",
+    "programs": [
+      "program-integrity",
+      "background-studies",
+      "licensing",
+      "maltreatment-investigations",
+      "appeals"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2026/mandated/261899.pdf#page=21",
+    "access": "Responded",
+    "keywords": "DHS "
+  },
+  {
+    "id": "human-services-budget-and-activity-measures",
+    "title": "Human services budget and activity measures",
+    "publisher": "DHS · Accountability and workforce",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "FY 2028–29 activity book describes services, population reach, transfers and program responsibilities.",
+    "use": "Identify the program and funding stream before requesting outcomes. Check for groups missing from a volume measure.",
+    "limit": "A budget narrative may mix historical results and proposed funding. Check dates and enacted authority.",
+    "programs": [
+      "budget",
+      "legislative-relations",
+      "agency-direction",
+      "strategy-performance",
+      "research-irb"
+    ],
+    "url": "https://mn.gov/mmb-stat/documents/budget/research-and-data/2026/summary-of-agencies-programs-activities/human-services.pdf",
+    "access": "Responded",
+    "keywords": "DHS "
+  },
+  {
+    "id": "minnesota-population-estimates-race-and-ethnicity",
+    "title": "Minnesota population estimates, race and ethnicity",
+    "publisher": "State Demographic Center · Administration",
+    "form": "Data portal",
+    "signal": "Population",
+    "metric": "Population estimates, census counts, projections, age, race and ethnicity, disability, and family measures by topic.",
+    "use": "Choose the same area and year as the DHS measure. Use population data to identify outreach questions, then request program eligibility counts.",
+    "limit": "State residents, potentially eligible residents, applicants and recipients are different groups. An estimate of residents alone is insufficient to calculate take-up.",
+    "programs": [
+      "strategy-performance",
+      "research-irb",
+      "county-tribal-relations",
+      "community-relations-ceclc",
+      "resettlement",
+      "public-communications"
+    ],
+    "url": "https://mn.gov/admin/demography/data-by-topic/",
+    "access": "Automated check limited",
+    "keywords": "SDC Minnesota demographer demographic office state population census demographic center demographic office demographics stats Census"
+  },
+  {
+    "id": "aging-and-older-adult-populations",
+    "title": "Aging and older adult populations",
+    "publisher": "State Demographic Center · Administration",
+    "form": "Data portal",
+    "signal": "Population",
+    "metric": "Number and share of older Minnesotans by age cohort and population trends.",
+    "use": "Compare changing age structure with service locations, caregiver capacity and older adult outreach.",
+    "limit": "Age alone cannot establish LTSS need. Align age bands and years with service records.",
+    "programs": [
+      "elderly-waiver",
+      "alternative-care",
+      "senior-nutrition",
+      "essential-community-supports",
+      "nursing-facilities",
+      "long-term-care-consultation"
+    ],
+    "url": "https://mn.gov/admin/demography/data-by-topic/aging/",
+    "access": "Automated check limited",
+    "keywords": "SDC Minnesota demographer demographic office state population census "
+  },
+  {
+    "id": "immigration-and-language-in-minnesota",
+    "title": "Immigration and language in Minnesota",
+    "publisher": "State Demographic Center · Administration",
+    "form": "Data portal",
+    "signal": "Population",
+    "metric": "Foreign-born populations and estimates of language spoken at home. Check table age limits and data vintage.",
+    "use": "Use estimates to plan engagement, then check the language and format each person requests.",
+    "limit": "Birthplace, race, home language, English proficiency and preferred language are separate variables. Some estimates are historical.",
+    "programs": [
+      "clas",
+      "resettlement",
+      "public-communications",
+      "application-help",
+      "community-relations-ceclc"
+    ],
+    "url": "https://mn.gov/admin/demography/data-by-topic/immigration-language/index.jsp",
+    "access": "Automated check limited",
+    "keywords": "SDC Minnesota demographer demographic office state population census "
+  },
+  {
+    "id": "economic-status-of-17-cultural-groups",
+    "title": "Economic status of 17 cultural groups",
+    "publisher": "State Demographic Center · Administration",
+    "form": "Report",
+    "signal": "Breakdown",
+    "metric": "The 2023 chartbook disaggregates economic circumstances within broad Minnesota population categories.",
+    "use": "Check whether an income or employment comparison could be hiding different experiences within a broad group.",
+    "limit": "Use the report’s definitions and uncertainty. The 17 groups do not constitute a DHS service population or priority list.",
+    "programs": [
+      "employment-services",
+      "general-assistance",
+      "msa",
+      "community-relations-ceclc",
+      "equity-policy-toolkit"
+    ],
+    "url": "https://mn.gov/admin/assets/Economic%20Status%20of%20Minnesotans%202023_tcm36-569572.pdf#page=8",
+    "access": "Responded",
+    "keywords": "SDC Minnesota demographer demographic office state population census "
+  },
+  {
+    "id": "minnesotans-with-disabilities-and-economic-opportunity",
+    "title": "Minnesotans with disabilities and economic opportunity",
+    "publisher": "State Demographic Center · Administration",
+    "form": "Report",
+    "signal": "Historical",
+    "metric": "Among Minnesotans with disabilities ages 18–64, roughly 110,000 worked full time all year in 2023 and 99,000 worked part time or part of the year. About 126,000 did no work. These survey estimates cover a different population and period from Employment First.",
+    "use": "Identify differences in education or employment to revisit using current estimates and service experience.",
+    "limit": "Includes 2015 and 2010–14 survey data. ACS disability questions differ from Medicaid and waiver eligibility.",
+    "programs": [
+      "smrt",
+      "employment-services",
+      "tefra",
+      "ma-epd",
+      "disability-hub-mn"
+    ],
+    "url": "https://mn.gov/admin/assets/accessible%20MN_MinnesotansWithDisabilities_tcm36-734001.pdf",
+    "access": "Responded",
+    "keywords": "SDC Minnesota demographer demographic office state population census  disability employment rates job work working age labor force ACS"
+  },
+  {
+    "id": "long-term-population-projection-methods",
+    "title": "Long-term population projection methods",
+    "publisher": "State Demographic Center · Administration",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "Assumptions for the state’s 2024–2075 population projections.",
+    "use": "Stress-test regional staffing, access and budget forecasts using projected age distributions.",
+    "limit": "Projections are conditional estimates. Model policy, eligibility and service intensity separately.",
+    "programs": [
+      "budget",
+      "strategy-performance",
+      "direct-care-workforce"
+    ],
+    "url": "https://mn.gov/admin/assets/2024-Minnesota-Long-Term-Population-Projections-Methods%20%281%29_tcm36-626201.pdf#page=1",
+    "access": "Responded",
+    "keywords": "SDC Minnesota demographer demographic office state population census "
+  },
+  {
+    "id": "one-minnesota-measurable-goals",
+    "title": "One Minnesota measurable goals",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Plan",
+    "signal": "Target",
+    "metric": "Fourteen goal areas with cross-agency targets for 2027, including equity and inclusion, children, families and economic opportunity.",
+    "use": "Locate the statewide target behind a DHS proposal, then name the local decision, owner and follow-up date.",
+    "limit": "A target does not establish current performance or assign all responsibility to DHS.",
+    "programs": [
+      "agency-direction",
+      "strategy-performance",
+      "legislative-relations",
+      "equity-policy-toolkit"
+    ],
+    "url": "https://mn.gov/mmb/one-mn-plan/measurable-goals/",
+    "access": "Automated check limited",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "agency-strategic-plans-for-2023-2027",
+    "title": "Agency strategic plans for 2023–2027",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Plan",
+    "signal": "Target",
+    "metric": "Cabinet agency objectives and strategies compiled at the direction of the Governor’s Office.",
+    "use": "Find the other agency accountable for a shared outcome and compare the measures in its plan with the DHS workplan.",
+    "limit": "Check agency transfers, current authority and subsequent updates before assigning ownership.",
+    "programs": [
+      "agency-direction",
+      "strategy-performance",
+      "legislative-relations",
+      "county-tribal-relations"
+    ],
+    "url": "https://mn.gov/mmb-stat/one-mn-plan/agency-strategic-plans-2023-2027.pdf#page=3",
+    "access": "Responded",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "inclusion-and-two-year-retention",
+    "title": "Inclusion and two-year retention",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Plan",
+    "signal": "Target",
+    "metric": "The 2027 state goal is 75% two-year retention overall and for subgroups where data are robust. The plan also describes earlier cohort gaps.",
+    "use": "Compare a fully observed hiring cohort with its subgroup results. Review changes in assignment, mentoring and advancement.",
+    "limit": "State employee retention differs from the direct care provider workforce. Check voluntary disclosure and small cells.",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development",
+      "civil-rights-ada"
+    ],
+    "url": "https://mn.gov/mmb/one-mn-plan/measurable-goals/inclusion-retention.jsp",
+    "access": "Automated check limited",
+    "keywords": "MMB One Minnesota Governor's Office two year employee retention"
+  },
+  {
+    "id": "state-workforce-annual-report-2025",
+    "title": "State workforce annual report 2025",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Report",
+    "signal": "Breakdown",
+    "metric": "State employment composition and workforce trends, with caveats about voluntary identity reporting.",
+    "use": "Ask whether hiring gains hold through promotion and retention. Obtain comparable DHS job group counts.",
+    "limit": "Separate statewide results from DHS results. Use comparable job categories and disclosure coverage.",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development",
+      "civil-rights-ada"
+    ],
+    "url": "https://mn.gov/mmb-stat/workforce-reports/2025.pdf#page=13",
+    "access": "Responded",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "office-of-inclusion-and-the-state-equity-analysis-tool",
+    "title": "Office of Inclusion and the state equity analysis tool",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "MMB identifies the Office of Equity, Opportunity, and Accessibility and agency partners in developing the state tool.",
+    "use": "Record how the evidence changes a policy option, who reviewed it and how outcomes will be checked.",
+    "limit": "The tool guides a decision. It supplies no local population counts or compliance finding.",
+    "programs": [
+      "equity-policy-toolkit",
+      "agency-direction",
+      "rulemaking-data-practices"
+    ],
+    "url": "https://mn.gov/mmb/inclusion/",
+    "access": "Automated check limited",
+    "keywords": "MMB One Minnesota Governor's Office Office of Equity and Inclusion"
+  },
+  {
+    "id": "office-of-inclusion-annual-report-2024",
+    "title": "Office of Inclusion annual report 2024",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "The report describes equity practitioner coordination, the One Minnesota Council and the Governor’s Community Council.",
+    "use": "Ask which employment categories are collected consistently before comparing DHS with another administration.",
+    "limit": "Implementation activity by itself cannot establish workplace impact. Confirm current office assignments.",
+    "programs": [
+      "agency-direction",
+      "civil-rights-ada",
+      "recruitment-retention"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2026/other/261274.pdf",
+    "access": "Responded",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "governor-s-one-minnesota-council-on-diversity-inclusion-and-equity",
+    "title": "Governor’s One Minnesota Council on Diversity, Inclusion and Equity",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Directory",
+    "signal": "Context",
+    "metric": "Legislative library record of the council’s mandate, creation and cross-agency role.",
+    "use": "Identify the governance history of an initiative and find the authorizing material.",
+    "limit": "Historical directory entry. Verify current status before referring staff to the council.",
+    "programs": [
+      "agency-direction",
+      "legislative-relations",
+      "community-relations-ceclc"
+    ],
+    "url": "https://www.lrl.mn.gov/agencies/detail?AgencyID=2349",
+    "access": "Responded",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "children-s-cabinet",
+    "title": "Children’s Cabinet",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Directory",
+    "signal": "Context",
+    "metric": "Cross-agency coordination on children and families and the cabinet’s remit.",
+    "use": "Identify which partners to engage when benefits, education, health and disability supports intersect.",
+    "limit": "Confirm the current lead for each service after transfers to DCYF.",
+    "programs": [
+      "childrens-mental-health",
+      "autism-eidbi",
+      "family-support-grant",
+      "county-tribal-relations"
+    ],
+    "url": "https://mn.gov/governor/administration/childrenscabinet/",
+    "access": "Automated check limited",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "equitable-procurement-goals",
+    "title": "Equitable procurement goals",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Plan",
+    "signal": "Target",
+    "metric": "State purchasing goals for a broader supplier pool.",
+    "use": "Follow participation from bid invitation through award and payment. Check the share of spending open to eligible firms.",
+    "limit": "State spending goals and program-specific contract results have different denominators.",
+    "programs": [
+      "contracts-grants-procurement",
+      "budget",
+      "equity-policy-toolkit"
+    ],
+    "url": "https://mn.gov/mmb/one-mn-plan/measurable-goals/equitable-procurement.jsp",
+    "access": "Automated check limited",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "opioid-harms-services-and-spending",
+    "title": "Opioid harms, services and spending",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Study",
+    "signal": "Context",
+    "metric": "MMB maps opioid-related harm, service distribution and expenditures to inform OERAC and partners.",
+    "use": "Compare where prevention and treatment dollars go with documented harms and service gaps.",
+    "limit": "Different periods and service catchment areas can distort comparisons. Avoid attributing changes to spending alone.",
+    "programs": [
+      "substance-use-disorder",
+      "contracts-grants-procurement",
+      "budget",
+      "recovery-residences"
+    ],
+    "url": "https://mn.gov/mmb/assets/Mapping%20opioid%20harms%2C%20services%2C%20and%20spending%20in%20MN_8.2025_tcm1059-718988.pdf#page=2",
+    "access": "Responded",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "state-reports-and-data-portal",
+    "title": "State reports and data portal",
+    "publisher": "Governor’s Office and Minnesota Management and Budget",
+    "form": "Directory",
+    "signal": "Context",
+    "metric": "MMB’s government-wide entry point to state reporting and financial resources.",
+    "use": "Trace spending, budget assumptions and performance measures back to the responsible agency.",
+    "limit": "Fiscal activity records transactions. Check separately whether intended communities received services.",
+    "programs": [
+      "budget",
+      "legislative-relations",
+      "program-integrity"
+    ],
+    "url": "https://mn.gov/mmb/mmbhome/reports/",
+    "access": "Automated check limited",
+    "keywords": "MMB One Minnesota Governor's Office "
+  },
+  {
+    "id": "minnesota-contracting-disparity-study",
+    "title": "Minnesota contracting disparity study",
+    "publisher": "Administration · Procurement and state data",
+    "form": "Study",
+    "signal": "Breakdown",
+    "metric": "The state study compares utilization and availability of businesses in defined contracting markets.",
+    "use": "Compare who qualified, bid, won and received payment. Check which vendors left before submitting.",
+    "limit": "Use the scope and comparison market for the contract type. A statewide finding cannot establish bias in one award.",
+    "programs": [
+      "contracts-grants-procurement",
+      "program-integrity",
+      "budget"
+    ],
+    "url": "https://mn.gov/admin/assets/MN_Admin_FinalReport_07212025_tcm36-694390.pdf#page=58",
+    "access": "Responded",
+    "keywords": "Admin Minnesota "
+  },
+  {
+    "id": "state-agencies-boards-and-commissions",
+    "title": "State agencies, boards and commissions",
+    "publisher": "State of Minnesota",
+    "form": "Directory",
+    "signal": "Context",
+    "metric": "Minnesota’s agency directory identifies publishers and service responsibilities beyond the cabinet.",
+    "use": "Locate a board, council or authority and request the published measure or reporting lead for an uncovered topic.",
+    "limit": "A directory can identify a responsible body. Listing it does not verify a dashboard exists.",
+    "programs": [
+      "agency-direction",
+      "legislative-relations",
+      "research-irb"
+    ],
+    "url": "https://mn.gov/portal/government/state/agencies-boards-commissions/",
+    "access": "Automated check limited",
+    "keywords": "state government agency directory "
+  },
+  {
+    "id": "office-of-accessibility-strategic-plan",
+    "title": "Office of Accessibility strategic plan",
+    "publisher": "Minnesota IT Services",
+    "form": "Plan",
+    "signal": "Method",
+    "metric": "Five-year digital accessibility objectives for standards, implementation and agency support.",
+    "use": "Check whether people using assistive technology can complete a real task, including downloading accessible data.",
+    "limit": "A statewide plan cannot certify that any specific page or dashboard is accessible.",
+    "programs": [
+      "civil-rights-ada",
+      "public-communications",
+      "application-help",
+      "clas"
+    ],
+    "url": "https://mn.gov/mnit/assets/accessibility-5-year-strategic-plan_tcm38-386157.pdf#page=17",
+    "access": "Responded",
+    "keywords": "MNIT "
+  },
+  {
+    "id": "minnesota-geospatial-commons",
+    "title": "Minnesota Geospatial Commons",
+    "publisher": "Minnesota IT Services",
+    "form": "Data portal",
+    "signal": "Context",
+    "metric": "Spatial datasets and metadata published by Minnesota agencies and partners.",
+    "use": "Find compatible geography for transit, housing, service capacity and neighborhood conditions. Record layer date and owner.",
+    "limit": "Use aggregate service data. A location is an unreliable proxy for a person’s identity or disability.",
+    "programs": [
+      "strategy-performance",
+      "research-irb",
+      "housing-access-services",
+      "rulemaking-data-practices"
+    ],
+    "url": "https://gis.data.mn.gov/",
+    "access": "Responded",
+    "keywords": "MNIT "
+  },
+  {
+    "id": "discrimination-charges-and-case-inventory",
+    "title": "Discrimination charges and case inventory",
+    "publisher": "Human Rights",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "MDHR legislative reporting on charges, cases and processing for the stated reporting period.",
+    "use": "Compare access to complaint routes with patterns in DHS grievances and appeals. Check how complaints are classified.",
+    "limit": "Reported charges do not measure the prevalence of discrimination. Agencies use different complaint procedures.",
+    "programs": [
+      "appeals",
+      "civil-rights-ada",
+      "rulemaking-data-practices"
+    ],
+    "url": "https://mn.gov/mdhr/assets/MDHR_July%20Legislative%20Report_2024_tcm1061-639282.pdf#page=2",
+    "access": "Responded",
+    "keywords": "MDHR "
+  },
+  {
+    "id": "suspension-and-expulsion-initiative",
+    "title": "Suspension and expulsion initiative",
+    "publisher": "Human Rights",
+    "form": "Data portal",
+    "signal": "Breakdown",
+    "metric": "MDHR reports school discipline patterns and disparity work.",
+    "use": "Consider whether excluded students can continue to reach school-linked care and transition support.",
+    "limit": "School discipline data describe educational decisions. Check reporting cohorts and participation.",
+    "programs": [
+      "childrens-mental-health",
+      "civil-rights-ada",
+      "family-support-grant"
+    ],
+    "url": "https://mn.gov/mdhr/news-community/reports/data-reports-and-analytics/sedata.jsp",
+    "access": "Automated check limited",
+    "keywords": "MDHR "
+  },
+  {
+    "id": "olmstead-plan-goal-progress",
+    "title": "Olmstead Plan goal progress",
+    "publisher": "Minnesota Olmstead Implementation Office",
+    "form": "Data portal",
+    "signal": "Outcome",
+    "metric": "Goal-level visualizations and progress information on integration, choice and community life.",
+    "use": "Compare a program result with the relevant goal, agency responsibilities and reporting period. Ask whether people received the option they chose.",
+    "limit": "Plan versions and definitions change. Match each measure to its own baseline and target.",
+    "programs": [
+      "olmstead-plan",
+      "employment-services",
+      "hcbs-settings",
+      "person-centered-practices",
+      "housing-access-services",
+      "relocation-service-coordination",
+      "positive-supports"
+    ],
+    "url": "https://mn.gov/olmstead/mn-olmstead-plan/plan-goals/",
+    "access": "Automated check limited",
+    "keywords": "Olmstead integration disability "
+  },
+  {
+    "id": "olmstead-quarterly-implementation-reports",
+    "title": "Olmstead quarterly implementation reports",
+    "publisher": "Minnesota Olmstead Implementation Office",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "Quarterly reporting through May 2026 on interagency implementation and measurable goals.",
+    "use": "Follow a missed target to the agency activity and determine when the next result is due.",
+    "limit": "Quarterly reporting can cover older measurement periods. Match the measure and plan edition before comparing.",
+    "programs": [
+      "olmstead-plan",
+      "informed-choice",
+      "agency-direction"
+    ],
+    "url": "https://mn.gov/olmstead/assets/may%202026%20quarterly%20report_tcm1143-769271.pdf#page=4",
+    "access": "Responded",
+    "keywords": "Olmstead integration disability "
+  },
+  {
+    "id": "disability-access-and-technical-assistance",
+    "title": "Disability access and technical assistance",
+    "publisher": "Minnesota Council on Disability",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "Council activity, technical assistance and accessibility responsibilities in the 2026–27 budget book.",
+    "use": "Identify a partner for reviewing a public access barrier and check whether the barrier was removed.",
+    "limit": "Requests for assistance reflect who contacted the council. They do not represent all disabled Minnesotans.",
+    "programs": [
+      "civil-rights-ada",
+      "community-relations-ceclc",
+      "disability-hub-mn"
+    ],
+    "url": "https://mn.gov/mmb-stat/documents/budget/2026-27-biennial-budget-books/enacted-budget/disability-council.pdf#page=2",
+    "access": "Responded",
+    "keywords": "MCD "
+  },
+  {
+    "id": "tribal-nations-and-shared-geography",
+    "title": "Tribal Nations and shared geography",
+    "publisher": "Minnesota Indian Affairs Council",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "Council report on Tribal Nations sharing geography with Minnesota and government-to-government relationships.",
+    "use": "Identify the proper consultation and data governance route before planning any joint analysis.",
+    "limit": "County geography cannot establish Tribal citizenship or authorization to use a Nation’s data. Consult the DHS Office of Indian Policy.",
+    "programs": [
+      "tribal-urban-indian-relations",
+      "indian-elder-desk",
+      "county-tribal-relations",
+      "research-irb"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2022/mandated/220611.pdf#page=12",
+    "access": "Responded",
+    "keywords": "MIAC "
+  },
+  {
+    "id": "minnesota-population-and-household-estimates",
+    "title": "Minnesota population and household estimates",
+    "publisher": "State Demographic Center · Administration",
+    "form": "Report",
+    "signal": "Population",
+    "metric": "2024 population, households and group quarters by geography, with separate notes on metro and state methods.",
+    "use": "Match a county service count to the same year and geographic boundary before estimating reach.",
+    "limit": "People, households and residents in group quarters require different denominators.",
+    "programs": [
+      "county-tribal-relations",
+      "housing-support",
+      "strategy-performance"
+    ],
+    "url": "https://mn.gov/admin/assets/2025_estimates_tcm36-713520.pdf",
+    "access": "Responded",
+    "keywords": "SDC Minnesota demographer demographic office "
+  },
+  {
+    "id": "economic-status-of-minnesotans-2026",
+    "title": "Economic status of Minnesotans 2026",
+    "publisher": "State Demographic Center · Administration",
+    "form": "Report",
+    "signal": "Breakdown",
+    "metric": "The January 2026 State Demographic Center chartbook examines 18 cultural groups using 2019–2023 American Community Survey data.",
+    "use": "Check whether a state average conceals economic barriers for a community. Ask that community what explains the pattern.",
+    "limit": "Match the underlying survey years and group definitions. Publication year alone cannot establish recency.",
+    "programs": [
+      "community-relations-ceclc",
+      "employment-services",
+      "general-assistance",
+      "application-help",
+      "clas"
+    ],
+    "url": "https://mn.gov/admin/assets/The%20Economic%20Status%20of%20Minnesotans%202026_tcm36-717691.pdf",
+    "access": "Responded",
+    "keywords": "SDC Minnesota demographer demographic office state demographic center chartbook"
+  },
+  {
+    "id": "governor-s-equity-office-contact-and-verification",
+    "title": "Governor’s equity office contact and verification",
+    "publisher": "Governor’s Office",
+    "form": "Directory",
+    "signal": "Context",
+    "metric": "The Governor’s Office of Equity, Opportunity, and Belonging contact page identifies the executive equity function. MMB materials also use the name Office of Equity, Opportunity, and Accessibility.",
+    "use": "Verify the current lead, scope, data owner and public release of any enterprise equity measure.",
+    "limit": "The office names vary across state materials. Confirm current structure before assigning accountability.",
+    "programs": [
+      "agency-direction",
+      "equity-policy-toolkit",
+      "civil-rights-ada"
+    ],
+    "url": "https://mn.gov/oeob/connect-with-us/",
+    "access": "Automated check limited",
+    "keywords": "Office of Equity and Inclusion accessibility opportunity belonging OEOA OEOB "
+  },
+  {
+    "id": "governor-s-community-council-on-inclusion-and-equity",
+    "title": "Governor’s Community Council on Inclusion and Equity",
+    "publisher": "Governor’s Office",
+    "form": "Directory",
+    "signal": "Context",
+    "metric": "The legislative library identifies the advisory relationship to the Governor’s Office, MMB and agency equity practitioners.",
+    "use": "Trace a community concern to the responsible agency and request the decision and follow-up.",
+    "limit": "An advisory remit does not show that recommendations were adopted.",
+    "programs": [
+      "agency-direction",
+      "community-relations-ceclc",
+      "equity-policy-toolkit"
+    ],
+    "url": "https://www.lrl.mn.gov/agencies/detail?AgencyID=2446",
+    "access": "Responded",
+    "keywords": "Office of Equity and Inclusion accessibility opportunity belonging OEOA OEOB "
+  },
+  {
+    "id": "disability-and-intersectionality-research",
+    "title": "Disability and intersectionality research",
+    "publisher": "Governor’s Council on Developmental Disabilities",
+    "form": "Survey",
+    "signal": "Experience",
+    "metric": "The council’s 2024 study examines overlapping disability and identity experiences, with respondent group information.",
+    "use": "Compare findings across respondent groups and ask self-advocates to interpret an apparent gap before changing practice.",
+    "limit": "Separate responses of people with disabilities, family members and other respondents. Avoid universal cultural claims.",
+    "programs": [
+      "dd-waiver",
+      "person-centered-practices",
+      "civil-rights-ada",
+      "positive-supports",
+      "family-support-grant"
+    ],
+    "url": "https://www.mn.gov/mnddc/extra/customer-research/2024-GCDD-Intersectionality-Study-Research.pdf#page=6",
+    "access": "Responded",
+    "keywords": "DD Council Minnesota GCDD "
+  },
+  {
+    "id": "minnesota-storycollective",
+    "title": "Minnesota StoryCollective",
+    "publisher": "Minnesota Management and Budget",
+    "form": "Data portal",
+    "signal": "Experience",
+    "metric": "Voluntary accounts of public systems and community experience help explain patterns hidden in administrative counts.",
+    "use": "Look for a barrier among people missing from completion data, then test it with a service partner.",
+    "limit": "Stories suggest questions. Participation is voluntary, so frequency does not estimate prevalence.",
+    "programs": [
+      "community-relations-ceclc",
+      "agency-direction",
+      "equity-policy-toolkit"
+    ],
+    "url": "https://mn.gov/mmb/mnstorycollective/",
+    "access": "Automated check limited",
+    "keywords": "MMB "
+  },
+  {
+    "id": "integrated-health-partnerships-equity-quality-measures",
+    "title": "Integrated Health Partnerships equity quality measures",
+    "publisher": "DHS · Health care",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "The 2026 IHP solicitation describes how Track 2 partnerships select a disparity measure with DHS for racial and ethnic groups.",
+    "use": "Identify the partnership, comparison group, baseline and chosen clinical outcome before assessing an intervention.",
+    "limit": "A solicitation describes expectations. Confirm executed agreements and actual performance.",
+    "programs": [
+      "managed-care",
+      "medical-assistance",
+      "mhcp-provider-enrollment",
+      "contracts-grants-procurement"
+    ],
+    "url": "https://mn.gov/dhs/assets/2026-ihp-rfp-appendix-f2_tcm1053-752226.pdf#page=5",
+    "access": "Responded",
+    "keywords": "DHS Medicaid MHCP "
+  },
+  {
+    "id": "dhs-accommodations-and-service-complaints",
+    "title": "DHS accommodations and service complaints",
+    "publisher": "DHS · Accountability and workforce",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "Agency operations reporting includes disability accommodation requests, employment discrimination complaints and service complaints.",
+    "use": "Separate these workflows. Request response time, resolution and recurrence by channel and access need, subject to privacy review.",
+    "limit": "These are activity volumes. A resolved file alone cannot establish that the barrier ended.",
+    "programs": [
+      "civil-rights-ada",
+      "appeals",
+      "recruitment-retention",
+      "public-communications"
+    ],
+    "url": "https://mn.gov/mmb-stat/documents/budget/research-and-data/2026/summary-of-agencies-programs-activities/human-services.pdf#page=7",
+    "access": "Responded",
+    "keywords": "DHS equal opportunity and access "
+  },
+  {
+    "id": "statewide-adult-protection-screening",
+    "title": "Statewide adult protection screening",
+    "publisher": "DHS · Aging and adult protection",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "The 2022–25 public dashboard reports statewide maltreatment referrals and agency responses.",
+    "use": "Reconcile totals with the age, race and gender report before comparing screening rates.",
+    "limit": "Separate reports received from cases accepted. Document repeat reports and responsible agency.",
+    "programs": [
+      "adult-protection",
+      "licensing",
+      "maltreatment-investigations"
+    ],
+    "url": "https://mn.gov/dhs/assets/2022-2025%20VAM%20Public%20Dashboard_Statewide_tcm1053-746675.pdf#page=10",
+    "access": "Responded",
+    "keywords": "DHS MAARC "
+  },
+  {
+    "id": "substance-use-treatment-reporting-definitions",
+    "title": "Substance use treatment reporting definitions",
+    "publisher": "DHS · Behavioral health",
+    "form": "Guide",
+    "signal": "Access check",
+    "metric": "The DAANES manual describes how treatment programs report admissions and related information.",
+    "use": "Ask the authorized reporting lead for aggregate admissions, completion and follow-up by group and geography.",
+    "limit": "Public instructions do not provide client-level access. Verify current coding and distinguish episodes from people.",
+    "programs": [
+      "substance-use-disorder",
+      "recovery-residences",
+      "research-irb"
+    ],
+    "url": "https://mn.gov/dhs/assets/daanes-web-user-manual_tcm1053-342025.pdf#page=6",
+    "access": "Responded",
+    "keywords": "DHS DAANES "
+  },
+  {
+    "id": "minnesota-health-access-survey",
+    "title": "Minnesota Health Access Survey",
+    "publisher": "Minnesota Department of Health",
+    "form": "Survey",
+    "signal": "Breakdown",
+    "metric": "Survey estimates of health coverage, barriers, affordability and access among Minnesotans.",
+    "use": "Compare uninsured residents and people delaying care with program enrollment and renewal trends for equivalent populations.",
+    "limit": "Sample uncertainty matters for small groups. Respondents and Medicaid enrollees have different denominators.",
+    "programs": [
+      "medical-assistance",
+      "minnesotacare",
+      "application-help",
+      "health-care-renewals",
+      "managed-care"
+    ],
+    "url": "https://www.health.state.mn.us/data/economics/hasurvey/index.html",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH MNHA uninsured coverage disability MDH public health"
+  },
+  {
+    "id": "behavioral-health-claims-dashboard",
+    "title": "Behavioral health claims dashboard",
+    "publisher": "Minnesota Department of Health",
+    "form": "Dashboard",
+    "signal": "Outcome",
+    "metric": "All Payer Claims Database views of behavioral health service use among insured people.",
+    "use": "Compare treated populations with survey evidence of unmet need and review network limitations or travel barriers.",
+    "limit": "A claim captures billed care. Uninsured residents, excluded payers and people who could not obtain care may be absent.",
+    "programs": [
+      "adult-mental-health",
+      "childrens-mental-health",
+      "substance-use-disorder",
+      "ccbhc",
+      "crisis-response",
+      "behavioral-health-homes"
+    ],
+    "url": "https://www.health.mn.gov/data/apcd/publicusefiles/dashboards/behavioral.html",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH mental health substance use claims MDH public health"
+  },
+  {
+    "id": "licensed-health-workforce-dashboard",
+    "title": "Licensed health workforce dashboard",
+    "publisher": "Minnesota Department of Health",
+    "form": "Dashboard",
+    "signal": "Context",
+    "metric": "Health workforce counts by profession and location.",
+    "use": "Compare provider distribution with network directories and the time to an available appointment.",
+    "limit": "Licensure and headcount cannot establish open slots, accepted payers or direct support hours.",
+    "programs": [
+      "mhcp-provider-enrollment",
+      "managed-care",
+      "direct-care-workforce",
+      "crisis-response"
+    ],
+    "url": "https://www.health.mn.gov/data/workforce/hcwdash/counts.html",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "rural-health-care-data-highlights",
+    "title": "Rural health care data highlights",
+    "publisher": "Minnesota Department of Health",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "Minnesota rural health, demographic change and workforce supply by geography in the 2025 compilation.",
+    "use": "Map service locations against an aging population and ask which communities have a usable route to care.",
+    "limit": "Check the report’s rural definition before comparing with program regions. Geography cannot stand in for race.",
+    "programs": [
+      "elderly-waiver",
+      "direct-care-workforce",
+      "county-tribal-relations"
+    ],
+    "url": "https://www.health.mn.gov/facilities/ruralhealth/docs/summaries/rhcmn.pdf#page=7",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "drug-overdose-dashboards",
+    "title": "Drug overdose dashboards",
+    "publisher": "Minnesota Department of Health",
+    "form": "Dashboard",
+    "signal": "Breakdown",
+    "metric": "Overdose trends, including deaths and patterns by substance and population where available.",
+    "use": "Compare mortality, nonfatal events and treatment reach when deciding where to fund prevention.",
+    "limit": "Death and emergency encounter series can differ in timing, definition and data completion.",
+    "programs": [
+      "substance-use-disorder",
+      "crisis-response",
+      "contracts-grants-procurement"
+    ],
+    "url": "https://www.health.mn.gov/communities/opioids/opioid-dashboard",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH opioid deaths MDH public health"
+  },
+  {
+    "id": "nonfatal-overdose-dashboard",
+    "title": "Nonfatal overdose dashboard",
+    "publisher": "Minnesota Department of Health",
+    "form": "Dashboard",
+    "signal": "Outcome",
+    "metric": "Nonfatal overdose events recorded through health care encounters.",
+    "use": "Ask whether people can connect to treatment after an emergency visit. Check referral and treatment dates.",
+    "limit": "Events may recur for the same person. Overdoses without a recorded encounter may be missed.",
+    "programs": [
+      "substance-use-disorder",
+      "recovery-residences",
+      "crisis-response"
+    ],
+    "url": "https://www.health.state.mn.us/communities/overdose/data/nonfataldata.html",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "behavioral-risk-factor-surveillance-system",
+    "title": "Behavioral Risk Factor Surveillance System",
+    "publisher": "Minnesota Department of Health",
+    "form": "Survey",
+    "signal": "Population",
+    "metric": "BRFSS adult health, risk factors and access questions, with variable availability by survey year.",
+    "use": "Choose a consistently worded item and compare weighted estimates by disability or other group where supported.",
+    "limit": "Check sample coverage, confidence intervals and missing responses before comparing small groups.",
+    "programs": [
+      "research-irb",
+      "adult-mental-health",
+      "medical-assistance"
+    ],
+    "url": "https://www.health.state.mn.us/data/mchs/surveys/brfss",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "minnesota-annual-health-statistics",
+    "title": "Minnesota annual health statistics",
+    "publisher": "Minnesota Department of Health",
+    "form": "Dashboard",
+    "signal": "Population",
+    "metric": "State vital statistics on births and deaths, with demographic and geographic detail varying by table.",
+    "use": "Check population health trends alongside maternal, child and community service access.",
+    "limit": "Match residency, year and age adjustment. Births are a different denominator from total residents.",
+    "programs": [
+      "medical-assistance",
+      "family-support-grant",
+      "strategy-performance"
+    ],
+    "url": "https://www.health.mn.gov/data/mchs/genstats/annsum/index.html",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "minnesota-injury-data-access-system",
+    "title": "Minnesota Injury Data Access System",
+    "publisher": "Minnesota Department of Health",
+    "form": "Data portal",
+    "signal": "Outcome",
+    "metric": "MIDAS provides injury and violence surveillance data.",
+    "use": "Compare injury trends with the availability of crisis, brain injury and recovery supports.",
+    "limit": "An injury record does not establish ongoing disability or waiver eligibility.",
+    "programs": [
+      "bi-waiver",
+      "crisis-response",
+      "adult-protection"
+    ],
+    "url": "https://www.health.mn.gov/communities/injury/midas",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "refugee-health-arrivals-and-screening",
+    "title": "Refugee health arrivals and screening",
+    "publisher": "Minnesota Department of Health",
+    "form": "Data portal",
+    "signal": "Breakdown",
+    "metric": "Primary arrivals by country of origin and county and reports on health screening.",
+    "use": "Plan interpreter capacity and review where people lose access between arrival, screening and referral.",
+    "limit": "Primary arrivals omit later movers. Ask each person about language and communication preferences.",
+    "programs": [
+      "resettlement",
+      "clas",
+      "application-help"
+    ],
+    "url": "https://www.health.state.mn.us/communities/rih/stats/index.html",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "hiv-care-continuum",
+    "title": "HIV care continuum",
+    "publisher": "Minnesota Department of Health",
+    "form": "Data portal",
+    "signal": "Breakdown",
+    "metric": "HIV surveillance measures describe stages of care with linked demographic breakdowns.",
+    "use": "Identify whether the largest loss is before care, during retention or at viral suppression. Check transportation and housing access.",
+    "limit": "Use the published case and time definitions. Protect confidentiality in small groups.",
+    "programs": [
+      "medical-assistance",
+      "housing-support",
+      "community-relations-ceclc"
+    ],
+    "url": "https://www.health.mn.gov/diseases/hiv/stats/carecontinuum.html",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "school-immunization-data",
+    "title": "School immunization data",
+    "publisher": "Minnesota Department of Health",
+    "form": "Data portal",
+    "signal": "Outcome",
+    "metric": "Immunization coverage and documentation at school level, with data privacy guidance.",
+    "use": "Compare documentation barriers with primary care access for children changing schools or coverage.",
+    "limit": "Missing records can affect coverage estimates. A school rate cannot describe a specific family.",
+    "programs": [
+      "medical-assistance",
+      "application-help",
+      "resettlement"
+    ],
+    "url": "https://www.health.state.mn.us/people/immunize/stats/school",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "statewide-quality-reporting-by-race-and-ethnicity",
+    "title": "Statewide quality reporting by race and ethnicity",
+    "publisher": "Minnesota Department of Health",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "Public use file documentation illustrates disaggregated clinical quality measures such as optimal diabetes care.",
+    "use": "Ask managed care partners to show comparable rates, exclusions and missing race or ethnicity by clinic.",
+    "limit": "A technical example is historical. Check the current measure before using it as a baseline.",
+    "programs": [
+      "managed-care",
+      "medical-assistance",
+      "research-irb"
+    ],
+    "url": "https://www.health.mn.gov/data/hcquality/docs/pufoverview.pdf#page=16",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "demographic-data-standards",
+    "title": "Demographic data standards",
+    "publisher": "Minnesota Department of Health",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "MDH describes its work with communities on demographic data collection standards.",
+    "use": "Compare how programs ask about race, ethnicity and language before combining categories.",
+    "limit": "Check implementation status in each source. Retain multiple identities, refusals and missing values separately where possible.",
+    "programs": [
+      "research-irb",
+      "rulemaking-data-practices",
+      "clas",
+      "community-relations-ceclc"
+    ],
+    "url": "https://www.health.mn.gov/data/mchs/demodatastandards.html",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Health MDH  MDH public health"
+  },
+  {
+    "id": "quarterly-employment-demographics-research",
+    "title": "Quarterly Employment Demographics research",
+    "publisher": "Employment and Economic Development",
+    "form": "Data portal",
+    "signal": "Breakdown",
+    "metric": "DEED research and a linked tool for jobs, wages and hours by worker characteristics and geography.",
+    "use": "Compare direct care labor conditions with other industries competing for the same workers.",
+    "limit": "Verify available breakdowns. A job count can count the same worker more than once.",
+    "programs": [
+      "direct-care-workforce",
+      "employment-services",
+      "workforce-development",
+      "dwrs"
+    ],
+    "url": "https://mn.gov/deed/data/data-tools/qed/research.jsp",
+    "access": "Automated check limited",
+    "keywords": "DEED labor market "
+  },
+  {
+    "id": "workforce-program-outcomes-report-card",
+    "title": "Workforce program outcomes report card",
+    "publisher": "Employment and Economic Development",
+    "form": "Report",
+    "signal": "Breakdown",
+    "metric": "DEED’s report documents a dashboard comparing adult program participants and employment results across groups.",
+    "use": "Review placement, wages and retention for comparable participant groups before changing an employment referral.",
+    "limit": "DEED workforce program participation differs from a DHS disability employment cohort. Check outcome windows.",
+    "programs": [
+      "employment-services",
+      "workforce-development",
+      "ma-epd",
+      "db101"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2026/mandated/260138.pdf",
+    "access": "Responded",
+    "keywords": "DEED labor market "
+  },
+  {
+    "id": "black-minnesotans-and-labor-market-outcomes",
+    "title": "Black Minnesotans and labor market outcomes",
+    "publisher": "Employment and Economic Development",
+    "form": "Study",
+    "signal": "Historical",
+    "metric": "Employment and educational trends in DEED’s demographic study of Black and African American Minnesotans.",
+    "use": "Use the analysis to ask what a broad rate misses about workers, geographic areas and access to training.",
+    "limit": "Refresh historical figures. A broad racial category cannot describe individual communities or workers.",
+    "programs": [
+      "workforce-development",
+      "recruitment-retention",
+      "employment-services"
+    ],
+    "url": "https://mn.gov/deed/assets/black-african-american-data-report-acc_tcm1045-539222.pdf#page=4",
+    "access": "Responded",
+    "keywords": "DEED labor market "
+  },
+  {
+    "id": "workers-compensation-system-report",
+    "title": "Workers’ compensation system report",
+    "publisher": "Labor and Industry",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "State trends in reported work injuries, claims, costs and benefits.",
+    "use": "Review injury risk and return-to-work barriers with providers before attributing vacancies to recruitment alone.",
+    "limit": "Claims are affected by reporting and eligibility. Obtain comparable industry rates and hours worked.",
+    "programs": [
+      "direct-care-workforce",
+      "workforce-development",
+      "recruitment-retention"
+    ],
+    "url": "https://www.dli.mn.gov/business/workers-compensation/work-comp-minnesota-workers-compensation-system-report",
+    "access": "Responded",
+    "keywords": "DLI workplace workers labor standards "
+  },
+  {
+    "id": "minnesota-minimum-wage-report-2025",
+    "title": "Minnesota minimum wage report 2025",
+    "publisher": "Labor and Industry",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "Minimum wage policy and characteristics of jobs and workers near the wage floor.",
+    "use": "Check the local labor market when setting provider workforce assumptions. Compare paid hours as well as hourly rates.",
+    "limit": "Confirm the wage period and jurisdiction. A reimbursement rate cannot be assumed to reach workers as wages.",
+    "programs": [
+      "dwrs",
+      "direct-care-workforce",
+      "budget"
+    ],
+    "url": "https://dli.mn.gov/sites/default/files/pdf/minimum_wage_report_2025.pdf#page=11",
+    "access": "Responded",
+    "keywords": "DLI workplace workers labor standards "
+  },
+  {
+    "id": "transportation-performance-dashboards",
+    "title": "Transportation performance dashboards",
+    "publisher": "Transportation",
+    "form": "Dashboard",
+    "signal": "Context",
+    "metric": "MnDOT publishes transit ridership, rural transit hours and access measures across transportation modes.",
+    "use": "Compare transit supply with service schedules and ask which shifts or visits remain unreachable.",
+    "limit": "Vehicle hours alone say little about wheelchair access, advance booking or return trips.",
+    "programs": [
+      "county-tribal-relations",
+      "housing-access-services",
+      "employment-services",
+      "olmstead-plan"
+    ],
+    "url": "https://www.dot.state.mn.us/measures/full-performance-data.html",
+    "access": "Responded",
+    "keywords": "MnDOT MDOT Minnesota Department of Transportation "
+  },
+  {
+    "id": "job-accessibility-by-transit",
+    "title": "Job accessibility by transit",
+    "publisher": "Transportation",
+    "form": "Dashboard",
+    "signal": "Context",
+    "metric": "Jobs reachable using transit under the published travel assumptions.",
+    "use": "Compare job access from supported housing with car access, then check first and last trips and accessible stops.",
+    "limit": "Modeled job access cannot establish that an individual has a workable commute.",
+    "programs": [
+      "employment-services",
+      "ma-epd",
+      "housing-access-services"
+    ],
+    "url": "https://www.dot.state.mn.us/measures/job-accessibility-transit.html",
+    "access": "Responded",
+    "keywords": "MnDOT MDOT Minnesota Department of Transportation "
+  },
+  {
+    "id": "job-accessibility-by-car",
+    "title": "Job accessibility by car",
+    "publisher": "Transportation",
+    "form": "Dashboard",
+    "signal": "Context",
+    "metric": "Modeled job accessibility for automobile trips.",
+    "use": "Test whether a location choice assumes access to a car. Compare with the transit measure for a comparable area.",
+    "limit": "Model results do not measure vehicle ownership, driving ability or transportation cost.",
+    "programs": [
+      "employment-services",
+      "housing-access-services"
+    ],
+    "url": "https://www.dot.state.mn.us/measures/job-accessibility-car.html",
+    "access": "Responded",
+    "keywords": "MnDOT MDOT Minnesota Department of Transportation "
+  },
+  {
+    "id": "mndot-business-contracting-outcomes",
+    "title": "MnDOT business contracting outcomes",
+    "publisher": "Transportation",
+    "form": "Dashboard",
+    "signal": "Breakdown",
+    "metric": "MnDOT tracks participation in transportation contracts and explains relevant workforce goals.",
+    "use": "Use as a model for separating vendor participation, contract dollars and jobs in a DHS grant review.",
+    "limit": "Contractor requirements and markets vary by agency and funding source.",
+    "programs": [
+      "contracts-grants-procurement",
+      "workforce-development"
+    ],
+    "url": "https://www.dot.state.mn.us/measures/business-contracting.html",
+    "access": "Responded",
+    "keywords": "MnDOT MDOT Minnesota Department of Transportation "
+  },
+  {
+    "id": "food-retail-access-and-improvement-grants",
+    "title": "Food retail access and improvement grants",
+    "publisher": "Agriculture",
+    "form": "Program",
+    "signal": "Context",
+    "metric": "The Food Retail Improvement and Development Grant program describes investments in food retail access, succeeding Good Food Access.",
+    "use": "Compare funded locations with transportation, nutrition services and accessible shopping options.",
+    "limit": "A retailer grant cannot establish affordability, culturally appropriate stock or transportation access.",
+    "programs": [
+      "senior-nutrition",
+      "emergency-services-program",
+      "contracts-grants-procurement"
+    ],
+    "url": "https://www.mda.state.mn.us/business-dev-loans-grants/agri-food-retail-improvement-development-grant-fridg-program",
+    "access": "Automated check limited",
+    "keywords": "Minnesota Department of Agriculture MDA "
+  },
+  {
+    "id": "emerging-farmers-working-group",
+    "title": "Emerging Farmers Working Group",
+    "publisher": "Agriculture",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "The 2025 legislative report describes agricultural barriers, initiatives and grant opportunities.",
+    "use": "Review whether DHS procurement rules unnecessarily exclude new food suppliers. Check outreach and bidding timelines.",
+    "limit": "Program activity is distinct from the share of applicants funded or the share of meals delivered.",
+    "programs": [
+      "contracts-grants-procurement",
+      "senior-nutrition",
+      "community-relations-ceclc"
+    ],
+    "url": "https://www.mda.state.mn.us/sites/default/files/docs/2026-02/efwg-legrprt-2025_0.pdf#page=9",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Agriculture MDA "
+  },
+  {
+    "id": "community-engagement-mini-contracts",
+    "title": "Community engagement mini-contracts",
+    "publisher": "Agriculture",
+    "form": "Report",
+    "signal": "Experience",
+    "metric": "MDA summaries describe outreach by community partners and barriers to resources and markets.",
+    "use": "Adapt a compensated engagement model. Document who reached the conversation and what changed in the proposal.",
+    "limit": "Partner narratives cannot establish statewide prevalence or the effect of a grant.",
+    "programs": [
+      "community-relations-ceclc",
+      "resettlement",
+      "contracts-grants-procurement"
+    ],
+    "url": "https://www.mda.state.mn.us/community-engagement-mini-contracts-summary",
+    "access": "Responded",
+    "keywords": "Minnesota Department of Agriculture MDA "
+  },
+  {
+    "id": "ltss-performance-dashboard-by-lead-agency",
+    "title": "LTSS performance dashboard by lead agency",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Dashboard",
+    "signal": "Outcome",
+    "metric": "State and local long-term service outcomes for the populations defined in each measure.",
+    "use": "Compare a county with its own earlier cohorts. Pair the performance series with the LTSS demographic dashboard before asking who might be missed.",
+    "limit": "County rates alone cannot show a subgroup difference. Verify measure years and covered programs.",
+    "programs": [
+      "hcbs-disability-waivers",
+      "cadi-waiver",
+      "bi-waiver",
+      "cac-waiver",
+      "dd-waiver",
+      "elderly-waiver",
+      "alternative-care",
+      "lead-agency-review",
+      "hcbs-settings"
+    ],
+    "url": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/public-planning-performance-reporting/performance-reports/performance-measures-dashboard/",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS HCBS LTSS performance dashboard LTTS measures"
+  },
+  {
+    "id": "minnesota-nursing-home-report-card",
+    "title": "Minnesota Nursing Home Report Card",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Scorecard",
+    "signal": "Outcome",
+    "metric": "Facility comparisons using reported measures of quality and resident experience.",
+    "use": "Review quality alongside the person’s community preferences and options for returning home.",
+    "limit": "Facility averages can mask unequal experiences. Check the measurement period.",
+    "programs": [
+      "nursing-facilities",
+      "relocation-service-coordination"
+    ],
+    "url": "https://nhreportcard.dhs.mn.gov/",
+    "access": "Responded",
+    "keywords": "DHS LTSS HCBS nursing facility ratings"
+  },
+  {
+    "id": "minnesota-assisted-living-report-card",
+    "title": "Minnesota Assisted Living Report Card",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Scorecard",
+    "signal": "Outcome",
+    "metric": "Public facility ratings and information about assisted living in Minnesota.",
+    "use": "Check which facilities have ratings and what residents report before discussing available options.",
+    "limit": "A published rating does not establish affordability or openings.",
+    "programs": [
+      "elderly-waiver",
+      "housing-access-services",
+      "informed-choice"
+    ],
+    "url": "https://alreportcard.dhs.mn.gov/",
+    "access": "Responded",
+    "keywords": "DHS LTSS HCBS assisted living ratings"
+  },
+  {
+    "id": "vulnerable-adult-protection-dashboard",
+    "title": "Vulnerable Adult Protection Dashboard",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Dashboard",
+    "signal": "Breakdown",
+    "metric": "DHS reporting on vulnerable adult maltreatment and agency decisions, with statewide and demographic tables.",
+    "use": "Identify the decision point where a difference emerges and compare similar referrals.",
+    "limit": "Use the statewide and demographic downloads for accessible alternatives. Reports are not unique people.",
+    "programs": [
+      "adult-protection",
+      "maltreatment-investigations"
+    ],
+    "url": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/adult-protection/dashboard.jsp",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS HCBS MAARC maltreatment"
+  },
+  {
+    "id": "enterprise-retention-dashboard",
+    "title": "Enterprise Retention Dashboard",
+    "publisher": "Minnesota Management and Budget",
+    "form": "Documentation",
+    "signal": "Access check",
+    "metric": "The 2025 Office of Inclusion report documents the dashboard’s launch with Results Management. It supports leaders examining employee retention.",
+    "use": "Request an authorized DHS hiring cohort view, two-year retention definition, subgroup coverage and suppression policy.",
+    "limit": "Public launch documentation only. Verify permissions, filters and refresh dates with HR or MMB.",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development",
+      "agency-direction"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2026/other/261275.pdf#page=7",
+    "access": "Responded",
+    "keywords": "MMB Office of Inclusion HR retention employee turnover retention dashboard HR"
+  },
+  {
+    "id": "language-access-service-fund-and-translations",
+    "title": "Language Access Service Fund and translations",
+    "publisher": "Administration · Enterprise Translations Office",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "The Administration budget book describes translation services, eligible reimbursement and enterprise support.",
+    "use": "Check language requests, turnaround, completion and whether people received a usable notice before their deadline.",
+    "limit": "Translation spending does not measure spoken interpretation, accuracy or comprehension.",
+    "programs": [
+      "clas",
+      "public-communications",
+      "civil-rights-ada",
+      "budget"
+    ],
+    "url": "https://mn.gov/mmb-stat/documents/budget/2028-29-biennial-budget-books/base-budget-november/administration.pdf#page=112",
+    "access": "Responded",
+    "keywords": "ETO language access LEP interpreter translations written materials"
+  },
+  {
+    "id": "quarterly-employment-demographics-data-tool",
+    "title": "Quarterly Employment Demographics data tool",
+    "publisher": "Employment and Economic Development",
+    "form": "Data portal",
+    "signal": "Breakdown",
+    "metric": "Explore jobs, wages and hours using regional and demographic filters in DEED’s QED tool.",
+    "use": "Compare a local workforce assumption with observed industry pay and hours over time.",
+    "limit": "Check data coverage and exclusions. The tool does not measure open positions, service starts or ethnicity for every group.",
+    "programs": [
+      "dwrs",
+      "direct-care-workforce",
+      "workforce-development",
+      "recruitment-retention"
+    ],
+    "url": "https://apps.deed.state.mn.us/lmi/QED/Region",
+    "access": "Responded",
+    "keywords": "DEED workforce DEED wages workforce jobs"
+  },
+  {
+    "id": "deed-uniform-report-card",
+    "title": "DEED Uniform Report Card",
+    "publisher": "Employment and Economic Development",
+    "form": "Dashboard",
+    "signal": "Breakdown",
+    "metric": "Workforce program outcomes for adult participants, including demographic and wage comparisons documented in the FY25 report.",
+    "use": "Compare who reaches employment and who stays employed after exit. Review participant mix across programs.",
+    "limit": "Check program eligibility and wage record coverage. Exits, jobs and unique participants can differ.",
+    "programs": [
+      "employment-services",
+      "workforce-development",
+      "db101"
+    ],
+    "url": "https://mn.gov/deed/data/workforce-data/report-card/report-card.jsp",
+    "access": "Automated check limited",
+    "keywords": "DEED workforce "
+  },
+  {
+    "id": "homelessness-disparities-dashboard",
+    "title": "Homelessness Disparities Dashboard",
+    "publisher": "Minnesota Housing",
+    "form": "Dashboard",
+    "signal": "Breakdown",
+    "metric": "Estimated disparities in homelessness across population groups and years.",
+    "use": "Compare housing support outreach and exits to housing with the pattern of homelessness. Identify groups missing from referrals.",
+    "limit": "Review the point-in-time count and population estimates. A single night can miss people staying temporarily with others.",
+    "programs": [
+      "homeless-grants",
+      "emergency-services-program",
+      "housing-support",
+      "shelter-linked-mental-health"
+    ],
+    "url": "https://www.mnhousing.gov/home/policy-and-research/agency-plans/strategic-plan/prevent-and-end-homelessness/homelessness-disparities-dashboard",
+    "access": "Responded",
+    "keywords": "MHFA housing instability homelessness race ethnicity"
+  },
+  {
+    "id": "housing-disparities-dashboard",
+    "title": "Housing Disparities Dashboard",
+    "publisher": "Minnesota Housing",
+    "form": "Dashboard",
+    "signal": "Breakdown",
+    "metric": "Rates of housing problems by racial or ethnic group and year, using the definitions in the state strategic plan.",
+    "use": "Pair evidence of housing instability with benefit uptake, accessible units and housing support retention.",
+    "limit": "Households facing housing problems differ from people counted as homeless. Keep the denominators separate.",
+    "programs": [
+      "housing-support",
+      "housing-access-services",
+      "msa",
+      "general-assistance"
+    ],
+    "url": "https://mnhousing.gov/home/policy-and-research/agency-plans/strategic-plan/create-more-inclusive-equitable-and-just-housing-system/housing-disparities-dashboard",
+    "access": "Responded",
+    "keywords": "MHFA housing instability housing race ethnicity"
+  },
+  {
+    "id": "equity-considerations-dataset",
+    "title": "Equity Considerations Dataset",
+    "publisher": "Metropolitan Council",
+    "form": "Map",
+    "signal": "Context",
+    "metric": "The interactive dataset profiles characteristics of people and places across 784 Twin Cities census tracts.",
+    "use": "Compare potential locations for a service site with community partners. Check transportation and accessibility in person.",
+    "limit": "Metro coverage only. Tract characteristics cannot identify an individual or represent Greater Minnesota.",
+    "programs": [
+      "housing-access-services",
+      "community-relations-ceclc",
+      "county-tribal-relations"
+    ],
+    "url": "https://metrocouncil.org/Data-and-Maps/Community-Development-Research/Population-and-Demographics/Equity-Considerations-Dataset/Equity-Considerations-Dataset.aspx",
+    "access": "Responded",
+    "keywords": "Met Council Twin Cities "
+  },
+  {
+    "id": "energy-assistance-program-and-household-eligibility",
+    "title": "Energy Assistance Program and household eligibility",
+    "publisher": "Commerce",
+    "form": "Plan",
+    "signal": "Context",
+    "metric": "FFY 2027 Minnesota LIHEAP plan describes household eligibility, benefits and operating priorities.",
+    "use": "Review the connection between heating assistance, housing stability and households using powered medical equipment.",
+    "limit": "A plan describes eligibility and procedures. Request actual application, denial and payment outcomes.",
+    "programs": [
+      "housing-support",
+      "general-assistance",
+      "emergency-services-program",
+      "application-help"
+    ],
+    "url": "https://mn.gov/commerce-stat/pdfs/eap-approved-ffy27_detailed-model-plan-liheap_10_01_2026.pdf#page=36",
+    "access": "Responded",
+    "keywords": "energy assistance LIHEAP "
+  },
+  {
+    "id": "environmental-justice-screening-areas",
+    "title": "Environmental justice screening areas",
+    "publisher": "Pollution Control Agency",
+    "form": "Map",
+    "signal": "Context",
+    "metric": "State geospatial metadata describe how locations were identified for environmental justice consideration.",
+    "use": "Screen proposed service sites for potential environmental burdens and ask residents what conditions affect use.",
+    "limit": "Verify layer date and current criteria. Place is not an individual exposure or a health diagnosis.",
+    "programs": [
+      "housing-access-services",
+      "community-relations-ceclc",
+      "research-irb"
+    ],
+    "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_ej_mpca_census/MapServer/1/iteminfo",
+    "access": "Responded",
+    "keywords": "MPCA environment "
+  },
+  {
+    "id": "accessible-outdoor-recreation-investments",
+    "title": "Accessible outdoor recreation investments",
+    "publisher": "Natural Resources",
+    "form": "Program",
+    "signal": "Context",
+    "metric": "Public access projects and investments intended to welcome new users.",
+    "use": "Check accessible recreation options, travel and participation in an individual community living plan.",
+    "limit": "A completed project cannot establish that facilities, routes or supports work for a particular person.",
+    "programs": [
+      "person-centered-practices",
+      "hcbs-settings",
+      "informed-choice"
+    ],
+    "url": "https://www.dnr.state.mn.us/aboutdnr/get-out-more/enhancing-access.html",
+    "access": "Responded",
+    "keywords": "DNR access recreation "
+  },
+  {
+    "id": "human-services-performance-management",
+    "title": "Human Services Performance Management",
+    "publisher": "Children, Youth, and Families",
+    "form": "Data portal",
+    "signal": "Outcome",
+    "metric": "Performance measures and improvement responsibilities across participating human service agencies.",
+    "use": "Find the right county and responsible department after transfers. Follow a missed threshold to its improvement plan.",
+    "limit": "Confirm which measures still belong to DHS and which are administered by DCYF.",
+    "programs": [
+      "county-tribal-relations",
+      "lead-agency-review",
+      "strategy-performance"
+    ],
+    "url": "https://dcyf.mn.gov/human-services-performance-management",
+    "access": "Responded",
+    "keywords": "DCYF human services county "
+  },
+  {
+    "id": "child-welfare-data-dashboard",
+    "title": "Child Welfare Data Dashboard",
+    "publisher": "Children, Youth, and Families",
+    "form": "Dashboard",
+    "signal": "Outcome",
+    "metric": "Child welfare performance measures and outcomes at multiple points in the system.",
+    "use": "Ask whether children entering or leaving placement can continue health and disability services. Compare the appropriate cohort.",
+    "limit": "Children involved with child welfare differ from all children. Respect suppression and Tribal data governance.",
+    "programs": [
+      "family-support-grant",
+      "childrens-mental-health",
+      "maltreatment-investigations",
+      "county-tribal-relations"
+    ],
+    "url": "https://dcyf.mn.gov/child-welfare-data-dashboard",
+    "access": "Responded",
+    "keywords": "DCYF human services county children welfare"
+  },
+  {
+    "id": "family-assistance-research-and-evaluation",
+    "title": "Family assistance research and evaluation",
+    "publisher": "Children, Youth, and Families",
+    "form": "Data portal",
+    "signal": "Context",
+    "metric": "DCYF reports, statistics and dashboards on programs serving children and families.",
+    "use": "Locate SNAP or family assistance trends and check referrals between food, income and health coverage programs.",
+    "limit": "Program definitions and reporting periods differ. Check if the unit is households, adults or children.",
+    "programs": [
+      "general-assistance",
+      "application-help",
+      "senior-nutrition",
+      "health-care-renewals"
+    ],
+    "url": "https://dcyf.mn.gov/research-reports-and-evaluation",
+    "access": "Automated check limited",
+    "keywords": "DCYF human services county "
+  },
+  {
+    "id": "minnesota-report-card",
+    "title": "Minnesota Report Card",
+    "publisher": "Education",
+    "form": "Data portal",
+    "signal": "Breakdown",
+    "metric": "State, district and school outcomes such as graduation and academic achievement with student group filters.",
+    "use": "Ask transition partners about differences in graduation or participation for students receiving special education.",
+    "limit": "A school eligibility category does not establish eligibility for adult disability services.",
+    "programs": [
+      "employment-services",
+      "family-support-grant",
+      "autism-eidbi",
+      "childrens-mental-health"
+    ],
+    "url": "https://rc.education.mn.gov/",
+    "access": "Responded",
+    "keywords": "MDE special education "
+  },
+  {
+    "id": "statewide-longitudinal-education-data-system",
+    "title": "Statewide Longitudinal Education Data System",
+    "publisher": "Higher Education, Education and DEED",
+    "form": "Data portal",
+    "signal": "Outcome",
+    "metric": "SLEDS follows education pathways into employment and postsecondary education.",
+    "use": "Compare transition outcomes before deciding whether to shift employment supports for young adults.",
+    "limit": "Check linkage coverage. Unmatched wage records do not automatically mean unemployment.",
+    "programs": [
+      "employment-services",
+      "workforce-development",
+      "db101"
+    ],
+    "url": "https://sleds.mn.gov/",
+    "access": "Responded",
+    "keywords": "OHE MDE SLEDS "
+  },
+  {
+    "id": "higher-education-research-and-reports",
+    "title": "Higher education research and reports",
+    "publisher": "Higher Education, Education and DEED",
+    "form": "Data portal",
+    "signal": "Context",
+    "metric": "Minnesota postsecondary enrollment, completion and awards reporting resources.",
+    "use": "Check whether a proposed workforce pipeline reaches learners who start and who complete training.",
+    "limit": "Education records alone cannot establish a disability support need or a job placement.",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development",
+      "employment-services"
+    ],
+    "url": "https://ohe.mn.gov/research-data-reports",
+    "access": "Responded",
+    "keywords": "OHE MDE SLEDS "
+  },
+  {
+    "id": "corrections-performance-report-fy2025",
+    "title": "Corrections performance report FY2025",
+    "publisher": "Corrections",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "Corrections program performance, release preparation and outcomes.",
+    "use": "Check which people leave custody with uninterrupted coverage, medication access and a confirmed housing referral.",
+    "limit": "Definitions of release cohorts and return to custody matter. Confirm DHS outcomes separately.",
+    "programs": [
+      "medical-assistance",
+      "substance-use-disorder",
+      "housing-support",
+      "adult-mental-health"
+    ],
+    "url": "https://mn.gov/doc/assets/FY25%20MNDOC%20Performance%20Report_tcm1089-719803.pdf#page=8",
+    "access": "Responded",
+    "keywords": "DOC reentry "
+  },
+  {
+    "id": "reported-bias-incidents-and-crime",
+    "title": "Reported bias incidents and crime",
+    "publisher": "Public Safety",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "The 2025 BCA Uniform Crime Report documents incidents submitted by participating law enforcement agencies.",
+    "use": "Discuss barriers to reporting with community partners before interpreting changes in recorded incidents.",
+    "limit": "These data reflect reporting and classification. They cannot measure all victimization or identify individual service needs.",
+    "programs": [
+      "community-relations-ceclc",
+      "civil-rights-ada",
+      "emergency-services-program"
+    ],
+    "url": "https://assets.dps.mn.gov/files/bca/2025-Uniform-Crime-Report-amended.pdf?v=1791818471#page=50",
+    "access": "Responded",
+    "keywords": "DPS BCA DVS "
+  },
+  {
+    "id": "translated-materials-needs-review",
+    "title": "Translated materials needs review",
+    "publisher": "Public Safety",
+    "form": "Report",
+    "signal": "Method",
+    "metric": "Driver and Vehicle Services review of translation needs and how enterprise language assistance is organized.",
+    "use": "Compare the way document translation priorities were set with DHS notices and application instructions.",
+    "limit": "The DVS service population is different. Use actual DHS language preferences and deadlines.",
+    "programs": [
+      "clas",
+      "public-communications",
+      "application-help"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2026/mandated/260600/Report.pdf#page=7",
+    "access": "Responded",
+    "keywords": "DPS BCA DVS "
+  },
+  {
+    "id": "veteran-homelessness-and-the-housing-registry",
+    "title": "Veteran homelessness and the housing registry",
+    "publisher": "Veterans Affairs",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "The MDVA annual report describes the Homeless Veteran Registry and coordinated responses.",
+    "use": "Check time from identification to a permanent housing offer and follow-up with veteran service partners.",
+    "limit": "Registry participation may miss eligible people. Verify the reporting period and program definitions.",
+    "programs": [
+      "homeless-grants",
+      "housing-support",
+      "emergency-services-program"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2026/mandated/260141.pdf#page=7",
+    "access": "Responded",
+    "keywords": "MDVA veteran "
+  },
+  {
+    "id": "tax-incidence-and-distribution-studies",
+    "title": "Tax incidence and distribution studies",
+    "publisher": "Revenue",
+    "form": "Data portal",
+    "signal": "Context",
+    "metric": "Revenue studies on the distribution of state and local taxes, including how burdens vary by income.",
+    "use": "Ask how a proposed fee or benefit interacts with disposable income for households at different income levels.",
+    "limit": "A model of household tax burden cannot establish individual eligibility or benefit receipt.",
+    "programs": [
+      "budget",
+      "legislative-relations",
+      "general-assistance",
+      "msa"
+    ],
+    "url": "https://www.revenue.state.mn.us/reports-and-studies",
+    "access": "Responded",
+    "keywords": "tax credits income "
+  },
+  {
+    "id": "priority-admissions-and-waiting-times",
+    "title": "Priority admissions and waiting times",
+    "publisher": "Direct Care and Treatment · DHS historical reporting",
+    "form": "Report",
+    "signal": "Historical",
+    "metric": "The review panel includes a quarterly admissions dashboard, hospital waiting and inpatient admission measures.",
+    "use": "Trace delays across urgent referral, admission and safe discharge to the community with the current receiving agency.",
+    "limit": "Historical DCT figures precede agency changes. Confirm current ownership and measures before comparison.",
+    "programs": [
+      "adult-mental-health",
+      "crisis-response",
+      "relocation-service-coordination"
+    ],
+    "url": "https://mn.gov/dhs/assets/priority-admissions-review-panel-final-report-and-appendices_tcm1053-667828.pdf",
+    "access": "Responded",
+    "keywords": "DCT hospital "
+  },
+  {
+    "id": "labor-relations-and-mediation-activity",
+    "title": "Labor relations and mediation activity",
+    "publisher": "Bureau of Mediation Services",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "The budget book describes collective bargaining and dispute resolution responsibilities.",
+    "use": "Check the correct route for labor disputes and compare access to early resolution options with employee feedback.",
+    "limit": "Labor mediation and discrimination complaints follow separate processes. Volumes cannot establish workplace inclusion.",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development",
+      "civil-rights-ada"
+    ],
+    "url": "https://mn.gov/mmb-stat/documents/budget/2026-27-biennial-budget-books/enacted-budget/mediation-services-bureau.pdf#page=2",
+    "access": "Responded",
+    "keywords": "BMS collective bargaining "
+  },
+  {
+    "id": "social-equity-in-cannabis-licensing",
+    "title": "Social equity in cannabis licensing",
+    "publisher": "Office of Cannabis Management",
+    "form": "Report",
+    "signal": "Context",
+    "metric": "The 2026 legislative report describes eligibility for social equity applicants and the licensing process.",
+    "use": "Study how access to application and qualification stages can be measured separately in a DHS grant process.",
+    "limit": "Eligibility definitions are specific to this program. Do not transfer them to DHS awards.",
+    "programs": [
+      "contracts-grants-procurement",
+      "licensing",
+      "substance-use-disorder"
+    ],
+    "url": "https://www.lrl.mn.gov/docs/2026/mandated/260065.pdf",
+    "access": "Responded",
+    "keywords": "OCM "
+  },
+  {
+    "id": "asian-pacific-community-priorities-survey",
+    "title": "Asian Pacific community priorities survey",
+    "publisher": "Council on Asian Pacific Minnesotans",
+    "form": "Survey",
+    "signal": "Experience",
+    "metric": "Council findings on community priorities and experiences across Asian Pacific Minnesotans.",
+    "use": "Identify a topic to test with specific local communities and compare it with language and service data.",
+    "limit": "Survey participants cannot stand in for every community. Avoid inferring language from a broad identity.",
+    "programs": [
+      "community-relations-ceclc",
+      "clas",
+      "resettlement"
+    ],
+    "url": "https://mn.gov/capm/assets/FINAL%202025%20Community%20Priorities%20Survey%20Report_tcm1051-724340.pdf",
+    "access": "Responded",
+    "keywords": "CAPM "
+  },
+  {
+    "id": "african-heritage-community-priorities-and-mental-health",
+    "title": "African heritage community priorities and mental health",
+    "publisher": "Council for Minnesotans of African Heritage",
+    "form": "Report",
+    "signal": "Experience",
+    "metric": "The 2023 council report includes respondent concerns about availability of culturally specific mental health services.",
+    "use": "Review actual appointment availability with community-led providers and people seeking care.",
+    "limit": "Responses describe the participants. Ask about differences between communities and across generations.",
+    "programs": [
+      "adult-mental-health",
+      "childrens-mental-health",
+      "community-relations-ceclc",
+      "ccbhc"
+    ],
+    "url": "https://mn.gov/cmah/assets/CMAH_AnnualReport_2023_FINAL_SinglePage_tcm32-608508.pdf#page=13",
+    "access": "Responded",
+    "keywords": "CMAH "
+  },
+  {
+    "id": "latino-community-listening-sessions",
+    "title": "Latino community listening sessions",
+    "publisher": "Minnesota Council on Latino Affairs",
+    "form": "Report",
+    "signal": "Experience",
+    "metric": "The 2024 listening session report summarizes community priorities, including public services and discrimination.",
+    "use": "Compare what participants reported with outreach, access and resolution of concerns. Bring changes back for review.",
+    "limit": "These sessions do not represent everyone. Do not assume a particular language or immigration status.",
+    "programs": [
+      "community-relations-ceclc",
+      "clas",
+      "civil-rights-ada"
+    ],
+    "url": "https://mn.gov/mcla/assets/Community%20Listening%20Sessions%20Report%202024_tcm1099-653321.pdf#page=45",
+    "access": "Responded",
+    "keywords": "MCLA "
+  },
+  {
+    "id": "mnsure-enrollment-dashboard-in-board-materials",
+    "title": "MNsure enrollment dashboard in board materials",
+    "publisher": "MNsure",
+    "form": "Report",
+    "signal": "Historical",
+    "metric": "January 2025 minutes summarize plan-year enrollment and dashboard reporting.",
+    "use": "Compare application assistance and handoffs when a household moves between public programs and marketplace coverage.",
+    "limit": "Plan selections are different from continued enrollment. Verify the payer and coverage effective date.",
+    "programs": [
+      "health-care-renewals",
+      "minnesotacare",
+      "medical-assistance",
+      "application-help"
+    ],
+    "url": "https://www.mnsure.org/assets/bd-mtgminutes-2025-01-28_tcm34-735186.pdf#page=3",
+    "access": "Responded",
+    "keywords": "marketplace coverage "
+  },
+  {
+    "id": "minnesota-olmstead-plan-and-measurable-goals",
+    "title": "Minnesota Olmstead Plan and measurable goals",
+    "publisher": "Olmstead Subcabinet",
+    "form": "Plan",
+    "signal": "Target",
+    "metric": "The December 2026 plan connects community integration, individual choice and access to agency goals and developing data projects.",
+    "use": "Start with the goal related to a decision. Identify the responsible agency, baseline, measure and next reporting point.",
+    "limit": "Separate measurable goals from projects still developing data. Use the matching plan edition.",
+    "programs": [
+      "olmstead-plan",
+      "informed-choice",
+      "employment-services",
+      "hcbs-settings",
+      "housing-access-services",
+      "crisis-response",
+      "relocation-service-coordination"
+    ],
+    "url": "https://mn.gov/olmstead/assets/Minnesota-Olmstead-Plan_tcm1143-778063.pdf",
+    "access": "Responded",
+    "keywords": "Olmstead disability integration "
+  },
+  {
+    "id": "olmstead-plan-appendix",
+    "title": "Olmstead Plan appendix",
+    "publisher": "Olmstead Subcabinet",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "Supporting material for the state plan and its implementation.",
+    "use": "Check plan context and supporting definitions before comparing results across reporting periods.",
+    "limit": "Use with the corresponding plan and verify whether a measure has changed.",
+    "programs": [
+      "olmstead-plan",
+      "strategy-performance",
+      "research-irb"
+    ],
+    "url": "https://mn.gov/olmstead/assets/MN-Olmstead-Plan-Appendix_tcm1143-778062.pdf",
+    "access": "Responded",
+    "keywords": "Olmstead disability integration "
+  },
+  {
+    "id": "hcbs-lead-agency-review-findings",
+    "title": "HCBS lead agency review findings",
+    "publisher": "DHS · Long-term services and supports",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "Lead agency reviews examine how local agencies administer home and community-based programs.",
+    "use": "Compare file review findings with Community-Based Services Manual instructions. Ask which step needs coaching or a process change.",
+    "limit": "Reviewed files and lead agency findings cannot represent every participant. Match the review to the policy in effect.",
+    "programs": [
+      "community-based-services-manual",
+      "lead-agency-review",
+      "waiver-case-management",
+      "hcbs-disability-waivers"
+    ],
+    "url": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/waiver-review/",
+    "access": "Automated check limited",
+    "keywords": "DHS LTSS HCBS CBSM "
+  },
+  {
+    "id": "estate-recovery-and-liens-policy-guide",
+    "title": "Estate recovery and liens policy guide",
+    "publisher": "Minnesota House Research",
+    "form": "Guide",
+    "signal": "Method",
+    "metric": "The House summary identifies the scope of estate recovery. Use it to define the affected populations before requesting data.",
+    "use": "Request aggregate counts of notices, hardship requests and dispositions. Check accessibility and language at each stage.",
+    "limit": "The guide provides policy context. It contains no verified disparity estimate. Confirm current rules with the responsible unit.",
+    "programs": [
+      "estate-recovery",
+      "appeals",
+      "medical-assistance"
+    ],
+    "url": "https://www.house.mn.gov/hrd/pubs/ss/ssmaestate.pdf#page=1",
+    "access": "Responded",
+    "keywords": "Medical Assistance recovery "
+  },
+  {
+    "id": "social-security-advocacy-reach",
+    "title": "Social Security advocacy reach",
+    "publisher": "DHS · Housing and income supports",
+    "form": "Report",
+    "signal": "Outcome",
+    "metric": "DHS reported 43 contracted providers and 2,913 people assisted in FY2025. The budget book also reports transitions to longer-term benefits.",
+    "use": "Compare referrals, people assisted and completed benefit transitions in comparable cohorts. Review delays in documentation.",
+    "limit": "The broad transition measure includes several benefits and populations. Do not divide it by advocacy clients to estimate an approval rate.",
+    "programs": [
+      "social-security-advocacy",
+      "msa",
+      "general-assistance",
+      "housing-support"
+    ],
+    "url": "https://mn.gov/mmb-stat/documents/budget/research-and-data/2026/summary-of-agencies-programs-activities/human-services.pdf#page=29",
+    "access": "Responded",
+    "keywords": "DHS SSI SSDI advocacy "
+  },
+  {
+    "id": "insurance-type-disparities",
+    "title": "Health care disparities by insurance type",
+    "publisher": "Minnesota Community Measurement · MNSHINE and DHS",
+    "form": "Report",
+    "signal": "Breakdown",
+    "metric": "Compare quality measures for Minnesota Health Care Programs and other insurance at the statewide and medical-group levels.",
+    "use": "Choose the same measure and reporting period. Identify the gap, check the denominator and ask the affected group what might change access to care.",
+    "limit": "These reports cannot identify an individual clinic’s internal dashboard results. Compare similar patient populations before drawing conclusions.",
+    "programs": [
+      "managed-care",
+      "medical-assistance",
+      "equity-policy-toolkit",
+      "research-irb",
+      "strategy-performance"
+    ],
+    "url": "https://www.mnshine.org/measurement/community-reports",
+    "access": "Responded",
+    "keywords": "disparity disparities quality insurance types public MHCP health care Minnesota community measurement MNCM MNSHINE"
+  },
+  {
+    "id": "brfss-adult-health-2024",
+    "title": "Health status among Minnesota adults, 2024",
+    "form": "Report",
+    "metric": "Adult survey estimates include disability and health indicators. Check the definition and recall period for each indicator.",
+    "use": "Compare a health barrier with the experience of people using the service. Check the subgroup sample before acting.",
+    "limit": "Survey responses describe estimates for the sampled population. They cannot verify individual diagnoses or service receipt.",
+    "programs": [
+      "medical-assistance",
+      "managed-care",
+      "hcbs-disability-waivers"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health BRFSS disability prevalence health status",
+    "url": "https://www.health.state.mn.us/data/mchs/pubs/healthstatusbrfss24.pdf",
+    "access": "Responded"
+  },
+  {
+    "id": "asthma-quick-facts",
+    "title": "Asthma data in Minnesota",
+    "form": "Data portal",
+    "metric": "Asthma prevalence and acute care use in Minnesota.",
+    "use": "Compare emergency care patterns with availability of follow-up and preventive care.",
+    "limit": "An emergency visit is an event. A person can have multiple visits.",
+    "programs": [
+      "managed-care",
+      "medical-assistance",
+      "housing-support"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health respiratory asthma emergency hospitalizations",
+    "url": "https://www.health.state.mn.us/diseases/asthma/data/index.html",
+    "access": "Responded"
+  },
+  {
+    "id": "health-access-query",
+    "title": "Minnesota Health Access Survey data tool",
+    "form": "Data portal",
+    "metric": "Explore health insurance and access survey estimates by group and time period.",
+    "use": "Check coverage gaps against renewal and application experiences.",
+    "limit": "Estimates vary with the sample and period. Check uncertainty before interpreting a difference.",
+    "programs": [
+      "medical-assistance",
+      "minnesotacare",
+      "application-help"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health MNHA insurance interactive access",
+    "url": "https://mnha.web.health.state.mn.us/Welcome.action",
+    "access": "Responded"
+  },
+  {
+    "id": "health-access-2025",
+    "title": "Minnesota Health Access Survey findings, 2025",
+    "form": "Report",
+    "metric": "Statewide findings on coverage, uninsurance and affordability, including differences by income and geography.",
+    "use": "Compare unmet needs with program data that only count enrolled people.",
+    "limit": "Survey periods and administrative enrollment periods may differ.",
+    "programs": [
+      "health-care-renewals",
+      "minnesotacare",
+      "managed-care"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health MNHA uninsured cost barriers",
+    "url": "https://www.health.state.mn.us/data/economics/hasurvey/docs/mnha2025.pdf#page=1",
+    "access": "Responded"
+  },
+  {
+    "id": "perinatal-health",
+    "title": "Perinatal health dashboards",
+    "form": "Dashboard",
+    "metric": "Pregnancy, delivery and infant outcomes in Minnesota.",
+    "use": "Examine differences in outcomes alongside access to prenatal and postpartum care.",
+    "limit": "Use the definition of each birth or delivery measure. Small group counts can be unstable.",
+    "programs": [
+      "medical-assistance",
+      "managed-care",
+      "home-care"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health birth maternal health infant pregnancy perinatal",
+    "url": "https://www.health.state.mn.us/people/womeninfants/womenshealth/dataindex.html",
+    "access": "Responded"
+  },
+  {
+    "id": "hospital-datasets",
+    "title": "Hospital financial and service data",
+    "form": "Data portal",
+    "metric": "Annual hospital information from the Health Care Cost Information System.",
+    "use": "Compare hospital activity and uncompensated care across comparable facilities and years.",
+    "limit": "Facility finances cannot tell you whether a specific patient could get care.",
+    "programs": [
+      "budget",
+      "managed-care",
+      "medical-assistance"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health hccis hospital costs uninsured services",
+    "url": "https://www.health.state.mn.us/data/economics/hccis/data/stndrdrpts.html",
+    "access": "Responded"
+  },
+  {
+    "id": "county-health-indicators",
+    "title": "County health indicators for local planning",
+    "form": "Directory",
+    "metric": "Suggested local indicators and sources for community health assessments.",
+    "use": "Choose a local measure with community partners before selecting a statewide benchmark.",
+    "limit": "Suggested indicators are a starting point. Local needs may call for other measures.",
+    "programs": [
+      "county-tribal-relations",
+      "community-relations-ceclc",
+      "research-irb"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health county local public health assessment",
+    "url": "https://www.web.health.state.mn.us/communities/practice/assessplan/lph/countyindicators.html",
+    "access": "Responded"
+  },
+  {
+    "id": "early-hearing-benchmarks",
+    "title": "Early hearing detection and intervention benchmarks",
+    "form": "Dashboard",
+    "metric": "Follow infant hearing screening, diagnostic evaluation and early intervention milestones.",
+    "use": "Compare timely screening with completed follow-up. Ask where families lose contact or cannot access support.",
+    "limit": "The birth cohorts and follow-up periods differ by measure. Missing follow-up is not proof a family declined.",
+    "programs": [
+      "deaf-hard-of-hearing-services",
+      "family-support-grant",
+      "medical-assistance"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health EHDI infant newborn hearing benchmark intervention",
+    "url": "https://www.web.health.state.mn.us/people/newbornscreening/data/ehdibenchmarks.html",
+    "access": "Responded"
+  },
+  {
+    "id": "health-quality-public-files",
+    "title": "Health care quality public use files",
+    "form": "Data portal",
+    "metric": "Quality measures stratified by characteristics including geography, race, ethnicity and preferred language.",
+    "use": "Select one measure and reporting period. Compare gaps and ask whether language assistance reached the relevant group.",
+    "limit": "Review exclusions, suppression and reporting definitions before comparing patient groups.",
+    "programs": [
+      "managed-care",
+      "clas",
+      "medical-assistance",
+      "research-irb"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health quality measures preferred language disparities PUF race ethnicity",
+    "url": "https://www.health.state.mn.us/data/hcquality/pufs.html",
+    "access": "Responded"
+  },
+  {
+    "id": "student-survey",
+    "title": "Minnesota Student Survey data",
+    "form": "Survey",
+    "metric": "School survey data on experiences, health, protective factors and risk.",
+    "use": "Review school participation before comparing a youth mental health indicator across areas.",
+    "limit": "Responses from participating students do not represent every young person.",
+    "programs": [
+      "childrens-mental-health",
+      "crisis-response",
+      "substance-use-disorder"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health MSS youth schools mental health",
+    "url": "https://www.health.state.mn.us/data/mchs/surveys/mss",
+    "access": "Responded"
+  },
+  {
+    "id": "county-annual-health",
+    "title": "Minnesota county annual health statistics",
+    "form": "Dashboard",
+    "metric": "Vital statistics by state, county and community health board.",
+    "use": "Check the population base, period and geography before using a rate in local planning.",
+    "limit": "Counts and rates serve different purposes. Review the stability of small counts.",
+    "programs": [
+      "county-tribal-relations",
+      "managed-care",
+      "strategy-performance"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health county births deaths public health statistics vital records",
+    "url": "https://www.health.state.mn.us/data/mchs/genstats/countytables/index.html",
+    "access": "Responded"
+  },
+  {
+    "id": "all-payer-claims",
+    "title": "All payer claims public dashboards",
+    "form": "Dashboard",
+    "metric": "Explore health care utilization and spending in Minnesota claims data.",
+    "use": "Compare utilization across settings and pair it with evidence about unmet demand.",
+    "limit": "Claims capture billed care in the covered population. They omit many unmet needs.",
+    "programs": [
+      "managed-care",
+      "medical-assistance",
+      "minnesotacare"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health APCD public use service costs claims spending",
+    "url": "https://www.web.health.state.mn.us/data/apcd/publicusefiles/dashboards/index.html",
+    "access": "Responded"
+  },
+  {
+    "id": "health-equity-analysis",
+    "title": "Health equity data analysis · population and demographics",
+    "form": "Guide",
+    "metric": "Sources for describing the population affected by a proposed change.",
+    "use": "Define who might need a service before counting who has received it. Ask which groups the source cannot identify.",
+    "limit": "Population data alone cannot establish a service disparity or its cause.",
+    "programs": [
+      "equity-policy-toolkit",
+      "research-irb",
+      "community-relations-ceclc"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health HEDA health equity population data",
+    "url": "https://www.health.state.mn.us/data/mchs/genstats/heda/demographics.html",
+    "access": "Responded"
+  },
+  {
+    "id": "newborn-hearing-data",
+    "title": "Newborn hearing screening data",
+    "form": "Data portal",
+    "metric": "Data on newborn hearing screening and follow-up.",
+    "use": "Identify which step needs review before comparing the reach of screening programs.",
+    "limit": "More screens do not establish that more infants received timely intervention.",
+    "programs": [
+      "deaf-hard-of-hearing-services",
+      "family-support-grant"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Department of Health",
+    "keywords": "MDH public health newborn follow up hearing loss",
+    "url": "https://www.health.state.mn.us/people/newbornscreening/data/hearing.html",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-agency-reports",
+    "title": "Minnesota Council on Disability agency reports",
+    "form": "Directory",
+    "metric": "Council activity, outreach, policy work and technical assistance across reporting periods.",
+    "use": "Check what the Council heard from community members before defining a service question.",
+    "limit": "Contacts with the Council do not measure statewide prevalence.",
+    "programs": [
+      "civil-rights-ada",
+      "public-communications",
+      "equity-policy-toolkit",
+      "agency-direction"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Council on Disability",
+    "keywords": "MCD Minnesota Council on Disabilities council disabilities research data",
+    "url": "https://www.disability.state.mn.us/about-mcd/annual-agency-reports/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-bill-tracker",
+    "title": "Minnesota Council on Disability bill tracker",
+    "form": "Data portal",
+    "metric": "Disability legislation selected by Council staff, with status, issue descriptions and official bill links.",
+    "use": "Open the latest bill text and confirm the session and status before preparing an impact analysis.",
+    "limit": "A tracked proposal is not an enacted requirement. The tracker is selective.",
+    "programs": [
+      "legislative-relations",
+      "equity-policy-toolkit",
+      "budget"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Council on Disability",
+    "keywords": "MCD Minnesota Council on Disabilities bills legislation policy tracking updates",
+    "url": "https://www.disability.state.mn.us/about-our-public-policy/bill-tracking-system/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-activity-2023-24",
+    "title": "Council on Disability activity, 2023–24",
+    "form": "Report",
+    "metric": "The Council reported more than 700 consultations on Minnesota’s accessible building code in its 2023–24 report.",
+    "use": "Use the assistance topics to review housing and facility access with people who encounter barriers.",
+    "limit": "Consultations count activity. They are not unique people or a count of violations.",
+    "programs": [
+      "housing-access-services",
+      "civil-rights-ada",
+      "hcbs-settings"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Council on Disability",
+    "keywords": "MCD Minnesota Council on Disabilities ADA technical assistance building accessibility",
+    "url": "https://www.disability.state.mn.us/wp-content/uploads/2025/12/MCD-2324-Agency-Report-DIGITAL-FINAL_Dec01_accessible-12-19-2025.pdf#page=10",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-transportation",
+    "title": "Council on Disability transportation work",
+    "form": "Program",
+    "metric": "Transportation priorities and the Council’s work on accessible mobility.",
+    "use": "Test whether an available job or provider is reachable at the time a person needs it.",
+    "limit": "A policy initiative cannot confirm a route, vehicle or trip is available.",
+    "programs": [
+      "employment-services",
+      "disability-hub-mn",
+      "informed-choice"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Council on Disability",
+    "keywords": "MCD Minnesota Council on Disabilities transportation transit mobility travel",
+    "url": "https://www.disability.state.mn.us/technical-assistance/transportation/our-transportation-work/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-intersectionality",
+    "title": "Disability, intersectionality and Minnesota public policy",
+    "form": "Study",
+    "metric": "A Council-hosted review draws on 53 sources to examine disability alongside other identities and public policy.",
+    "use": "Compare the groups measured in a service report with those the report cannot distinguish. Ask affected people which barrier to examine.",
+    "limit": "A literature review is not a new statewide survey. Check original evidence and dates before using a statistic.",
+    "programs": [
+      "equity-policy-toolkit",
+      "olmstead-plan",
+      "community-relations-ceclc"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Council on Disability",
+    "keywords": "MCD Minnesota Council on Disabilities multiple identities race intersectionality literature review",
+    "url": "https://www.disability.state.mn.us/wp-content/uploads/2025/08/CMb-LitReview_MN_Disability_Intersectionality_July30.pdf#page=2",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-legislative-agenda-2026",
+    "title": "Council on Disability legislative agenda, 2026",
+    "form": "Plan",
+    "metric": "Council priorities include health care access, housing, administrative barriers and transition away from subminimum wages.",
+    "use": "Compare a proposed change with Council priorities, then check what was enacted and funded.",
+    "limit": "An advocacy priority or recommendation is not an agency directive.",
+    "programs": [
+      "legislative-relations",
+      "employment-services",
+      "housing-access-services"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Council on Disability",
+    "keywords": "MCD Minnesota Council on Disabilities legislative session policy wages subminimum",
+    "url": "https://www.disability.state.mn.us/about-our-public-policy/legislative-sessions-archives/2026-legislative-session/2026-legislative-agenda/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-digital",
+    "title": "Council on Disability digital accessibility resources",
+    "form": "Guide",
+    "metric": "Digital access examples and practical resources for public communications.",
+    "use": "Try the task with a keyboard and a screen reader. Ask users what prevented completion.",
+    "limit": "A checklist cannot replace testing the actual task with users.",
+    "programs": [
+      "public-communications",
+      "civil-rights-ada",
+      "clas"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Council on Disability",
+    "keywords": "MCD Minnesota Council on Disabilities web documents accessibility keyboard screen reader",
+    "url": "https://www.disability.state.mn.us/technical-assistance/digital-accessibility/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-employment",
+    "title": "Council on Disability employment resources",
+    "form": "Guide",
+    "metric": "Workplace access and disability rights resources for employees.",
+    "use": "Use these resources to recognize a barrier. Route agency accommodation requests through the employer’s process.",
+    "limit": "This is general guidance. Check the applicable workplace procedure for an individual request.",
+    "programs": [
+      "civil-rights-ada",
+      "recruitment-retention",
+      "employment-services"
+    ],
+    "signal": "Breakdown",
+    "publisher": "Minnesota Council on Disability",
+    "keywords": "MCD Minnesota Council on Disabilities employment workplace employee accommodation",
+    "url": "https://www.disability.state.mn.us/technical-assistance/employment/know-your-rights-as-an-employee/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-21",
+    "title": "Council on Disability · Accessible housing",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A renter wants to live near her sister. The only unit on a referral list is labeled accessible, but she has never seen the bathroom or the route from the bus.",
+    "use": "Build a viewing checklist with the renter. Separate preferences, physical requirements and details the landlord still has to confirm.",
+    "limit": "Follow up · How many options did the renter say would actually work, and which did she choose?",
+    "programs": [
+      "housing-access-services",
+      "informed-choice",
+      "hcbs-settings"
+    ],
+    "keywords": "MCD Council on Disabilities An address is only the beginning Housing and mobility Choice and community living housing",
+    "url": "https://www.disability.state.mn.us/technical-assistance/accessible-housing/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-224",
+    "title": "Council on Disability · Housing rights",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A tenant asks for a ramp and a different way to receive building notices. Intake staff open a single maintenance ticket.",
+    "use": "Separate the physical change from the communication request. Prepare two referrals and agree who will confirm the response to each.",
+    "limit": "Follow up · Can the tenant enter the building and receive the next notice in the format requested?",
+    "programs": [
+      "housing-access-services",
+      "civil-rights-ada"
+    ],
+    "keywords": "MCD Council on Disabilities What needs to change at home? Housing and mobility Access and support housing",
+    "url": "https://www.disability.state.mn.us/technical-assistance/accessible-housing/know-your-housing-rights/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-225",
+    "title": "Council on Disability · Accessible housing resources",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · Discharge planning produces eight housing links. Two have closed waiting lists and three do not serve the destination county.",
+    "use": "Replace the link list with a verified shortlist that includes availability, eligibility questions, access features and the person responsible for the next contact.",
+    "limit": "Follow up · How many referrals produced an option the person could visit before discharge?",
+    "programs": [
+      "relocation-service-coordination",
+      "housing-access-services"
+    ],
+    "keywords": "MCD Council on Disabilities From a housing list to a move Housing and mobility From request to delivery housing",
+    "url": "https://www.disability.state.mn.us/technical-assistance/accessible-housing/accessible-housing-resources/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-226",
+    "title": "Council on Disability · Elevator shutdown guide",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A scheduled elevator outage overlaps a resident’s work shifts and home support visits. The notice only gives the repair dates.",
+    "use": "Map affected routines with residents. Assign owners for accessible communication, alternatives and a check when the elevator reopens.",
+    "limit": "Follow up · Which essential visits or chosen activities were missed during the outage?",
+    "programs": [
+      "housing-support",
+      "home-care",
+      "hcbs-settings"
+    ],
+    "keywords": "MCD Council on Disabilities When the elevator stops Housing and mobility From request to delivery start",
+    "url": "https://www.disability.state.mn.us/technical-assistance/accessible-housing/elevator-shut-down-guide/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-253",
+    "title": "Council on Disability · Transportation questions",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A new employee can reach orientation on the morning bus. The last available ride leaves before the evening shift ends.",
+    "use": "Trace both directions, transfer windows, booking rules and travel costs. Document the plan the employee selects and confirm it with the transportation provider.",
+    "limit": "Follow up · Were round trips completed across the first two weeks of scheduled shifts?",
+    "programs": [
+      "employment-services",
+      "disability-hub-mn"
+    ],
+    "keywords": "MCD Council on Disabilities The return trip matters Housing and mobility Employment First choice",
+    "url": "https://www.disability.state.mn.us/technical-assistance/transportation/transportation-faq/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-28",
+    "title": "Council on Disability · Snow removal and accessible routes",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A county office reports a clear entrance. Snow blocks the accessible route between the transit stop and the crossing.",
+    "use": "Walk the whole route with local partners. Draw a responsibility map and agree on an accessible alternative during clearing.",
+    "limit": "Follow up · After the next snowfall, how long until the entire route is usable?",
+    "programs": [
+      "county-tribal-relations",
+      "civil-rights-ada"
+    ],
+    "keywords": "MCD Council on Disabilities A clear doorway and a blocked curb Housing and mobility Access and support communication",
+    "url": "https://www.disability.state.mn.us/technical-assistance/snow-removal/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-23",
+    "title": "Council on Disability · Disability parking",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A temporary clinic relocates accessible parking to another entrance. People receive a location pin with no description of the route.",
+    "use": "Audit the trip from parking and drop-off through check-in. Revise directions and confirm the route with the facility operator.",
+    "limit": "Follow up · Can a first-time visitor reach the right entrance without an improvised detour?",
+    "programs": [
+      "medical-assistance",
+      "public-communications",
+      "civil-rights-ada"
+    ],
+    "keywords": "MCD Council on Disabilities Arrival is part of the appointment Housing and mobility Access and support communication",
+    "url": "https://www.disability.state.mn.us/technical-assistance/disability-parking/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-20",
+    "title": "Council on Disability · Business and venue access",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A training venue has an accessible main room but the breakout session and meal service are on another level.",
+    "use": "Write acceptance criteria for every part of the event. Require a walkthrough and an alternative before the venue is approved.",
+    "limit": "Follow up · Did attendees participate in the activities they chose, including informal sessions?",
+    "programs": [
+      "contracts-grants-procurement",
+      "civil-rights-ada"
+    ],
+    "keywords": "MCD Council on Disabilities An accessible venue before the contract Housing and mobility Equity Analysis Toolkit contract",
+    "url": "https://www.disability.state.mn.us/technical-assistance/access-for-businesses/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-274",
+    "title": "Council on Disability · From qualified to just blind",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · An applicant’s work sample scores highly. After a discussion of blindness, the panel begins speculating about how the person travels.",
+    "use": "Rescore the evidence against job duties. Rework the interview guide and identify where to route access questions.",
+    "limit": "Follow up · Do panel records connect each score to a demonstrated job requirement?",
+    "programs": [
+      "recruitment-retention",
+      "civil-rights-ada"
+    ],
+    "keywords": "MCD Council on Disabilities When the interview changes course Employment and workplace Leadership development retain",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/community-outreach/keep-moving-forward-page-two/transcript-from-qualified-to-just-blind/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-249",
+    "title": "Council on Disability · Employer responsibilities",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · An employee says the team’s new scheduling system is difficult to use with assistive technology. A manager treats it as a training issue.",
+    "use": "Practice receiving the concern, clarifying the barrier privately and connecting the employee with the designated process. Set a follow-up date.",
+    "limit": "Follow up · Can the employee complete the scheduling task after the response?",
+    "programs": [
+      "civil-rights-ada",
+      "recruitment-retention"
+    ],
+    "keywords": "MCD Council on Disabilities The first accommodation conversation Employment and workplace Access and support retain",
+    "url": "https://www.disability.state.mn.us/technical-assistance/employment/employer-responsibilities/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-250",
+    "title": "Council on Disability · Employer Reasonable Accommodation Fund",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A small employer likes a candidate but is unsure how to pay for an adjustment. Someone promises that every expense will be reimbursed.",
+    "use": "Build a verification checklist for the current funding source, employer eligibility, allowable costs and approval timing. Separate financing from the accommodation process.",
+    "limit": "Follow up · Did a verified funding decision reach the employer without delaying the hiring conversation?",
+    "programs": [
+      "employment-services",
+      "workforce-development"
+    ],
+    "keywords": "MCD Council on Disabilities Who can pay for a workplace change? Employment and workplace Employment First funding",
+    "url": "https://www.disability.state.mn.us/technical-assistance/employment/employer-reasonable-accommodation-fund/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-251",
+    "title": "Council on Disability · Myths about employees with disabilities",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A supervisor removes a stretch assignment because travel might be difficult for someone on the team.",
+    "use": "Rewrite the opportunity notice around the work, invite preferences and identify alternatives with the employee. Compare the original and revised candidate pools.",
+    "limit": "Follow up · Who was offered the assignment and who accepted it?",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development"
+    ],
+    "keywords": "MCD Council on Disabilities Testing a job assumption Employment and workplace Leadership development retain",
+    "url": "https://www.disability.state.mn.us/technical-assistance/employment/myths-about-employees-with-disabilities/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-homecare",
+    "title": "Council on Disability · Homecare workforce shortage",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · A person has enough authorized home care hours on paper. A staffing gap repeatedly costs them the first hour of work.",
+    "use": "Build a weekly comparison of authorized, scheduled and delivered hours. Locate coverage gaps and agree how the person will be involved in backup arrangements.",
+    "limit": "Follow up · How many shifts started when agreed? How often could the person get to work on time?",
+    "programs": [
+      "direct-care-workforce",
+      "home-care",
+      "cfss"
+    ],
+    "keywords": "MCD Council on Disabilities Approved hours, uncovered shifts Employment and workplace From request to delivery start",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/mcd-events/2023-mcd-legislative-forum/homecare-workforce-shortage-transcript/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-ma-epd",
+    "title": "Council on Disability · Medical Assistance for Employed Persons with Disabilities",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · A worker is offered additional hours and worries about keeping health coverage. Two well-meaning coworkers give opposite answers.",
+    "use": "Use the Council account to identify the real concern. Prepare questions for a qualified benefits specialist and locate the current MA-EPD program guidance before estimating any effect.",
+    "limit": "Follow up · Could the worker compare options with current information before the offer expired?",
+    "programs": [
+      "ma-epd",
+      "db101",
+      "employment-services"
+    ],
+    "keywords": "MCD Council on Disabilities A raise and a benefits question Employment and workplace Employment First choice",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/mcd-events/2023-mcd-legislative-forum/medical-assistance-for-employed-persons-with-disabilities-transcript/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-retention",
+    "title": "Council on Disability · Employment and retention of employees with disabilities",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · A division meets its recruitment target. Staff with access needs describe delays getting training and being considered for promotion.",
+    "use": "Design a cohort review linking onboarding access, development opportunities and two-year retention. Include voluntary, confidential feedback and small-group protections.",
+    "limit": "Follow up · Which barriers were corrected, and how did retention and access to advancement change?",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development",
+      "strategy-performance"
+    ],
+    "keywords": "MCD Council on Disabilities What happens after hire? Employment and workplace Leadership development retain",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/mcd-events/2023-mcd-legislative-forum/employment-and-retention-of-employees-with-disabilities-transcript/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-247",
+    "title": "Council on Disability · Employee resources",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · An individual wants paid work. A planning meeting offers a day program without discussing employment supports or benefits questions.",
+    "use": "Draft a work goal in the person’s words, identify a referral for employment support and schedule a separate benefits conversation if desired.",
+    "limit": "Follow up · At review, what opportunities did the person actually get to explore?",
+    "programs": [
+      "employment-services",
+      "day-services",
+      "informed-choice"
+    ],
+    "keywords": "MCD Council on Disabilities A job goal belongs in the support plan Employment and workplace Employment First choice",
+    "url": "https://www.disability.state.mn.us/technical-assistance/employment/employee-resources/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-270",
+    "title": "Council on Disability · Hearing loss and invisible barriers",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · Slides were sent early, but a participant missed the discussion when several speakers talked over each other.",
+    "use": "Rebuild the facilitation plan with turn-taking, communication preferences, a written decision record and a way to correct it.",
+    "limit": "Follow up · Could participants follow the discussion and change the record before it was final?",
+    "programs": [
+      "deaf-hard-of-hearing-services",
+      "clas",
+      "public-communications"
+    ],
+    "keywords": "MCD Council on Disabilities When a meeting looks accessible Communication and community CLAS standards communication",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/community-outreach/keep-moving-forward/transcript-hearing-loss-is-an-invisible-disability/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-278",
+    "title": "Council on Disability · The joy of being DeafBlind",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · A service plan describes support hours in detail and says nothing about time with DeafBlind peers.",
+    "use": "Use a first-person account to draft a strengths-based conversation. Ask which relationships and ways of communicating the person wants their plan to support.",
+    "limit": "Follow up · Did the person participate in a chosen community activity in the way they preferred?",
+    "programs": [
+      "deaf-hard-of-hearing-services",
+      "person-centered-practices",
+      "informed-choice"
+    ],
+    "keywords": "MCD Council on Disabilities DeafBlind community and belonging Communication and community Choice and community living choice",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/community-outreach/keep-moving-forward-page-two/transcript-the-joy-of-being-deaf-blind/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-286",
+    "title": "Council on Disability · Unwanted help and autonomy",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · At a crowded community forum, volunteers keep intervening without knowing what a participant wants.",
+    "use": "Build a short volunteer protocol for asking permission, waiting for a response and respecting a refusal. Practice a participant-directed introduction.",
+    "limit": "Follow up · Did participants retain control over assistance and communication?",
+    "programs": [
+      "community-relations-ceclc",
+      "deaf-hard-of-hearing-services"
+    ],
+    "keywords": "MCD Council on Disabilities Before offering help Communication and community CLAS standards engage",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/community-outreach/keep-moving-forward-page-three/transcript-awkward-and-unneeded-help/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-289",
+    "title": "Council on Disability · Expertise in one’s own disability",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · A case conference records every professional recommendation. The person’s alternative appears only as a concern in meeting notes.",
+    "use": "Rebuild the decision record around the person’s priorities, options, disagreement and next review. Return it for correction in a usable format.",
+    "limit": "Follow up · Which change in the final plan came directly from the person?",
+    "programs": [
+      "person-centered-practices",
+      "informed-choice",
+      "waiver-case-management"
+    ],
+    "keywords": "MCD Council on Disabilities Whose expertise shapes the plan? Communication and community Choice and community living choice",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/community-outreach/keep-moving-forward-page-three/transcript-im-the-expert-on-my-disability/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-293",
+    "title": "Council on Disability · Black voices in disability advocacy",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · An advisory group reports broad agreement. Black Minnesotans with disabilities were absent from the sessions that shaped the proposal.",
+    "use": "Map who framed the questions and selected participants. Reopen one decision with accessible participation options and record what changed because of that input.",
+    "limit": "Follow up · Did participants confirm their input was reflected accurately, including disagreements?",
+    "programs": [
+      "community-relations-ceclc",
+      "equity-policy-toolkit"
+    ],
+    "keywords": "MCD Council on Disabilities Whose experience did the committee miss? Communication and community Equity Analysis Toolkit engage",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/community-outreach/keep-moving-forward-page-four/transcript-adonia-kyle-black-people-are-left-out/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-27",
+    "title": "Council on Disability · Service animals",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · Venue staff point to a general pet restriction when an attendee arrives with a service animal.",
+    "use": "Use the Council’s guidance and the venue’s approved access procedure to prepare a front-desk response, an escalation route and a way to preserve participation.",
+    "limit": "Follow up · Was entry resolved in time to participate without unnecessary disclosure?",
+    "programs": [
+      "civil-rights-ada",
+      "public-communications"
+    ],
+    "keywords": "MCD Council on Disabilities A service animal at a public meeting Communication and community Access and support communication",
+    "url": "https://www.disability.state.mn.us/technical-assistance/service-animals/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-31",
+    "title": "Council on Disability · Voting access",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A person receiving support asks about voting. Staff disagree about what assistance the person wants.",
+    "use": "Prepare a nonpartisan support plan using official election resources. Clarify preferred assistance, privacy and transport without recording political choices.",
+    "limit": "Follow up · Could the person access the information and assistance they requested independently of anyone’s preferences?",
+    "programs": [
+      "informed-choice",
+      "hcbs-settings",
+      "person-centered-practices"
+    ],
+    "keywords": "MCD Council on Disabilities Participation without pressure Communication and community Choice and community living choice",
+    "url": "https://www.disability.state.mn.us/technical-assistance/voting/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-234",
+    "title": "Council on Disability · Communication during an emergency",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A building relies on spoken announcements during a drill. Some residents miss a last-minute room change.",
+    "use": "Map preferred communication methods and backup channels with residents. Run a practice notification through the approved safety process.",
+    "limit": "Follow up · Who received and understood the test alert in time, and who still needs a different method?",
+    "programs": [
+      "deaf-hard-of-hearing-services",
+      "public-communications",
+      "home-care"
+    ],
+    "keywords": "MCD Council on Disabilities An alert people can receive Continuity and safety CLAS standards crisis",
+    "url": "https://www.disability.state.mn.us/technical-assistance/emergency-preparedness/emergency-plan/plan-of-action/communicate/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-229",
+    "title": "Council on Disability · Continuity of operations planning",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · An organization closes unexpectedly and other providers assume the county has contacted everyone.",
+    "use": "Draw a continuity plan with named roles, alternate communication paths and a method to confirm each handoff under local protocols.",
+    "limit": "Follow up · Which essential supports resumed, how long did it take, and whose status is still unknown?",
+    "programs": [
+      "licensing",
+      "direct-care-workforce",
+      "waiver-case-management"
+    ],
+    "keywords": "MCD Council on Disabilities When a provider cannot open Continuity and safety From request to delivery crisis",
+    "url": "https://www.disability.state.mn.us/technical-assistance/emergency-preparedness/continuity-of-operations-planning/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-231",
+    "title": "Council on Disability · Emergency planning with people with disabilities",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A plan assumes a nearby relative will be available during an interruption. Nobody asked the relative or the person who receives support.",
+    "use": "Review one dependency with the person, confirm who has agreed to help, and identify a backup through the approved support plan.",
+    "limit": "Follow up · At the next review, are contact arrangements accurate and acceptable to the person?",
+    "programs": [
+      "cfss",
+      "cdcs",
+      "home-care"
+    ],
+    "keywords": "MCD Council on Disabilities A backup plan the person chooses Continuity and safety Choice and community living crisis",
+    "url": "https://www.disability.state.mn.us/technical-assistance/emergency-preparedness/emergency-plan/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-306",
+    "title": "Council on Disability · Disability services and program integrity forum",
+    "form": "Event overview",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Past event description. Practice example · An investigation affects a service provider. Staff hear conflicting accounts about which supports will continue.",
+    "use": "Separate verified facts from unresolved questions. Build a communication and continuity plan with oversight and service teams, without disclosing investigative information.",
+    "limit": "Follow up · How many affected people have a confirmed plan, an unresolved service gap or an unknown status?",
+    "programs": [
+      "program-integrity",
+      "waiver-case-management",
+      "licensing"
+    ],
+    "keywords": "MCD Council on Disabilities Program integrity and continuity of care Continuity and safety From request to delivery oversight",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/mcd-events/lets-talk-about-disability-services-in-minnesota/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-32",
+    "title": "Council on Disability · Community outreach",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A division holds a well-attended forum after the policy recommendation is nearly final.",
+    "use": "Identify one provision still open to change. Redesign the engagement timeline and send an accessible response explaining which suggestions were adopted and why.",
+    "limit": "Follow up · Could participants identify what changed and how to challenge an inaccurate summary?",
+    "programs": [
+      "community-relations-ceclc",
+      "public-communications",
+      "equity-policy-toolkit"
+    ],
+    "keywords": "MCD Council on Disabilities What changed after the listening session? Policy and public accountability Equity Analysis Toolkit engage",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/community-outreach/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-391",
+    "title": "Council on Disability · Disability community budget discussions",
+    "form": "Community perspective",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Firsthand perspective or public discussion. Practice example · A proposed reduction in travel reimbursement looks small statewide. Providers serving dispersed communities say long trips may disappear.",
+    "use": "Trace the proposal from budget assumption to provider coverage to a person’s weekly routine. Compare alternatives and identify who must review the estimate.",
+    "limit": "Follow up · Which geographic areas lose service availability under each option, and what evidence would confirm it?",
+    "programs": [
+      "budget",
+      "legislative-relations",
+      "direct-care-workforce"
+    ],
+    "keywords": "MCD Council on Disabilities A budget line in everyday life Policy and public accountability Equity Analysis Toolkit funding",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/mcd-events/governors-budget-proposal-engagement-series/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-305",
+    "title": "Council on Disability · ADA Title I training event",
+    "form": "Event overview",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Past event description. Practice example · Supervisors finish employment training, but the next recruitment uses the same inaccessible online exercise.",
+    "use": "Translate the learning into a revised exercise and an accessibility check before release. Confirm the review route with HR.",
+    "limit": "Follow up · Could applicants demonstrate the job skill using the agreed access method?",
+    "programs": [
+      "recruitment-retention",
+      "civil-rights-ada",
+      "workforce-development"
+    ],
+    "keywords": "MCD Council on Disabilities Training that changes a hiring decision Policy and public accountability Leadership development learning",
+    "url": "https://www.disability.state.mn.us/events-and-outreach/mcd-events/mcd-ada-title-i-employment-training/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-222",
+    "title": "Council on Disability · Technical assistance",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · A local partner asks about an inaccessible service location. The question circulates among three offices without a clear owner.",
+    "use": "Classify the barrier, identify the Council’s relevant technical assistance, and agree which program owner will follow the issue through resolution.",
+    "limit": "Follow up · Was the barrier resolved for the person, or did the record stop at a referral?",
+    "programs": [
+      "civil-rights-ada",
+      "disability-hub-mn",
+      "county-tribal-relations"
+    ],
+    "keywords": "MCD Council on Disabilities Technical assistance that goes somewhere Policy and public accountability Access and support oversight",
+    "url": "https://www.disability.state.mn.us/technical-assistance/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-252",
+    "title": "Council on Disability · Americans with Disabilities Act",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council guidance. Practice example · One message describes an employee access issue and a separate problem with a public-facing service.",
+    "use": "Sort the two issues by role and setting. Locate appropriate internal contacts, preserve confidentiality and establish a separate follow-up for each concern.",
+    "limit": "Follow up · Did both concerns reach the appropriate responsible staff without unnecessary sharing?",
+    "programs": [
+      "civil-rights-ada",
+      "public-communications"
+    ],
+    "keywords": "MCD Council on Disabilities Routing a disability access concern Policy and public accountability Access and support communication",
+    "url": "https://www.disability.state.mn.us/technical-assistance/laws-and-regulations/americans-with-disabilities-act/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-29",
+    "title": "Council on Disability · Disability training",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Council training topics and ways to ask about available learning options.",
+    "use": "Match a learning need to a specific staff task and confirm the available delivery options.",
+    "limit": "Confirm local contacts and current instructions. Keep individual information in approved systems.",
+    "programs": [
+      "workforce-development",
+      "recruitment-retention"
+    ],
+    "keywords": "MCD Council on Disabilities Disability training",
+    "url": "https://www.disability.state.mn.us/technical-assistance/training/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-223",
+    "title": "Council on Disability · Access specialists",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Specialist contacts for a physical access review.",
+    "use": "Confirm the scope of an access review before commissioning site work.",
+    "limit": "Confirm local contacts and current instructions. Keep individual information in approved systems.",
+    "programs": [
+      "civil-rights-ada",
+      "contracts-grants-procurement"
+    ],
+    "keywords": "MCD Council on Disabilities Access specialists",
+    "url": "https://www.disability.state.mn.us/technical-assistance/access-for-businesses/contact-an-access-specialist/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-233",
+    "title": "Council on Disability · Action plan checklist",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Questions for an emergency plan developed with the person.",
+    "use": "Discuss which parts apply and identify who will check that the agreed arrangements work.",
+    "limit": "Confirm local contacts and current instructions. Keep individual information in approved systems.",
+    "programs": [
+      "cfss",
+      "home-care"
+    ],
+    "keywords": "MCD Council on Disabilities Action plan checklist",
+    "url": "https://www.disability.state.mn.us/technical-assistance/emergency-preparedness/emergency-plan/plan-of-action/plan-of-action-checklist/",
+    "access": "Responded"
+  },
+  {
+    "id": "mcd-237",
+    "title": "Council on Disability · Emergency plan checklists",
+    "form": "Guide",
+    "signal": "Practice",
+    "publisher": "Minnesota Council on Disability",
+    "metric": "Checklists for reviewing arrangements with a person and their chosen supports.",
+    "use": "Discuss which parts apply and identify who will check that the agreed arrangements work.",
+    "limit": "Confirm local contacts and current instructions. Keep individual information in approved systems.",
+    "programs": [
+      "waiver-case-management",
+      "home-care"
+    ],
+    "keywords": "MCD Council on Disabilities Emergency plan checklists",
+    "url": "https://www.disability.state.mn.us/technical-assistance/emergency-preparedness/emergency-plan/emergency-plan-checklists/",
+    "access": "Responded"
+  },
+  {
+    "id": "census-minnesota-quickfacts",
+    "title": "Minnesota QuickFacts",
+    "publisher": "U.S. Census Bureau",
+    "form": "Data portal",
+    "signal": "Population",
+    "url": "https://www.census.gov/quickfacts/fact/table/MN/RHI325221",
+    "metric": "In 2020–2024, 91.6% of Minnesota households had a broadband internet subscription. QuickFacts combines Census counts and estimates. Check the period and population printed beside each indicator.",
+    "use": "Compare Minnesota and county conditions before designing a digital enrollment process.",
+    "limit": "A household measure cannot establish program eligibility or individual support needs.",
+    "access": "Public reference",
+    "programs": [
+      "strategy-performance",
+      "research-irb",
+      "county-tribal-relations",
+      "community-relations-ceclc",
+      "resettlement",
+      "public-communications"
+    ],
+    "keywords": "Minnesota population Census Bureau ACS American Community Survey demographics Minnesota QuickFacts"
+  },
+  {
+    "id": "census-disability",
+    "title": "How the American Community Survey measures disability",
+    "publisher": "U.S. Census Bureau",
+    "form": "Methods guide",
+    "signal": "Population",
+    "url": "https://www.census.gov/topics/health/disability/guidance/data-collection-acs.html",
+    "metric": "The survey asks about hearing, vision, cognition, mobility, self-care and independent living. Age ranges differ across questions.",
+    "use": "Check the age range and functional question before comparing a population estimate with a service count.",
+    "limit": "Survey responses do not determine waiver eligibility.",
+    "access": "Public reference",
+    "programs": [
+      "smrt",
+      "employment-services",
+      "tefra",
+      "ma-epd",
+      "disability-hub-mn"
+    ],
+    "keywords": "Minnesota population Census Bureau ACS American Community Survey demographics How the American Community Survey measures disability"
+  },
+  {
+    "id": "census-comparing",
+    "title": "Comparing American Community Survey estimates",
+    "publisher": "U.S. Census Bureau",
+    "form": "Data portal",
+    "signal": "Population",
+    "url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html",
+    "metric": "This guide explains how to compare American Community Survey estimates over time.",
+    "use": "Choose comparable geographies and periods. Review margins of error before describing a difference.",
+    "limit": "Overlapping five-year estimates share observations. Use nonoverlapping periods for change over time.",
+    "access": "Public reference",
+    "programs": [
+      "strategy-performance",
+      "research-irb",
+      "county-tribal-relations",
+      "community-relations-ceclc",
+      "resettlement",
+      "public-communications"
+    ],
+    "keywords": "Minnesota population Census Bureau ACS American Community Survey demographics Comparing American Community Survey estimates"
+  },
+  {
+    "id": "minnesota-everyday-choices",
+    "title": "Minnesota NCI-IDD In-Person Survey · 2023–24",
+    "publisher": "National Core Indicators · IDD",
+    "form": "Survey",
+    "signal": "Population",
+    "metric": "Table 61 reports an average Everyday Choices Scale score of 84% for Minnesota, with 388 observations. It covers choices about schedules, money and free time.",
+    "use": "Pair this score with the share served in the community. Have case management leads ask about one choice the person wanted and could actually make.",
+    "limit": "The scale average is not the percentage of all Minnesotans who control their lives. Confirm the sample and survey year before comparing groups.",
+    "url": "https://idd.nationalcoreindicators.org/wp-content/uploads/2025/07/MN-IPS-23-24.pdf#page=39",
+    "programs": [
+      "hcbs-disability-waivers",
+      "cadi-waiver",
+      "bi-waiver",
+      "cac-waiver",
+      "dd-waiver",
+      "elderly-waiver",
+      "alternative-care",
+      "lead-agency-review",
+      "hcbs-settings"
+    ],
+    "access": "Publisher reference",
+    "keywords": "Can people receiving support make everyday decisions? LTSS performance dashboard by lead agency Check whether people say their preferences were honored at the next plan review."
+  },
+  {
+    "id": "olmstead-life-survey",
+    "title": "Minnesota Olmstead Quality of Life Survey · 2024",
+    "publisher": "Minnesota Olmstead Implementation Office",
+    "form": "Survey",
+    "signal": "Population",
+    "metric": "The report describes both improvements and declines among respondents. A single trend could hide that mixed experience.",
+    "use": "Have transition teams check relationships and control over routines after moves. Return findings to participants for interpretation.",
+    "limit": "Keep this respondent group separate from all waiver participants and from the NCI sample.",
+    "url": "https://mn.gov/olmstead/assets/2024-QoL-Survey-Report_tcm1143-661447.pdf",
+    "programs": [
+      "olmstead-plan",
+      "employment-services",
+      "hcbs-settings",
+      "person-centered-practices",
+      "housing-access-services",
+      "relocation-service-coordination",
+      "positive-supports"
+    ],
+    "access": "Publisher reference",
+    "keywords": "Was a move followed by greater choice and connection? Olmstead Plan goal progress Ask again after the move and record whether the person can keep the relationships and routines they chose."
+  },
+  {
+    "id": "cms-hcbs-quality",
+    "title": "CMS HCBS Quality Measure Set",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "form": "Measure specifications",
+    "signal": "Practice reference",
+    "metric": "The federal measure set supplies common definitions. The application already references this page in its HCBS tools.",
+    "use": "Before publishing a local comparison, have analysts rehearse a numerator, denominator, exclusion and measurement period review. Cross-link the definition to the county view.",
+    "limit": "A specification is not a Minnesota result. Label local approximations and verify the applicable reporting version.",
+    "url": "https://www.medicaid.gov/medicaid/quality-of-care/quality-improvement/measuring-and-improving-quality-home-and-community-based-services",
+    "programs": [
+      "hcbs-disability-waivers",
+      "lead-agency-review",
+      "hcbs-settings",
+      "informed-choice",
+      "elderly-waiver",
+      "county-tribal-relations",
+      "long-term-care-consultation"
+    ],
+    "access": "Publisher reference",
+    "keywords": "What does a valid comparison require? LTSS program performance measures Recalculate a sample with a second reviewer and resolve differences before publishing."
+  },
+  {
+    "id": "dhs-fair-hearings-archive",
+    "title": "Minnesota DHS Fair Hearings Archive",
+    "publisher": "Minnesota Department of Human Services",
+    "form": "Decision archive",
+    "signal": "Practice reference",
+    "metric": "Public decisions describe disputed actions and the evidence considered. They can reveal confusing explanations and contested facts.",
+    "use": "Appeals and communications leads can code a small redacted sample by issue, then test a revised notice for comprehension and ability to act.",
+    "limit": "Do not index case narratives or personal details in Ask. Appeals are selected events. They cannot give a population error rate or substitute for current policy.",
+    "url": "https://mn.gov/dhs/search/fair-hearings-archive.jsp",
+    "programs": [
+      "civil-rights-ada",
+      "appeals",
+      "recruitment-retention",
+      "public-communications"
+    ],
+    "access": "Publisher reference",
+    "keywords": "Where might the notice or service handoff be failing? DHS accommodations and service complaints Test whether readers can identify the reason, deadline and next step on a sample notice."
+  },
+  {
+    "id": "cdc-dhds",
+    "title": "CDC Disability and Health Data System",
+    "publisher": "Centers for Disease Control and Prevention",
+    "form": "Data portal",
+    "signal": "Population",
+    "metric": "State-level indicators describe adults with disabilities across a range of health topics.",
+    "use": "Ask research staff to compare a Minnesota access indicator by disability status and period with a compatible survey question. Examine uncertainty before prioritizing outreach.",
+    "limit": "Population survey estimates cannot establish DSD eligibility or identify individual service recipients. Check data vintage and access before embedding.",
+    "url": "https://www.cdc.gov/dhds/about/overview.html",
+    "programs": [
+      "medical-assistance",
+      "minnesotacare",
+      "application-help",
+      "health-care-renewals",
+      "managed-care"
+    ],
+    "access": "Publisher reference",
+    "keywords": "Does the service pattern resemble broader health access barriers? Minnesota Health Access Survey Compare compatible groups and confidence intervals. Treat uncertain differences as questions."
+  },
+  {
+    "id": "acl-aging-data",
+    "title": "Administration for Community Living · Aging data portal",
+    "publisher": "Administration for Community Living",
+    "form": "Data portal",
+    "signal": "Population",
+    "metric": "Aging-specific Census tabulations provide a population reference beyond a service survey.",
+    "use": "Compare the age and geography of participants in listening sessions with the local population aged 60 or older where appropriate. Invite partners to identify gaps in participation.",
+    "limit": "Align ages, geographies and years. Do not pool population estimates with participant survey responses.",
+    "url": "https://agid.acl.gov/",
+    "programs": [
+      "senior-nutrition",
+      "essential-community-supports",
+      "alternative-care",
+      "elderly-waiver",
+      "indian-elder-desk"
+    ],
+    "access": "Publisher reference",
+    "keywords": "Who might be missing from aging outreach? Comprehensive aging survey Ask previously missing partners whether their recommendations changed the outreach plan."
+  },
+  {
+    "id": "mn-dd-attitudes",
+    "title": "Minnesota developmental disability attitudes survey · 2022",
+    "publisher": "Minnesota Governor’s Council on Developmental Disabilities",
+    "form": "Survey",
+    "signal": "Population",
+    "metric": "This historical attitudes study includes perceptions of discrimination and services. A community disability conversation already cites it.",
+    "use": "Use the findings to design a case about who directs a planning meeting. Check whether staff subsequently document the person’s own priorities.",
+    "limit": "General attitudes cannot be assigned to a cultural community. A change in a quiz score is not evidence of behavior change.",
+    "url": "https://mn.gov/mnddc/extra/customer-research/MN-Attitudinal-Tracking-FFY2022-Report.pdf#page=11",
+    "programs": [
+      "dd-waiver",
+      "person-centered-practices",
+      "civil-rights-ada",
+      "positive-supports",
+      "family-support-grant"
+    ],
+    "access": "Publisher reference",
+    "keywords": "How can training address assumptions about competence? Disability and intersectionality research Check a later sample of plans for goals expressed by the person."
+  },
+  {
+    "id": "connect-700-baseline",
+    "title": "Executive branch affirmative action biennial report · historical",
+    "publisher": "Minnesota Management and Budget",
+    "form": "Report",
+    "signal": "Practice reference",
+    "metric": "The report discusses Connect 700 certificates and certification in positions. These are distinct milestones.",
+    "use": "With workforce partners, separate application, appointment, certification and two-year retention cohorts. Check the stage with the largest loss.",
+    "limit": "Historical executive branch figures cannot establish current DSD hiring or retention. Request privacy-reviewed aggregates before making comparisons.",
+    "url": "https://www.lrl.mn.gov/docs/2024/mandated/240753.pdf#page=10",
+    "programs": [
+      "recruitment-retention",
+      "workforce-development",
+      "agency-direction"
+    ],
+    "access": "Publisher reference",
+    "keywords": "Where do candidates leave the hiring pathway? Enterprise Retention Dashboard Compare rates at each hiring milestone using the correct group at risk."
+  },
+  {
+    "id": "state-procurement-office",
+    "title": "Minnesota Administration · programs and activities",
+    "publisher": "Minnesota Department of Administration",
+    "form": "Budget activity",
+    "signal": "Practice reference",
+    "metric": "The procurement office description identifies support for small businesses, including disability-owned firms.",
+    "use": "Use the office description to identify a partner. Review where vendors drop out between outreach, bids, awards and first payment.",
+    "limit": "An office mandate cannot measure vendor outcomes. Request matched purchasing data and distinguish prime contracts from subcontracting.",
+    "url": "https://mn.gov/mmb-stat/documents/budget/research-and-data/2026/summary-of-agencies-programs-activities/administration.pdf#page=12",
+    "programs": [
+      "contracts-grants-procurement",
+      "budget",
+      "equity-policy-toolkit"
+    ],
+    "access": "Publisher reference",
+    "keywords": "Who can change access to state purchasing? Equitable procurement goals Compare first payments within agreed terms among similar contracts."
+  },
+  {
+    "id": "ict-accessibility-testing",
+    "title": "Section508.gov · digital accessibility testing tools",
+    "publisher": "Section508.gov",
+    "form": "Testing guide",
+    "signal": "Practice reference",
+    "metric": "Federal guidance lists testing tools for digital products and content.",
+    "use": "Have product owners verify keyboard access, chart alternatives, downloads and form completion with assistive technology. Record barriers and retest after changes.",
+    "limit": "Reference for testing only. Apply Minnesota’s applicable standards. An automated scan alone cannot verify usability.",
+    "url": "https://www.section508.gov/tools/tools-for-testing-ict/",
+    "programs": [
+      "civil-rights-ada",
+      "public-communications",
+      "application-help",
+      "clas"
+    ],
+    "access": "Publisher reference",
+    "keywords": "Can people complete the work after opening the dashboard? Office of Accessibility strategic plan Retest the same task after remediation, including with keyboard and screen reader users."
+  }
+]
