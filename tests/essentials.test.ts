@@ -170,7 +170,7 @@ describe("One DSD Essentials", () => {
       for (const [, asset] of html.matchAll(
         /(?:href|src)="(\/essentials\/[^"]+)"/g,
       ))
-        expect(existsSync("public" + asset)).toBe(true);
+        expect(existsSync("public" + asset.split("?")[0])).toBe(true);
       // Photos offer widths up to 4K, and every listed width must exist.
       for (const [, set] of html.matchAll(/srcset="([^"]+)"/g))
         for (const entry of set.split(",")) {

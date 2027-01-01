@@ -43,7 +43,6 @@ export default async function CountyAgenciesPage({ searchParams }: { searchParam
     <p className={styles.kicker}><Link href="/community-outreach">Community Outreach and Engagement</Link></p>
     <h1 className={styles.title}>County agencies</h1>
     <p className={styles.lede}>{data.description}</p>
-    <PageDownloads path={BASE} title="County agencies" noun="county agency directory" />
     <p className={styles.note}>Counties are where most people meet the disability services system: assessments, waivers and case management happen there. Most counties publish one human services line rather than a separate disability line. Confirm details before you share them.</p>
     {data.tribalNations.map(link => <p key={link.url}>{link.note} <a href={link.url}>{link.title}</a>.</p>)}
 
@@ -88,5 +87,6 @@ export default async function CountyAgenciesPage({ searchParams }: { searchParam
       <ul className="list-disc pl-6">{data.sources.map(s => <li key={s.id}>{s.url ? <a href={s.url}>{s.title}</a> : s.title}: {s.usedFor}</li>)}</ul>
     </details>
     <p><Link href="/community-outreach/how-the-system-connects">How the system connects</Link> · <Link href="/community-outreach/providers">Providers and designated agencies</Link> · <Link href="/community-outreach/county-map">Minnesota county map</Link></p>
+    <PageDownloads path={BASE} title="County agencies" noun="county agency directory" />
   </div>;
 }

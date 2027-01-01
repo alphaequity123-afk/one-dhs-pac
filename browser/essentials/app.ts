@@ -24,7 +24,8 @@
     const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
     const items = [...byId(list).children as HTMLCollectionOf<HTMLElement>];
     const scores = items.map((li) => {
-      const haystack = normalize(li.textContent + " " + li.dataset.key);
+      // Resource actions such as Word and PDF are not search terms.
+      const haystack = normalize((li.querySelector(":scope > a")?.textContent ?? li.textContent) + " " + li.dataset.key);
       return words.filter((word) => haystack.includes(word)).length;
     });
     const best = words.length ? Math.max(0, ...scores) : 0;

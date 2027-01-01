@@ -63,7 +63,6 @@ export default async function PoliciesPage({ searchParams }: { searchParams: Pro
     <p className={styles.lede}>The statutes, rules, manual pages, waiver plans, department policies, bulletins, federal rules and reports that decide who gets home and community-based services in Minnesota, what they get, and who is responsible.</p>
     <TeachingNote subject="policy" compact />
     <p className={styles.note}>These are summaries written in plain language. The policy itself is the source document: each entry links to it. Check the date on the source before relying on it, because policies change.</p>
-    <PageDownloads path={BASE} title="Policies that shape disability services" noun="policy catalog" />
     <details className={styles.more}>
       <summary>About each kind of policy and how to use them</summary>
       <dl>{kinds.map(k => <div key={k.id} id={`kind-${k.id}`}>
@@ -112,5 +111,6 @@ export default async function PoliciesPage({ searchParams }: { searchParams: Pro
     <p>
       <Link href="/community-outreach/how-the-system-connects">How the system connects</Link> · <Link href="/equity-review">Equity review</Link> · <Link href="/equity-review/analyze">Analyze a policy document</Link>
     </p>
+    <PageDownloads path={BASE} title="Policies that shape disability services" noun="policy catalog" />
   </div>;
 }

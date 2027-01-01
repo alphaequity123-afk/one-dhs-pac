@@ -37,11 +37,9 @@ export default async function ClasJobAidPage({ params }: { params: Promise<{ les
             apply: module.example.response, check: clasOutcomeQuestions[module.id],
           }} />
         </div>
-        <details className="clas-details"><summary>Download or share this lesson and its job aid</summary>
-          <ResourceDownloads slug={`clas-curriculum-${module.id}-job-aid`} title={`Job aid: ${module.title}`} noun="job aid" download={`/api/downloads/page?path=${encodeURIComponent(`${lessonPath}/job-aid`)}`} share={`${lessonPath}/job-aid`} />
-        </details>
         <JobAidActions fileName={`CLAS-part-${module.id}-job-aid.txt`} text={jobAidText(module.title, aid)} />
         <JobAidSheet aid={aid} lessonTitle={module.title} part={index + 1} standards={module.standards} />
+        <ResourceDownloads slug={`clas-curriculum-${module.id}-job-aid`} title={`Job aid: ${module.title}`} noun="job aid" download={`/api/downloads/page?path=${encodeURIComponent(`${lessonPath}/job-aid`)}`} share={`${lessonPath}/job-aid`} />
       </>
       : <section aria-labelledby="job-aid-missing"><h1 id="job-aid-missing">Job aid for Part {index + 1} is not available yet</h1>
         <p>The one-page job aid for “{module.title}” has not been published. The lesson page has the full text, the practice decisions and your working note.</p>

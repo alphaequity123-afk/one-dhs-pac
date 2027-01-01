@@ -81,14 +81,10 @@ export default async function EquityToolkitResources({searchParams}:{searchParam
         <p><a href={"/r/"+e.aid.slug}>{e.aid.title}</a></p>
       </div>
     </details>
-    <details className="kit-more">
-      <summary>Save or share this example</summary>
-      <div id="toolkit-downloads">
-        <p>Save the situation, both options and the six questions, or share a link to this example.</p>
-        <ResourceDownloads slug={toolkitSlug} title={e.question} noun="example" share={guideHref(e.id)} download={"/api/downloads/r/"+toolkitSlug+"?example="+e.id}/>
-
-      </div>
-    </details>
+    <div id="toolkit-downloads">
+      <p>Save the situation, both options and the six questions, or share a link to this example.</p>
+      <ResourceDownloads slug={toolkitSlug} title={e.question} noun="example" share={guideHref(e.id)} download={"/api/downloads/r/"+toolkitSlug+"?example="+e.id}/>
+    </div>
     </details>
     <details className="kit-more">
       <summary>Make a few notes of your own</summary>

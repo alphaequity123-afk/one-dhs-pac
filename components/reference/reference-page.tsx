@@ -9,13 +9,19 @@ import { MediaFailure } from "@/components/media-failure";
 import { PracticeChoice } from "./practice-choice";
 import "./reference-page.css";
 
+function hasPageDownload(blocks: Block[]): boolean {
+  return blocks.some(block => block.t === "downloads" || (block.t === "g" && hasPageDownload(block.b)));
+}
+
 /**
  * Draws a moved reference or hub page (lib/reference-pages/types.ts) in this application's layout. Interactive
  * parts are supplied by the page as `widgets`, by the name recorded in the page's data.
  */
 export function ReferencePage({ doc, path, widgets = {}, className }: { doc: ReferenceDoc; path: string; widgets?: Record<string, ReactNode>; className?: string }) {
+  const ctx = { doc, path, widgets };
   return <div className={`shell reference-page${className ? ` ${className}` : ""}`}>
-    <Blocks blocks={doc.blocks} ctx={{ doc, path, widgets }} />
+    <Blocks blocks={doc.blocks} ctx={ctx} />
+    {hasPageDownload(doc.blocks) && <ResourceDownloads slug={ctx.path.replace(/\W+/g, "-")} title={ctx.doc.title} noun="page" download={`/api/downloads/page?path=${encodeURIComponent(ctx.path)}`} share={ctx.path} />}
   </div>;
 }
 
@@ -87,9 +93,7 @@ function BlockView({ block, ctx }: { block: Block; ctx: Ctx }): ReactNode {
       ? <video className="reference-media" controls playsInline preload="metadata" poster={block.poster} aria-label={block.label || undefined}><source src={block.src} />{block.tracks.filter(track => track.src).map((track, i) => <track key={i} src={track.src ?? undefined} kind={track.kind ?? "captions"} srcLang={track.srclang ?? "en"} label={track.label ?? "English"} default={i === 0} />)}Your browser cannot play this video.</video>
       : <audio className="reference-media" controls preload="metadata" src={block.src} aria-label={block.label || undefined} />}</MediaFailure>;
     case "choice": return block.feedback ? <PracticeChoice legend={block.legend} options={block.options} feedback={block.feedback} /> : null;
-    case "downloads": return <details className="reference-downloads"><summary>Download or share this page</summary>
-      <ResourceDownloads slug={ctx.path.replace(/\W+/g, "-")} title={ctx.doc.title} noun="page" download={`/api/downloads/page?path=${encodeURIComponent(ctx.path)}`} share={ctx.path} />
-    </details>;
+    case "downloads": return null;
     case "widget": return ctx.widgets[block.name] ?? null;
     default: return null;
   }

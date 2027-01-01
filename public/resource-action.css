@@ -1,0 +1,52 @@
+/* Shared by the course players, compact directory and resource pages. */
+.pac-file-actions.downloads {
+  display:flex; align-items:center; justify-content:flex-end;
+  width:100%; min-width:0; gap:0; margin:.5rem 0 0; padding:0; border:0; background:none;
+}
+.pac-file-actions .pac-file-trigger {
+  display:inline-flex !important; align-items:center; justify-content:center; flex:0 0 auto;
+  width:36px !important; min-width:36px !important; height:36px !important; min-height:36px !important;
+  margin:0 !important; padding:0 !important; background:transparent !important;
+  border:1px solid #93acbf !important; border-radius:9px !important;
+  color:#073f67 !important; box-shadow:none !important; cursor:pointer;
+}
+.pac-file-actions .pac-file-trigger svg { width:18px; height:18px; display:block; pointer-events:none; }
+.pac-file-actions .pac-file-trigger:hover,
+.pac-file-actions:has(:popover-open) .pac-file-trigger { background:#e8f3f9 !important; border-color:#376c8d !important; }
+.pac-file-actions .pac-file-menu {
+  position:fixed !important; margin:0 !important; inset:auto;
+  top:var(--file-y,0); left:var(--file-x,0); overflow:auto;
+  width:min(210px, calc(100vw - 24px)); max-height:min(310px,calc(100dvh - 24px));
+  box-sizing:border-box; padding:6px !important;
+  background:white !important; color:#153955 !important; text-align:left;
+  border:1px solid #abc0ce !important; border-radius:12px !important;
+  box-shadow:0 6px 22px #00386522 !important; font:inherit;
+}
+.pac-file-actions .pac-file-menu:not(:popover-open) { display:none; }
+.pac-file-actions .pac-file-menu :is(a[download],.pac-file-copy) {
+  display:flex !important; align-items:center; justify-content:space-between; gap:10px;
+  width:100%; box-sizing:border-box; min-height:38px !important; margin:0 !important;
+  padding:7px 10px !important; border:0 !important; border-radius:6px !important;
+  background:white !important; color:#073f67 !important; text-align:left;
+  font:inherit; font-size:14px !important; font-weight:600 !important; line-height:1.4 !important;
+  letter-spacing:normal !important; text-decoration:none !important; cursor:pointer; box-shadow:none !important;
+}
+.pac-file-actions .pac-file-menu a[download] small { color:#526a7e !important; font-size:12px !important; font-weight:400; }
+.pac-file-actions .pac-file-menu .pac-file-copy { border-top:1px solid #d5e1e8 !important; border-radius:0 !important; }
+.pac-file-actions .pac-file-menu :is(a[download],.pac-file-copy):hover { background:#ebf4fa !important; }
+.pac-file-actions .pac-file-menu [role=status]:not(:empty) { display:block; overflow-wrap:anywhere; padding:6px 10px; font-size:13px; }
+.pac-file-actions :is(button,a):focus-visible { outline:3px solid #005a8b !important; outline-offset:-3px !important; }
+body > .pac-file-actions { max-width:min(72rem,92%); margin:12px auto 24px; }
+#controls .actions > .pac-file-actions { width:auto; margin:0 0 0 3px; }
+@media (max-width:640px) {
+  #controls:has(.pac-file-actions) { display:grid; grid-template-columns:1fr auto; gap:8px 12px; }
+  #controls:has(.pac-file-actions) .track { width:100%; }
+  #controls:has(.pac-file-actions) .actions { grid-column:1/-1; justify-content:flex-end; flex-wrap:wrap; }
+  #controls:has(.pac-file-actions) .actions > button { padding-inline:10px; }
+}
+@media (pointer:coarse) {
+  .pac-file-actions .pac-file-trigger, #main .rows li > .pac-file-actions .pac-file-trigger { min-width:44px !important; min-height:44px !important; }
+  .pac-file-actions .pac-file-menu :is(a[download],.pac-file-copy) { min-height:44px !important; }
+}
+@media print { .pac-file-actions { display:none !important; } }
+@media (forced-colors:active) { .pac-file-actions .pac-file-trigger { border-color:ButtonText !important; } }

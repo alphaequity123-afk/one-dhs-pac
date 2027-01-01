@@ -28,7 +28,6 @@ export default function EquityReviewPage() {
     <h1>Review a policy, process, or service change</h1>
     <TeachingNote subject="equity-lens-and-equity-analysis-of-policy"/>
     <p className="reading">Every equity review considers intersectionality. How might disability, race, gender, language and other parts of a person’s life interact with this decision? Compare options with people affected, then check whose access improved and who still faces barriers.</p>
-    <ResourceDownloads slug="equity-review" title="Review a policy, process, or service change" noun="page" download="/api/downloads/page?path=%2Fequity-review" share="/equity-review" />
     <section aria-labelledby="review-options">
       <h2 id="review-options">Choose a review</h2>
       <ul className="cards">{REVIEWS.map(review => <li key={review.href} className="card"><h3><To href={review.href}>{review.title}</To></h3><p>{review.summary}</p></li>)}</ul>
@@ -74,5 +73,6 @@ export default function EquityReviewPage() {
         </div>
       </details>
     </section>
+    <ResourceDownloads slug="equity-review" title="Review a policy, process, or service change" noun="page" download="/api/downloads/page?path=%2Fequity-review" share="/equity-review" />
   </article>;
 }

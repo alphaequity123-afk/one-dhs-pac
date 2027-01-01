@@ -19,7 +19,6 @@ export default function ReadingPathwaysPage() {
     <p className="meta">Choose a question that matters to you</p>
     <h1>Put a reading to work</h1>
     <p className="lede-text">Start with a situation, explore a few perspectives and try a thoughtful next step. There is no required reading order.</p>
-    <PageDownloads path={PATH} title="Put a reading to work" noun="reading guide" />
     <div className="reading">
       <p>Directors, managers, supervisors and staff can use these suggestions individually or with colleagues. Choose by the work you are doing, not by your job title. Use practice examples or information appropriate to share.</p>
       <nav aria-label="Reading questions"><ul>{pathways.map(path => <li key={path.section}><a href={`#collection-${path.section}`}>{path.title}</a></li>)}</ul></nav>
@@ -48,5 +47,6 @@ export default function ReadingPathwaysPage() {
         <p>These activities are suggestions written for this program. They do not replace the authors’ arguments, official guidance or the perspectives of people affected by a decision.</p>
       </section>
     </div>
+    <PageDownloads path={PATH} title="Put a reading to work" noun="reading guide" />
   </div>;
 }

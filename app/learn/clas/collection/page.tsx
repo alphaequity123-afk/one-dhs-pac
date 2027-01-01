@@ -29,9 +29,6 @@ export default function ClasCollectionPage() {
       <a className="clas-study-primary" href={`${BASE}/01`}>Start with Part 1</a>{" "}
       <a href={BASE}>Open the curriculum and listening overview</a>
     </header>
-    <details className="clas-details"><summary>Download or share the curriculum</summary>
-      <ResourceDownloads slug="clas-curriculum" title={CLAS.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share="/learn/clas/collection" />
-    </details>
     <ShareClasCollection />
     <section aria-labelledby="welcome-qr" className="clas-collection-qr"><h2 id="welcome-qr">{qr.heading}</h2>
       <p>{qr.text}</p>
@@ -56,5 +53,6 @@ export default function ClasCollectionPage() {
       </ul>
       <p>Use a non-sensitive work example. Keep official records in approved systems and confirm the current requirements and procedures for your role.</p>
     </section>
+    <ResourceDownloads slug="clas-curriculum" title={CLAS.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share="/learn/clas/collection" />
   </div>;
 }

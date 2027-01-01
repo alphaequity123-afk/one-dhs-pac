@@ -32,7 +32,7 @@ function ResourceList({ resources }: { resources: Resource[] }) {
 
 /**
  * Moved from the original One DSD app on 2026-12-07. Lesson videos are still served by that app (/learning/...).
- * `downloads` is the page's "Download or share" panel; it follows the lesson video so the video sits right under the title. */
+ * The lesson download follows the full text and further guidance. */
 export default function EquityDecisionsCurriculum(props: { lessonId?: string; downloads?: ReactNode }) {
   const storage = useWorkspaceStorage("local");
   return <CurriculumPage key={storage.mode} {...props} storage={storage} />;
@@ -114,7 +114,6 @@ function CurriculumPage({ lessonId, downloads, storage }: { lessonId?: string; d
           <button type="button" onClick={() => { if (video.current) { video.current.currentTime = chapter.start; video.current.focus(); } }}>{chapter.title}</button>
         </li>)}</ol></details>
       </section></div>}
-      {downloads}
       <section><h2>{lesson.example.title}</h2><p>{lesson.example.situation}</p>
         <details><summary>Work through the example</summary><p>{lesson.example.response}</p><p>{lesson.example.reason}</p></details>
       </section>
@@ -147,6 +146,7 @@ function CurriculumPage({ lessonId, downloads, storage }: { lessonId?: string; d
         </nav>
       </details>
       {curriculum.sources && curriculum.sources.length > 0 && <details className="course-more-item"><summary><h2>Sources and further guidance</h2></summary><ResourceList resources={curriculum.sources}/></details>}
+      {downloads}
     </>}
   </div>;
 }

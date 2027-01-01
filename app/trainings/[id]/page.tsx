@@ -44,7 +44,6 @@ export default async function TrainingPage({ params, searchParams }: { params: P
     {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.title ?? p.chapters[0]?.title ?? t.title }))} />
       : <Image className="training-hero" src={heroImage4k(t.hero.src)} width={t.hero.width} height={t.hero.height} alt={t.hero.alt} priority sizes="(max-width: 1100px) 100vw, 1040px" />}
     <p className="meta">{LEVEL[sim.level]} · {versionTitle(sim.version)} · about {t.minutes} minutes</p>
-    <ResourceDownloads slug={t.id} title={`${t.title}: ${versionTitle(sim.version)}`} noun="training" download={`/api/downloads/training/${t.id}?version=${sim.version}`} share={`/trainings/${t.id}?version=${sim.version}`} />
 
     <p className="reading">Choose a version connected to your responsibilities, or explore how the same ideas apply in another role. The all-staff version provides a shared starting point.</p>
     <nav className="versions" aria-label="Versions of this training">
@@ -98,5 +97,6 @@ export default async function TrainingPage({ params, searchParams }: { params: P
       <h2>Sources</h2>
       <ul>{t.sources.map(s => <li key={s.slug}><Link href={s.slug==="the-water-we-swim-in-the-water-we-swim-in-2"?"/r/workplace-water-reflection":`/r/${s.slug}`}>{s.slug==="the-water-we-swim-in-the-water-we-swim-in-2"?"Workplace reflection on assumptions":s.title}</Link></li>)}</ul>
     </section>
+    <ResourceDownloads slug={t.id} title={`${t.title}: ${versionTitle(sim.version)}`} noun="training" download={`/api/downloads/training/${t.id}?version=${sim.version}`} share={`/trainings/${t.id}?version=${sim.version}`} />
   </div>;
 }

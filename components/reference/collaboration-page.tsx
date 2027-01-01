@@ -26,9 +26,6 @@ export function CollaborationPage({ filters }: { filters: CollaborationFilters }
       <h1>Teams and Cross-Collaboration</h1>
       <p>Good collaboration helps people contribute, understand one another, and carry shared work forward. Explore learning for your team, work across the Disability Services Division and the Aging and Disability Services Administration, and relationships with partners.</p>
       <p>Choose the situation that fits your work. Each course brings together explanation, examples, reflection, and practice you can return to when it is useful.</p>
-      <details className="reference-downloads"><summary>Download or share this page</summary>
-        <ResourceDownloads slug="collaboration" title="Teams and Cross-Collaboration" noun="page" download={`/api/downloads/page?path=${encodeURIComponent(collaborationHref(filters))}`} share={collaborationHref(filters)} />
-      </details>
     </header>
 
     <nav className="reference-nav" aria-label="Choose your collaboration focus">
@@ -80,5 +77,6 @@ export function CollaborationPage({ filters }: { filters: CollaborationFilters }
     </section>
     <details><summary>Keep exploring</summary><p><Link prefetch={false} href="/learn?browse=all#catalog">Browse all learning and resources</Link><Link prefetch={false} href="/library?theme=workforce">Find resources for team and workplace practice</Link></p></details>
     <details><summary>About participation and training credit</summary><p>Learning here is voluntary. Choose what supports your work and return when it is useful.</p><p>This program does not offer training credits. Optional learning here supports DHS responsibilities under the Equity Policy, including applicable equity-analysis requirements and assigned agency training. DHS asks staff to complete assigned training through the agency&apos;s designated process.</p></details>
+    <ResourceDownloads slug="collaboration" title="Teams and Cross-Collaboration" noun="page" download={`/api/downloads/page?path=${encodeURIComponent(collaborationHref(filters))}`} share={collaborationHref(filters)} />
   </div>;
 }

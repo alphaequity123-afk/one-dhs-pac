@@ -146,7 +146,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const practice = written ? <PracticeMoment moment={written} skill={COMMUNITY_PRACTICE_SKILL} /> : null;
   const guide = resourceTeaching(resource);
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView guide={guide} course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}</>} />;
+  if (added) return <AddedCourseView guide={guide} course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}{downloads}</>} />;
   const localGuide = ["dsd-workplace-listening", "dsd-workplace-team", "dsd-workplace-amplify"].includes(resource.slug)
     && resource.id.startsWith("00000000-d5d1-4000-8000-");
   const sourceLinks = localGuide ? divisionLinks : await publishedSourceLinks(resource.body);
@@ -254,7 +254,6 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {engagementContext}
     {learningContext}
     {pills}
-    {downloads}
     {ownerLink}
     {/* The practice recording the older lesson player offered (one-codebase step 4: old lesson addresses open this page). */}
     {resource.slug === 'stay-and-exit-interviews--practice-conversation' ? <figure><figcaption>Listen to the practice opening</figcaption><MediaFailure message="This recording could not be loaded. Its words are on this page."><audio controls preload="none" src="/audio/learning-examples/stay-opening.wav?v=1ba79dbcfc0c" aria-label="The practice opening">Your browser cannot play this recording.</audio></MediaFailure></figure> : null}
@@ -278,5 +277,6 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     {practice}
     {applied}
     {community ? <WhereThisFits place="community-brief" /> : null}
+    {downloads}
   </div>;
 }

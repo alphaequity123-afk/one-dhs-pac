@@ -1,3 +1,4 @@
+import { SLIDE_COURSES, type SlideCourse } from "../courses/slides";
 import type { ResourceDocument, DocumentBlock } from './model';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -17,8 +18,89 @@ function prose(node:unknown):string[]{
  if(!node||typeof node!=='object')return [];
  return Object.entries(node).filter(([k])=>!['id','src','image','photo','kind','href','character','cast','focus','base','icon','type','correct','audio','key','role'].includes(k)).flatMap(([,v])=>prose(v));
 }
+
+type SlideAudio = { cues?: { t: string }[] };
+type Slide = Record<string, unknown> & {
+  heading?: string; title?: string; part?: number; said?: string; audio?: SlideAudio;
+  links?: { text: string; href: string }[];
+};
+type SlideLesson = { title: string; slides: Slide[]; audio?: SlideAudio };
+type SlideData = {
+  lessons?: SlideLesson[];
+  parts?: string[];
+  slides?: Slide[];
+  versions?: Record<string, { sim: {
+    title: string; intro: string; learner_role: string; background: string;
+    decisions: { setup: string; prompt: string; choices: {text: string; consequence: string; feedback: { text: string }[]}[] }[];
+    this_week: string[];
+  } }>;
+};
+
+// The course builder writes a single JSON assignment, then browser-only setup.
+// Parse only that line, and only from folders registered in SLIDE_COURSES.
+function slideDocument(course: SlideCourse, url: URL, unit: string): ResourceDocument | null {
+  const source = readFileSync(join(process.cwd(), "public", "slide-courses", course.folder, "course.js"), "utf8");
+  const line = /^\s*window\.COURSE\s*=\s*(\{[^\r\n]*\})\s*;/u.exec(source);
+  if (!line) throw new Error("The slide course has no published lesson data.");
+  const data: SlideData = JSON.parse(line[1]);
+  const lessons = data.lessons ?? data.parts?.map((title, i): SlideLesson => ({
+    title, slides: data.slides?.filter(slide => slide.part === i) ?? [],
+  }));
+  if (!lessons?.length) return null;
+  const match = /^#lesson-(\d+)$/.exec(url.hash);
+  const selected = match ? lessons[Number(match[1]) - 1] : undefined;
+  if (match && !selected) return null;
+
+  const sources = new Map<string, string>();
+  const sections = (selected ? [selected] : lessons).map(lesson => {
+    const blocks: DocumentBlock[] = [];
+    const paragraph = (text?: string, label?: string) => {
+      if (!text?.trim()) return;
+      const runs = label ? [{text: label + "  ", bold: true}, {text}] : [{text}];
+      blocks.push({kind: "paragraph", runs});
+    };
+    const transcript = (audio?: SlideAudio) => audio?.cues?.map(cue => cue.t).join(" ").trim();
+    paragraph(transcript(lesson.audio), "Narration");
+    for (const slide of lesson.slides) {
+      const heading = slide.heading ?? slide.title;
+      if (heading && heading !== lesson.title) blocks.push({kind: "heading", level: 2, text: heading});
+      for (const field of ["line", "lines", "points", "rows", "more", "setup", "scene", "question", "prompt",
+        "options", "bins", "items", "pairs", "questions", "fields", "hint", "callout", "after", "tryit", "end", "source"]) {
+        const value = slide[field];
+        for (const item of Array.isArray(value) ? value : [value]) {
+          paragraph(prose(item).join("  "));
+        }
+      }
+      // Older decks store the complete script alongside their timed captions.
+      paragraph(slide.said || transcript(slide.audio), "Narration");
+      for (const link of slide.links ?? []) sources.set(new URL(link.href, url).href, link.text);
+      const practice = slide.type === "sim" && data.versions?.["all-staff"]?.sim;
+      if (practice) {
+        blocks.push({kind:"heading", level:2, text:practice.title});
+        paragraph(practice.intro); paragraph(practice.learner_role); paragraph(practice.background);
+        for (const decision of practice.decisions) {
+          paragraph(decision.setup); paragraph(decision.prompt);
+          for (const choice of decision.choices) {
+            paragraph(choice.text); paragraph(choice.consequence); paragraph(choice.feedback[0]?.text, "Feedback");
+          }
+        }
+        for (const action of practice.this_week) paragraph(action);
+      }
+    }
+    return {heading: lesson.title, blocks};
+  });
+  return {
+    title: selected?.title ?? course.title, subtitle: selected ? course.title : course.description,
+    kicker: unit, footer: unit, attribution: unit, subject: course.title,
+    meta: [{label:"Open online", value:url.href}], sections,
+    sources: Array.from(sources, ([href,title]) => ({title,href})),
+  };
+}
+
 export function publishedCopy(path:string,origin:string,unit:string):ResourceDocument|null{
  const url=new URL(path,origin);
+ const slideCourse = Object.values(SLIDE_COURSES).find(course => course.path === url.pathname);
+ if (slideCourse) return slideDocument(slideCourse, url, unit);
  const doc=(title:string,rows:Row[],sources:ResourceDocument['sources']=[]):ResourceDocument=>({
   title,kicker:unit,footer:unit,subject:title,attribution:unit,meta:[{label:'Open online',value:url.href}],
   sections:rows.filter(([,text])=>text.trim()).map(([heading,body])=>({heading,blocks:body.split(/\n+/).filter(Boolean).map((text):DocumentBlock=>({kind:'paragraph',runs:[{text}]}))})),sources});

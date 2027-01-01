@@ -82,6 +82,28 @@
     align-items: start; margin: 38px auto 48px;
   }
   .mn-side, .mn-grid > main { min-width: 0; padding: 0 10px !important }
+  .mn-grid > main { grid-column: 2; }
+  #main .program-title h1 { max-width: 100% !important; }
+  /* A stretched card link must never cover another destination or the download controls. */
+  #main .tile:has(.tile-body > a, [data-pac-files]) a::after { content: none !important; }
+  #main .tile-body { min-width: 0; }
+  #main .tile > img { position: static !important; flex-shrink: 0; }
+  #main .tile:has(.pin, .pac-file-actions) { padding: 20px 0 58px !important; }
+  #main .tile:has(.pin, .pac-file-actions) .tile-body > p:last-of-type { margin-bottom: 0 !important; }
+  #main .tile .pac-file-actions { position:absolute !important; bottom:10px !important; right:2px !important; width:fit-content !important; z-index:2 !important; margin:0 !important; }
+  #main .tile > .pin { top:auto !important; bottom:10px !important; right:2px !important; min-height:36px !important; font-size:14px !important; padding:4px 11px !important; border-radius:9px !important; box-shadow:none !important; }
+  #main .tile:has(.pac-file-actions) > .pin { right:48px !important; }
+  #main .rows li:has(> [data-pac-files]) { align-items:center !important; gap:12px !important; }
+  #main .rows li:has(> [data-pac-files]) > a { min-width:0 !important; }
+  #main .rows li > .pac-file-actions { flex:none !important; width:fit-content !important; margin:8px 2px 8px 0 !important; }
+  #main :is(.tile,.rows) .pac-file-menu a[download] { text-decoration:none !important; }
+  @media (pointer:coarse) {
+    #main .tile:has(.pac-file-actions) > .pin { right:56px !important; }
+    #main .tile > .pin { min-height:44px !important; }
+    #main .tile:has(.pin, .pac-file-actions) { padding-bottom:64px !important; }
+  }
+  #main [data-pac-files] { font-size: 14px !important; }
+  #main [data-pac-files] :focus-visible { outline: 3px solid var(--mn-blue); outline-offset: 2px; }
   .mn-side nav { padding: 10px 0; border-radius: 2px }
   .mn-side :is(a,strong) { padding: 9px 18px; font-size: 14px !important; line-height: 1.4 !important }
   .mn-side strong { font-weight: 700 !important; border-bottom: 1px solid #9bcbeb }
@@ -139,11 +161,16 @@
   #main .eyebrow { margin-bottom: 8px; text-transform: none }
 }
 @media screen and (min-width:768px) {
+  #main .program-hero > .program-title { grid-area: 1 / 1 !important; }
   #main :is(.program-hero,.banner .hero) {
     display: grid !important; grid-template-columns: minmax(0,1fr) 34% !important;
     gap: 24px !important; align-items: start !important; margin-bottom: 24px !important;
   }
   #main :is(.picture,.team-photo,.welcome-media) { margin: 0 !important; width: 100% !important; grid-area: 1/2 !important }
+}
+@media screen and (min-width:1200px) {
+  body.mmb { --mn-width: clamp(1140px, 88vw, 1440px) }
+  .mn-grid { grid-template-columns: 285px minmax(0,1fr) }
 }
 @media screen and (max-width:1199px) {
   body.mmb { --mn-width: 940px }
@@ -168,7 +195,7 @@
   .mn-brand :is(b,strong) { display: inline; margin-right: 6px; font-size: 14px }
   .mn-header nav:not(.is-open) { display: none }
   .mn-links { display: block }
-  #main .tile > img { display: none }
+  #main .tile > img { width: 23% !important; aspect-ratio: 4/3; }
   #main .ask-panel { display: block }
 }
 @media print {
