@@ -414,7 +414,7 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${esc(hub.title)} · One DHS People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${original + (view === "communities" ? "/library?collection=minnesota-communities" : path)}">
- <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/essentials/mmb.css?v=resource-corner"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/essentials/mmb.css?v=welcome-wide2"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
  <body class="mmb" data-program="dhs" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mn-header"><div class="mn-top"><a href="${href("/")}" class="mn-brand" aria-label="One DHS People, Access and Culture home">
@@ -433,7 +433,7 @@ export function render(view: View, options: Options = {}) {
  ${agencyResources.map(([label, url]) => link(label, url)).join("")}
  </nav></aside>
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
- <img class="team-photo" ${portable ? `src="${TEAM_PHOTO}"` : `src="${esc(posterUrl(TEAM_PHOTO))}" srcset="${esc(resizedSet(TEAM_PHOTO))}" sizes="(max-width: 820px) 100vw, 60vw"`} width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
+ <img class="team-photo" ${portable ? `src="${TEAM_PHOTO}"` : `src="${esc(posterUrl(TEAM_PHOTO))}" srcset="${esc(resizedSet(TEAM_PHOTO))}" sizes="(max-width: 991px) 100vw, (min-width: 1640px) 1135px, 70vw"`} width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title">
  <span class="program-unit">${esc(hub.section)}</span>
  <h1>${esc(hub.title)}</h1>

@@ -259,7 +259,7 @@ it("keeps the full landing image, One DHS header and agency resources on the com
   expect(home).toContain('class="team-photo" src="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=1200&amp;q=75"');
   expect(home).toContain("people-access-culture-hero-team-4k.jpg&amp;w=640&amp;q=75 640w");
   expect(home).toContain("people-access-culture-hero-team-4k.jpg&amp;w=3840&amp;q=75 3840w");
-  expect(home).toContain('sizes="(max-width: 820px) 100vw, 60vw" width="3840" height="2560" fetchpriority="high"');
+  expect(home).toContain('sizes="(max-width: 991px) 100vw, (min-width: 1640px) 1135px, 70vw" width="3840" height="2560" fetchpriority="high"');
   expect(home).not.toContain('src="/images/home/people-access-culture-hero-team-4k.jpg"');
   expect(render("home", { portable: true })).toContain('class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg"');
   expect(home).toMatch(/<span class="program-unit">One DHS<\/span>\s*<h1>People, Access and Culture<\/h1>\s*<p class="tagline">A place to learn, practice and act\.<\/p>/);

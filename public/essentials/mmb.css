@@ -402,3 +402,85 @@
 }
 
 @media screen and (max-width:767px){.mn-header nav:not(.is-open):has(.data-hub-link){display:block}.mn-header nav:not(.is-open) .mn-links a:not(.data-hub-link){display:none}.mn-header nav:not(.is-open) .mn-links .data-hub-link{display:flex;justify-content:center;min-height:44px;align-items:center}}
+
+/* The photograph fills the main column and the welcome stays on a clear reading surface. */
+@layer minnesota {
+  @media screen {
+    body[data-view="home"] #main > .program-hero {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 0 !important;
+      margin: 0 0 24px !important;
+    }
+    body[data-view="home"] #main .program-hero > .team-photo {
+      grid-area: 1 / 1 !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      margin: 0 !important;
+      aspect-ratio: 2.08 / 1 !important;
+      object-fit: cover !important;
+      object-position: center 7% !important;
+    }
+    body[data-view="home"] #main .program-hero > .program-title {
+      grid-area: 2 / 1 !important;
+      padding: 21px 0 0 !important;
+      display: grid !important;
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 20px;
+    }
+    #main .program-hero .program-title .program-unit {
+      margin-bottom: 6px;
+      font-size: 15px;
+      color: #275a46;
+    }
+    #main .program-hero .program-title h1 {
+      margin: 0 0 5px !important;
+      font-weight: 600 !important;
+      font-size: clamp(28px, 2.3vw, 36px) !important;
+      line-height: 1.15 !important;
+      color: var(--mn-blue) !important;
+      text-wrap: balance;
+    }
+    #main .program-hero .program-title p.tagline {
+      font-size: clamp(20px, 1.65vw, 25px) !important;
+      margin: 0 0 8px !important;
+      line-height: 1.24 !important;
+    }
+    #main .program-hero .program-title p:not(.tagline) {
+      font-size: 15px !important;
+      margin: 0 !important;
+    }
+    #main .program-hero .program-title .welcome-actions {
+      grid-area: 1 / 2 / span 4 / 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 8px;
+      margin: 0;
+    }
+  }
+  @media screen and (max-width: 1199px) {
+    body[data-view="home"] #main .program-hero > .program-title {
+      display: block !important;
+    }
+    #main .program-hero .program-title .welcome-actions {
+      flex-flow: row wrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 8px 18px;
+      margin-top: 16px;
+    }
+  }
+  @media screen and (max-width: 600px) {
+    body[data-view="home"] #main .program-hero > .team-photo {
+      aspect-ratio: 3 / 2 !important;
+    }
+    body[data-view="home"] #main .program-hero > .program-title {
+      padding-top: 16px !important;
+    }
+  }
+}
