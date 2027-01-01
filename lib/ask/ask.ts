@@ -1,3 +1,4 @@
+import { withoutSourceDates } from "@/lib/source-dates";
 import { publicScreenPath, publicScreenText } from "./screen-policy";
 import {metricEvidence} from "@/lib/program/evidence";
 import { agencyEvidence, questionEvidence } from "@/lib/program/agency";
@@ -434,7 +435,7 @@ export async function ask(question: string, history: Array<{ question: string; a
 }
 
 /** The answer as finish() hands it to the reader: without the program owner's name or the working group's formal name. */
-const readerText = (text: string) => neutralWorkingGroupName(withoutOwnerName(text));
+const readerText = (text: string) => withoutSourceDates(neutralWorkingGroupName(withoutOwnerName(text)));
 
 /** A long attached document takes the model longer to read: 45 seconds, plus about 10 more per 100,000 characters, up to 4 minutes. */
 const answerTimeout = (input: string) => 45_000 + Math.min(195_000, Math.floor(input.length / 10));
@@ -473,7 +474,7 @@ async function finish(question: string, result: AskResult, started: number, retr
   recordStage(result.timings, "related", related.outcome, result.timings.related_ms, related.error);
   result.timings.total_ms = Date.now() - started;
   // Every path, the library fallbacks included, leaves without the program owner's name (owner rule, 2026-12-20).
-  result.answer = withoutOwnerName(result.answer);
+  result.answer = withoutSourceDates(withoutOwnerName(result.answer));
   result.followUps = result.followUps.map(followUp => withoutOwnerName(followUp));
   // And without the case management working group's formal name or acronym, in the answer, its sources, related
   // readings and suggested questions (owner rule, 2026-12-21). Web addresses keep their spelling.

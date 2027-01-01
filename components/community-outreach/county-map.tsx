@@ -745,7 +745,7 @@ function SourceList({ SubHeading }: { SubHeading: "h3" | "h4" }) {
       <ul>
         {data.sources.map(s => (
           <li key={s.id}>
-            <a href={s.url}>{s.title}</a>. {s.publisher}. {s.date}.
+            <a href={s.url}>{s.title}</a>. {s.publisher}.
           </li>
         ))}
       </ul>

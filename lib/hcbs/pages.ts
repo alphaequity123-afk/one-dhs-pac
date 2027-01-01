@@ -212,12 +212,12 @@ export const WAIVER_REIMAGINE = {
     "**Anyone:** talk a question through with colleagues on the [One DSD Team](/one-dsd/team). People who use services can share their views through DHS's [feedback form](https://mndhs.qualtrics.com/jfe/form/SV_4SMui2aFuGG7dlA) and the [Disability Hub MN Virtual Insight Panel](https://disabilityhubmn.org/get-involved/virtual-insight-panel-vip/join-the-vip/); county and Tribal Nation staff, providers and advocates can join the [Professional Insight Panel](https://mndhs.qualtrics.com/jfe/form/SV_204z3rEagMP7c1M).",
   ],
   sources: [
-    { title: "Minnesota Department of Human Services, Waiver Reimagine: Phase 1 Service Streamline and Phase 2 Recommendations for Reshaping Waivers and Individualized Budgets (DHS-7841B, January 2021)", url: "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-7841B-ENG", library: "waiver-reimagine-phase-1-service-streamline-and-phase-2-recommendations-for-resh" },
-    { title: "Minnesota Department of Human Services, Waiver Reimagine update: what 2026 legislative changes mean for the new Disability Waiver Program (July 6, 2026)", library: "waiver-reimagine-update-what-2026-legislative-changes-mean-for-the-new-disabilit" },
+    { title: "Minnesota Department of Human Services, Waiver Reimagine: Phase 1 Service Streamline and Phase 2 Recommendations for Reshaping Waivers and Individualized Budgets (DHS-7841B)", url: "https://edocs.dhs.state.mn.us/lfserver/Public/DHS-7841B-ENG", library: "waiver-reimagine-phase-1-service-streamline-and-phase-2-recommendations-for-resh" },
+    { title: "Minnesota Department of Human Services, Waiver Reimagine update: what 2026 legislative changes mean for the new Disability Waiver Program", library: "waiver-reimagine-update-what-2026-legislative-changes-mean-for-the-new-disabilit" },
     { title: "Minnesota Department of Human Services, Disability Waiver Program October 2026 updates", url: "https://mn.gov/dhs/disability-waiver-program/resources/oct-2026-updates.jsp", library: "disability-waiver-program-october-2026-update-waiver-reimagine-policy-summary" },
     { title: "Minnesota Department of Human Services, How We Got Here (Disability Waiver Program)", url: "https://mn.gov/dhs/disability-waiver-program/background/" },
     { title: "Crosswalk for Waiver Reimagine streamlined services", library: "crosswalk-for-waiver-reimagine-streamlined-services-policy-summary" },
-    { title: "Disability Services Division bulletin, Waiver Reimagine update: delayed launch of Minnesota's new disability waiver program (March 23, 2026)", library: "waiver-reimagine-launch-of-the-new-disability-waiver-program-delayed-past-januar" },
+    { title: "Disability Services Division bulletin, Waiver Reimagine update: delayed launch of Minnesota's new disability waiver program", library: "waiver-reimagine-launch-of-the-new-disability-waiver-program-delayed-past-januar" },
     { title: "Minnesota Statutes, section 256B.4907, Advisory Task Force on Waiver Reimagine", library: "minnesota-statutes-section-256b-4907-advisory-task-force-on-waiver-reimagine-pol" },
   ] satisfies HcbsSource[],
 };

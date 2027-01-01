@@ -22,9 +22,8 @@ function same(a: string, b: string): boolean {
   return a.trim().toLocaleLowerCase("en-US") === b.trim().toLocaleLowerCase("en-US");
 }
 
-/** The most recent date the policy itself carries, for its one-line row. No date when the source shows none. */
+/** When the policy takes effect, for its one-line row. The date its source was updated is never shown (owner rule). */
 function rowDate(p: Policy): string {
-  if (p.lastUpdated) return `Last updated ${formatPolicyDate(p.lastUpdated)}`;
   if (p.effective) return `Effective ${formatPolicyDate(p.effective)}`;
   return "";
 }

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const Source = ({ source }: { source: { title: string; url: string; date?: string } }) =>
-  <span className={styles.small}> Source: <a href={source.url}>{source.title}</a>{source.date ? `, ${source.date}` : ""}.</span>;
+  <span className={styles.small}> Source: <a href={source.url}>{source.title}</a>.</span>;
 
 const Record = ({ href, name }: { href?: string; name: string }) =>
   href ? <span className={styles.small}> <Link href={href} aria-label={`Open ${name} in the library`}>Open in the library</Link>.</span> : null;

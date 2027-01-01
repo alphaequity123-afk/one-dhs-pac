@@ -30,8 +30,7 @@ export function policyBody(policy: OutreachPolicy): string {
   if (policy.requires.length) lines.push(`What it requires: ${policy.requires.map(sentence).join(" ")}`);
   if (policy.equityCheck.length) lines.push(`What to check for equity: ${policy.equityCheck.map(sentence).join(" ")}`);
   if (policy.effective) lines.push(`Effective: ${policy.effective}.`);
-  if (policy.lastUpdated) lines.push(`Last updated: ${policy.lastUpdated}.`);
-  lines.push(`Source: ${policy.source.title}${policy.source.date ? `, ${policy.source.date}` : ""}. ${policy.source.url}`.trim());
+  lines.push(`Source: ${policy.source.title}. ${policy.source.url}`.trim());
   return lines.join("\n");
 }
 

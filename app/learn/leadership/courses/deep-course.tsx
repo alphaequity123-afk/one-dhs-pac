@@ -133,7 +133,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
           <ul className="leadership-links lo-sources">
             {c.sources.map((s) => (
               <li key={s.url + s.title}>
-                <a href={s.url}>{s.title}</a> · {s.authors}, {s.year}
+                <a href={s.url}>{s.title}</a> · {s.authors}
               </li>
             ))}
           </ul>
