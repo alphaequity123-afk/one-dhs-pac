@@ -405,7 +405,7 @@ export function render(view: View, options: Options = {}) {
    </div>
   </div>
   <div class="inside-mosaic">${insidePhotos.map(({ src, width, height, alt }) =>
-    `<img src="${src}" width="${width}" height="${height}" alt="${esc(alt)}">`).join("")}</div>
+    `<img src="${src}" ${portable ? "" : `srcset="${esc(resizedSet(src))}" sizes="(max-width: 61.99rem) 48vw, 28vw"`} width="${width}" height="${height}" alt="${esc(alt)}">`).join("")}</div>
  </div>
 </section>
 <section class="wrap section" id="take-part" tabindex="-1" aria-labelledby="take-part-title">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageBand } from "@/components/page-band";
-import { AT_A_GLANCE, CHECKED_ON, GROUPS, type AgencyEntry } from "@/lib/agency-updates";
+import { AT_A_GLANCE, GROUPS, type AgencyEntry } from "@/lib/agency-updates";
 
 export const metadata = { title: "DHS news and health care providers" };
 
@@ -12,7 +12,7 @@ function Original({ entry }: { entry: AgencyEntry }) {
 export default function DhsUpdatesPage() {
   return <div className="shell">
     <PageBand title="DHS news and health care providers" lead="What is changing across the agency, and how Medical Assistance works with each kind of provider." image="/images/home/people-access-culture-hero.webp">
-      <p className="reading">These summaries draw on the DHS website and public reporting, checked on {CHECKED_ON}. Program rules, figures and funding decisions change often, so use the original page for anything you act on.</p>
+      <p className="reading">These summaries draw on the DHS website and public reporting. Program rules, figures and funding decisions change often, so use the original page for anything you act on.</p>
     </PageBand>
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › DHS news and health care providers</nav>
     <section aria-labelledby="glance">
