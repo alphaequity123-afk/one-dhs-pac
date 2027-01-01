@@ -2,6 +2,7 @@ import { WorkQuestion } from "./agency-view";
 import { reviewPoint, programQuestion } from "@/lib/ask/pathways";
 import { decisions,decisionUrl } from "@/lib/program/action";
 import Link from "next/link";
+import { withoutSourceDates } from "@/lib/source-dates";
 import { pathways } from "@/lib/ask/pathways";
 import { seeCase } from "@/lib/olmstead/connections";
 import goals from "@/data/equity-toolkit/equity-goals.json";
@@ -35,7 +36,7 @@ export function ProgramCard({id,focus,role}:{id?:string;focus?:string;role?:stri
    <li><a href={seeCase(p.work.goal)}>Explore a related example of community inclusion</a></li>
    <li><a href="/learn/equity-toolkit">Practice an equity analysis</a></li>
    <li><a href={"/areas/"+p.areaId}>Explore related work in this area</a></li>
-   {p.resources.map(s=><li key={s}><Link prefetch={false} href={"/r/"+s}>{names[s]||s.replace(/^dsd-practice-/,"Practice guide · ").replaceAll("-"," ")}</Link></li>)}</ul>
+   {p.resources.map(s=><li key={s}><Link prefetch={false} href={"/r/"+s}>{names[s]?withoutSourceDates(names[s]):s.replace(/^dsd-practice-/,"Practice guide · ").replaceAll("-"," ")}</Link></li>)}</ul>
    <p><a href={p.sourceUrl}>Program source</a> · <a href={"/ask?draft="+encodeURIComponent(programQuestion(p.name))}>Explore this decision in Ask</a></p>
  </article>
 }

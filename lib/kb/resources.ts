@@ -5,6 +5,7 @@ import { reviseResource, revisedSummary } from "../dsd-practice/resource-revisio
 import { practiceResource } from "../dsd-practice/resources";
 import { workplaceResource } from "../workplace/evidence";
 import { staffVisible } from "./staff-visibility";
+import { undated } from "@/lib/source-dates";
 import { sql } from "@/lib/db";
 import { embed, aiConfigured } from "@/lib/ask/openai";
 import { reindexResource, refreshPassageText } from "./reindex";
@@ -87,7 +88,7 @@ export async function browse(filters: { staffFacing?: boolean; includeReferences
       and (${filters.topLevelOnly ?? true} = false or r.parent_id is null)
       and ${filters.staffFacing ? staffVisible(db, "r", filters.includeReferences) : db`true`}
     order by r.title, r.id
-    limit ${filters.limit ?? 100} offset ${filters.offset ?? 0}`.then(rows => rows);
+    limit ${filters.limit ?? 100} offset ${filters.offset ?? 0}`.then(rows => rows.map(undated));
 }
 
 export async function catalogCounts() {

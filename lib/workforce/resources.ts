@@ -1,7 +1,11 @@
 import "server-only";
 import { staffVisible } from "../kb/staff-visibility";
 import { sql } from "@/lib/db";
+import { undated } from "@/lib/source-dates";
 import type { FamilyDepth } from "./matrix";
+
+/** A short summary for a list. A source's date is taken out before the text is shortened, so none is cut in half. */
+const listed = <T extends { summary: string }>(row: T): T => { const shown = undated(row); return { ...shown, summary: shown.summary.slice(0, 240) }; };
 
 export type FamilyResource = { slug: string; title: string; summary: string; depth: FamilyDepth; competency_id: string; origin_unit: string | null };
 
@@ -12,7 +16,7 @@ export type FamilyResource = { slug: string; title: string; summary: string; dep
 export async function familyResources(family: string, perCompetency = 6): Promise<FamilyResource[]> {
   return sql()<FamilyResource[]>`
     select slug, title, summary, depth, competency_id, origin_unit from (
-      select r.slug, r.title, left(coalesce(r.summary, ''), 240) as summary, j.depth, c.competency_id, r.origin_unit,
+      select r.slug, r.title, left(coalesce(r.summary, ''), 400) as summary, j.depth, c.competency_id, r.origin_unit,
         row_number() over (partition by c.competency_id order by
           j.written_for desc, family_depth_rank(r.id, ${family}),
           (r.priority = 'starting_point') desc, r.sequence nulls last, r.title) as n
@@ -20,7 +24,7 @@ export async function familyResources(family: string, perCompetency = 6): Promis
       join resources r on r.id = j.resource_id and r.status = 'published' and r.parent_id is null
       join resource_competencies c on c.resource_id = r.id and c.rank = 1
       where ${staffVisible(sql())} and j.job_family_id = ${family} and j.depth <> 'awareness'
-    ) x where n <= ${perCompetency}`;
+    ) x where n <= ${perCompetency}`.then(rows => rows.map(listed));
 }
 
 export type CrossFamilyResource = { slug: string; title: string; family: string; origin_unit: string | null };
@@ -38,7 +42,7 @@ export async function crossFamilyResources(family: string): Promise<CrossFamilyR
       join resources r on r.id = o.resource_id and r.status = 'published' and r.parent_id is null
       where ${staffVisible(sql())} and o.job_family_id <> ${family} and o.depth = 'deep'
       order by o.job_family_id, o.written_for desc, (r.priority = 'starting_point') desc, r.sequence nulls last, r.title
-    ) x order by family`;
+    ) x order by family`.then(rows => rows.map(undated));
 }
 
 /** The most resources an area page lists. */
@@ -52,14 +56,14 @@ export type AreaResource = { slug: string; title: string; summary: string; origi
  */
 export async function areaResources(area: string, family: string | null, max = AREA_RESOURCE_LIMIT): Promise<AreaResource[]> {
   return sql()<AreaResource[]>`
-    select r.slug, r.title, left(coalesce(r.summary, ''), 240) as summary, r.origin_unit, min(ra.area_id) as area_id
+    select r.slug, r.title, left(coalesce(r.summary, ''), 400) as summary, r.origin_unit, min(ra.area_id) as area_id
     from resource_areas ra
     join resources r on r.id = ra.resource_id and r.status = 'published' and r.parent_id is null
     where ${staffVisible(sql())} and (ra.area_id = ${area} or ra.area_id in (select c.id from org_areas c where c.parent_id = ${area}))
     group by r.id, r.slug, r.title, r.summary, r.origin_unit, r.priority, r.sequence
     order by (case when ${family}::text is null then 1 else family_depth_rank(r.id, ${family}::text) end),
              (r.priority = 'starting_point') desc, r.sequence nulls last, r.title
-    limit ${max}`;
+    limit ${max}`.then(rows => rows.map(listed));
 }
 
 /**

@@ -1,4 +1,4 @@
-import { withoutSourceDates } from "../source-dates";
+import { undated } from "../source-dates"; // no page, list or answer shows the date of a source
 import { currentUnit } from "../unit";
 import { guides } from "./guides";
 import { sources } from "./sources";
@@ -26,10 +26,3 @@ export function revisedSearchHit<T extends {slug:string;title:string;content:str
 function revisedSearchHitText<T extends {slug:string;title:string;content:string}>(hit:T):T { if(currentUnit().id !== "dsd") return hit; const revision=serviceDesignLessons[hit.slug] ?? revisions[hit.slug]; return revision ? {...hit,title:revision.title,content:revision.summary}:hit; }
 export function revisedEvidence<T extends {slug:string;title:string;content:string;heading:string}>(hit:T):T { return undated(revisedEvidenceText(hit)); }
 function revisedEvidenceText<T extends {slug:string;title:string;content:string;heading:string}>(hit:T):T { if(currentUnit().id !== "dsd") return hit; const revision=serviceDesignLessons[hit.slug] ?? revisions[hit.slug]; return revision ? {...hit,title:revision.title,heading:"Revised One DSD learning application",content:revision.body}:hit; }
-
-/** Owner rule 2027-01-01: no page, list or answer shows the date of a source. */
-function undated<T extends object>(row:T):T {
-  const out={...row} as Record<string,unknown>;
-  for(const key of ["title","summary","content","body","heading"]) if(typeof out[key]==="string") out[key]=withoutSourceDates(out[key] as string);
-  return out as T;
-}
