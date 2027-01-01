@@ -1,7 +1,7 @@
 /**
- * Which voice speaks where (owner, 2026-12-20). One voice for each area, in both applications:
+ * Which voice speaks where. One voice for each area, in both applications:
  *
- *   Ask, written answers read aloud and spoken conversation      John
+ *   Ask, written answers read aloud and spoken conversation      Kelly
  *   The cultural briefs                                          The program owner
  *   Trainings and every other read-aloud                         Kelly
  *
@@ -10,7 +10,7 @@
  * another voice. Existing recordings with their own approved cast (two-voice podcasts, scenario roles) keep that
  * cast: this table governs read-aloud and Ask.
  */
-export const VOICE_BY_AREA = { ask: "john", briefs: "owner", general: "kelly" } as const;
+export const VOICE_BY_AREA = { ask: "kelly", briefs: "owner", general: "kelly" } as const;
 export type VoiceArea = keyof typeof VOICE_BY_AREA;
 /** Areas read by a live voice service. The briefs are read only from the owner's own recordings. */
 export type LiveVoiceArea = Exclude<VoiceArea, "briefs">;

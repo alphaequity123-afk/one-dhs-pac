@@ -43,7 +43,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     if (note === SHORTENED && text.length < MAX_QUESTION) tell("");
   }
   // Ask (owner, 2026-12-01): the person can speak and see their words typed into the box, then send them; each
-  // written answer can be read aloud in John's approved voice (owner, 2026-12-20: John is the voice of Ask; no other voice stands in for him). There is no live voice conversation.
+  // written answer can be read aloud by Kelly. The written text stays available if audio fails.
   const [dictating, setDictating] = useState(false);
   const [reading, setReading] = useState<number | null>(null);
   const [autoRead, setAutoRead] = useState(automaticVoice);
@@ -103,7 +103,7 @@ export function AskForm({ automaticVoice = false, reviewBeforeSend = false, comp
     speakingTurn.current = i;
     try {
       prepareSpeaker();
-      setActionNote({ turn: i, text: "Preparing John’s voice… The written answer is ready to read." });
+      setActionNote({ turn: i, text: "Getting Kelly’s voice ready… You can read the answer now." });
       setReading(i);
       void speaker.current!.speak(text).catch(speechError);
     } catch { speechError(); }
