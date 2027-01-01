@@ -23,14 +23,12 @@ const MAX_SESSIONS = Number(process.env.GEMINI_LIVE_MAX_SESSIONS || 40);
 const MAX_DOCUMENT = 200_000;
 let active = 0;
 
-// The program's own voice (owner, 2026-11-30): the guide's words are spoken only through the hosted Qwen voice.
-// Google's voice is never played. Without the voice settings, or if the voice fails, answers stay in writing;
-// it never switches to another voice.
-// Spoken Ask is answered by John (owner, 2026-12-20; lib/voice-areas.ts). LIVE_VOICE_URL is Kelly's address for
-// read-aloud elsewhere, so it is deliberately not read here.
-const JOHN_VOICE_URL = "https://alphaequity123-afk--one-dsd-john-live-voice-johnvoice-web.us-east.modal.run/speech";
+// The relay and written answers share the verified Kelly stream on Railway.
+const kelly = require("./lib/ask/kelly-service.cjs");
+const KELLY_VOICE_URL = "https://alphaequity123-afk--one-dsd-kelly-live-voice-kellyvoice-web.modal.run/speech";
 function ownVoice() {
-  const url = process.env.JOHN_VOICE_URL || JOHN_VOICE_URL;
+  if (kelly.configured()) return { railway: true };
+  const url = process.env.KELLY_VOICE_URL || KELLY_VOICE_URL;
   const key = process.env.LIVE_VOICE_KEY, secret = process.env.LIVE_VOICE_SECRET;
   if (key && secret) return { url, headers: async () => ({ "Modal-Key": key, "Modal-Secret": secret }) };
   const audience = new URL(url).origin;
@@ -133,10 +131,16 @@ function session(client, req) {
     if (!text) text = sayQueue.shift();
     nowSaying = `${nowSaying} ${text}`.slice(-4000); overHeard = "";
     try {
-      let reply = await fetch(voice.url, { method: "POST", headers: { ...(await voice.headers()), "content-type": "application/json" }, body: JSON.stringify({ text }), signal: control.signal, redirect: "manual" });
-      for (let hops = 0; reply.status === 303 && hops < 3; hops++) {
-        const next = reply.headers.get("location"); if (!next) break;
-        reply = await fetch(new URL(next, voice.url), { headers: await voice.headers(), signal: control.signal, redirect: "manual" });
+      let reply;
+      if (voice.railway) reply = await kelly.speak(text, control.signal);
+      else {
+        const state = await fetch(new URL("health", voice.url), { headers: await voice.headers(), redirect: "error", signal: control.signal });
+        if (!state.ok || (await state.json()).voice !== "kelly") throw new Error("Kelly unavailable");
+        reply = await fetch(voice.url, { method: "POST", headers: { ...(await voice.headers()), "content-type": "application/json" }, body: JSON.stringify({ text }), signal: control.signal, redirect: "manual" });
+        for (let hops = 0; reply.status === 303 && hops < 3; hops++) {
+          const next = reply.headers.get("location"); if (!next) break;
+          reply = await fetch(new URL(next, voice.url), { headers: await voice.headers(), signal: control.signal, redirect: "manual" });
+        }
       }
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder(); let buffer = "";
@@ -249,7 +253,7 @@ function session(client, req) {
       if (started) return; started = true;
       mode = m.mode === "hold" ? "hold" : "hands-free";
       if (m.screen && typeof m.screen === "object") screen = { path: String(m.screen.path || "").slice(0, 300), title: String(m.screen.title || "").slice(0, 300), focus: String(m.screen.focus || "").slice(0, 1500), text: String(m.screen.text || "").slice(0, 6000) };
-      if (voice) voice.headers().then((headers) => fetch(voice.url.replace(/\/speech$/, "/health"), { headers, signal: AbortSignal.timeout(170_000) })).catch(() => {});
+      if (voice && !voice.railway) voice.headers().then((headers) => fetch(voice.url.replace(/\/speech$/, "/health"), { headers, signal: AbortSignal.timeout(170_000) })).catch(() => {});
       return void connect().catch(fail);
     }
     if (!ready) { if (pending.length < 400) pending.push(m); return; }

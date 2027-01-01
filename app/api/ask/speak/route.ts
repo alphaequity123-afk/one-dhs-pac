@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
+import * as kelly from "@/lib/ask/kelly-service.cjs";
 import { chooseVoice } from "@/lib/ask/voices";
 import { logFailure } from "@/lib/ask/log-safe";
 
 /**
- * Reads text aloud in the voice the page names: John for Ask, Kelly for every other read-aloud (owner, 2026-12-20;
- * lib/voice-areas.ts). The text goes to that voice's own service; the audio streams straight back to the page.
+ * Ask uses Kelly. The existing explicitly named readers keep their own routes.
  * A voice that cannot be reached is an error the page reports. Another voice never stands in.
  * Nothing is stored. Same-origin only, with a short per-visitor limit.
  */
@@ -22,7 +22,7 @@ const VOICE_URLS = {
 /**
  * Asks the voice service whose voice it speaks in (its /health reply names it) before any text is read.
  * A service that names another voice is refused, so a wrong address can never put one voice in another's place.
- * A service that cannot say is used and logged, so the gap is visible to whoever maintains the service.
+ * A service that cannot confirm Kelly may never read an Ask answer.
  */
 const confirmed = new Map<string, { voice: string | null; until: number }>();
 async function serviceVoice(VOICE_URL: string, headers: Record<string, string>): Promise<string | null> {
@@ -86,6 +86,9 @@ export async function GET(request: NextRequest) {
   if (!voice.ok) return NextResponse.json({ error: voice.error }, { status: 400 });
   const VOICE_URL = VOICE_URLS[voice.voice as "kelly" | "john"]();
   const noStore = { "cache-control": "no-store" };
+  if (voice.voice === "kelly" && kelly.configured()) {
+    return NextResponse.json({ voice: "kelly", available: await kelly.ready(request.signal) }, { headers: noStore });
+  }
   const known = reachable.get(VOICE_URL);
   if (known && known.until > Date.now()) return NextResponse.json({ voice: voice.voice, available: known.available }, { headers: noStore });
   let available = false;
@@ -98,7 +101,7 @@ export async function GET(request: NextRequest) {
     }
     const body = reply.ok ? await reply.json().catch(() => null) as { voice?: unknown } | null : null;
     const speaks = typeof body?.voice === "string" ? body.voice.trim().toLowerCase() : null;
-    available = reply.ok && (!speaks || speaks === voice.voice);
+    available = reply.ok && (speaks === voice.voice || (!speaks && voice.voice === "john"));
   } catch { available = false; }
   reachable.set(VOICE_URL, { available, until: Date.now() + (available ? 5 : 2) * 60_000 });
   if (!available) console.warn(JSON.stringify({ event: "ask_speak_voice_unreachable", voice: voice.voice }));
@@ -115,6 +118,7 @@ export async function POST(request: NextRequest) {
   const VOICE_URL = VOICE_URLS[voice.voice as "kelly" | "john"]();
   const text = typeof body?.text === "string" ? body.text.replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, 10_000) : "";
   if (!text) return NextResponse.json({ error: "text required" }, { status: 400 });
+  if (voice.voice === "kelly" && kelly.configured()) return kelly.speak(text, request.signal);
   try {
     const headers = await identityHeader(VOICE_URL);
     const speaks = await serviceVoice(VOICE_URL, headers);
@@ -122,6 +126,7 @@ export async function POST(request: NextRequest) {
       console.error(JSON.stringify({ event: "ask_speak_wrong_voice", asked: voice.voice, service_speaks: speaks }));
       return NextResponse.json({ error: "voice unavailable" }, { status: 502 });
     }
+    if (!speaks && voice.voice === "kelly") return NextResponse.json({ error: "voice unavailable" }, { status: 502 });
     if (!speaks) console.warn(JSON.stringify({ event: "ask_speak_voice_unconfirmed", asked: voice.voice }));
     let reply = await fetch(VOICE_URL, { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify({ text }), redirect: "manual", signal: request.signal });
     // The voice service answers a cold start with a redirect to wait on.
