@@ -52,15 +52,15 @@ export function Figure({r,view}:{r:typeof sources[number];view:string}){
  const items=frames[r.id],chart=charts[r.id],item=items?.[index];
  if(!items&&!chart)return null;
  return <div className={h.plot} data-mode={on?"live":"saved"}>
- {!on&&chart&&<p className={h.insight}>{chart[2]}</p>}
- <div className={h.line}><strong>{on?"Live dashboard":"Saved figures"}</strong>
+ {!on&&chart&&<p data-ask-evidence="" className={h.insight}>{chart[2]}</p>}
+ <div className={h.line}><strong data-ask-evidence={on && item ? item.name : ""}>{on?"Live dashboard":"Saved figures"}</strong>
  {items&&chart&&view==="all"&&<button type="button" onClick={()=>toggle(!on)}>{on?"Show saved figures":"View live dashboard"}</button>}
  {leads.includes(r.id)&&<a href={"/work/equity-data?source="+r.id}>{r.id===employmentId?"Compare counties and programs":r.id===assessmentId?"Follow a request for help":"Compare counties"}</a>}</div>
  {on&&item?<>{items.length>1&&<label>Chart <select value={index} onChange={e=>choose(+e.target.value)}>{items.map((v,i)=><option key={v.src} value={i}>{v.name}</option>)}</select></label>}
- <p>Check which dates the chart covers. <a href={item.src} target="_blank" rel="noreferrer">Open full size ↗</a> · <a href="#after-chart">Skip chart</a></p>
+ <p data-ask-evidence="">Check which dates the chart covers. <a href={item.src} target="_blank" rel="noreferrer">Open full size ↗</a> · <a href="#after-chart">Skip chart</a></p>
  <iframe key={item.src} title={r.title+" · "+item.name} src={item.src} allowFullScreen referrerPolicy="no-referrer"/>
- <div id="after-chart" tabIndex={-1}>Trouble seeing the chart? <a href={r.url}>Visit the publisher</a></div></>:chart&&<details><summary>{chart[1].length>1?"See the numbers by year":"See the numbers"}</summary><figure>
- <figcaption>{chart[0]}</figcaption>{chart[1].map(([period,value,detail])=><div className={h.bar} key={period}><span>{period}</span><span aria-hidden="true"><i style={{width:value+"%"}}/></span><b>{value.toFixed(1)}%</b>{detail&&<span>{detail}</span>}</div>)}
+ <div id="after-chart" tabIndex={-1}>Trouble seeing the chart? <a href={r.url}>Visit the publisher</a></div></>:chart&&<details><summary>{chart[1].length>1?"See the numbers by year":"See the numbers"}</summary><figure data-ask-evidence="">
+ <figcaption>{chart[0]}</figcaption>{chart[1].map(([period,value,detail])=><div className={h.bar} key={period}><span>{period}</span>{" "}<span aria-hidden="true"><i style={{width:value+"%"}}/></span><b>{value.toFixed(1)}%</b>{detail&&<>{" "}<span>{detail}</span></>}</div>)}
  </figure></details>}
  </div>
 }

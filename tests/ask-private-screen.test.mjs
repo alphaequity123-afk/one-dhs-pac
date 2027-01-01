@@ -80,3 +80,67 @@ describe("Ask never reads personal content from the page", () => {
     expect(JSON.stringify(screen.captureScreen())).not.toContain("Secret");
   });
 });
+
+describe("Ask reads the selected public dashboard results", () => {
+  function dashboard(markup) {
+    window.location.pathname = "/work/equity-data";
+    document.title = "Data and dashboards";
+    main = parse(`<main id="main"><p>Unrelated directory entry</p>${markup}</main>`).querySelector("main");
+  }
+
+  it("replaces the first county and group on a second turn and carries only the current comparison to Ask", () => {
+    dashboard('<section data-ask-evidence="Clay County">Older adults</section>');
+    screen.keepForAskPage();
+    expect(screen.captureScreen()?.focus).toBe("Clay County Older adults");
+    panel.hidden = false;
+    dashboard(`<section hidden data-ask-evidence="Clay County">Older adults</section>
+      <section data-ask-evidence="Hennepin County">Developmental disabilities</section>
+      <table data-ask-evidence="FY 2024"><tr><td>County share</td><td>Example</td></tr></table>`);
+    screen.keepForAskPage();
+    window.location.pathname = "/ask";
+    expect(screen.captureScreen()).toEqual({
+      path: "/work/equity-data", title: "Data and dashboards",
+      text: "Hennepin County Developmental disabilities FY 2024 County share Example",
+      focus: "Hennepin County Developmental disabilities FY 2024 County share Example",
+    });
+    expect(cache.get(key)).not.toMatch(/Clay|Older adults|Unrelated/);
+  });
+
+  it("excludes private and hidden ancestors, closed panels, personal calculations, controls and embedded documents", () => {
+    dashboard(`<section data-ask-evidence>Public finding
+      <input value="Secret"><select><option>Secret</option></select><textarea>Secret</textarea>
+      <div contenteditable>Secret</div><div data-ask-private>Secret</div><iframe>Secret</iframe>
+      <details><summary>Details</summary>Secret</details></section>
+      <details><summary>More</summary><div data-ask-evidence="Secret">Secret</div></details>
+      ${["data-private","data-ask-private","data-ask-panel","hidden",'aria-hidden="true"',"inert"].map(attr =>
+        `<section ${attr}><p data-ask-evidence="Secret">Secret</p></section>`).join("")}`);
+    expect(screen.captureScreen()?.text).toBe("Public finding Details");
+    screen.keepForAskPage();
+    expect(cache.get(key)).not.toContain("Secret");
+  });
+
+  it("clears the prior result when leaving an empty, hidden, private or identifying page", () => {
+    for (const markup of ["", "<section hidden>Do not show</section>", "someone@example.org", "612-555-0142", "123-45-6789", null]) {
+      dashboard("<p data-ask-evidence>Public finding</p>");
+      screen.keepForAskPage();
+      expect(cache.has(key)).toBe(true);
+      if (markup === null) window.location.pathname = "/journal";
+      else dashboard(`<section data-ask-evidence>${markup}</section>`);
+      screen.keepForAskPage();
+      expect(cache.has(key)).toBe(false);
+      window.location.pathname = "/ask";
+      expect(screen.captureScreen()).toBeUndefined();
+    }
+  });
+
+  it("limits the current result and refuses an altered or expired handoff", () => {
+    dashboard(`<p data-ask-evidence>${"a".repeat(25000)}</p>`);
+    expect(screen.captureScreen().focus).toHaveLength(1500);
+    expect(screen.captureScreen().text).toHaveLength(24000);
+    window.location.pathname = "/ask";
+    for (const [at, text] of [[Date.now(), "someone@example.org"], [Date.now() - 21 * 60000, "Older page"]]) {
+      cache.set(key, JSON.stringify({ at, screen: { path: "/work/equity-data", title: "Dashboard", text } }));
+      expect(screen.captureScreen()).toBeUndefined();
+    }
+  });
+});

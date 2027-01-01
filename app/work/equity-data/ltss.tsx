@@ -60,10 +60,10 @@ export default function Ltss({id,url,topic,group}:{id:string;url:string;topic?:s
  const i=ltssPages.indexOf(id),people=id===peopleId;
  return <div className={"shell "+s.page} id={"agency-metric-"+id}>
   <p className="crumbs"><a href="/work">Your work</a> › <a href="/work/equity-data">Equity data and dashboards</a> › LTSS</p>
-  <h1>{title[i]}</h1>
+  <h1 data-ask-evidence="">{title[i]}</h1>
   <Comparison id={id} place={topic} initialGroup={group}>
   {i<2?<><p>{people?"The January snapshots show who used long-term services and supports (LTSS), including home and community-based services (HCBS). Who might still be waiting for support?":"What share of people receiving long-term services and supports (LTSS) used home and community-based services (HCBS)? Compare the same group over time before drawing conclusions about access."}</p>
-   <p>These local comparisons and figures in Ask use saved data from {people?"January 2020 and January 2024":"FY 2020 and FY 2024"}. The full dashboard loads from DHS when you open it. Check its dates for newer figures.</p>
+   <p data-ask-evidence="">These local comparisons and figures in Ask use saved data from {people?"January 2020 and January 2024":"FY 2020 and FY 2024"}. The full dashboard loads from DHS when you open it. Check its dates for newer figures.</p>
    <nav aria-label="On this page"><a href="#live">Go to the full dashboard</a><a href="#work">Investigate a delay</a></nav>
    </>:null}
   </Comparison>
@@ -78,18 +78,18 @@ export default function Ltss({id,url,topic,group}:{id:string;url:string;topic?:s
    </details>}
    <Live id={id} url={url}/>
   </>:id===reviewsId?<>
-   <p>{reviewFacts}</p>
-   <table><caption>Round 4 · Assessment-to-plan timeline met</caption><thead><tr><th scope="col">Program</th><th scope="col">Share</th></tr></thead>
+   <p data-ask-evidence="">{reviewFacts}</p>
+   <table data-ask-evidence=""><caption>Round 4 · Assessment-to-plan timeline met</caption><thead><tr><th scope="col">Program</th><th scope="col">Share</th></tr></thead>
     <tbody>{[["Alternative Care","77%"],["Elderly Waiver","79%"],["Community Alternative Care","72%"],["Developmental Disabilities","68%"],["Brain Injury","64%"],["Community Access for Disability Inclusion","70%"]].map(([name,v])=><tr key={name}><th scope="row">{name}</th><td>{v}</td></tr>)}</tbody></table>
-   <p>These are historical case file findings across reviewed agencies. Item denominators can vary. Use the agency’s own review and its response to understand local practice. A missing record and a missed visit need different follow-up.</p>
+   <p data-ask-evidence="">These are historical case file findings across reviewed agencies. Item denominators can vary. Use the agency’s own review and its response to understand local practice. A missing record and a missed visit need different follow-up.</p>
    <p><a href={reviewReport}>Round 4 compliance table, page 1 (PDF)</a> · <a href={agencyReport}>Review methods and reports</a> · <a href={reviewDirectory}>Round 5 reports and responses</a></p>
    <p>Remediation corrects an individual file. A corrective action plan addresses a recurring program issue. Check what changed and whether people experienced the improvement.</p>
    <p><a href={followUp}>DHS follow-up guidance, page 7 (PDF)</a> · <a href={url}>How DHS reviews agencies</a> · <a href={program("lead-agency-review")}>Apply a finding to program work</a></p>
   </>:<>
-   <p>{workforceFacts}</p>
-   <table><caption>2025 direct care survey · Respondents reporting a staffing delay before starting</caption><thead><tr><th scope="col">Reported wait</th><th scope="col">People</th></tr></thead>
+   <p data-ask-evidence="">{workforceFacts}</p>
+   <table data-ask-evidence=""><caption>2025 direct care survey · Respondents reporting a staffing delay before starting</caption><thead><tr><th scope="col">Reported wait</th><th scope="col">People</th></tr></thead>
     <tbody>{[["Less than one month",19],["1–3 months",41],["4–6 months",18],["7–9 months",7],["10–12 months",30],["No delay",142],["Unsure",40]].map(([wait,n])=><tr key={wait}><th scope="row">{wait}</th><td>{n}</td></tr>)}</tbody></table>
-   <p>People using disability, aging and behavioral health services could respond. Most questions were optional and response counts vary. The figures on the delay slide do not reconcile with the summary count of people answering a shortage question. Use the published counts individually. Avoid calculating a prevalence rate or ranking counties.</p>
+   <p data-ask-evidence="">People using disability, aging and behavioral health services could respond. Most questions were optional and response counts vary. The figures on the delay slide do not reconcile with the summary count of people answering a shortage question. Use the published counts individually. Avoid calculating a prevalence rate or ranking counties.</p>
    <p><a href={staffingFile+"#page=14"}>Delays starting service, page 14 (PDF)</a> · <a href={staffingFile+"#page=13"}>Time without service, page 13 (PDF)</a> · <a href={staffingFile+"#page=4"}>Survey methods, page 4 (PDF)</a> · <a href={url}>DHS source</a></p>
    <p><a href={program("direct-care-workforce")}>Review direct care workforce decisions</a></p>
   </>}

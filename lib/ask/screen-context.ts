@@ -8,15 +8,17 @@ import { PRIVATE_SCREEN, publicScreenPath, publicScreenText } from "./screen-pol
 
 export type ScreenContext = { path: string; title: string; focus?: string; text?: string };
 
-const clean = (value: string | null | undefined, max: number) => (value ?? "").replace(/\s+/g, " ").trim().slice(0, max);
-const ASK_PANEL = `#dsd-ask-panel, [data-ask-panel], .ask-panel, ${PRIVATE_SCREEN}`;
+const clean = (value: string | null | undefined, max: number) => (value ?? "").replace(/\s+/g, " ").trim().slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
+const ASK_PANEL = `#dsd-ask-panel, [data-ask-panel], .ask-panel, [data-ask-private], ${PRIVATE_SCREEN}`;
+const OMIT = `input, textarea, select, button, [contenteditable], script, style, noscript, iframe, [hidden], [inert], [aria-hidden='true'], nav, .rise-side, ${ASK_PANEL}`;
+const BLOCKED = `${OMIT}, details:not([open])`;
 
 /** The page's own content, without the Ask panel, the site menus, form fields, buttons or hidden parts. */
 function readable(root: Element): string {
   const copy = root.cloneNode(true) as Element;
-  copy.querySelectorAll(`input, textarea, select, button, script, style, noscript, [hidden], [aria-hidden='true'], nav, .rise-side, ${ASK_PANEL}`).forEach(node => node.remove());
+  copy.querySelectorAll(OMIT).forEach(node => node.remove());
   // A closed section shows only its heading on screen, so only the heading is read.
-  copy.querySelectorAll("details:not([open]) > :not(summary)").forEach(node => node.remove());
+  copy.querySelectorAll("details:not([open])").forEach(node => { node.textContent = node.querySelector("summary")?.textContent ?? ""; });
   // A copy has no layout, so breaks between blocks are added by hand; otherwise words from separate lines run together.
   copy.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, div, section, article, figure, figcaption, summary, td, th, br, dt, dd, a").forEach(node => node.after(" "));
   return copy.textContent ?? "";
@@ -26,11 +28,28 @@ function mainArea(): Element | null {
   return document.querySelector("main#main") ?? document.querySelector("main");
 }
 
+// The dashboard marks the current public result. Read those regions again on each
+// question, even if the URL is unchanged or Ask is covering the page. A hidden
+// or empty result must never fall back to unrelated cards or an earlier county.
+function selectedEvidence(main: Element): string | undefined {
+  const regions = main.querySelectorAll("[data-ask-evidence]");
+  if (!regions.length) return undefined;
+  const parts: string[] = [];
+  for (const region of regions) {
+    if (region.closest(BLOCKED) || region.checkVisibility?.({ visibilityProperty: true }) === false) continue;
+    const label = region.getAttribute("data-ask-evidence");
+    if (label) parts.push(label);
+    parts.push(readable(region));
+  }
+  const text = parts.join(" ");
+  return publicScreenText(text) ? clean(text, 24000) : "";
+}
+
 /** The block nearest the middle of the screen: a course block, a section or a passage. */
 function inView(main: Element): string {
   const middle = window.innerHeight / 2;
   const blocks = Array.from(main.querySelectorAll(".rise-b, .rise-band, section, article, figure, p, li, h2, h3"))
-    .filter(element => !element.closest(`${ASK_PANEL}, nav, .rise-side`));
+    .filter(element => !element.closest(BLOCKED));
   let best: Element | undefined;
   let bestDistance = Infinity;
   let bestHeight = Infinity;
@@ -57,7 +76,7 @@ function headingBefore(element: Element, main: Element): string {
   const headings = Array.from(main.querySelectorAll("h1, h2, h3, h4"));
   let found = "";
   for (const heading of headings) {
-    if (heading === element || heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) found = heading.closest(ASK_PANEL) ? found : readable(heading);
+    if (heading === element || heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) found = heading.closest(BLOCKED) ? found : readable(heading);
     else break;
   }
   return clean(found, 200);
@@ -73,8 +92,10 @@ function askPanelOpen() {
 }
 function remember() {
   if (askPanelOpen()) return;
+  remembered = undefined;
+  if (!publicScreenPath(window.location.pathname)) return;
   const main = mainArea();
-  if (!main) return;
+  if (!main || main.closest(BLOCKED) || main.querySelector("[data-ask-evidence]")) return;
   const focus = inView(main);
   if (focus) remembered = { path: window.location.pathname, focus };
 }
@@ -85,9 +106,12 @@ const LAST_SCREEN = "ask-last-screen";
 const LAST_SCREEN_MINUTES = 20;
 const onAskPage = (path: string) => /^\/(ask|embedded-tools\/ask)(\/|$)/.test(path);
 export function keepForAskPage() {
-  const screen = currentScreen();
-  if (!screen) return;
-  try { window.sessionStorage.setItem(LAST_SCREEN, JSON.stringify({ at: Date.now(), screen })); } catch { /* storage is optional */ }
+  if (onAskPage(window.location.pathname)) return;
+  try {
+    window.sessionStorage.removeItem(LAST_SCREEN);
+    const screen = currentScreen();
+    if (screen) window.sessionStorage.setItem(LAST_SCREEN, JSON.stringify({ at: Date.now(), screen }));
+  } catch { /* storage is optional */ }
 }
 function leadsToAsk(target: EventTarget | null) {
   const link = target instanceof Element ? target.closest("a[href]") : null;
@@ -110,14 +134,17 @@ function currentScreen(): ScreenContext | undefined {
   const path = window.location.pathname;
   if (onAskPage(path) || !publicScreenPath(path)) return undefined;
   const main = mainArea();
-  if (!main) return undefined;
-  const live = askPanelOpen() ? "" : inView(main);
+  if (!main || main.closest(BLOCKED)) return undefined;
+  const selected = selectedEvidence(main);
+  const text = selected ?? clean(readable(main), 24000);
+  if (!text) return undefined;
+  const live = selected ? clean(selected, 1500) : askPanelOpen() ? "" : inView(main);
   const focus = live || (remembered?.path === path ? remembered.focus : "");
   const screen = {
     path: path.slice(0, 300),
     title: clean(document.title, 300),
     focus: focus || undefined,
-    text: clean(readable(main), 24000) || undefined,
+    text,
   };
   return publicScreenText(screen.title, screen.focus, screen.text) ? screen : undefined;
 }
@@ -128,7 +155,12 @@ export function captureScreen(): ScreenContext | undefined {
   if (onAskPage(window.location.pathname)) {
     try {
       const kept = JSON.parse(window.sessionStorage.getItem(LAST_SCREEN) ?? "null") as { at: number; screen: ScreenContext } | null;
-      if (kept && Date.now() - kept.at < LAST_SCREEN_MINUTES * 60_000 && publicScreenPath(kept.screen?.path)) return kept.screen;
+      if (kept && kept.at <= Date.now() && Date.now() - kept.at < LAST_SCREEN_MINUTES * 60_000 && publicScreenPath(kept.screen?.path)) {
+        const { path, title, focus, text } = kept.screen;
+        if (typeof title === "string" && publicScreenText(title, focus, text) && (focus?.trim() || text?.trim())) {
+          return { path, title: clean(title, 300), focus: clean(focus, 1500) || undefined, text: clean(text, 24000) || undefined };
+        }
+      }
     } catch { /* storage is optional */ }
     return undefined;
   }

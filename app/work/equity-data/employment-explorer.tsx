@@ -41,15 +41,15 @@ function Figures({data,program,age,who}:{data:Series;program:number;age:number;w
   const values=annual(data,program,age);
   const latest=values[years.length-1];
   const summary=who+" · "+programLabels[program]+" · "+ageLabels[age];
-  if(!values.some(Boolean))return <p className={s.note} role="status">DHS lists no rows for {summary}. Try all ages or all programs.</p>;
+  if(!values.some(Boolean))return <p data-ask-evidence="" className={s.note} role="status">DHS lists no rows for {summary}. Try all ages or all programs.</p>;
   return <>
-    <p role="status" className={s.selection}>{summary}</p>
+    <p role="status" className={s.selection} data-ask-evidence="Employment First · Saved figures">{summary}</p>
     {latest?<div className={s.stats}>
       {([["People in FY 2024",fmt(latest[0][0])],["Had earnings",fmt(latest[0][1])],["Share with earnings",fmt(latest[0][2],"percent")]]).map(([label,value])=>
         <div key={label}><strong>{value}</strong><span>{label}</span></div>)}
-    </div>:<p className={s.note}>DHS lists no FY 2024 row for this selection. Earlier years appear below.</p>}
+    </div>:<p data-ask-evidence="" className={s.note}>DHS lists no FY 2024 row for this selection. Earlier years appear below.</p>}
     <div className={s.table} role="region" aria-label="Annual comparison" tabIndex={0}>
-      <table>
+      <table data-ask-evidence="">
         <caption>Employment and monthly income by state fiscal year</caption>
         <thead><tr><th scope="col">Measure</th>{years.map(y=><th scope="col" key={y}>FY {y}</th>)}</tr></thead>
         {sections.map(({title,rows},part)=><tbody key={title}>
@@ -67,8 +67,8 @@ function Figures({data,program,age,who}:{data:Series;program:number;age:number;w
         </tbody>)}
       </table>
     </div>
-    <p className={s.note}>DHS uses &lt;6 for fewer than six people. N/A means DHS marked the value unavailable. A dash means the worksheet has no matching row. Only a published zero appears as 0.</p>
-    <p className={s.note}>Monthly earnings use the months a person worked. Amounts round to the nearest dollar. DHS reports percentages separately, even when some counts are withheld. People can appear in more than one program.</p>
+    <p data-ask-evidence="" className={s.note}>DHS uses &lt;6 for fewer than six people. N/A means DHS marked the value unavailable. A dash means the worksheet has no matching row. Only a published zero appears as 0.</p>
+    <p data-ask-evidence="" className={s.note}>Monthly earnings use the months a person worked. Amounts round to the nearest dollar. DHS reports percentages separately, even when some counts are withheld. People can appear in more than one program.</p>
   </>;
 }
 
@@ -121,10 +121,10 @@ export function EmploymentExplorer(){
         <label>Age group<select value={age} onChange={e=>setAge(Number(e.target.value))}>{ageLabels.map((a,i)=><option key={a} value={i}>{a}</option>)}</select></label>
       </div>
     </div>
-    {!names.length?<p role="status">No provider matches that name. Clear the search or try fewer letters.</p>:
+    {!names.length?<p data-ask-evidence="" role="status">No provider matches that name. Clear the search or try fewer letters.</p>:
       data?<Figures data={data} age={age} program={program} who={who}/>:
-      failure===file?<p role="alert">The figures could not load. <button type="button" className={s.reset} onClick={()=>{fail("");retry(n=>n+1)}}>Try again</button> or <a href="#files">open the DHS workbooks</a>.</p>:
-      <p role="status">Loading figures for {who}…</p>}
+      failure===file?<p role="alert" data-ask-evidence="">The figures could not load. <button type="button" className={s.reset} onClick={()=>{fail("");retry(n=>n+1)}}>Try again</button> or <a href="#files">open the DHS workbooks</a>.</p>:
+      <p data-ask-evidence="" role="status">Loading figures for {who}…</p>}
   </section>;
 }
 
@@ -133,20 +133,20 @@ export function WageReports(){
   const [q,search]=useState("");
   const matches=index[scope].wages.filter(([name])=>String(name).toLowerCase().includes(q.trim().toLowerCase()));
   return <div className={s.explorer}>
-    <p><strong>{fmt(index[scope].total)} people</strong> appear in the statewide total. Both reports describe the same period. Adding the two totals would count people twice. Monthly earnings alone cannot establish a person’s hourly wage.</p>
+    <p data-ask-evidence="Separate 14(c) subminimum wage reports · August 1, 2023 – June 30, 2024"><strong>{fmt(index[scope].total)} people</strong> appear in the statewide total. Both reports describe the same period. Adding the two totals would count people twice. Monthly earnings alone cannot establish a person’s hourly wage.</p>
     <div className={s.fields}>
       <label>Report<select value={scope} onChange={e=>{choose(e.target.value as Group);search("")}}>
         <option value="County">County and funding category</option><option value="Provider">Provider</option>
       </select></label>
       <label>Find a {scope==="County"?"county or category":"provider"}<input type="search" value={q} onChange={e=>search(e.target.value)} placeholder={scope==="County"?"Try Ramsey":"Try Wacosa"}/></label>
     </div>
-    <p role="status" className={s.note}>{matches.length} of {index[scope].wages.length} entries · &lt;10 means fewer than ten people.</p>
+    <p role="status" data-ask-evidence={"14(c) subminimum wages · "+scope} className={s.note}>{matches.length} of {index[scope].wages.length} entries · &lt;10 means fewer than ten people.</p>
     {matches.length>0?<div className={s.table+" "+s.wages} role="region" aria-label="Subminimum wage results" tabIndex={0}>
-      <table><caption>August 1, 2023 – June 30, 2024</caption>
+      <table data-ask-evidence={q.trim() ? "" : undefined}><caption>August 1, 2023 – June 30, 2024</caption>
         <thead><tr><th scope="col">{scope==="County"?"County or category":"Provider"}</th><th scope="col">People</th></tr></thead>
         <tbody>{matches.map(([name,value])=><tr key={name}><th scope="row">{name}</th><td>{fmt(value)}</td></tr>)}</tbody>
       </table>
     </div>:<p>No match in this report. Clear the search to see all published entries.</p>}
-    <p className={s.note}>{scope==="County"?"DHS lists private payment, county funding and ICF/DD separately when the county of financial responsibility was unidentified. An omitted county has no published row.":"An asterisk marks a TCW grantee that the report identifies as having relinquished its 14(c) certificate. Names follow the report and may differ from the employment workbook."}</p>
+    <p data-ask-evidence="" className={s.note}>{scope==="County"?"DHS lists private payment, county funding and ICF/DD separately when the county of financial responsibility was unidentified. An omitted county has no published row.":"An asterisk marks a TCW grantee that the report identifies as having relinquished its 14(c) certificate. Names follow the report and may differ from the employment workbook."}</p>
   </div>;
 }
