@@ -7,6 +7,8 @@
  * application did not write itself, such as library records, downloads and Ask's answers.
  */
 
+import { WITHOUT_ITS_DATE } from "./source-date-wording";
+
 const MONTH = "(?:January|February|March|April|May|June|July|August|September|October|November|December|(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\.?)";
 const YEAR = "(?:19|20)\\d\\d";
 const FULL = `(?:${MONTH} \\d{1,2}(?:[-–]\\d{1,2})?,? ${YEAR}|\\d{1,2} ${MONTH} ${YEAR}|${YEAR}-\\d\\d-\\d\\d|\\d{1,2}/\\d{1,2}/(?:${YEAR}|\\d\\d))`;
@@ -52,6 +54,52 @@ const ROSTER = new RegExp(` \\((?:[a-z]+ )${NOTE}\\)`, "g");
 /** Inside the name of a source any day in parentheses is its own date: "Korean corn dogs are here (Aug. 19, 2024). Sahan Journal". */
 const IN_LABEL = new RegExp(` \\((?:${FULL})(?:; (?:${FULL}))*\\)`, "g");
 
+/**
+ * Library records carry their own forms: a day alone on a line, a day after the name of a source, and notes such as
+ * "Published 2009; read with current statutes". Each pair is what to find and what to put in its place.
+ */
+const START = `(^|[.!?)]["”’]? |${LINE})`;
+const capital = (before: string, next: string) => before + next.toUpperCase();
+const EDITION = "((?:second|third|fourth|fifth|sixth|revised|expanded|updated|paperback|anniversary|new)(?: and (?:expanded|updated))?(?: [a-z]+)? edition)";
+const BOOK = "(It|The book|This book|The primer)";
+const IN_RECORDS: [RegExp, string | ((...found: string[]) => string)][] = [
+  [new RegExp(`(?:${LINE})${YEAR}-\\d\\d-\\d\\d(?=${LINE}|$)`, "g"), ""],
+  [new RegExp(`([.!?)]["”’]?) ${YEAR}-\\d\\d-\\d\\d(?=\\s|$)`, "g"), "$1"],
+  [new RegExp(`(?: \\((?:issue date|initial effective date) [^()]*\\))?, ${YEAR}-\\d\\d-\\d\\d(?=\\.(?: |${LINE}|$))`, "g"), ""],
+  [new RegExp(`(^|[.!?] |${LINE})(?:Last updated|Effective): ${YEAR}-\\d\\d\\.(?: |${LINE}|$)`, "g"), "$1"],
+  [new RegExp(`(^|${LINE}| )Checked as up to date as of ${DATE}\\. ?`, "g"), "$1"],
+  [new RegExp(` \\(${DONE} ${DATE} on its face(?:; read for this course)?\\)`, "g"), ""],
+  [new RegExp(`${START}(?:File metadata )?(?:Last |First )?(?:dated|published|issued|revised|updated|posted|(?:checked|text) as current) (?:in )?${DATE}(?:;|,(?= it )| and(?= [a-z])) ([a-z])`, "gi"), (_all, before, next) => capital(before, next)],
+  [new RegExp(`${START}Posted ${DATE}, not refreshed\\. ?`, "g"), "$1"],
+  [new RegExp(`\\b(guidance|opinion) dated ${DATE}(?:,(?= [a-z]))?`, "gi"), "$1"],
+  [new RegExp(`\\bThe (?:[a-z]+ )?page (?:is|was) (?:last )?(?:dated|updated|reviewed|revised) (?:in )?${DATE}(?:;|, so) ([a-z])`, "g"), (_all, next) => next.toUpperCase()],
+  [new RegExp(`\\bThe ((?:[a-z]+ )?page) (?:is|was) (?:last )?(?:dated|updated|reviewed|revised) (?:in )?${DATE} and (?=[a-z]+s )`, "g"), "The $1 "],
+  [new RegExp(`\\bnew articles dated ${DATE}(?:,? when (?:we )?(?:checked|looked))?`, "g"), "new articles"],
+  [new RegExp(`\\b(stories|features) dated ${DATE}(?:,? when (?:we )?(?:checked|looked))?`, "g"), "recent $1"],
+  [new RegExp(`\\bBecause (?:it|the book) was published in ${YEAR}, (it|the book) `, "g"), "The book is older, so it "],
+  [new RegExp(`\\b${BOOK} (?:was|is) (?:also |first |originally )?(?:published|issued) in ${YEAR}, and it `, "g"), "$1 "],
+  [new RegExp(`\\b${BOOK} (?:was|is) (?:also |first |originally )?(?:published|issued) in ${YEAR}(?:, so it|\\. So it) `, "g"), "$1 is older, so it "],
+  [new RegExp(`\\b${BOOK} was (?:also |first |originally )?(?:published|issued) in ${YEAR} and (?=(?:does|has|focuses|covers|predates|remains|says|draws) )`, "g"), "$1 "],
+  [new RegExp(`\\b${BOOK} (?:was first (?:published|issued)|first (?:appeared|circulated)) in ${YEAR} and (?:was )?(?=(?:revised|reissued|updated) )`, "g"), "$1 was "],
+  [new RegExp(`\\b${BOOK} was (?:also |first |originally )?published in ${YEAR}, (?=(?:before|during) )`, "g"), "$1 was written "],
+  [new RegExp(`\\b(reissued by [^.]{3,60}?) in ${YEAR}(?=\\.)`, "g"), "$1"],
+  [new RegExp(`\\b(published|issued)( in English)? in ${YEAR} (?=(?:by|with|as) )`, "g"), "$1$2 "],
+  [new RegExp(`\\b((?:is|are) [^.]{3,60}?) and was published in ${YEAR}(?=\\.)`, "g"), "$1"],
+  [new RegExp(`\\b${EDITION}, (?:published|issued) in ${YEAR},`, "gi"), "$1"],
+  [new RegExp(`\\b(edition, written with [^.,]{3,60}?) and published in ${YEAR}(?=,)`, "gi"), "$1"],
+  [new RegExp(`\\b${EDITION} (?:appeared|came out|was published) in ${YEAR}(?:,)? and `, "gi"), "$1 "],
+  [new RegExp(`\\b${EDITION} (appeared|came out) in ${YEAR}(?= with )`, "gi"), "$1 $2"],
+  [new RegExp(`\\b${EDITION} appeared in ${YEAR}(?=[.)])`, "gi"), "$1 followed"],
+  [new RegExp(`\\bA ${YEAR} ((?:paperback )?edition)(?= added)`, "g"), "A later $1"],
+  [new RegExp(`\\bhad been posted as of ${DATE}`, "g"), "had been posted"],
+  [new RegExp(`([.!?]) ${YEAR}\\. (?=\\([A-Z])`, "g"), "$1 "],
+  [new RegExp(`(^|${LINE})Last updated ${DATE} *(?=${LINE}|$)`, "g"), "$1"],
+  [new RegExp(`\\b${EDITION} (?:published )?in ${YEAR}\\b`, "gi"), "$1"],
+];
+/** What a page said on the day we looked at it. A statement about the law keeps its date, because the law changes. */
+const SEEN = new RegExp(`(^|[.!?)]["”’]? |${LINE})As of (?:October|November|December) (?:\\d{1,2}, )?2026,? ([^.]{3,400})`, "g");
+const ABOUT_LAW = /\b(?:court|law|laws|lawful|[Ss]tatutes?|United States v|Title|Act|federal|Federal|TPS|Status|EEOC|HHS|DOJ|Department|Order|suits?|sues|suing|suit|lawsuits?|Stat|rules?|cases?|protected|guidance|duties|duty|disability duties|Supreme|Circuit|v\.|which|MPR News|reported|injuries)\b/;
+
 const inAddress = (all: string, offset: number) => /https?:\/\/[^\s"')\]]*$/.test(all.slice(Math.max(0, offset - 300), offset));
 
 /** Remove source dates from running text. Taking one date out can bring another to the end of its line, so it repeats. */
@@ -67,7 +115,9 @@ export function withoutSourceDates(text: string): string {
 
 function onePass(text: string): string {
   if (!text || !/(?:19|20)\d\d|\d\/\d\d?\/\d\d/.test(text)) return text;
-  let out = text
+  let out = text;
+  for (const [dated, plain] of WITHOUT_ITS_DATE) if (out.includes(dated)) out = out.replaceAll(dated, plain);
+  out = out
     .replace(/(,)(\\?["”])( last modified [A-Z][a-z.]+ \d{1,2}, \d{4})/g, (_match, comma: string, quote: string, note: string) => quote + comma + note)
     .replace(ONLY_NOTES, "")
     .replace(ROSTER, "")
@@ -80,6 +130,8 @@ function onePass(text: string): string {
     .replace(LIST_LINE, "")
     .replace(SENTENCE, (_match, before: string) => before)
     .replace(VERB_THEN_PLACE, (_match, before: string, verb: string) => before + verb);
+  for (const [find, put] of IN_RECORDS) out = typeof put === "string" ? out.replace(find, put) : out.replace(find, (...found) => put(...(found as string[])));
+  out = out.replace(SEEN, (match: string, before: string, rest: string) => ABOUT_LAW.test(rest) ? match : capital(before, rest[0]) + rest.slice(1));
   for (let last = ""; last !== out;) {
     last = out;
     out = out.replace(CITED, (match: string, open: string, name: string, offset: number, all: string) => inAddress(all, offset) ? match : open + name);
