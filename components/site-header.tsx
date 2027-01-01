@@ -17,12 +17,12 @@ function staffLinks(division: boolean) {
     ...(division ? [insideDsd] : []),
     ["Learn", "/learn"],
     ["Practice", "/one-dsd/workplace/practice"],
-    ["Data and dashboards", "/work/equity-data"],
+    ["Data", "/work/equity-data"],
     ["Act", "/work"],
     ["Across DHS", division ? "/across-dhs" : "/areas"],
     ["Leadership", "/learn/leadership"],
     ["Workplace", "/one-dsd/workplace"],
-    ["Communities", division ? "/minnesota-communities#directory" : "/community-briefs#directory"],
+    ["Communities", division ? "/minnesota-communities#welcome" : "/community-briefs#welcome"],
     ["Topics A–Z", "/topics"],
   ];
   const more: StaffLink[] = [

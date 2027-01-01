@@ -306,13 +306,14 @@ it("keeps Inside DSD and the community directory directly accessible on small sc
   expect(css).toMatch(/\.mast \.nav\s*\{[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
 });
 
-it("leads directly to the directory from every hub, the menu and the home card", () => {
+it("opens Communities at the hero and keeps the menu and home shortcuts to the directory", () => {
   const destination = 'href="' + paths.communities + '#directory"';
   for (const view of views) {
     const page = render(view);
     const nav = page.split('<nav aria-label="Main navigation">')[1].split("</nav>")[0];
     const menu = page.split('<dialog id="program-menu"')[1].split("</dialog>")[0];
-    expect(nav).toContain(destination);
+    expect(nav).toContain('href="' + paths.communities + '#welcome"');
+    expect(menu).toContain('href="' + paths.communities + '#welcome"');
     expect(menu).toContain(destination);
   }
   const home = render("home").split("<main")[1].split("</main>")[0];

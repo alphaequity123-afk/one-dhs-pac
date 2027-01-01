@@ -1101,7 +1101,7 @@ fieldset label {
 @media screen and (max-width:48rem) {
   .mast .nav {grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .3rem}
   .mast .nav a {display:none;font-size:.94rem;min-height:2.75rem}
-  .mast .nav a:nth-child(-n+5),.mast .nav a[href*="#directory"] {display:flex}
+  .mast .nav a:nth-child(-n+5),.mast .nav a[href*="#directory"],.mast .nav a[href*="#welcome"] {display:flex}
   .mast .top {gap:.6rem;padding-block:.85rem}
   .mast .tools{width:100%;justify-content:center}
   .mast .tools .media-link {font-size:.88rem}
