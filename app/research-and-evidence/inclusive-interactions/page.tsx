@@ -151,7 +151,7 @@ export default function InclusiveInteractionsCompanion() {
       <section id="source" className={`${styles.reading} ${styles.source}`}>
         <h2>The research and its authors</h2>
         <p><strong>{entry.source.title}</strong></p>
-        <p>{entry.source.authors}. {entry.source.year}. <em>{entry.source.journal}.</em></p>
+        <p>{entry.source.authors}. <em>{entry.source.journal}.</em></p>
         <p>{entry.source.credit}</p>
         <p><a href={entry.source.doi} target="_blank" rel="noopener noreferrer">Open the publisher&apos;s page</a></p>
         <p className={styles.note}>{entry.source.scope}</p>

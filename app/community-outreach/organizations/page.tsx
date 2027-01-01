@@ -63,7 +63,7 @@ export default async function OrganizationDirectory({ searchParams }: { searchPa
       <p>These grants are recorded with the Department of Human Services, but the records do not name the Disability Services Division. They are listed so the record is complete.</p>
       <ul className="list-disc space-y-3 pl-6">{DEPARTMENT_WIDE_GRANTS.map(grant => <li key={grant.organizations}>
         <strong>{grant.organizations}</strong>. {grant.program}, {grant.years}{grant.amounts ? `, ${grant.amounts}` : ""}. {grant.focus}{" "}
-        <a href={grant.record.url}>{grant.record.title}, {grant.record.date}</a>.
+        <a href={grant.record.url}>{grant.record.title}</a>.
       </li>)}</ul>
     </details>
 

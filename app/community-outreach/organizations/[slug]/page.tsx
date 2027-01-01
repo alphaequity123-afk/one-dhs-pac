@@ -75,7 +75,7 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
 
       <details className={styles.more}>
         <summary>Public records</summary>
-        <ul className="list-disc pl-6">{org.records.map(r => <li key={r.url}>{r.title}{r.date ? `, ${r.date}` : ""}. <a href={r.url} className="break-all">{r.url.replace(/^https:\/\/(www\.)?/, "").slice(0, 70)}</a></li>)}</ul>
+        <ul className="list-disc pl-6">{org.records.map(r => <li key={r.url}>{r.title}. <a href={r.url} className="break-all">{r.url.replace(/^https:\/\/(www\.)?/, "").slice(0, 70)}</a></li>)}</ul>
         {org.uncertainties.filter(Boolean).length ? <><h3 className="mt-4 font-bold">Not confirmed</h3><ul className="list-disc pl-6">{org.uncertainties.filter(Boolean).map(u => <li key={u}>{u}</li>)}</ul></> : null}
         <p className={styles.small}>Confirm current details with the organization before relying on them.</p>
       </details>

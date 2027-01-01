@@ -17,7 +17,7 @@ function href(params: Record<string, string>) {
 
 function Entry({ entry }: { entry: ResearchEntry }) {
   const outside = entry.href.startsWith("http");
-  const by = [entry.authors, entry.year ? `(${entry.year})` : "", entry.source && entry.source !== "This program" ? entry.source : ""].filter(Boolean).join(" ");
+  const by = [entry.authors, entry.source && entry.source !== "This program" ? entry.source : ""].filter(Boolean).join(" ");
   return <li className={styles.entry}>
     <p className={styles.kind}>{entry.evidence}</p>
     <h3>{outside
