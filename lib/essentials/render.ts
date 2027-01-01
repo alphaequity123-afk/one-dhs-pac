@@ -398,22 +398,39 @@ export function render(view: View, options: Options = {}) {
  </ul>
 </section>` : "";
   const subnav = hub.section === "One DSD Workplace" ? link(hub.section, paths.workplace) : esc(hub.section);
+  const agencyResources = [
+    ["Begin with equity", paths.start],
+    ["Equity Analysis Toolkit", "/learn/equity-toolkit/resources"],
+    ["Access and support", "/access-and-support"],
+    ["DHS programs", "/work/programs"],
+    ["Community briefs", paths.communities + "#directory"],
+    ["Culture Navigator", "/culture-navigator"],
+    ["DHS Culture Calendar", "/calendar"],
+    ["Audio library", "/audio-library"],
+    ["Support", "/support"],
+  ];
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${esc(hub.title)} · One DHS People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${original + (view === "communities" ? "/library?collection=minnesota-communities" : path)}">
- <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
- <body data-program="dhs" data-view="${view}" data-path="${path}">
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/essentials/mmb.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
+ <body class="mmb" data-program="dhs" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
- <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand">
+ <header class="mn-header"><div class="mn-top"><a href="${href("/")}" class="mn-brand" aria-label="One DHS People, Access and Culture home">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
  <span><b>One DHS</b>People, Access and Culture</span></a>
- <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-haspopup="dialog">Watch and listen</a>
- <a class="tool ask-link" href="${href("/ask")}">Ask</a>
- <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DHS" aria-haspopup="dialog">Search</a>
- ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
-  <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `${key === "work" ? `<a class="data-hub-link" href="${href("/work/equity-data")}">Data and dashboards</a>` : ""}<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
+ <div class="mn-tools"><a class="mn-media" href="${href("/audio-library")}" data-open="recordings" aria-haspopup="dialog">Watch and listen</a>
+ <a class="mn-ask" href="${href("/ask")}">Ask</a>
+ <a class="mn-tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DHS" aria-haspopup="dialog">Search</a>
+ ${owner ? link("Manage", "/manage") : ""}<button type="button" class="mn-tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div>
+ <form class="mn-search" role="search" action="${href(paths.library)}"><input name="q" type="search" aria-label="Search the library" placeholder="Search"><button type="submit" aria-label="Go to search results">Go</button></form></div>
+  <nav aria-label="Main navigation"><div class="mn-links">${navigation.map(([key, label]) => `${key === "work" ? `<a class="data-hub-link" href="${href("/work/equity-data")}">Data and dashboards</a>` : ""}<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
+ <div class="mn-grid">
+ <aside class="mn-side"><nav aria-label="Program resources">
+ <strong>One DHS</strong>
+ ${agencyResources.map(([label, url]) => link(label, url)).join("")}
+ </nav></aside>
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
  <img class="team-photo" ${portable ? `src="${TEAM_PHOTO}"` : `src="${esc(posterUrl(TEAM_PHOTO))}" srcset="${esc(resizedSet(TEAM_PHOTO))}" sizes="(max-width: 820px) 100vw, 60vw"`} width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title">
@@ -438,7 +455,7 @@ export function render(view: View, options: Options = {}) {
  <p class="note">Edit this question or write your own before sending.</p></div>
  <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">Review in Ask</a>
  </section></div>
- </main>
+ </main></div>
  <footer><div class="wrap"><div class="footer-row"><strong>One DHS <span>People, Access and Culture</span></strong>
  ${link("Support", "/support")}${link("Accessibility", "/accessibility")}${link("Your name and privacy", "/personal-settings")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}

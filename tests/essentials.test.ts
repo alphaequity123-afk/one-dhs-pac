@@ -253,7 +253,7 @@ it("labels every control on the compact pages in words, with no icons (owner, 20
   expect(script).toContain('pin.setAttribute("aria-label", (kept ? "Saved " : "Save ") + pin.dataset.label);');
 });
 
-it("keeps the full landing image, round header controls and credit on the compact pages", () => {
+it("keeps the full landing image, One DHS header and agency resources on the compact pages", () => {
   // The landing image is the same approved picture. A phone is sent a copy sized for its screen; large screens get the full size.
   const home = render("home");
   expect(home).toContain('class="team-photo" src="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=1200&amp;q=75"');
@@ -268,8 +268,16 @@ it("keeps the full landing image, round header controls and credit on the compac
   expect(render("home")).not.toContain("A place to learn, plan and act.");
   for (const view of views) {
     const page = render(view);
-    expect(page).toContain('class="tool ask-link"');
-    expect(page).toContain('class="tool" data-open="search"');
+    expect(page).toContain('class="mn-brand" aria-label="One DHS People, Access and Culture home"');
+    expect(page).toContain('class="mn-ask" href="/ask"');
+    expect(page).toContain('class="mn-tool" data-open="search"');
+    expect(page).toContain('class="mn-search" role="search" action="/library"');
+    expect(page).toContain('class="data-hub-link" href="/work/equity-data"');
+    const resources = page.split('<nav aria-label="Program resources">')[1].split("</nav>")[0];
+    expect(resources).toContain("<strong>One DHS</strong>");
+    expect(resources).toContain('href="/work/programs"');
+    expect(resources).toContain('href="/access-and-support"');
+    expect(resources).not.toContain("One DSD Team");
     expect(page).toContain('aria-controls="program-menu"');
     expect(page).toContain('<dialog id="program-menu"');
     // Owner rule (2026-12-20): the program owner's name is on no page.
@@ -279,6 +287,10 @@ it("keeps the full landing image, round header controls and credit on the compac
 
 it("keeps the agency navigation and community directory on narrow screens", () => {
   expect(navigation).toHaveLength(9);
+  const theme = readFileSync(new URL("../public/essentials/mmb.css", import.meta.url), "utf8");
+  expect(theme).toContain(".mn-header nav:not(.is-open) .mn-links .data-hub-link{display:flex");
+  expect(theme).toContain('url("/essentials/open-sans.woff2")');
+  expect(existsSync("public/essentials/open-sans.woff2")).toBe(true);
   const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
   expect(css).toContain('.nav a[href*="#directory"]');
   expect(css).toContain('.nav a[href*="#welcome"]');
