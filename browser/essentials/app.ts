@@ -23,7 +23,14 @@
   function filter(list: string, query: string, limit: number, count: string) {
     const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
     const items = [...byId(list).children as HTMLCollectionOf<HTMLElement>];
+    // Prioritize an exact title or alias over broad matches. Community filtering is separate.
+    const exact = list === "results" && query.trim() ? exactPage(query)?.closest("li") : null;
+    if (exact) {
+      items.splice(items.indexOf(exact), 1);
+      items.unshift(exact);
+    }
     const scores = items.map((li) => {
+      if (li === exact) return words.length;
       const haystack = normalize(li.textContent + " " + li.dataset.key);
       return words.filter((word) => haystack.includes(word)).length;
     });
@@ -34,6 +41,11 @@
       const found = words.length === 0 || (needed > 0 && scores[index] >= needed);
       li.hidden = !found || ++matches > limit;
     });
+    if (exact) {
+      previousPosition = exact.nextElementSibling;
+      promoted = exact;
+      byId("results").prepend(exact);
+    }
     if (words.length === 0) matches = items.length;
     const summary =
       matches === 0
@@ -46,7 +58,13 @@
           (matches === 1 ? " result" : " results");
     byId(count).textContent = summary.charAt(0).toUpperCase() + summary.slice(1);
   }
+  let promoted: HTMLElement | null = null;
+  let previousPosition: Element | null = null;
   function search() {
+    if (promoted) {
+      byId("results").insertBefore(promoted, previousPosition);
+      promoted = null;
+    }
     const term = byId("find").value.trim();
     filter("results", term, 10, "result-count");
     const more = byId("more-search");
@@ -59,6 +77,7 @@
   const words = (text: string) => normalize(text).replace(/[^a-z0-9]+/g, " ").trim();
   function exactPage(term: string) {
     const typed = words(term);
+    if (!typed) return null;
     const row = [...byId("results").children as HTMLCollectionOf<HTMLElement>].find(
       (li) =>
         words(li.textContent!) === typed ||
@@ -374,25 +393,28 @@
    address or a phone number is not kept at all, as on the full pages. */
 (() => {
   "use strict";
-  const PRIVATE = /^\/(ask|embedded-tools|journal|personal-settings|manage|login|owner|api)(\/|$)/;
+  const PRIVATE = /^\/(ask|embedded-tools|journal|personal-settings|manage|login|owner|api|search|work-packets|practice-tracks|document-review|my-work)(\/|$)/i;
   const IDENTIFIER = /\b\d{3}-\d{2}-\d{4}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|[\w.+-]+@[\w-]+\.[\w.]+/;
   const clean = (text: string | null | undefined, max: number) => (text || "").replace(/\s+/g, " ").trim().slice(0, max);
   function pageText() {
     const main = document.querySelector("main#main") || document.querySelector("main");
-    if (!main) return "";
+    if (!main || main.closest("[data-private],[data-ask-private],[hidden],[inert],[aria-hidden='true']") || main.querySelector("[data-ask-search-results]")) return "";
     const copy = main.cloneNode(true) as Element;
-    copy.querySelectorAll("input, textarea, select, button, script, style, noscript, [hidden], [aria-hidden='true'], nav, dialog, .ask-panel, [data-ask-panel], [data-private], .personal-welcome")
+    copy.querySelectorAll("input, textarea, select, button, script, style, noscript, [hidden], [aria-hidden='true'], nav, dialog, .ask-panel, [data-ask-panel], [data-private], [data-ask-private], [contenteditable], [inert], iframe, .personal-welcome")
       .forEach((node) => node.remove());
     copy.querySelectorAll("details:not([open]) > :not(summary)").forEach((node) => node.remove());
     copy.querySelectorAll("p, li, h1, h2, h3, h4, h5, h6, div, section, article, figure, figcaption, summary, td, th, br, dt, dd, a")
       .forEach((node) => node.after(" "));
     return clean(copy.textContent, 24000);
   }
+  const clear = () => { try { sessionStorage.removeItem("ask-last-screen"); } catch { /* storage is optional */ } };
+  window.addEventListener("pageshow", clear);
   function keep() {
+    clear();
     const path = location.pathname;
-    if (PRIVATE.test(path)) return;
+    if (PRIVATE.test(path) || [...new URLSearchParams(location.search).keys()].some(key => /^(?:q|query|search|term|keywords?)$/i.test(key))) return;
     const screen = { path: path.slice(0, 300), title: clean(document.title, 300), text: pageText() || undefined };
-    if (IDENTIFIER.test([screen.title, screen.text || ""].join("\n"))) return;
+    if (!screen.text || IDENTIFIER.test([screen.title, screen.text].join("\n"))) return;
     try {
       sessionStorage.setItem("ask-last-screen", JSON.stringify({ at: Date.now(), screen }));
     } catch {
@@ -409,6 +431,7 @@
     }
   }
   window.addEventListener("pointerdown", (event) => { if (leadsToAsk(event.target)) keep(); }, { capture: true, passive: true });
+  window.addEventListener("click", (event) => { if (leadsToAsk(event.target)) keep(); }, { capture: true });
   window.addEventListener("keydown", (event) => { if ((event.key === "Enter" || event.key === " ") && leadsToAsk(event.target)) keep(); }, { capture: true });
 })();
 

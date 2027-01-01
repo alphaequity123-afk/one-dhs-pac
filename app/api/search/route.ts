@@ -1,3 +1,4 @@
+import { staffDestination } from "@/lib/search/staff-destinations";
 import {quickWork} from "@/lib/search/connected";
 import { NextResponse } from "next/server";
 import { databaseConfigured } from "@/lib/db";
@@ -25,7 +26,9 @@ function includeWork(rows:Result[],q:string){
  const hits=quickWork(q);
  const exact=hits.filter(h=>normalized(h.title)===normalized(q)).slice(0,1);
  const named=hits.filter(h=>h.id.startsWith("/") && !(rows.length && /^mnchoices$/i.test(q)));
- const all=[...exact,...named,...rows.slice(0,3),...hits,...rows.slice(3)];
+ // Keep the official record for bare acronyms at the top of the resource list.
+ const canonical=rows.length && /^(ltss|cfss|mnchoices)$/i.test(q);
+ const all=canonical ? [...rows.slice(0,1),...hits,...rows.slice(1)] : [...exact,...named,...rows.slice(0,3),...hits,...rows.slice(3)];
  const seen=new Set<string>();
  return all.filter(h=>!seen.has(h.href)&&seen.add(h.href)).slice(0,8);
 }
@@ -49,7 +52,12 @@ async function search(q: string): Promise<Result[]> {
 export async function GET(request: Request) {
   const q = new URL(request.url).searchParams.get("q")?.trim().slice(0, 300) ?? "";
   if (q.length < 2) return NextResponse.json({ results: [] });
-  const pages = bestBets(q, byUnit<"dsd" | "dhs">({ dsd: "dsd", dhs: "dhs" }));
+  const suggested = bestBets(q, byUnit<"dsd" | "dhs">({ dsd: "dsd", dhs: "dhs" }));
+  const direct = staffDestination(q);
+  const pages = direct ? [
+    { title: direct.title, href: direct.href, description: direct.excerpt, group: "Your work" },
+    ...suggested.filter(page => page.href !== direct.href),
+  ].slice(0, 3) : suggested;
   if (!databaseConfigured() && quickWork(q).length) return NextResponse.json({results:includeWork([],q),pages});
   if (!databaseConfigured()) return NextResponse.json({ error: "Search is temporarily unavailable. Please try again." }, { status: 503 });
   const key = q.toLowerCase().replace(/\s+/g, " ");

@@ -2,10 +2,13 @@ import { operationsHref } from "../olmstead/href.ts";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
 import { applicationHref } from "./application-evidence";
 import { sitePageHref } from "./site-page-addresses";
+import { isWageSource } from "./wage-reporting";
 
 export const publishedEquityPolicy = DHS_EQUITY_POLICY_URL;
-/** A source from the web search run for this answer (owner, 2026-12-01). */
-export const isWebCitation = (citation: { slug: string; sourceUrl?: string | null }) => /^web-\d+$/.test(citation.slug) && /^https?:\/\//.test(citation.sourceUrl ?? "");
+/** Public sources open at the publisher, including the pinned reporting statute. */
+export const isWebCitation = (citation: { slug: string; sourceUrl?: string | null }) =>
+  isWageSource(citation) ||
+  (/^web-\d+$/.test(citation.slug) && /^https?:\/\//.test(citation.sourceUrl ?? ""));
 /** Published research found for this answer: it opens at its DOI, or at its OpenAlex record when it has none. */
 export const isResearchCitation = (citation: { slug: string; sourceUrl?: string | null }) => /^research-\d+$/.test(citation.slug) && /^https:\/\/(?:doi\.org\/10\.|openalex\.org\/W\d)/.test(citation.sourceUrl ?? "");
 export const isEquityPolicyCitation = (slug: string) => slug === DHS_EQUITY_POLICY_SLUG;
