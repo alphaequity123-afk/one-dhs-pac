@@ -288,7 +288,8 @@ it("keeps the full landing image, One DHS header and agency resources on the com
 it("keeps the agency navigation and community directory on narrow screens", () => {
   expect(navigation).toHaveLength(9);
   const theme = readFileSync(new URL("../public/essentials/mmb.css", import.meta.url), "utf8");
-  expect(theme).toContain(".mn-header nav:not(.is-open) .mn-links .data-hub-link{display:flex");
+  expect(theme).not.toContain("nav:not(.is-open):has(.data-hub-link)");
+  expect(render("home")).toContain('class="mn-mobile-data" href="/work/equity-data">Data</a>');
   expect(theme).toContain('url("/essentials/open-sans.woff2")');
   expect(existsSync("public/essentials/open-sans.woff2")).toBe(true);
   const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
