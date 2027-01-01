@@ -36,7 +36,7 @@ export const ORIGINAL_APPLICATION_GROUPS: ReadonlyArray<{ step: number; group: s
   { step: 8, group: "Community outreach", prefixes: ["/community-outreach"] },
   // The recordings themselves are under /learning, in the last line.
   { step: 10, group: "Self-directed player", prefixes: ["/learn/self-directed", "/learning/self-directed"] },
-  { step: 13, group: "Owner, team and contributor tools, and internal handlers", prefixes: ["/consultant", "/one-dsd-team", "/api/consultant", "/api/contribute", "/api/owner", "/api/page-edits", "/api/page-text", "/api/media", "/api/course-media", "/equity-workspace", "/api/equity-workspace", "/team-space", "/api/team-space", "/one-dsd/team", "/api/one-dsd", "/embedded-tools", "/api/leaders", "/api/offline", "/api/cron", "/api/connected", "/api/equity-analysis", "/api/program", "/api/intake", "/api/sp-clone-request", "/ask/study", "/home"] },
+  { step: 13, group: "Owner, team and contributor tools, and internal handlers", prefixes: ["/consultant", "/one-dsd-team", "/api/consultant", "/api/contribute", "/api/owner", "/api/page-edits", "/api/page-text", "/api/media", "/api/course-media", "/equity-workspace", "/api/equity-workspace", "/team-space", "/api/team-space", "/one-dsd/team", "/api/one-dsd", "/embedded-tools", "/api/leaders", "/api/offline", "/api/cron", "/api/connected", "/api/equity-analysis", "/api/program", "/api/intake", "/api/sp-clone-request", "/ask/study"] },
   // /api/tutor (the switched-off guided-practice helper) and /api/practice (an anonymous count, switched off) are
   // called by original pages that other steps still have to move (CLAS lessons, the equity baseline); they came
   // here from step 11 when its planning tools moved.

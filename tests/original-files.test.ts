@@ -132,6 +132,19 @@ describe("the original files route", () => {
     expect(response.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
   });
 
+  it("takes the dates of sources out of a page or data file (owner rule, January 1, 2027)", async () => {
+    bucket();
+    const stored = '{"sources":[{"title":"MMB: Assessing and Setting Qualifications (June 2019)","url":"https://a.org"}],"effective":"July 1, 2027"}';
+    const fetcher = vi.fn().mockResolvedValue(new Response(stored, { headers: { "Content-Type": "application/json", "Content-Length": String(stored.length), ETag: '"old"', "Last-Modified": "Mon, 21 Dec 2026 00:00:00 GMT" } }));
+    vi.stubGlobal("fetch", fetcher);
+    const response = await call(GET, "/learning/self-directed/data/F24-3359196d7380.json", { headers: { "If-None-Match": '"old"', Range: "bytes=0-10" } });
+    expect(await response.json()).toEqual({ sources: [{ title: "MMB: Assessing and Setting Qualifications", url: "https://a.org" }], effective: "July 1, 2027" });
+    // A browser holding the earlier copy must not be told that nothing changed, nor be given the earlier length.
+    expect(Object.keys(fetcher.mock.calls[0][1].headers).map(name => name.toLowerCase())).not.toContain("if-none-match");
+    expect(Object.keys(fetcher.mock.calls[0][1].headers)).not.toContain("Range");
+    for (const name of ["etag", "last-modified", "content-length"]) expect(response.headers.has(name), name).toBe(false);
+  });
+
   it("encodes a file name with spaces for the bucket", async () => {
     bucket();
     const fetcher = vi.fn().mockResolvedValue(new Response("x"));

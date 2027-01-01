@@ -9,6 +9,7 @@ import {
   originalFileKey,
   typeFor,
 } from "@/lib/media/original-files";
+import { withoutSourceDatesInFile } from "@/lib/source-dates";
 import { zoneIdentityToken } from "@/lib/zone-identity";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,8 @@ const PASSED = ["content-type", "content-length", "content-range", "etag", "last
  * - Bytes always pass through this site, so pages, captions and data load from the same origin as before.
  * - Recordings are answered in parts of at most 8 MiB, and a whole-file download streams without a fixed length,
  *   because the hosted site refuses large single responses (smoke report 2026-12-20).
+ * - Pages and data files are read before they are sent, so the dates of sources come out (owner rule, January 1, 2027).
+ *   They are always sent whole and never as "unchanged", because the stored copy still holds the dates.
  */
 async function serve(request: Request, { params }: Context): Promise<Response> {
   const { path } = await params;
@@ -33,12 +36,13 @@ async function serve(request: Request, { params }: Context): Promise<Response> {
   const key = originalFileKey(address);
   if (!key) return new Response("Not found", { status: 404 });
   const recording = isRecording(key);
+  const readable = request.method !== "HEAD" && /\.(?:html|json)$/i.test(key);
   const forwarded: Record<string, string> = {};
   const range = request.headers.get("range");
-  if (range) forwarded.Range = recording ? boundedRange(range) : range;
+  if (range && !readable) forwarded.Range = recording ? boundedRange(range) : range;
   for (const name of ["if-none-match", "if-modified-since"]) {
     const value = request.headers.get(name);
-    if (value) forwarded[name] = value;
+    if (value && !readable) forwarded[name] = value;
   }
   const method = request.method === "HEAD" ? "HEAD" : "GET";
   let upstream: Response | null = null;
@@ -82,10 +86,12 @@ async function serve(request: Request, { params }: Context): Promise<Response> {
   for (const name of PASSED) {
     // A whole recording streams without a fixed length (see above).
     if (name === "content-length" && recording && method === "GET" && upstream.status === 200) continue;
+    if (readable && name !== "content-type") continue;
     const value = upstream.headers.get(name);
     if (value) headers.set(name, value);
   }
   if (!headers.has("content-type") && upstream.status !== 304) headers.set("Content-Type", typeFor(key));
+  if (readable && upstream.status === 200) return new Response(withoutSourceDatesInFile(await upstream.text()), { headers });
   return new Response(method === "HEAD" || upstream.status === 304 ? null : upstream.body, { status: upstream.status, headers });
 }
 
