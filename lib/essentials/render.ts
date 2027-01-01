@@ -202,7 +202,7 @@ export function render(view: View, options: Options = {}) {
     picksThisWeek("dhs")
       .map(({ name, image, pick }) => {
         const picture = pick.image
-          ? `alt="${esc(pick.alt ?? "")}" ${offline ? `src="${esc(pick.image)}"` : `src="${esc(posterUrl(pick.image, 640))}" srcset="${esc(resizedSet(pick.image, [640, 1200]))}"`}`
+          ? `alt="${esc(pick.alt ?? "")}" ${offline ? `src="${esc(pick.image)}"` : `src="${esc(posterUrl(pick.image, 640))}" srcset="${esc(resizedSet(pick.image))}"`}`
           : `alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}"`;
         return `<article class="tile section-tile">
  <img ${picture} sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 23vw" loading="lazy" decoding="async" width="400" height="216">

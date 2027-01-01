@@ -24,6 +24,15 @@ const DHS_ONLY: Array<[string, string]> = [
   ["/program-foundation", "/user-guide"],
 ];
 
+/**
+ * One DSD only (2027-01-01): the community briefs index is /minnesota-communities there. /community-briefs is the
+ * One DHS address; on One DSD it returned "not found", which broke "Minnesota Communities" and "Find another
+ * community brief" on every brief page. Those links now name the right page, and the old address still opens it.
+ */
+const DSD_ONLY: Array<[string, string]> = [
+  ["/community-briefs", "/minnesota-communities"],
+];
+
 /** Addresses that open another page on both sites. */
 const BOTH: Array<[string, string]> = [
   // /trainings has no page of its own; each training (/trainings/<id>) still opens directly.
@@ -31,7 +40,7 @@ const BOTH: Array<[string, string]> = [
 ];
 
 export function unitRedirects(unit: UnitId = unitId()): Redirect[] {
-  const pairs = [...BOTH, ...(unit === "dhs" ? DHS_ONLY : [])];
+  const pairs = [...BOTH, ...(unit === "dhs" ? DHS_ONLY : DSD_ONLY)];
   return pairs.map(([source, destination]) => ({ source, destination, permanent: false }));
 }
 

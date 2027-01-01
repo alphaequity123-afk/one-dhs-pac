@@ -24,7 +24,7 @@ export default function WorkplacePractice() {
         <a href="#opportunity">Try a decision with a colleague</a>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/essentials/group.avif" alt="Five colleagues talking around a table in a sunlit meeting room." />
+      <img src="/essentials/group.avif" srcSet="/essentials/group.avif 888w, /essentials/group-1776.avif 1776w, /essentials/group-2560.avif 2560w, /essentials/group-3840.avif 3840w" sizes="(max-width: 52rem) 92vw, 50vw" alt="Five colleagues talking around a table in a sunlit meeting room." />
     </div>
     <section id="opportunity" className={styles.try}>
       <h2>Who gets the invitation?</h2>

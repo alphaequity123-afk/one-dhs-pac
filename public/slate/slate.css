@@ -47,6 +47,14 @@
     --sl-navy: #003865 !important;
     --sl-hover: #005ea5 !important;
     --sl-green: #78be21 !important;
+    /* Satin finish: a soft sheen on surfaces, a top highlight and a low shadow, in the Slate palette. */
+    --sl-satin-panel: linear-gradient(156deg, #f8fafc 0%, #eceff4 56%, #f3f5f8 100%) !important;
+    --sl-satin-card: linear-gradient(176deg, #ffffff 0%, #ffffff 40%, #f5f7fa 100%) !important;
+    --sl-satin-navy: linear-gradient(176deg, #0d4f86 0%, #003865 54%, #002a4d 100%) !important;
+    --sl-satin-navy-hover: linear-gradient(176deg, #1464a8 0%, #005ea5 54%, #004a85 100%) !important;
+    --sl-satin-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgb(27 37 48 / 0.06), 0 14px 26px -20px rgb(27 37 48 / 0.38) !important;
+    --sl-satin-soft: inset 0 1px 0 #ffffff, 0 1px 2px rgb(27 37 48 / 0.05) !important;
+    --sl-satin-glow: inset 0 1px 0 rgb(255 255 255 / 0.24), inset 0 -1px 0 rgb(0 20 40 / 0.35), 0 1px 2px rgb(0 38 62 / 0.3), 0 12px 20px -14px rgb(0 56 101 / 0.65) !important;
   }
   /* The site's own variables are repointed inside the main content only, so the header, menu and footer keep today's values. */
   #main {
@@ -71,12 +79,16 @@
     --u-radius: 28px !important;
     --u-radius-md: 22px !important;
     --u-radius-sm: 14px !important;
-    --u-shadow: none !important;
-    --u-shadow-sm: none !important;
+    --u-shadow: var(--sl-satin-shadow) !important;
+    --u-shadow-sm: var(--sl-satin-soft) !important;
+    --sheen-line: var(--sl-line) !important;
+    --sheen-shadow: var(--sl-satin-shadow) !important;
+    --sheen-satin: var(--sl-satin-panel) !important;
+    --sheen-face: var(--sl-satin-card) !important;
     --u-shadow-hover: 0 24px 48px -32px rgb(27 37 48 / 0.5) !important;
-    --landing-shadow: none !important;
-    --s3-shadow: none !important;
-    --r-shadow: none !important;
+    --landing-shadow: var(--sl-satin-shadow) !important;
+    --s3-shadow: var(--sl-satin-soft) !important;
+    --r-shadow: var(--sl-satin-soft) !important;
     --u-navy: var(--sl-navy) !important;
     --u-muted: var(--sl-muted) !important;
     --u-tint: var(--sl-panel) !important;
@@ -161,11 +173,11 @@
     align-items: center !important;
     gap: 10px !important;
     font-family: var(--sl-text) !important;
-    font-size: 12.5px !important;
+    font-size: 13px !important;
     font-weight: 700 !important;
     letter-spacing: 0.12em !important;
     text-transform: uppercase !important;
-    color: var(--sl-muted) !important;
+    color: var(--sl-body) !important;
   }
   #main .eyebrow::before {
     content: "" !important;
@@ -190,10 +202,10 @@
   #main a.kit-action,
   #main .pw-primary,
   #main button[type="submit"]:not(.ask-send):not(.ask-icon):not(.linklike):not(.text-button) {
-    background: var(--sl-navy) !important;
-    border: 1px solid var(--sl-navy) !important;
+    background: var(--sl-satin-navy) !important;
+    border: 1px solid #002f57 !important;
     border-radius: 999px !important;
-    box-shadow: none !important;
+    box-shadow: var(--sl-satin-glow) !important;
     color: #ffffff !important;
     font-size: 16px !important;
     font-weight: 600 !important;
@@ -204,8 +216,8 @@
   }
   #main :is(a, button).primary:hover,
   #main :is(a, button).button:not(.secondary):hover {
-    background: var(--sl-hover) !important;
-    border-color: var(--sl-hover) !important;
+    background: var(--sl-satin-navy-hover) !important;
+    border-color: #004a85 !important;
     color: #ffffff !important;
   }
   #main :is(a, button).button.secondary,
@@ -213,10 +225,10 @@
   #main .chip-button,
   #main .tiles article.tile > button.pin,
   #main .pac-file-trigger {
-    background: #ffffff !important;
+    background: var(--sl-satin-card) !important;
     border: 1px solid var(--sl-edge) !important;
     border-radius: 999px !important;
-    box-shadow: none !important;
+    box-shadow: var(--sl-satin-soft) !important;
     color: var(--sl-navy) !important;
   }
   #main .pac-file-trigger svg {
@@ -226,17 +238,17 @@
     background: #ffffff !important;
     border: 1px solid var(--sl-edge) !important;
     border-radius: 14px !important;
-    box-shadow: none !important;
+    box-shadow: inset 0 1px 2px rgb(27 37 48 / 0.07) !important;
     color: var(--sl-ink) !important;
     font-size: 16px !important;
     min-height: 50px !important;
     padding: 10px 16px !important;
   }
   #main .ask-composer {
-    background: #ffffff !important;
+    background: var(--sl-satin-card) !important;
     border: 1px solid var(--sl-edge) !important;
     border-radius: 20px !important;
-    box-shadow: none !important;
+    box-shadow: var(--sl-satin-soft) !important;
   }
   #main .ask-composer textarea {
     border: 0 !important;
@@ -247,10 +259,10 @@
 
   /* ---------- Disclosures, cards and panels ---------- */
   #main details {
-    background: #ffffff !important;
+    background: var(--sl-satin-card) !important;
     border: 1px solid var(--sl-line) !important;
     border-radius: 18px !important;
-    box-shadow: none !important;
+    box-shadow: var(--sl-satin-soft) !important;
     padding: 0 18px !important;
   }
   #main details > summary {
@@ -266,16 +278,16 @@
     border-radius: 14px !important;
   }
   #main :is(.tile, .card, .practice-groups > section, .practice-try, .culture-situation, .kit-option, .glossary-row, .discovery-row) {
-    background: #ffffff !important;
+    background: var(--sl-satin-card) !important;
     border: 1px solid var(--sl-line) !important;
     border-radius: 22px !important;
-    box-shadow: none !important;
+    box-shadow: var(--sl-satin-shadow) !important;
   }
   #main :is(.ask-panel, .page-ask, .pac-band, .start-decision, aside.shell > div) {
-    background: var(--sl-panel) !important;
+    background: var(--sl-satin-panel) !important;
     border: 0 !important;
     border-radius: 28px !important;
-    box-shadow: none !important;
+    box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgb(27 37 48 / 0.05) !important;
   }
   #main .page-ask {
     padding: 40px !important;
@@ -358,7 +370,7 @@
   #main .picture img, #main .team-photo {
     border-radius: 32px !important;
     object-fit: cover !important;
-    box-shadow: -36px 36px 0 0 var(--sl-panel) !important;
+    box-shadow: -36px 36px 0 0 var(--sl-panel), 0 34px 60px -38px rgb(27 37 48 / 0.6) !important;
   }
   #main .intro h1 {
     font-size: var(--sl-hero) !important;
@@ -378,19 +390,19 @@
   #main :is(.program-title, .inside-copy) h1 {
     display: flex !important;
     align-items: center !important;
-    gap: 12px !important;
+    gap: 14px !important;
     font-family: var(--sl-text) !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.14em !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1em !important;
     text-transform: uppercase !important;
-    color: var(--sl-muted) !important;
+    color: var(--sl-ink) !important;
   }
   #main :is(.program-title, .inside-copy) h1::before {
     background: var(--sl-green) !important;
-    width: 28px !important;
-    height: 2px !important;
-    border-radius: 0 !important;
+    width: 36px !important;
+    height: 3px !important;
+    border-radius: 2px !important;
   }
   #main :is(.program-title, .inside-copy) .tagline {
     font-family: var(--sl-display) !important;
@@ -411,20 +423,22 @@
     font-weight: 600 !important;
   }
   #main .pw-invite {
-    background: #ffffff !important;
+    background: var(--sl-satin-card) !important;
     border: 1px solid var(--sl-line) !important;
     border-radius: 40px !important;
     padding: 10px 10px 10px 28px !important;
+    box-shadow: var(--sl-satin-soft) !important;
   }
   #main .pw-invite-text {
     color: var(--sl-body) !important;
     font-size: 16px !important;
   }
   #main .pw-primary {
-    background: #ffffff !important;
+    background: var(--sl-satin-card) !important;
     color: var(--sl-navy) !important;
     min-height: 46px !important;
     padding: 10px 24px !important;
+    box-shadow: var(--sl-satin-soft) !important;
   }
   #main .goal-rows a, #main .goals-more a {
     color: var(--sl-ink) !important;
@@ -547,7 +561,8 @@
       grid-row: 2 !important;
       margin-top: 44px !important;
       border-radius: 32px !important;
-      background: var(--sl-panel) !important;
+      background: var(--sl-satin-panel) !important;
+      box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgb(27 37 48 / 0.05) !important;
     }
     body[data-view="home"] #main .wrap.content > #tasks {
       background: transparent !important;
@@ -576,8 +591,8 @@
       margin: 96px 52px 52px 0 !important;
       padding: 30px !important;
       border-radius: 24px !important;
-      background: #ffffff !important;
-      box-shadow: 0 24px 48px -32px rgb(27 37 48 / 0.5) !important;
+      background: var(--sl-satin-card) !important;
+      box-shadow: inset 0 1px 0 #ffffff, 0 24px 48px -32px rgb(27 37 48 / 0.5) !important;
     }
     body[data-view="home"] #main .ask-panel h2 {
       font-size: 27px !important;
@@ -627,7 +642,7 @@
 
   /* ---------- Inner pages: headings that sit inside a card or panel ---------- */
   #main .practice-groups > section > h2 {
-    background: var(--sl-panel) !important;
+    background: var(--sl-satin-panel) !important;
     border-bottom: 0 !important;
     border-radius: 22px 22px 0 0 !important;
     font-size: 1.5rem !important;
@@ -690,10 +705,10 @@
 
   /* ---------- Films and guided examples ---------- */
   #main :is(.pac-film, .guided-example) {
-    background: var(--sl-panel) !important;
+    background: var(--sl-satin-panel) !important;
     border: 0 !important;
     border-radius: 24px !important;
-    box-shadow: none !important;
+    box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgb(27 37 48 / 0.05) !important;
     padding: 22px !important;
   }
   #main .pac-guidance {
@@ -717,6 +732,18 @@
     margin: 26px 0 0 !important;
   }
   #main .program-title .program-unit {
-    color: var(--sl-muted) !important;
+    color: var(--sl-ink) !important;
+    font-weight: 700 !important;
+  }
+
+  /* ---------- Cards: the title link covers the card; any other link in the card stays clickable itself ----------
+     Before this, every link in a card stretched over it, so the last one (for example "Explore the featured briefs")
+     covered the card title and a click on the title opened the wrong address. */
+  #main .tile .tile-body > a::after, #main .tile p a::after {
+    content: none !important;
+  }
+  #main .tile .tile-body > a, #main .tile p a {
+    position: relative !important;
+    z-index: 1 !important;
   }
 }
