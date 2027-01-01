@@ -23,7 +23,7 @@
 .clas-study textarea{display:block;width:100%;max-width:800px;box-sizing:border-box;font:inherit;padding:14px;border:1px solid #7893a5;border-radius:4px;margin:8px 0}
 .clas-study :is(a,button,input,textarea,select,summary,ol):focus-visible{outline:3px solid #005ea8;outline-offset:4px}
 .clas-study img,.clas-study video,.clas-study audio{max-width:100%;height:auto}
-.clas-study audio{width:100%;max-width:800px;display:block;margin:8px 0}
+.clas-study audio{width:100%;max-width:800px;display:block;height:54px;margin:8px 0}
 .clas-study-outcome{font-size:19px;line-height:1.6;font-weight:600;color:var(--r-navy,#003865);margin:12px 0 4px}
 .clas-study-outcome::before{content:"Outcome: ";font-weight:700;color:#00758c}
 .clas-study .clas-study-secondary{background:#fff;color:var(--r-navy,#003865)}

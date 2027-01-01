@@ -1,0 +1,16 @@
+.page { padding-bottom: 3rem; }
+.welcome { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; border-radius: 1rem; overflow: hidden; background: #edf5f5; color: #133d52; }
+.welcome > div { padding: clamp(1.3rem, 3vw, 2.5rem); }
+.welcome h1 { margin: 0; line-height: 1.08; font-size: clamp(2rem, 4.3vw, 3.5rem); color: inherit; }
+.welcome img { width: 100%; height: auto; display: block; }
+.welcome a { color: #004971; }
+.page a, .try summary { font-weight: 650; }
+.page p { line-height: 1.58; }
+.try, .next { margin: 2.3rem auto; max-width: 48rem; scroll-margin-top: 5rem; }
+.try details, .next li { border-top: 1px solid #a5babc; }
+.try summary { cursor: pointer; padding: .9rem 0; }
+.try details p, .next p { margin: 0 0 1rem; }
+.next ul { margin: 0; padding: 0; list-style: none; }
+.next li { padding: 1rem 0 0; }
+@media (max-width: 47rem) { .welcome { grid-template-columns: 1fr; } }
+

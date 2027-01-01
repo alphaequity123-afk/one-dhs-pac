@@ -32,11 +32,12 @@ it("keeps four distinct scenes exclusive to the Inside DSD opening", () => {
   expect(files.size).toBe(4);
 });
 describe("One DHS Essentials", () => {
-  it("keeps the directory complete, including Tribal Nations, and the practice choices intact", () => {
+  it("keeps the directory complete, including the Tribal referral, and the practice choices intact", () => {
     const places = render("communities", { communities });
     for (const c of communities)
       expect(places).toContain("/minnesota-communities/" + c.id);
-    expect(places).toContain("Office of Indian Affairs");
+    expect(places).toContain("Office of Indian Policy or the ADSA Tribal Collective");
+    expect(places).not.toContain("/minnesota-communities/tribal-nations");
     const subjects = render("topics");
     for (const topic of topics)
       expect(subjects).toContain("/topics/" + topic.id);
@@ -51,13 +52,13 @@ describe("One DHS Essentials", () => {
           choice.feedback.slice(0, 24).split(/["'&<>]/)[0],
         );
     }
-    // The page also carries the Practice a decision situations added on December 20, 2026
-    // (lib/essentials/application.ts), each with its own responses.
+    // The sample note and follow-up are disclosures, separate from the named responses.
+    expect(practice.match(/<summary>See the follow-up and outcome<\/summary>/g)).toHaveLength(situations(false).length);
     for (const situation of situations(false)) {
       expect(practice).toContain('id="pac-try-' + situation.id + '"');
       expect(practice).toContain('name="response-' + situation.id + '"');
     }
-    expect(practice.match(/class="choice"/g)).toHaveLength(
+    expect(practice.match(/class="choice" name=/g)).toHaveLength(
       WORKPLACE_PRACTICES.flatMap((p) => p.choices).length +
         situations(false).flatMap((s) => s.choices).length,
     );
@@ -234,11 +235,15 @@ it("labels every control on the compact pages in words, with no icons (owner, 20
   // Situations and values open with the browser's own disclosure marker.
   expect(render("practice")).toMatch(/<details id="[^"]+" name="practice">\s*<summary>[^<]+<\/summary>/);
   expect(render("start")).toContain("<summary>Dignity</summary>");
-  // Home shows the approved team photograph; the welcome video is retired (owner, 2026-12-20).
+  // Home shows the approved team photograph; the agency welcome opens on request.
   const home = render("home");
   expect(home).toContain('<img class="team-photo" src="/_next/image?url=%2Fimages%2Fhome%2Fpeople-access-culture-hero-team-4k.jpg&amp;w=1200&amp;q=75"');
   expect(home).not.toMatch(/one-dsd-welcome|This is an avatar|close-video|data-open="transcript"/);
-  expect(home).toContain('<a href="/program-introduction">Read the introduction</a>');
+  expect(home).toContain('href="/program-introduction#introduction-help">Read the full program introduction</a>');
+  expect(home).toContain('href="/program-introduction#watch">Watch the program welcome');
+  expect(home).not.toContain('data-open="agency-welcome"');
+  expect(home).not.toContain('src="/agency-welcome/what-brings-us-here.mp4"');
+  expect(home).not.toContain('autoplay');
   const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
   expect(css).not.toMatch(/\.icon\b/);
   expect(css).not.toMatch(/\.round\b/);
@@ -257,7 +262,9 @@ it("keeps the full landing image, round header controls and credit on the compac
   expect(home).toContain('sizes="(max-width: 820px) 100vw, 60vw" width="3840" height="2560" fetchpriority="high"');
   expect(home).not.toContain('src="/images/home/people-access-culture-hero-team-4k.jpg"');
   expect(render("home", { portable: true })).toContain('class="team-photo" src="/images/home/people-access-culture-hero-team-4k.jpg"');
-  expect(render("home")).toContain("A place to learn, practice and act.");
+  expect(home).toMatch(/<span class="program-unit">One DHS<\/span>\s*<h1>People, Access and Culture<\/h1>\s*<p class="tagline">A place to learn, practice and act\.<\/p>/);
+  expect(home).toContain('<p>Use practical tools to bring equity into your work with colleagues and Minnesotans.</p>');
+  expect(home).not.toContain('<p class="tagline">What Brings Us Here</p>');
   expect(render("home")).not.toContain("A place to learn, plan and act.");
   for (const view of views) {
     const page = render(view);
@@ -274,16 +281,21 @@ it("keeps the agency navigation and community directory on narrow screens", () =
   expect(navigation).toHaveLength(9);
   const css = readFileSync(new URL("../public/essentials/style.css", import.meta.url), "utf8");
   expect(css).toContain('.nav a[href*="#directory"]');
+  expect(css).toContain('.nav a[href*="#welcome"]');
   expect(css).toMatch(/\.mast \.nav\s*\{[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
 });
 
-it("leads directly to the directory from every hub, the menu and the home card", () => {
+it("opens the community welcome and keeps a directory shortcut in the menu and home card", () => {
+  const welcome = 'href="' + paths.communities + '#welcome"';
   const destination = 'href="' + paths.communities + '#directory"';
   for (const view of views) {
     const page = render(view);
     const nav = page.split('<nav aria-label="Main navigation">')[1].split("</nav>")[0];
     const menu = page.split('<dialog id="program-menu"')[1].split("</dialog>")[0];
-    expect(nav).toContain(destination);
+    expect(nav).toContain(welcome);
+    expect(nav).toContain('href="/learn/workplace-practice"');
+    expect(nav).toContain('href="/learn/leadership?full=1#leadership-overview"');
+    expect(menu).toContain(welcome);
     expect(menu).toContain(destination);
   }
   const home = render("home").split("<main")[1].split("</main>")[0];

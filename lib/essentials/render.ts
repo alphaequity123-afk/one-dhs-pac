@@ -1,3 +1,7 @@
+import { hubConnections, seeCase } from "../olmstead/connections.ts";
+import communityFeatures from "../../data/featured-communities.json" with { type: "json" };
+import collections from "../learning/learn-collections.json" with { type: "json" };
+import agencyWelcome from "../../data/agency-welcome.json" with { type: "json" };
 import { briefGoals } from "./brief-goals.ts";
 import { insidePhotos } from "./inside-photos.ts";
 import { application } from "./application.ts";
@@ -110,6 +114,8 @@ export function render(view: View, options: Options = {}) {
     `<a href="${href(url)}">${esc(label)}</a>`;
   const dialog = (id: string, title: string, body: string) =>
     `<dialog id="${id}" aria-labelledby="${id}-title"><div class="dialog-head"><h2 id="${id}-title">${esc(title)}</h2><form method="dialog"><button class="text-button">Close</button></form></div>${body}</dialog>`;
+  const duration = Math.round(agencyWelcome.seconds);
+  const length = Math.floor(duration / 60) + ":" + String(duration % 60).padStart(2, "0");
   const { happening, showHappening, showHeard } = insideDsdSections(
     updates,
     options.cards,
@@ -185,38 +191,71 @@ export function render(view: View, options: Options = {}) {
           `<li data-key="${esc(extra || "")}">${link(title, url)}</li>`,
       )
       .join("");
-  // Six tasks in view and the rest one press away (owner, 2026-12-21: a calmer landing page, nothing removed).
+  // Keep the task list reachable from the welcome without repeating the four features.
   const taskRows = (render: typeof rows, data: readonly (readonly string[])[]) =>
-    `<ul class="rows">${render(data.slice(0, 6))}</ul>` +
-    (data.length > 6 ? `<details class="more-rows"><summary>More things you can do</summary><ul class="rows">${render(data.slice(6))}</ul></details>` : "");
-  // The landing page's cards: one per section, each with that section's pick for the week (lib/essentials/featured.ts).
+    `<ul class="rows">${render(data.slice(0, 8))}</ul>` +
+    (data.length > 8 ? `<details class="more-rows"><summary>More things you can do</summary><ul class="rows">${render(data.slice(8))}</ul></details>` : "");
+  // Keep all four agency entry points visible throughout the year.
   const sectionTiles = (offline: boolean | undefined) =>
     picksThisWeek("dhs")
-      .map(({ name, who, image, pick }) => {
+      .map(({ name, image, pick }) => {
         const picture = pick.image
           ? `alt="${esc(pick.alt ?? "")}" ${offline ? `src="${esc(pick.image)}"` : `src="${esc(posterUrl(pick.image, 640))}" srcset="${esc(resizedSet(pick.image, [640, 1200]))}"`}`
           : `alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}"`;
         return `<article class="tile section-tile">
  <img ${picture} sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 23vw" loading="lazy" decoding="async" width="400" height="216">
  <button class="pin text-button" aria-pressed="false" data-save="${href(pick.href)}" data-label="${esc(pick.title)}" aria-label="Save ${esc(pick.title)}">Save</button>
- <div class="tile-body"><p class="tile-section">${esc(name)}</p><h3><a href="${href(pick.href)}">${esc(pick.title)}</a></h3><p>${esc(pick.short)}</p><p class="tile-who">${esc(who)}</p></div></article>`;
+ <div class="tile-body"><p class="tile-section">${esc(name)}</p><h3><a href="${href(pick.href)}">${esc(pick.title)}</a></h3><p>${esc(pick.short)}</p>${name === "Communities" ? link("Explore the featured briefs", paths.communities + "#directory") : name === "Leadership Development" ? link("Compare the styles", paths.leadership + "?full=1#style-courses") : ""}</div></article>`;
       })
       .join("");
+  const accessPanel = view === "home" || view === "communities" || view === "practice" || view === "workplace"
+    ? `<nav class="access-routes" aria-label="Language access and workplace support">
+ <div>${link("Language access", "/access-and-support#language")}<span>Interpreters, translation and CLAS</span></div>
+ <div>${link("Equal Opportunity and Access", "/access-and-support#equal")}<span>Affirmative action, accommodations and complaints</span></div>
+ <div>${link("Office of Accessibility", "/access-and-support#digital")}<span>Accessible documents and digital services</span></div>
+ <div>${link("Conflict and dispute resolution", "/access-and-support#conflict")}<span>MMB team support and the Office of Collaboration and Dispute Resolution</span></div>
+ </nav>`
+    : "";
+
+  function directoryRows() {
+    const sorted = entries.slice().sort(([a], [b]) => a.localeCompare(b));
+    if (view !== "communities") return `<ul class="rows" id="entries">${rows(sorted)}</ul>`;
+    const featured = (row: string[]) => Object.hasOwn(communityFeatures, row[2]);
+    const primary = sorted.filter(featured);
+    const other = sorted.filter(row => !featured(row));
+    const mainLinks = primary.map(([title, url, id]) => {
+      const data = communityFeatures[id as keyof typeof communityFeatures];
+      return `<li data-key="${esc(id)}"><a href="${href(url)}"><strong>${esc(title)}</strong><span>${esc(data.reason)}</span></a></li>`;
+    }).join("");
+    return `<div id="entries">
+      <div id="primary-briefs"><h3>Featured community briefs</h3>
+      <p class="note">Start with a service question or search all ${sorted.length} briefs by community name. The featured set reflects learning priorities, not enrollment size.</p>
+      <ul class="rows feature-rows">${mainLinks}</ul></div>
+      ${other.length ? `<details id="more-briefs"><summary>${other.length} more community briefs</summary><ul class="rows">${rows(other)}</ul></details>` : ""}
+    </div>`;
+  }
   const catalog = directory
     ? `<section class="section" id="directory" tabindex="-1">
  <h2>${view === "areas" ? "Administrations, offices and divisions" : view === "topics" ? "Topics A–Z" : "Community briefs"}</h2>
- ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For Tribal relations and consultation, we defer to the Office of Indian Affairs and the responsible Department of Human Services offices.</p>' : link("Look up a term in the glossary", "/glossary")}
+ ${view === "areas" ? '<p class="note">Search by name or responsibility, such as housing, licensing or data practices.</p>' : view === "communities" ? '<p class="note">For guidance about Tribal Nations, contact the Office of Indian Policy or the ADSA Tribal Collective.</p>' : link("Look up a term in the glossary", "/glossary")}
  <label for="filter">${view === "areas" ? "Find an area" : view === "topics" ? "Find a topic" : "Find a community"}</label><input id="filter" type="search" aria-describedby="filter-note" placeholder="${view === "areas" ? "Try housing" : view === "topics" ? "Try language access" : "Try Somali"}">
  <p class="note" id="filter-note">${privateText}</p><p role="status" id="matches"></p>
- <ul class="rows" id="entries">${rows(entries.sort(([a], [b]) => a.localeCompare(b)))}</ul></section>`
+ ${directoryRows()}</section>`
     : "";
   const programs = hub.programs?.length
-    ? `<section class="section" id="programs"><h2>Program areas</h2><ul class="rows">${rows(hub.programs)}</ul></section>`
+    ? `<section class="section" id="programs"><h2>Program areas</h2><p><a href="/program/model#decision-use">Work through a service or workplace decision</a></p><ul class="rows">${rows(hub.programs)}</ul></section>`
     : "";
   // "More ways in" (blueprint move 4): front doors that gather existing resources, listed under the cards.
   const waysIn = hub.waysIn?.length
     ? `<section class="section" id="ways-in"><h2>More ways in</h2><ul class="rows">${rows(hub.waysIn)}</ul></section>`
     : "";
+  const programFinder = view === "work" && !portable ? `<section id="program-finder" class="section">
+ <h2>Find a program or work situation</h2>
+ <form method="get" action="/work/programs" style="display:flex;flex-wrap:wrap;align-items:end;gap:1rem">
+ <label style="flex:1 1 16em;min-width:0">Related area<select name="group" style="display:block;width:100%;padding:.6em;font:inherit;border:1px solid #578096;background:white;border-radius:6px"><option value="">All areas</option>${AREAS.map(a=>'<option>'+esc(a.title)+'</option>').join("")}</select></label>
+ <label style="flex:1 1 18em;min-width:0">Program, issue or measure<input name="q" type="search" maxlength="150" placeholder="Try CADI, retention or a delayed start" style="display:block;width:100%;padding:.6em;font:inherit;border:1px solid #578096;border-radius:6px"></label>
+ <button type="submit" style="background:#14486c;color:white;font:inherit;padding:.62em 1em;border-radius:6px">Show results</button></form>
+ <p><a href="/work/programs?show=programs">87 program areas</a> · <a href="/work/programs?show=situations">12 work situations</a> · <a href="/work/equity-data">Equity data and dashboards</a></p></section>` : "";
   const roles =
     view === "work"
       ? `<section class="section" id="roles"><h2>Choose a role</h2><ul class="rows">${rows(JOB_FAMILIES.map((f) => [f.title, "/work?family=" + f.id]))}</ul></section>`
@@ -224,14 +263,17 @@ export function render(view: View, options: Options = {}) {
   const tasks =
     view === "home"
       ? `<section class="section" id="tasks" tabindex="-1"><h2>What are you working on?</h2>${taskRows(rows, [
+            ["Apply Minnesota’s Olmstead Plan", "/olmstead"],
+            ["Find a DHS program or partner", "/dsd-operations"],
+            ["Follow a decision through to its outcome", "/program/model#decision-use"],
             ["Plan a community meeting", "/minnesota-communities/prepare"],
             ["Write a notice", "/practice/plain-language"],
             ["Support my team", paths.leadership],
-            ["Review a decision for equity", "/learn/equity-toolkit"],
+            ["Review a decision for equity", "/learn/equity-toolkit#analysis-1"],
             ["Find learning for my role", paths.work],
             ["Ask a question", "/ask"],
             ["Start a new role", "/onboarding"],
-            ["Read the introduction", "/program-introduction"],
+            ["Read the full program introduction", "/program-introduction#introduction-help"],
             ["Find a planning tool", "/learn/tools"],
             ["Prepare for a conversation", "/culture-navigator"],
             ["Check the DHS Culture Calendar", "/calendar"],
@@ -244,25 +286,47 @@ export function render(view: View, options: Options = {}) {
       ? `<section class="section" id="library-search"><form method="get" action="${portable ? original : ""}/library" role="search">
  <label for="query">Search the full Library</label><div class="flow"><input id="query" name="q" type="search" required maxlength="180" aria-describedby="query-note"><button class="primary">Search</button></div><p class="note" id="query-note">${privateText}</p></form></section>`
       : "";
-  const cards = hub.cards.length || view === "home"
-    ? `<section class="section" aria-labelledby="group">
- <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">Saved<span id="saved-count"></span></button></div>
- ${view === "home" ? '<p class="section-note">One pick from each part of the program, new every Monday.</p>' : ""}
- <div class="tiles">${view === "home" ? sectionTiles(portable) : hub.cards
+  const cardTiles = (items: typeof hub.cards) => items
    .map(
      ([title, description, url, image]) => `<article class="tile">
  <img alt="" src="/essentials/${image}-small.avif" srcset="${tileSet(image)}" sizes="(max-width: 39rem) 92vw, (max-width: 66rem) 46vw, 23vw" loading="lazy" decoding="async" width="400" height="216">
  <button class="pin text-button" aria-pressed="false" data-save="${href(url)}" data-label="${esc(title)}" aria-label="Save ${esc(title)}">Save</button>
  <div class="tile-body"><h3><a href="${href(url)}">${esc(title)}</a></h3><p>${esc(description)}</p></div></article>`,
    )
-   .join("")}</div></section>${waysIn}`
+   .join("");
+  // Keep the primary choices in the same card list used by search and Saved.
+  const learningCards = hub.featured ?? [];
+  const learnHome = view === "learn" ? `<section class="section" aria-labelledby="group">
+    <div class="section-heading"><h2 id="group">${esc(hub.group)}</h2><button type="button" data-open="saved" class="saved-link">Saved<span id="saved-count"></span></button></div>
+    <div class="tiles learning-start">${cardTiles(learningCards)}</div>
+    <details class="section"><summary>Reflections and job aids (${collections.practices.length})</summary>
+      <ul class="rows">${rows(collections.practices.map(p => [p.question, "/r/" + p.slug]))}</ul>
+    </details>
+    <details class="section"><summary>More courses and learning paths</summary>
+      <div class="tiles">${cardTiles(hub.cards)}</div>
+    </details>
+    <details class="section"><summary>Practice with a workplace example</summary>
+      ${guidedVideo(view, href(paths.communities), portable)}${application(view, false, href, esc)}
+    </details>
+  </section>` : "";
+  const cards = hub.cards.length || view === "home"
+    ? `<section class="section" aria-labelledby="group">
+ <div class="section-heading"><h2 id="group">${hub.group}</h2><button type="button" data-open="saved" class="saved-link">Saved<span id="saved-count"></span></button></div>
+ <div class="tiles">${view === "home" ? sectionTiles(portable) : cardTiles(hub.cards)}</div></section>${waysIn}`
     : "";
-  const navPath = (key: View) => paths[key] + (key === "communities" ? "#directory" : "");
+  const navPath = (key: View) => {
+    if (key === "workplace") return "/learn/workplace-practice";
+    if (key === "communities") return paths.communities + "#welcome";
+    if (key === "leadership") return paths.leadership + "?full=1#leadership-overview";
+    return paths[key];
+  };
   const menu = dialog(
     "program-menu",
     "Menu",
     `<nav aria-label="Program"><ul class="results">${rows([
       ...navigation.map(([key, label]) => [label, navPath(key)]),
+      ["Data and dashboards", "/work/equity-data"],
+      ["Browse the community briefs", paths.communities + "#directory"],
       ["Begin with equity", paths.start],
       ["Navigator", "/culture-navigator"],
       ["Audio library", "/audio-library"],
@@ -276,10 +340,15 @@ export function render(view: View, options: Options = {}) {
   );
   const resources = [
     ...views.map((k) => [hubs[k].title, navPath(k)]),
-    ...views.flatMap((k) => hubs[k].cards.map(([title, , u]) => [title, u])),
+    ...views.flatMap((k) => [...(hubs[k].featured ?? []), ...hubs[k].cards].map(([title, , u]) => [title, u])),
+    ...picksThisWeek("dhs").map(({pick}) => [pick.title, pick.href]),
     ...reference,
     ...recordings,
     ...officeLinks,
+    ["Language access, LEP, translation, interpreters and CLAS", "/access-and-support#language"],
+    ["Equal Opportunity and Access, EOAD, affirmative action, accommodations and reporting", "/access-and-support#equal"],
+    ["Office of Accessibility and digital documents", "/access-and-support#digital"],
+    ["Conflict resolution, EAP and the Office of Collaboration and Dispute Resolution", "/access-and-support#conflict"],
     ...topics.map((t) => [t.label, "/topics/" + t.id]),
     ...communities.map((c) => [c.title, "/minnesota-communities/" + c.id]),
   ];
@@ -343,22 +412,27 @@ export function render(view: View, options: Options = {}) {
  <a class="tool ask-link" href="${href("/ask")}">Ask</a>
  <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DHS" aria-haspopup="dialog">Search</a>
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
-  <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
+  <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `${key === "work" ? `<a class="data-hub-link" href="${href("/work/equity-data")}">Data and dashboards</a>` : ""}<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
  <img class="team-photo" ${portable ? `src="${TEAM_PHOTO}"` : `src="${esc(posterUrl(TEAM_PHOTO))}" srcset="${esc(resizedSet(TEAM_PHOTO))}" sizes="(max-width: 820px) 100vw, 60vw"`} width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
- <div class="program-title"><h1>${esc(hub.title)}</h1>
+ <div class="program-title">
+ <span class="program-unit">${esc(hub.section)}</span>
+ <h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, practice and act.</p>
  <p>Use practical tools to bring equity into your work with colleagues and Minnesotans.</p>
- <div class="welcome-actions"><a class="primary" href="${href(target)}">${cta}</a>
- <p class="intro-link"><a href="${href("/program-introduction")}">Read the introduction</a></p></div>
+ <div class="welcome-actions">
+   <a class="primary watch-welcome" href="${href("/program-introduction#watch")}">Watch the program welcome <span class="film-length">${length}</span></a>
+   <a href="${href(target)}">${cta}</a>
+ </div>
 </div>
  </section>` : view === "inside" ? insideWelcome : `<div class="banner"><div class="wrap hero">
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
- <p>${esc(hub.lead)}</p><a class="primary" href="${href(target)}">${cta}</a>${goalsLine(view, "dhs", href, esc)}</div>
+ <p>${esc(hub.lead)}</p><a class="primary" href="${href(target)}">${cta}</a>${view === "leadership" ? '<p><a href="'+href("/learn/leadership?full=1&watch=styles#leadership-overview")+'">Choosing how to lead</a> · <a href="'+href("/learn/leadership?full=1#styles")+'">Explore all 16 styles</a></p>' : ""}${goalsLine(view, "dhs", href, esc)}</div>
  <div class="picture"><img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}"></div>
  </div></div>`}
- <div class="wrap content">${tasks}${view === "home" && !portable ? '<div id="personal-welcome" data-private></div>' : ""}${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, false, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, false, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dhs", href, esc) : ""}${briefGoals(view, false, href, esc)}${view !== "practice" && view !== "communities" ? application(view, false, href, esc) : ""}
+ <div class="wrap content">${accessPanel}${programFinder}${view === "learn" ? learnHome : `${view === "home" && !portable ? '<div id="personal-welcome" data-private></div>' : ""}${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, false, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, false, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dhs", href, esc) : ""}${tasks}${briefGoals(view, false, href, esc)}${view !== "practice" && view !== "communities" ? application(view, false, href, esc) : ""}`}
+ ${hubConnections[view] ? "<aside class=\"section\" aria-label=\"Apply this to your work\"><p>" + esc(hubConnections[view][1]) + " " + link("Explore this example",seeCase(hubConnections[view][0])) + "</p></aside>" : ""}
  <section class="ask-panel" aria-labelledby="prompt-title">
  <div><h2 id="prompt-title">Ask about this page</h2><p>“${esc(questions[view])}”</p>
  <p class="note">Edit this question or write your own before sending.</p></div>
@@ -370,7 +444,7 @@ export function render(view: View, options: Options = {}) {
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div></div></footer>
  ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
- </body></html>`;
+ <script defer src="/pac-files.js"></script></body></html>`;
 }
 
 const guides: Partial<Record<View | "decision" | "assessment",string>> = {

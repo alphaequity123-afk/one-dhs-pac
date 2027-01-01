@@ -72,6 +72,7 @@ export function StartingPoint({ decision, family, program, full = false, firstAr
           {" "}<Link href={result.lesson}>{COPY.lessonFirst}</Link>
         </p>
       </>}
+      <p><a href={"/learn/equity-toolkit/resources?example="+result.decisionKind.id+"#situations"}>Compare two approaches in a DHS practice example</a></p>
       {result.note ? <p className="meta">{result.note}</p> : null}
       <details>
         <summary>{COPY.whySummary}</summary>

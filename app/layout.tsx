@@ -1,3 +1,4 @@
+import { PracticeConnection } from "@/components/practice-connection";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./unified.css";
@@ -30,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return <html lang="en">
     <body data-program={unit.id}><BrowserPrivacy unit={unit.id}><PlaceKeeper unit={unit.id} /><VisitCount />
       <SiteHeader owner={owner} short={unit.short} name={unit.name} />
-      <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}<PageCopy /><PageAsk /></main>
+      <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}<PracticeConnection /><PageCopy /><PageAsk /></main>
       <QualityFeedback />
       <LinkHints />
       <SiteFooter unit={unit.id === "dsd" ? "dsd" : "dhs"} name={unit.name} description={unit.description} />

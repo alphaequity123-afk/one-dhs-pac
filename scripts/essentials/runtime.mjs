@@ -9,7 +9,7 @@ import {
   statSync,
   readdirSync,
 } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, resolve } from "node:path";
 
 import { verifyMedia } from "./preserve.mjs";
 
@@ -29,10 +29,12 @@ mkdirSync(join(target, standalone), { recursive: true });
 function stage(source, name = source) {
   cpSync(source, join(target, name), {
     recursive: true,
-    verbatimSymlinks: true,
+    // Windows dev machines can read the standalone junctions without creating privileged symlinks.
+    dereference: process.platform === "win32",
+    verbatimSymlinks: process.platform !== "win32",
     filter: (p) => {
       // Omit the intermediate editorial snapshot. The final import and canonical sources ship intact.
-      const local = relative(source, p);
+      const local = relative(source, p).replaceAll("\\", "/");
       return (
         local !== "kb/resources.before-workplace-review.jsonl" &&
         !local.split("/").some((segment) => segment.startsWith(".env"))
@@ -42,6 +44,7 @@ function stage(source, name = source) {
 }
 for (const path of [
   "package.json",
+  "shared-content.json",
   "live-relay.cjs",
   "data",
   "lib",
@@ -54,8 +57,13 @@ for (const pkg of ["ws", "postgres", "zod"]) stage("node_modules/" + pkg);
 for (const path of [".next", "server.js", "node_modules", "package.json"])
   stage(join(standalone, path));
 stage("public", join(standalone, "public"));
-symlinkSync("../../data", join(target, standalone, "data"), "dir");
-symlinkSync(".next/standalone/public", join(target, "public"), "dir");
+if (process.platform === "win32") {
+  symlinkSync(resolve(target, "data"), join(target, standalone, "data"), "junction");
+  symlinkSync(resolve(target, standalone, "public"), join(target, "public"), "junction");
+} else {
+  symlinkSync("../../data", join(target, standalone, "data"), "dir");
+  symlinkSync(".next/standalone/public", join(target, "public"), "dir");
+}
 
 verifyMedia(target);
 

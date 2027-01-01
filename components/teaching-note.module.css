@@ -1,0 +1,19 @@
+.note {
+  max-inline-size: 68ch;
+  margin-block: 1rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+.note .meaning { margin-block: .5rem; }
+.note > details { margin-block: .25rem; padding: 0; border: 0; background: transparent; }
+.note > details > summary {
+  box-sizing: border-box;
+  min-block-size: 44px;
+  padding-block: .65rem;
+  font-weight: 600;
+  color: var(--r-navy, #003865);
+  cursor: pointer;
+}
+.note > details > summary:focus-visible { outline: 3px solid currentColor; outline-offset: -2px; }
+.note > details[open] { border-inline-start: .2rem solid #008c95; padding: 0 1rem .6rem; }
+.note > details[open] > p:last-child { margin-block-end: .2rem; }
+@media print { .note > details:not([open]) { display: none; } }

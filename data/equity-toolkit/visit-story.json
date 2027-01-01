@@ -1,0 +1,669 @@
+[
+  {
+    "slug": "the-call",
+    "label": "A call after work",
+    "phase": "Ruth’s call",
+    "paras": [
+      "“Would you check Thursday for me?”",
+      "It’s Thursday evening. Ruth is standing at the kitchen counter with the phone in one hand and her calendar open in front of her. There’s a little star beside next Thursday. That’s the afternoon her grandson is reading his own story at the library. She promised him she’d be in the front row.",
+      "There’s just one problem. That’s when her county visit is scheduled. She’s asked to move the visit to Wednesday. Now she wants to be sure the change went through.",
+      "Alex takes the call at the county. He can see that Ruth sent a request. He can’t tell her whether anybody has moved the visit.",
+      "Ruth and Alex are part of a practice story. Imagine you’re the person looking at the proposal to put these requests online. There’s a sentence in the draft that says, “Families will get an answer sooner.”",
+      "I’d like to spend a little time with you on that word, answer. What would Ruth need to hear before she could put her calendar away?",
+      "That’s a good place to begin with the State of Minnesota Equity Analysis Tool. As we go, you’ll have a chance to decide what you’d do, hear another perspective, and try a different approach."
+    ],
+    "ask": "What can Alex tell Ruth today?",
+    "choices": [
+      [
+        "“Your request came through.”",
+        "That settles one worry. Ruth still has to leave both afternoons open."
+      ],
+      [
+        "“I can see your request. I’ll check the date and call you by noon tomorrow.”",
+        "Ruth knows what’s still open, who’s checking and when she’ll hear back. Alex needs a way to keep that promise."
+      ]
+    ],
+    "note": "A request came in. A visit still needs a confirmed date.",
+    "page": 4,
+    "state": "A useful starting point is a proposal you can still change. Name the people it affects and the result they want. The six steps in the DHS course offer one way to work through the state guide’s questions.",
+    "related": [
+      {
+        "n": 1,
+        "title": "What the Toolkit is For"
+      },
+      {
+        "n": 2,
+        "title": "How an Analysis Turns into a Cover Sheet"
+      }
+    ],
+    "lesson": {
+      "duration": 69.2,
+      "file": "/equity-visit/the-call.mp3",
+      "track": "/equity-visit/the-call.vtt",
+      "scenes": [
+        {
+          "at": 0,
+          "text": "“Would you check Thursday for me?”",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 10.268,
+          "text": "Ruth’s Thursday",
+          "image": "/images/leading-others/scenes/ic-3-2.4k.webp",
+          "alt": "A phone and an open calendar sit on the table next to a cup of coffee."
+        },
+        {
+          "at": 24.894,
+          "text": "Could the visit move to Wednesday?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 33.188,
+          "text": "Ruth sent the request. Has the date changed?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 39.886,
+          "text": "A proposal to take requests online",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-02.jpg",
+          "alt": "Two colleagues work through a document together."
+        },
+        {
+          "at": 50.655,
+          "text": "What would Ruth need to hear?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 57.585,
+          "text": "State of Minnesota Equity Analysis Tool",
+          "image": "",
+          "alt": ""
+        }
+      ]
+    }
+  },
+  {
+    "slug": "the-table",
+    "label": "An empty seat",
+    "phase": "Before you begin",
+    "paras": [
+      "Here’s where I’d start. Who could tell us what happens between Alex answering that call and Ruth getting a date she can count on?",
+      "Imagine looking around the table. There’s a program manager, a policy analyst and someone who knows what the new form can do. Each has a piece of the answer. Who would you bring in next?",
+      "I’d like to hear from the person who books the visit. I’d also ask Ruth how she wants to take part. She might prefer a short phone conversation to an afternoon meeting. And she may know exactly where we should start.",
+      "That’s what “Nothing about us without us” means here. Ruth can help decide what a useful answer looks like while the proposal is still open. She can also tell us where we’ve misunderstood her.",
+      "Maybe you’re the only person asked to read a draft this afternoon. You can still write a question in the margin. Who has tried this, and what did they ask us to change?"
+    ],
+    "ask": "Who could challenge the first draft?",
+    "choices": [
+      [
+        "The person who schedules visits",
+        "They can trace where the request waits and who has authority to confirm a date."
+      ],
+      [
+        "Someone who changes visits by phone",
+        "They can show what an acknowledgment leaves unresolved and suggest how they’d like to hear back."
+      ]
+    ],
+    "note": "Ask people who request visits and the people who confirm them before settling on a design.",
+    "page": 1,
+    "state": "As you prepare, consider the experience you bring and the perspectives you still need. You can begin that reflection on your own. People affected by the proposal can help you rethink it.",
+    "related": [
+      {
+        "n": 3,
+        "title": "Preparation: The Team and What It Can't See"
+      }
+    ],
+    "lesson": {
+      "duration": 54.408,
+      "file": "/equity-visit/the-table.mp3",
+      "track": "/equity-visit/the-table.vtt",
+      "scenes": [
+        {
+          "at": 0,
+          "text": "Who knows what happens after the call?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 9.454,
+          "text": "Who could help shape the plan?",
+          "image": "/images/covers/catalog/dc-l14-disability-justice-and-intersectionality.webp",
+          "alt": "A woman in a wheelchair shares an idea with colleagues seated in a circle."
+        },
+        {
+          "at": 22.877,
+          "text": "How would Ruth like to take part?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 33.987,
+          "text": "Nothing about us without us",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-14.jpg",
+          "alt": "A presenter leads a team discussion. The whiteboard says: Nothing about us without us."
+        },
+        {
+          "at": 44.248,
+          "text": "Whose advice changed the draft?",
+          "image": "",
+          "alt": ""
+        }
+      ]
+    }
+  },
+  {
+    "slug": "outcome",
+    "label": "A date to count on",
+    "phase": "Step 1 · Desired results",
+    "paras": [
+      "Now take another look at that sentence. “Families will get an answer sooner.” Suppose the form sends Ruth a receipt in ten seconds. Have we kept our promise?",
+      "Try finishing this thought in your own words. A person who asks to change a visit should be able to…",
+      "I’d finish it this way. They should know which day to expect someone, or when they’ll hear back if the date is still open. And they should get that answer in a way they can use.",
+      "That’s a result you can look for. It gives Alex something useful, too. He can point to a request that’s waiting for a scheduler and see when he owes somebody a call.",
+      "An equity lens means asking who can count on that result today, who has a harder time getting it, and what we can change about the way the work is done."
+    ],
+    "ask": "Which measure would you put next to that promise?",
+    "choices": [
+      [
+        "Time until the form sends a receipt",
+        "Useful for testing the form. A quick receipt can still be followed by days of uncertainty."
+      ],
+      [
+        "Time until the person knows the date",
+        "Use the first request as the starting point. Keep unresolved requests visible so the longest waits count too."
+      ]
+    ],
+    "note": "Measure time from the first request to a usable answer. Keep track of open requests.",
+    "page": 4,
+    "state": "In the state guide, impact starts with a specific change. A receipt measures one part of the process. A confirmed visit tells you whether it worked for Ruth.",
+    "related": [
+      {
+        "n": 4,
+        "title": "Step 1: Set Desired Results and Outcomes"
+      }
+    ],
+    "lesson": {
+      "duration": 48.002,
+      "file": "/equity-visit/outcome.mp3",
+      "track": "/equity-visit/outcome.vtt",
+      "scenes": [
+        {
+          "at": 0,
+          "text": "A receipt in ten seconds",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 10.959,
+          "text": "A person should be able to…",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 20.498,
+          "text": "The date, or a time to expect a call",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-04.jpg",
+          "alt": "Two colleagues write a list together at a table."
+        },
+        {
+          "at": 29.9,
+          "text": "Who will call back, and when?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 38.837,
+          "text": "Who can count on that result today?",
+          "image": "",
+          "alt": ""
+        }
+      ]
+    }
+  },
+  {
+    "slug": "evidence",
+    "label": "The calls we counted",
+    "phase": "Step 2 · Evidence",
+    "paras": [
+      "Let’s look at the figures in this practice example. Across the state, most requests could come in online. In three Greater Minnesota counties, nearly half still come in by phone.",
+      "One more detail. Calls with an interpreter take about twice as long. What would you want to know before you explained that difference?",
+      "Alex says, “Our clock starts over every time I transfer somebody.” For Ruth, the wait began the first time she called.",
+      "I’d want to follow a few requests all the way through, including the ones that never got a date. Where was the time spent? Waiting to connect? Repeating the question? Waiting for the calendar to change?",
+      "Take care with small groups. If publishing a count could identify a person, protect their privacy and find another way to understand what happened. A blank space in a report can still be a good reason to ask a question."
+    ],
+    "ask": "What would you ask the analyst to look at?",
+    "choices": [
+      [
+        "Average length of each call",
+        "Shorter calls can hide repeat calls and transfers. Compare the time a person actually spends waiting."
+      ],
+      [
+        "The whole request, including the handoffs",
+        "Trace a request across calls and channels. Record what the data leaves out before drawing a conclusion."
+      ]
+    ],
+    "note": "Look across counties and contact methods. Test what could explain a difference before assigning a cause.",
+    "page": 7,
+    "state": "The evidence questions invite you to check who is represented in the data, how outcomes differ across groups and how the findings change your recommendation.",
+    "related": [
+      {
+        "n": 5,
+        "title": "Step 2: Data"
+      }
+    ],
+    "lesson": {
+      "duration": 54.199,
+      "file": "/equity-visit/evidence.mp3",
+      "track": "/equity-visit/evidence.vtt",
+      "scenes": [
+        {
+          "at": 0,
+          "text": "Whose wait is missing?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 4.521,
+          "text": "Nearly half still call in three counties",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-05.jpg",
+          "alt": "A presenter points to bar charts on a screen while two colleagues take notes."
+        },
+        {
+          "at": 12.933,
+          "text": "What could explain a longer call?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 22.435,
+          "text": "The clock starts over at every transfer.",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 29.841,
+          "text": "Where did the time go?",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-10.jpg",
+          "alt": "Two colleagues review notes together at a desk."
+        },
+        {
+          "at": 40.849,
+          "text": "Protect privacy. Keep asking questions.",
+          "image": "",
+          "alt": ""
+        }
+      ]
+    }
+  },
+  {
+    "slug": "engagement",
+    "label": "What Sam heard",
+    "phase": "Step 3 · Community engagement",
+    "paras": [
+      "Sam works evenings. He’s been hoping for a way to request a visit when he gets home. He also uses a screen reader.",
+      "Listen to what he says after trying the form. “I heard ‘submitted.’ Now what? If you’re going to call me, can I tell you when I’m awake?”",
+      "Sam likes the online option. He’s just given us two ways to make it more useful. Tell him what happens next, and give him a say in when somebody calls.",
+      "That’s one way to understand intersectionality. Sam’s work schedule and the way he uses technology come together in the same moment. Looking at either one alone would have missed part of his experience.",
+      "Earlier, the program held a lunchtime conversation with county supervisors. Think about who had a say in setting the agenda. If the same invitation list keeps leaving out communities of color, who could help change how those invitations are made? Part of anti-racism in this work is noticing whose advice has counted in the past and making sure people who were left out can influence what happens next.",
+      "A community brief can help you prepare. Leave room for the person you meet to surprise you."
+    ],
+    "ask": "What could Sam influence before the form goes live?",
+    "choices": [
+      [
+        "Invite him to review the finished instructions",
+        "He can flag wording. It may already be too late to add the callback choice he needs."
+      ],
+      [
+        "Ask him to try two versions and suggest a third",
+        "He can test the confirmation in context. Tell him which suggestions went into the next version and ask what still gets in the way."
+      ]
+    ],
+    "note": "Let people choose a callback window and hear what happens next. Check the revised form with people who will use it.",
+    "page": 5,
+    "state": "Partner engagement starts while people can still influence the choice. Consider who should be involved, how to hear from them and what access needs to be in place. Check the applicable process for work involving Tribal Nations.",
+    "related": [
+      {
+        "n": 6,
+        "title": "Step 3: Engaging Communities"
+      }
+    ],
+    "lesson": {
+      "duration": 66.392,
+      "file": "/equity-visit/engagement.mp3",
+      "track": "/equity-visit/engagement.vtt",
+      "scenes": [
+        {
+          "at": 0,
+          "text": "An evening shift and a screen reader",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 5.322,
+          "text": "Sam tries the form",
+          "image": "/images/covers/catalog/dc-s19-blind-and-low-vision-access.webp",
+          "alt": "A person wearing headphones uses a computer while a colleague stands beside the desk."
+        },
+        {
+          "at": 10.991,
+          "text": "“I heard ‘submitted.’ Now what?”",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 18.66,
+          "text": "When would you like a call?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 27.045,
+          "text": "Intersectionality",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 37.99,
+          "text": "Who helped set the agenda?",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-11.jpg",
+          "alt": "Three colleagues talk around a table."
+        },
+        {
+          "at": 51.143,
+          "text": "Whose advice has counted?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 60.668,
+          "text": "What would you ask next?",
+          "image": "",
+          "alt": ""
+        }
+      ]
+    }
+  },
+  {
+    "slug": "choice",
+    "label": "A choice before launch",
+    "phase": "Step 4 · Benefits and burdens",
+    "paras": [
+      "Here’s the decision that lands on your desk. The online form is ready to test. The proposal would move the people who answer the phones over to processing online requests.",
+      "I can see why that sounds appealing. With more people working through the requests, Sam might get an answer sooner. What happens when Ruth calls?",
+      "You could try scheduled callbacks so people can choose a time. Or keep a staffed line alongside the form. Both take time and money. Which would you try first?",
+      "Take a moment. What would you gain? Where would the extra work go? What would make you change your mind?",
+      "I’d want someone reading your recommendation to understand the tradeoff. And I’d want Ruth and Sam to be able to recognize what they told us in the decision we make."
+    ],
+    "ask": "Which approach would you try first?",
+    "choices": [
+      [
+        "Offer a callback at a time the person chooses",
+        "Sam can plan around his shift. Ruth may miss a return call. Who will help if someone needs an answer sooner?"
+      ],
+      [
+        "Keep a staffed line alongside the online form",
+        "Ruth can reach someone directly. How will you cover evenings and keep online requests moving too?"
+      ]
+    ],
+    "note": "Compare the time people wait, the hours staff can cover and what happens if someone misses a call.",
+    "page": 7,
+    "state": "The state guide asks about barriers to access. Follow each option far enough to see who can complete a request, who waits and which change would address the difference.",
+    "related": [
+      {
+        "n": 7,
+        "title": "Step 4: Benefits and Burdens"
+      },
+      {
+        "n": 8,
+        "title": "Write an Impact Summary Only This Proposal Could Wear"
+      }
+    ],
+    "lesson": {
+      "duration": 47.344,
+      "file": "/equity-visit/choice.mp3",
+      "track": "/equity-visit/choice.vtt",
+      "scenes": [
+        {
+          "at": 0,
+          "text": "What would you recommend?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 4.258,
+          "text": "Preparing the proposal",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-07.jpg",
+          "alt": "Three colleagues compare options together at a table."
+        },
+        {
+          "at": 11.361,
+          "text": "Who gets an answer sooner?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 19.254,
+          "text": "Scheduled callbacks or a staffed line?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 28.578,
+          "text": "What would change your mind?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 38.258,
+          "text": "Would Ruth and Sam recognize their advice?",
+          "image": "",
+          "alt": ""
+        }
+      ]
+    }
+  },
+  {
+    "slug": "plan",
+    "label": "Who can keep the promise?",
+    "phase": "Step 5 · Implementation",
+    "paras": [
+      "Let’s go back to the call Alex owes Ruth on Friday. “Ruth, I promised I’d call by noon. I’m still waiting on Wednesday. When do you need a firm answer?”",
+      "She says, “By three. That’s when I need to arrange my ride.”",
+      "Now you have a piece of information the form never asked for.",
+      "Now look at the staffing plan. The evening schedule calls for two people. Funding covers one. Before anyone announces new hours, what would you do with that gap?",
+      "If you write the proposal, show what each option costs and whose time you’ve counted. If you supervise staff, check the schedule with the people who will cover it. If the change depends on a vendor, ask how they’ll demonstrate that someone using a screen reader can finish the request.",
+      "An equity professional can help you think through what’s still open. Bring the draft while the people making the decision still have choices."
+    ],
+    "ask": "What would you put in the launch plan?",
+    "choices": [
+      [
+        "Publish the hours and work out coverage as requests arrive",
+        "An uncovered hour can turn a promised callback into another wait. Identify backup coverage before listing those hours."
+      ],
+      [
+        "Test the hours you can cover and price the gap",
+        "Name who checks the queue, who calls when plans change and who can approve more coverage. Tell people when the service is available."
+      ]
+    ],
+    "note": "The scheduling lead tests coverage before launch. The budget lead identifies the cost of the missing shift and when a decision is due.",
+    "page": 9,
+    "state": "Consider what the plan costs and which people, skills and time it depends on. Identify who can approve any change. An equity professional can help you check the draft against your area’s process.",
+    "related": [
+      {
+        "n": 9,
+        "title": "Step 5: Implementation"
+      },
+      {
+        "n": 10,
+        "title": "Align with Your Equity Professional, Before the Decision"
+      },
+      {
+        "n": 11,
+        "title": "Make It Last: Funding, Staffing, and Data"
+      }
+    ],
+    "lesson": {
+      "duration": 54.238,
+      "file": "/equity-visit/plan.mp3",
+      "track": "/equity-visit/plan.vtt",
+      "scenes": [
+        {
+          "at": 0,
+          "text": "A call before noon",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 3.059,
+          "text": "Keeping the promise",
+          "image": "/images/4k/covers/generated/ei-understanding-emotions.webp",
+          "alt": "A woman reaches for her desk phone while a colleague listens."
+        },
+        {
+          "at": 11.383,
+          "text": "“By three. That’s when I need to arrange my ride.”",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 18.434,
+          "text": "Two people needed. Funding for one.",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 30.578,
+          "text": "Who can cover the hours?",
+          "image": "/images/leading-others/scenes/lo-43.4k.webp",
+          "alt": "Two staff members compare printed schedules."
+        },
+        {
+          "at": 38.967,
+          "text": "Can someone finish the request?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 45.83,
+          "text": "Bring the draft while there’s still time.",
+          "image": "",
+          "alt": ""
+        }
+      ]
+    }
+  },
+  {
+    "slug": "follow-up",
+    "label": "Back to Thursday",
+    "phase": "Step 6 · Results and follow-up",
+    "paras": [
+      "It’s two forty on Friday. Alex calls. “Ruth, Wednesday is confirmed.” She circles it. The little star stays on Thursday.",
+      "Now let’s look ahead. The county tests the form alongside the phone line. After a month, the first report comes in. Fewer people are calling. What do you make of that?",
+      "It could mean the form is working beautifully. It could also mean someone tried twice and gave up. Before I’d call it a success, I’d want to know who got a date, who was still waiting and who had to start over.",
+      "Imagine the scheduling lead finds that people who miss a callback lose their place. She changes the process so the original request stays open. At the next check, she looks for anyone still having to start again and shares what she learns with the people who helped test it.",
+      "That’s the part of equity analysis I hope you’ll take with you. You can follow a decision all the way to the person who lives with it.",
+      "Think of something you have a hand in. A notice, a budget, a recommendation. Whose experience could change what you write tomorrow?",
+      "And if you’d like another perspective, you can always reach out to your equity professional.",
+      "Now, when I think about Ruth, I picture that front row on Thursday. That’s how I’d want to know whether we got it right."
+    ],
+    "ask": "What would you want to know a month later?",
+    "choices": [
+      [
+        "Did calls go down?",
+        "That tells you how much demand reached the phone line. Ask what people did when a call went unanswered."
+      ],
+      [
+        "Could people count on a date?",
+        "Compare fulfilled and open requests, repeat contacts and time to a confirmed visit. Tell participants when you’ll check again."
+      ]
+    ],
+    "note": "The scheduling lead reviews every month, follows up on unresolved requests and tells participants what changed.",
+    "page": 10,
+    "state": "Connect monitoring with accountability. Identify a time to review results, who can act on them, and how you’ll keep people involved after launch.",
+    "related": [
+      {
+        "n": 12,
+        "title": "Step 6: Accountability, Communication, and Evaluation"
+      },
+      {
+        "n": 13,
+        "title": "Bringing It Together, and Repairing a Miss"
+      },
+      {
+        "n": 14,
+        "title": "Put It Together"
+      }
+    ],
+    "lesson": {
+      "duration": 81.023,
+      "file": "/equity-visit/follow-up.mp3",
+      "track": "/equity-visit/follow-up.vtt",
+      "scenes": [
+        {
+          "at": 0,
+          "text": "Friday, 2:40 p.m.",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 6.222,
+          "text": "“Wednesday is confirmed.”",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 10.751,
+          "text": "A month later, fewer people call.",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 23.322,
+          "text": "Who’s still waiting?",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 34.637,
+          "text": "The request stays open",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-12.jpg",
+          "alt": "Two colleagues look over a page together."
+        },
+        {
+          "at": 48.922,
+          "text": "Follow the decision to the person.",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 55.728,
+          "text": "Whose experience could change your draft?",
+          "image": "/slide-courses/equity-analysis-toolkit/photos/lesson-13.jpg",
+          "alt": "Two colleagues plan next steps together at a table."
+        },
+        {
+          "at": 63.561,
+          "text": "Talk it through with your equity professional.",
+          "image": "",
+          "alt": ""
+        },
+        {
+          "at": 68.169,
+          "text": "A seat in the front row",
+          "image": "/images/leading-others/scenes/ic-3-2.4k.webp",
+          "alt": "A phone and an open calendar sit on the table next to a cup of coffee."
+        },
+        {
+          "at": 77.167,
+          "text": "What would change for the person?",
+          "image": "",
+          "alt": ""
+        }
+      ]
+    }
+  }
+]

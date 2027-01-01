@@ -1,0 +1,33 @@
+.learning-page .focus-start {
+  display: grid; gap: .9rem; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 1.25rem 0;
+}
+.learning-page .focus-start > a {
+  display: grid; align-content: start; gap: .4rem; padding: 1rem 1.2rem; margin: 0;
+  background: #f0f6fa; border-inline-start: 4px solid #007681; color: #173650;
+  border-radius: 0 .65rem .65rem 0; text-decoration: none;
+}
+.learning-page .focus-start > a:nth-child(even) {background:#f1f7f2;border-color:#487438}
+.learning-page .focus-start > a:hover {background:#e0eff4}
+.learning-page .focus-start .focus-title {font-size:1.2rem;color:#003865;text-decoration:underline;text-underline-offset:.19em}
+.learning-page .focus-choices, .shell .focus-choices {border-top: 1px solid #bdceda; margin: .6rem 0; padding: .1rem .3rem;}
+.shell .focus-choices > summary,.focus-results summary {
+  cursor:pointer; padding:.72rem .2rem; color:#003865; font-weight:650;
+}
+.focus-results summary span {font-weight:400;}
+.focus-results label {display:inline-block; vertical-align:middle; margin:0; padding:.65rem .4rem; cursor:pointer;}
+.focus-results > input[type=checkbox] {display:inline-block;vertical-align:middle;width:1.2rem;height:1.2rem; accent-color:#005776;}
+.focus-results > input:not(:checked) ~ ul .focus-description {display:none}
+.learning-page .focus-list {list-style:none; margin:.5rem 0 1.3rem; padding:0}
+.learning-page .focus-list > li {padding:.16rem 0;margin:0;border-top:1px solid #bdceda}
+.focus-list details {margin:0;background:transparent;padding:0;}
+.focus-list details ul {padding:0 0 .7rem 1.45rem}
+.focus-list details li {margin:.35rem 0}
+.focus-list details li a {display:inline-block;padding:.28rem 0}
+.focus-list .focus-row {display:flex;flex-wrap:wrap;align-items:baseline;gap:.12rem 1rem;justify-content:space-between;padding:.72rem .2rem}
+.learning-page .focus-row h3 {margin:0;font-size:1.08rem; font-weight:600;}
+.focus-list .meta {color:#415e70}
+.shell .quick-use {max-width:72ch;margin:1.5rem 0 1.8rem;border-inline-start:4px solid #287654;padding-left:1.25rem}
+.shell .quick-use h2,.shell .quick-use h3 {color:#003865;margin:1.3rem 0 .35rem;}
+@media(max-width: 42rem){.learning-page .focus-start{grid-template-columns:1fr}.learning-page .focus-row h3{width:100%}}
+@media print {.focus-results > input:not(:checked) ~ ul .focus-description {display:block}.focus-results > label,.focus-results > input[type=checkbox]{display:none}}
+

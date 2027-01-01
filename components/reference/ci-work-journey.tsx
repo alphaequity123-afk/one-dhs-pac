@@ -23,7 +23,7 @@ const ownCulture: Step = {
     "If you lead people, ask newcomers what you have stopped noticing. Being told to speak openly and directly is itself one culture's habit.",
   ],
 
-  resourceIds: ["/minnesota-communities/american", "/minnesota-communities/minnesota", "/minnesota-communities/european-american", "/learn/intercultural/curriculum"],
+  resourceIds: ["/minnesota-communities/american", "/minnesota-communities/minnesota", "/learn/intercultural/curriculum"],
 };
 
 const drive = (path: Path): Step => ({

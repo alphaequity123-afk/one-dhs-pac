@@ -43,7 +43,8 @@ import { TRAININGS } from "../../lib/trainings/catalog.generated.ts";
 import { developmentResources } from "../../lib/kb/development-resources.ts";
 import { trainingResources } from "../../lib/kb/training-resources.ts";
 import { leadershipResources } from "../../lib/kb/leadership-resources.ts";
-import { addedPolicyResources, type OutreachPolicy } from "../../lib/kb/added-policies.ts";
+import { currentPlanText } from "./plan-references.ts";
+import { policyBody, addedPolicyResources, type OutreachPolicy } from "../../lib/kb/added-policies.ts";
 import { withAddedPackCourses, type AddedPackSnapshot } from "../../lib/kb/added-pack-courses.ts";
 import { authoredPackCourses } from "../../lib/kb/authored-courses.ts";
 
@@ -304,8 +305,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const unnamed = ownerless.filter((resource, i) => JSON.stringify(resource) !== JSON.stringify(keywordless[i])).length;
   // Owner rule (2026-12-21): the statutory case management working group is never named by its formal name or
   // acronym; slugs and web addresses keep their spelling so links still work.
-  const finalized = ownerless.map(resource => ({ ...resource, title: neutralWorkingGroupName(resource.title), summary: neutralWorkingGroupName(resource.summary), body: neutralWorkingGroupName(resource.body) }));
-  const neutralGroup = finalized.filter((resource, i) => JSON.stringify(resource) !== JSON.stringify(ownerless[i])).length;
+  const plan = outreachPolicies.find(p=>p.id==="minnesota-olmstead-plan-2026");
+  const updated = ownerless.map(r=>plan && r.slug==="minnesota-s-olmstead-plan-2026-putting-the-promise-of-olmstead-into-practice-pol"?{...r,title:plan.title+" (policy summary)",summary:plan.summary,body:policyBody(plan)}:r.body.includes("768001")?{...r,body:currentPlanText(r.body)}:r);
+  const finalized = updated.map(resource => ({ ...resource, title: neutralWorkingGroupName(resource.title), summary: neutralWorkingGroupName(resource.summary), body: neutralWorkingGroupName(resource.body) }));
+  const neutralGroup = finalized.filter((resource, i) => JSON.stringify(resource) !== JSON.stringify(updated[i])).length;
   writeFileSync(outPath, finalized.map(r => JSON.stringify(r)).join("\n") + "\n");
   const count = (pred: (r: ImportResource) => boolean) => finalized.filter(pred).length;
   console.log(JSON.stringify({

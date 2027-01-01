@@ -1,17 +1,4 @@
-/**
- * The landing page's cards (owner, 2026-12-21): one card for each section of the application, each showing that
- * section's pick for the week, so staff and leaders alike can see that every part of the program is there for them
- * and no one section becomes the whole program. Each card names its section and, in one plain line, who it helps.
- *
- * The picks change once a week, on Monday in Minnesota, and never on a timer: a card that moves by itself is easy to
- * miss and hard to use with a screen reader. Order (owner, 2026-12-21): what the application is for comes first, so the
- * top row is Leadership, Amplify Equity (what we celebrate), Communities and the Equity Analysis Toolkit, so growth and
- * celebration sit beside the practical work and nothing important is buried. The week of 2026-12-21 shows the first pick of every section.
- *
- * To change a pick, edit the list. Every pick needs a page that exists on the site it is shown on. `image` is either a
- * picture from public/essentials (a key such as "plan", shown as decoration beside the words) or a path under /images,
- * which then needs alt text that describes it. A pick may carry its own picture only if no section uses it.
- */
+/** The agency keeps four destinations in the same place. The division's weekly picks are independent. */
 import { paths } from "./content.ts";
 
 export type Unit = "dsd" | "dhs";
@@ -30,22 +17,43 @@ export type Section = {
   picks: Pick[];
 };
 
-const course = (unit: Unit): Pick =>
-  unit === "dsd"
-    ? {
-        title: "Equity in Practice",
-        short:
-          "An e-learning course on using the Equity Policy and Toolkit in everyday decisions.",
-        href: "/learn/equity-in-practice/course",
-      }
-    : {
-        title: "Equity Analysis Toolkit: the e-learning course",
-        short:
-          "An e-learning course on using evidence and people’s experiences in decisions.",
-        href: "/courses/dhs-equity-analysis-toolkit",
-      };
+const agencyFeatures: Section[] = [
+  {
+    name: "Communities", image: "community", who: "For anyone working with Minnesotans",
+    picks: [{
+      title: "Minnesota Communities",
+      short: "Explore twelve service examples and search the full collection of Minnesota community briefs.",
+      href: paths.communities + "#welcome",
+    }],
+  },
+  {
+    name: "Practice", image: "plan", who: "For anyone reviewing a decision",
+    picks: [{
+      title: "DHS Equity Analysis Toolkit",
+      short: "Consider who a decision affects and what could make access fairer.",
+      href: "/learn/equity-toolkit/resources#overview",
+    }],
+  },
+  {
+    name: "Workplace", image: "group", who: "For staff and supervisors",
+    picks: [{
+      title: "Workplace practice",
+      short: "Try a different way to share an opportunity, welcome a colleague or respond to a concern.",
+      href: "/learn/workplace-practice",
+    }],
+  },
+  {
+    name: "Leadership Development", image: "lead", who: "For anyone leading a group",
+    picks: [{
+      title: "Leading for equity",
+      short: "Hear how a decision shapes a team, then compare 16 leadership styles.",
+      href: paths.leadership + "?full=1#leadership-overview",
+    }],
+  },
+];
 
 export function sections(unit: Unit): Section[] {
+  if (unit === "dhs") return agencyFeatures;
   return [
     {
       name: "Leadership",
@@ -71,48 +79,29 @@ export function sections(unit: Unit): Section[] {
         },
       ],
     },
-    unit === "dsd"
-      ? {
-          name: "Amplify Equity",
-          who: "For everyone who makes DSD a better place to work",
-          image: "group",
-          picks: [
-            {
-              title: "Share a win from your team",
-              short: "Read stories from across the division, and add your own.",
-              href: paths.inside,
-            },
-            {
-              title: "Culture Calendar",
-              short:
-                "Celebrate the cultures and observances of the people we work with and serve.",
-              href: "/calendar",
-            },
-            {
-              title: "Gatherings and mentoring",
-              short: "Join a gathering, or find a mentor and grow together.",
-              href: paths.amplify,
-            },
-          ],
-        }
-      : {
-          name: "Celebrate",
-          who: "For everyone who makes DHS a better place to work",
-          image: "group",
-          picks: [
-            {
-              title: "Culture Calendar",
-              short:
-                "Celebrate the cultures and observances of the people we work with and serve.",
-              href: "/calendar",
-            },
-            {
-              title: "Amplify Equity",
-              short: "See how one division shares wins, gathers and mentors.",
-              href: paths.amplify,
-            },
-          ],
+    {
+      name: "Amplify Equity",
+      who: "For everyone who makes DSD a better place to work",
+      image: "group",
+      picks: [
+        {
+          title: "Share a win from your team",
+          short: "Read stories from across the division, and add your own.",
+          href: paths.inside,
         },
+        {
+          title: "Culture Calendar",
+          short:
+            "Celebrate the cultures and observances of the people we work with and serve.",
+          href: "/calendar",
+        },
+        {
+          title: "Gatherings and mentoring",
+          short: "Join a gathering, or find a mentor and grow together.",
+          href: paths.amplify,
+        },
+      ],
+    },
     {
       name: "Communities",
       who: "For anyone who serves Minnesotans",
@@ -121,7 +110,7 @@ export function sections(unit: Unit): Section[] {
         {
           title: "Meet the community briefs",
           short:
-            "Learn about Minnesota’s communities, and find a better question to bring to your work.",
+            "Explore twelve service examples and search the full collection of Minnesota community briefs.",
           href: paths.communities + "#directory",
         },
       ],
@@ -134,7 +123,7 @@ export function sections(unit: Unit): Section[] {
         {
           title: "Equity Analysis Toolkit",
           short: "Check who a decision affects, and how, before you make it.",
-          href: "/learn/equity-toolkit",
+          href: "/learn/equity-toolkit/resources",
         },
         {
           title: "Write a notice people can use",
@@ -148,7 +137,11 @@ export function sections(unit: Unit): Section[] {
       who: "For staff in every role",
       image: "learn",
       picks: [
-        course(unit),
+        {
+          title: "Equity in Practice",
+          short: "An e-learning course on using the Equity Policy and Toolkit in everyday decisions.",
+          href: "/learn/equity-in-practice/course",
+        },
         {
           title: "Person-centered practices in Minnesota",
           short: "Begin with the person’s goals and support informed choice.",
@@ -203,38 +196,16 @@ export function sections(unit: Unit): Section[] {
         },
       ],
     },
-    // One DSD ends with its starting point; One DHS with its directory of administrations and offices.
-    unit === "dsd"
-      ? {
-          name: "Begin with equity",
-          who: "For everyone, and the place to start",
-          image: "research",
-          picks: [
-            {
-              title: "Five values for everyday decisions",
-              short:
-                "See how the values guide the work, with examples you will recognize.",
-              href: paths.start,
-            },
-          ],
-        }
-      : {
-          name: "Across DHS",
-          who: "For finding the right office or partner",
-          image: "board",
-          picks: [
-            {
-              title: "Find an office or division",
-              short: "See what each part of DHS does and where to turn.",
-              href: paths.areas,
-            },
-            {
-              title: "DHS news and providers",
-              short: "Find updates and provider information.",
-              href: "/dhs-updates",
-            },
-          ],
-        },
+    {
+      name: "Begin with equity",
+      who: "For everyone, and the place to start",
+      image: "research",
+      picks: [{
+        title: "Five values for everyday decisions",
+        short: "See how the values guide the work, with examples you will recognize.",
+        href: paths.start,
+      }],
+    },
   ];
 }
 

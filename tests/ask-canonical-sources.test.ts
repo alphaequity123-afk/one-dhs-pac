@@ -69,13 +69,13 @@ beforeEach(() => {
 describe("the canonical register", () => {
   it("lists every community brief once, by the name the program gives it", () => {
     const listed = CANONICAL_SOURCES.filter(source => source.kind === "community-brief" || source.kind === "tribal-guidance");
-    expect(listed).toHaveLength(42);
+    expect(listed).toHaveLength(32);
     expect(listed.map(source => source.id)).toEqual(briefs.items.map(item => item.id));
     for (const item of briefs.items) expect(canonicalSourceForSlug(item.id)?.title).toBe(item.title);
   });
-  it("includes the policy, the toolkit, the Tribal Nations guidance, the framework and the program charter", () => {
+  it("includes the policy, the toolkit, the framework and the program charter", () => {
     const ids = CANONICAL_SOURCES.map(source => source.id);
-    for (const id of ["dhs-equity-policy", "equity-analysis-toolkit", "community-tribal-nations", "understanding-into-action", "program-charter", "workplace-water-reflection"]) expect(ids).toContain(id);
+    for (const id of ["dhs-equity-policy", "equity-analysis-toolkit", "understanding-into-action", "program-charter", "workplace-water-reflection"]) expect(ids).toContain(id);
     expect(canonicalSourceForSlug(DHS_EQUITY_POLICY_SLUG)?.id).toBe("dhs-equity-policy");
     expect(canonicalSourceForSlug("dhs-equity-analysis-toolkit--the-eight-step-loop")?.id).toBe("equity-analysis-toolkit");
     expect(canonicalSourceForSlug("program-charter-information-and-privacy")?.id).toBe("program-charter");
@@ -126,10 +126,10 @@ describe("naming a canonical source", () => {
     expect(routed("an Indian family")).toEqual(["community-indian"]);
     expect(routed("the Indian brief")).toEqual(["community-indian"]);
     expect(routed("Asian Indian elders")).toEqual(["community-indian"]);
-    expect(routed("American Indian elders")).toEqual(["community-native-american"]);
+    expect(routed("American Indian elders")).toEqual([]);
     expect(routed("Indian Health Service eligibility")).toEqual([]);
-    expect(routed("Who is at the Office of Indian Affairs?")).toEqual(["community-tribal-nations"]);
-    expect(routed("the Indian Child Welfare Act")).toEqual(["community-tribal-nations"]);
+    expect(routed("Who is at the Office of Indian Policy?")).toEqual([]);
+    expect(routed("the Indian Child Welfare Act")).toEqual([]);
   });
   it("does not read American, Minnesota or French as a community without the wording for it", () => {
     for (const question of ["American Sign Language interpreters", "the Americans with Disabilities Act", "Asian American history month", "How does Minnesota fund waivers?", "French fries", "What is the Minnesota Olmstead Plan?", "a Hmong American family"]) {
@@ -139,11 +139,11 @@ describe("naming a canonical source", () => {
     expect(routed("How does American culture shape meetings?")).toEqual(["community-american"]);
     expect(routed("the Minnesota brief")).toEqual(["community-minnesota"]);
     expect(routed("What does Minnesota culture expect in a meeting?")).toEqual(["community-minnesota"]);
-    expect(routed("a French-speaking family")).toEqual(["community-french"]);
-    expect(routed("the French brief")).toEqual(["community-french"]);
-    expect(routed("the Bosnian Minnesota brief")).toEqual(["community-bosnian"]);
+    expect(routed("a French-speaking family")).toEqual([]);
+    expect(routed("the French brief")).toEqual([]);
+    expect(routed("the Bosnian Minnesota brief")).toEqual([]);
     expect(routed("African American families")).toEqual(["community-african-american"]);
-    expect(routed("European American families")).toEqual(["community-european-american"]);
+    expect(routed("European American families")).toEqual([]);
   });
   it("keeps rural, Latino and the national-origin briefs distinct", () => {
     expect(routed("the rural Minnesota brief")).toEqual(["community-rural"]);
@@ -156,17 +156,17 @@ describe("naming a canonical source", () => {
   it("keeps Ethiopian, Oromo and Amharic, and Arabic-speaking and Lebanese, as separate briefs", () => {
     expect(routed("an Ethiopian family")).toEqual(["community-ethiopian"]);
     expect(routed("an Oromo family")).toEqual(["community-oromo"]);
-    expect(routed("an Amharic interpreter")).toEqual(["community-amharic"]);
-    expect(routed("an Arabic-speaking family")).toEqual(["community-arabic-speaking"]);
+    expect(routed("an Amharic interpreter")).toEqual([]);
+    expect(routed("an Arabic-speaking family")).toEqual([]);
     expect(routed("a Lebanese family")).toEqual(["community-lebanese"]);
   });
-  it("leads with the Tribal Nations guidance for Tribal matters", () => {
-    expect(routed("How do I contact a Tribal Nation about a new program?")).toEqual(["community-tribal-nations"]);
-    expect(routed("Do we need Tribal consultation for this rule?")).toEqual(["community-tribal-nations"]);
-    expect(routed("How should we consult Native American communities?")).toEqual(["community-tribal-nations", "community-native-american"]);
-    expect(routed("Engaging Alaska Native people in a workgroup")).toEqual(["community-tribal-nations", "community-alaska-native"]);
-    expect(routed("What does the Native American brief cover?")).toEqual(["community-native-american"]);
-    expect(routed("Alaska Native families")).toEqual(["community-alaska-native"]);
+  it("avoids archived briefs for Tribal matters", () => {
+    expect(routed("How do I contact a Tribal Nation about a new program?")).toEqual([]);
+    expect(routed("Do we need Tribal consultation for this rule?")).toEqual([]);
+    expect(routed("How should we consult Native American communities?")).toEqual([]);
+    expect(routed("Engaging Alaska Native people in a workgroup")).toEqual([]);
+    expect(routed("What does the Native American brief cover?")).toEqual([]);
+    expect(routed("Alaska Native families")).toEqual([]);
     expect(routed("What is in Dakota County?")).toEqual([]);
     expect(routed("a native speaker of Spanish")).toEqual([]);
   });
@@ -216,10 +216,11 @@ describe("ordering canonical passages", () => {
     expect(only.passageId).toBeLessThan(0);
     expect(only.content).toContain("Body of the brief.");
   });
-  it("orders Tribal Nations guidance ahead of the community brief", () => {
+  it("defers Tribal questions without requesting an archived source", () => {
     const question = "How should we consult Native American communities?";
-    const rows = [canonicalRow("community-native-american"), canonicalRow("community-tribal-nations")];
-    expect(orderCanonical(rows, matches(question), question).map(p => p.slug)).toEqual(["community-tribal-nations", "community-native-american"]);
+    expect(tribalDeferenceApplies(question)).toBe(true);
+    expect(slugsToFetch(matches(question))).toEqual([]);
+    expect(TRIBAL_DEFERENCE_SENTENCE).toContain("Office of Indian Policy or the ADSA Tribal Collective");
   });
   it("does not read from the database for sources another module supplies", () => {
     expect(slugsToFetch(matches("Using The Water We Swim In"))).toEqual([]);
@@ -269,7 +270,7 @@ describe("retrieval with a database", () => {
     expect(result.passages.map(p => p.slug)).toContain("cultural-intelligence-hmong--art");
   });
   it("no longer puts the intercultural practice guide first for a question that names a brief", async () => {
-    // "Community brief" used to bring this guide into every one of the 42 brief searches.
+    // "Community brief" used to bring this guide into every one of the 32 brief searches.
     for (const name of ["Hmong", "Somali", "Karen", "Bosnian", "rural Minnesota", "Deaf, DeafBlind and hard of hearing"]) expect(practiceEvidence(`${name} community brief`), name).toEqual([]);
     expect(guideForQuestion("Hmong community brief")).toBeUndefined();
     expect(guideForQuestion("How do I update this candidate record?")).toBeUndefined();
@@ -293,9 +294,9 @@ describe("retrieval with a database", () => {
     expect(passages[0].slug).toBe("community-karen");
     expect(passages[0].canonicalSource).toBe("community-karen");
   });
-  it("leads with Tribal Nations guidance, then the brief, for a question about engaging Native communities", async () => {
+  it("omits archived resources for a question about engaging Native communities", async () => {
     const { passages } = await retrieve("How should we consult Native American communities about a waiver change?", { limit: 40, semantic: false });
-    expect(passages.slice(0, 2).map(p => p.slug)).toEqual(["community-tribal-nations", "community-native-american"]);
+    expect(passages.filter(p => TRIBAL_DEFERENCE_IDS.includes(p.slug))).toEqual([]);
   });
   it("supplies the framework from the application's own approved words", async () => {
     const { passages } = await retrieve("How can I use Understanding into Action in a hard conversation?", { limit: 40, semantic: false });
@@ -326,7 +327,7 @@ describe("retrieval with a database", () => {
 
 describe("the library search", () => {
   const results = async (q: string) => (await (await search(new Request(`https://example.org/api/search?q=${encodeURIComponent(q)}`))).json()).results as Array<{ id: string; href: string }>;
-  it("lists the brief first for each of the 42 community brief searches", async () => {
+  it("lists the brief first for each of the 32 community brief searches", async () => {
     for (const item of briefs.items) {
       fixture.search = [searchRow("dsd-practice-noise", 1), searchRow(`cultural-intelligence-${item.id}--art`, 2), searchRow("community-african-american", 3)];
       const name = cases.find(entry => entry.source === item.id && entry.form === "name")!.question;
@@ -362,17 +363,17 @@ describe("what the writer is told", () => {
     const rule = ANSWER_INSTRUCTIONS.split("\n").find(line => line.includes(CANONICAL_LABEL))!;
     expect(rule).toContain("takes precedence over other program pages and over the web");
     expect(rule).toContain("disagrees");
-    expect(rule).toContain("Office of Indian Affairs");
+    expect(rule).toContain("Office of Indian Policy");
   });
   it("keeps the deferral to the responsible offices in a Tribal answer", () => {
     expect(tribalDeferenceApplies("How do I contact a Tribal Nation about a new program?")).toBe(true);
     expect(tribalDeferenceApplies("How should we consult Native American communities?")).toBe(true);
     expect(tribalDeferenceApplies("What does the Hmong brief cover?")).toBe(false);
     expect(keepTribalDeference("Plan a community meeting. [1]")).toBe(`Plan a community meeting. [1]\n\n${TRIBAL_DEFERENCE_SENTENCE}`);
-    const deferring = "Contact the Office of Indian Affairs before planning consultation. [1]";
+    const deferring = "Contact the Office of Indian Policy before planning consultation. [1]";
     expect(keepTribalDeference(deferring)).toBe(deferring);
     const liaison = "Ask the person or area responsible for Tribal relations or liaison which process applies. [1]";
-    expect(keepTribalDeference(liaison)).toBe(liaison);
+    expect(keepTribalDeference(liaison)).toContain(TRIBAL_DEFERENCE_SENTENCE);
     expect(keepTribalDeference("")).toBe("");
   });
 });

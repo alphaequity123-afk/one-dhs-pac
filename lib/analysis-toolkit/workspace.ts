@@ -80,7 +80,7 @@ export function toolReport(tool: Tool, ws: ToolkitWorkspace): string {
   const { get, rows } = reader(ws, tool.id);
   const L = [`# ${tool.name}`, '', tool.purpose, '', `Method: ${tool.basis}`, '', 'Working notes for discussion, not an official decision or requirement.', ''];
   const guide = FIELD_GUIDES[tool.id];
-  if (guide) L.push(`Reference: ${guide.source.title} — ${guide.source.url}`, guide.caution, '');
+  if (guide) L.push("Illustrative example", guide.example, "", "Apply it in your work", ...guide.steps.map((step,i) => (i+1)+". "+step), "", "What to look for", guide.check, "", `Reference: ${guide.source.title} — ${guide.source.url}`, guide.caution, '');
   for (const p of [...tool.parts, ACTION_PLAN]) {
     if (p.type === 'text' || p.type === 'select') { const v = get(p.key, p.type === 'select' ? p.options[0] : ''); if (v) L.push(`## ${p.label}`, v, ''); }
     if (p.type === 'list') { const v = get(p.key).split(/\r?\n/).map(s => s.trim()).filter(Boolean); if (v.length) L.push(`## ${p.label}`, ...v.map(s => '- ' + s), ''); }

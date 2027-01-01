@@ -124,12 +124,14 @@ describe("search suggestions", () => {
   it("answers the same words from memory for a minute, whatever cookies the request carries", async () => {
     services.retrieve.mockResolvedValue({ passages: [hit(1)] });
     const GET = await load();
-    await GET(new Request("http://test.local/api/search?q=Equity%20analysis"));
+    const first = await GET(new Request("http://test.local/api/search?q=Equity%20analysis"));
     const again = await GET(new Request("http://test.local/api/search?q=%20equity%20%20ANALYSIS", { headers: { cookie: "job-family=supervisors; pac_owner=secret" } }));
-    expect((await again.json()).results).toHaveLength(1);
+    const original=(await first.json()).results;
+    expect(original[0].id).toBe("source-1");
+    expect((await again.json()).results).toEqual(original);
     expect(services.retrieve).toHaveBeenCalledTimes(1);
     // The search itself never receives a cookie, role or family.
-    expect(services.retrieve.mock.calls[0][1]).toEqual({ limit: 40, semantic: false, keywordMode: "all" });
+    expect(services.retrieve.mock.calls[0][1]).toEqual({ limit: 40, semantic: false, localOnly: true, keywordMode: "all" });
     await GET(new Request("http://test.local/api/search?q=something%20else"));
     expect(services.retrieve).toHaveBeenCalledTimes(2);
   });

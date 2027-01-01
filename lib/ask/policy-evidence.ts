@@ -6,6 +6,7 @@ export const DHS_EQUITY_POLICY_SLUG = "department-of-human-services-equity-polic
 
 // Numbered Ask evidence contains only a reading of the published policy.
 const passages = {
+  settings: [2, "DHS names policy changes, legislation, budgets, strategy, leadership decisions at both the area and division levels, projects, staff learning, internal procedures, Equity Committee work, technology investment, the employee life cycle, partner and community engagement, purchasing and contracts, business disruption and recovery, and services. Staff can identify other uses."],
   scope: [1, "The DHS Equity Policy applies to all DHS employees, including Disability Services Division employees. Vendors, contractors, grantees and volunteers may have responsibilities through their agreements with DHS."],
   formal: [3, "Formal equity analysis is required for an action with prolonged or long-term impact scheduled for approval by a supervisor, manager, director, assistant or deputy commissioner, or the commissioner. The action must be accompanied by the DHS Equity Analysis or Equity Scan within the DHS Equity Analysis Toolkit, or by a customized tool developed in consultation with an equity director for relevance to the business area. The toolkit user guide offers further guidance on applying an analysis or scan."],
   engagement: [3, "The policy calls for authentic, meaningful and ongoing community engagement and inclusion during the formation of new or recurring policies, practices, procedures, committees and groups. Each administration or area should work with its Equity Director and Equity Committee to create goals with measurable outcomes for these objectives."],
@@ -17,6 +18,7 @@ type Topic = keyof typeof passages;
 
 // Applications are unnumbered learning advice, separate from the document Ask cites.
 const applications: Record<Topic, string> = {
+  settings: "The department-wide practice examples at /learn/equity-toolkit/resources illustrate these settings. They are fictional. For the appropriate instrument consult the DHS User Guide and your equity director.",
   scope: "For DSD disability outreach, identify the DSD decision owner. The agency Equity Policy sets the formal-analysis conditions, and the division guide supports the work.",
   formal: "Coaching questions can help staff prepare. Answering them alone does not establish that the specified instrument accompanies the decision. If a customized tool is selected, include the completed tool with the proposal. Staff can consult the toolkit user guide for help. This guidance is separate from the required instrument.",
   engagement: "Ask what a participant can still change. They might test an invitation in their preferred format or help design a callback process. A meeting after approval cannot establish that people influenced the earlier decision.",
@@ -49,6 +51,7 @@ export function policyTopics(question: string): Topic[] {
     && /\b(?:closure rate|closed on time|clos(?:ed|ing) (?:more|inquiries)|service measure|on.time closures|callback wait|(?:median|average) (?:callback )?wait(?:ing)?(?: time)?)\b/i.test(question);
   const topics: Topic[] = [];
   if (credit || assignedWaiver) topics.push("training");
+  if (named && /\b(?:where|situations?|settings?|areas?|scenarios?|examples?|use cases?|categories|appl(?:y|ies)|when to use|used in|which decisions?)\b/i.test(question) && !credit) topics.push("settings");
   const transfer = outreach === "adoption";
   if ((decision && longTerm && (authority || /\b(?:service|program|policy|procedure|process|budget|contract|staff|workplace)\b/i.test(question))) || transfer) topics.push("formal");
   if (outreach) topics.push("scope");
@@ -56,6 +59,7 @@ export function policyTopics(question: string): Topic[] {
   const publicFacingChange = /\b(?:invitations?|notices?|outreach|intake|applicants?|participants?|service users?|service delivery|service change|people who use)\b/i.test(question);
   if (engagement || (topics.includes("formal") && publicFacingChange)) topics.push("engagement");
   if (outcomes) topics.push("outcomes");
+  if (topics.length === 1 && topics[0] === "settings") topics.push("formal");
   if (named && !topics.length) topics.push("formal", "scope");
   return topics;
 }

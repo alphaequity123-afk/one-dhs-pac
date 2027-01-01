@@ -1,0 +1,52 @@
+.page.page {max-width:74rem;min-width:0;margin-inline:auto;padding-block:1.4rem 4rem;color:#173d55;line-height:1.58;overflow-wrap:anywhere;scroll-margin-top:7rem}
+.page h1,.page h2,.page h3 {color:#10354f;line-height:1.2;letter-spacing:-.015em}
+.page h1 {font-size:clamp(1.88rem,4.4vw,2.65rem);margin:.65em 0 .4em}
+.page h2 {font-size:clamp(1.36rem,3vw,1.72rem);margin:1.15em 0 .45em}
+.page h3 {font-size:1.13rem;margin:1.1em 0 .33em}
+.page p {margin:.5rem 0 .85rem;max-width:78ch}
+.page a,.page summary {color:#075881;text-decoration:underline;text-underline-offset:.2em}
+.page a:hover,.page summary:hover {color:#063854}
+.page :focus-visible {outline:3px solid #a04003;outline-offset:3px}
+.page nav {display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;margin:.86rem 0;font-weight:600}
+.page .tabs {gap:.25rem 1.3rem;border-bottom:1px solid #b9d0d7;margin-bottom:1rem}
+.tabs a {padding:.64rem .08rem;text-decoration:none;border-bottom:4px solid transparent}
+.tabs a:hover {text-decoration:underline}
+.tabs a[aria-current] {border-color:#116b67;color:#125653;font-weight:700}
+.page section {scroll-margin-top:7rem}
+.page .comparison {background:#f0f7f8;border-radius:1rem;padding:clamp(.85rem,3vw,1.6rem);margin:1.4rem 0}
+.comparison h2,.steps h3 {margin-top:0}
+.filters {display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;margin:1rem 0}
+.filters label {display:grid;gap:.26rem;font-weight:600;min-width:0;max-width:100%}
+.filters select {max-width:100%;min-width:0;width:100%;min-height:2.9rem;display:block;font:inherit;font-weight:450;border:1px solid #577682;border-radius:.45rem;background:white;color:#123951;padding:.5rem .6rem}
+.insight {font-size:1.12rem}
+.page table {border-collapse:collapse;width:100%;max-width:48rem;font-variant-numeric:tabular-nums;margin-block:1rem;background:#fff;table-layout:fixed}
+.page caption {text-align:left;font-weight:650;padding-bottom:.5rem}
+.page thead {background:#dcebef}
+.page th,.page td {border-bottom:1px solid #c8d9df;text-align:right;padding:.52rem .7rem}
+.page tbody th {font-weight:500}
+.page th:first-child {text-align:left;width:45%}
+.page td {overflow-wrap:normal}
+.page .small {font-size:.95rem;color:#36566b}
+.page details {margin:1rem 0;border-top:1px solid #c4d8de;border-bottom:1px solid #c4d8de}
+.page summary {font-weight:620;padding-block:.74rem;cursor:pointer}
+.steps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.steps>div {padding:1.15rem;background:#f0f7f8;border-radius:.7rem}
+.view {container-type:inline-size;max-width:1100px}
+.frame {background:#fff;max-width:100%;overflow:auto;border:1px solid #c4d8de}
+.frame iframe {display:block;border:0;max-width:none;width:1100px;height:877px}
+@supports (zoom:calc(100cqi / 1100px)) {
+ @container (min-width:740px) and (max-width:1100px) {.frame iframe {zoom:calc((100cqi - 2px) / 1100px)}}
+}
+@media(max-width:560px) {
+ .page.page {padding-inline:.8rem}
+ .page th,.page td {padding:.44rem .17rem;font-size:.9rem}
+ .page table th:first-child {width:39%}
+ .page .tabs {display:grid;grid-template-columns:1fr 1fr;gap:.2rem .55rem}
+ .tabs a {padding-block:.42rem}
+ .page .comparison {padding:.72rem}
+ .filters label {width:100%}
+ .filters select {font-size:.95rem;padding-inline:.35rem}
+ .frame {max-height:70vh}
+}
+@media(forced-colors:active){.tabs a[aria-current]{border-bottom-color:LinkText}}
+

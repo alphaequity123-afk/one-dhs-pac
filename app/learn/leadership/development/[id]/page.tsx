@@ -1,3 +1,4 @@
+import { developmentMeanings } from "@/lib/learning/leadership-meanings";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,7 +27,8 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
     <header className="development-hero"><p className="development-kicker">{stage.title} · Module {index + 1} of {MODULES.length}</p><h1>{m.title}</h1><p>{m.objective}</p><div className="development-actions"><a href="#practice">Try the decision</a><a href="#work-tool">Use the work tool</a><a href="#module-ask">Ask about this module</a></div></header>
     {photo ? <figure className="development-figure"><Image src={photo.src} alt={photo.alt} width={1200} height={675} sizes="(max-width:760px) 95vw, 1100px"/></figure> : null}
     {podcast && podcastStyle ? <section><p>Listen to a conversation about this leadership approach, then consider how it applies to the case.</p><StylePodcast podcast={podcast} styleName={getStyle(podcastStyle)!.name}/></section> : null}
-    <section className="development-reading"><h2>Understand the decision</h2><LeadershipReadAloud text={[m.title,...m.teaching].join("\n\n")} recording={kellyRecording(`leadership-${m.id}`,[m.title,...m.teaching].join("\n\n"))}/>{m.teaching.map(p => <p key={p}>{p}</p>)}
+    <section className="development-reading"><h2>Understand the decision</h2>
+    <p>{developmentMeanings[m.id]}</p><LeadershipReadAloud text={[m.title,...m.teaching].join("\n\n")} recording={kellyRecording(`leadership-${m.id}`,[m.title,...m.teaching].join("\n\n"))}/>{m.teaching.map(p => <p key={p}>{p}</p>)}
       <p><strong>Capabilities:</strong> {m.competencies.map(id => COMPETENCIES.find(c => c.id === id)?.title ?? id).join("; ")}.</p>
       <p><Link href={pageHref(m.reading)}>Extend the reading in the existing leadership fieldbook</Link></p>
     </section>

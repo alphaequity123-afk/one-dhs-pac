@@ -1,3 +1,4 @@
+import { operationsHref } from "../olmstead/href.ts";
 import { DHS_EQUITY_POLICY_SLUG, DHS_EQUITY_POLICY_URL } from "./policy-evidence";
 import { applicationHref } from "./application-evidence";
 import { sitePageHref } from "./site-page-addresses";
@@ -11,6 +12,8 @@ export const isEquityPolicyCitation = (slug: string) => slug === DHS_EQUITY_POLI
 
 /** The database summary can predate the current policy reading. Link staff to the published document. */
 export function askCitationHref(citation: { slug: string; sourceUrl?: string | null }): string {
+  const ops = operationsHref(citation.slug);
+  if (ops) return ops;
   // The framework is a page of this application, not a library resource.
   if (citation.slug === "site-understanding-into-action") return "/understanding-into-action";
   // The application's own facts open the page about taking part (lib/ask/application-evidence.ts).

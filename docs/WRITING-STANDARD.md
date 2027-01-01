@@ -2,6 +2,8 @@
 
 Approved by the owner on November 16, 2026, using the Learn preview as the reference.
 
+For learning resources in both applications, use the [shared teaching structure](ONE-DHS-APPLIED-LEARNING-STANDARD.md). Define the concept and its importance, show a realistic situation, offer a practical response and identify what would change for someone. Keep the depth proportional to the resource.
+
 ## Reference
 
 **Learning for the work you do**

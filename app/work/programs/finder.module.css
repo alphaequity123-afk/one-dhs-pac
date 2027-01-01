@@ -1,0 +1,27 @@
+.page{padding-block:1.5rem 4rem;color:#193b53;line-height:1.48}
+.page h1{margin:.45em 0 .25em;text-wrap:balance}
+.page>p{max-width:76ch}
+.find,.tabs{display:flex;gap:.9rem;align-items:end;flex-wrap:wrap}
+.find{background:#edf5f7;border-radius:1rem;padding:1rem 1.25rem;margin:1.2rem 0}
+.find label{display:grid;flex:1 1 19rem;gap:.32rem;font-weight:650;min-width:0}
+.find :is(input,select),:is(.page,.compact) button{font:inherit;font-weight:450;min-width:0;max-width:100%;min-height:46px;background:#fff;color:#143f5b;border:1px solid #839ca9;border-radius:.55rem;padding:.54rem .76rem}
+:is(.page,.compact) button{cursor:pointer;font-weight:620}
+:is(.page,.compact) button:hover{border-color:#174d62;background:#f2fafb}
+:is(.page,.compact) button[aria-pressed=true]{background:#134e62;color:white;border-color:#134e62}
+.tabs{gap:.5rem}.tabs span{padding-left:.33em;font-variant-numeric:tabular-nums}
+:is(.page,.compact) :focus-visible{outline:3px solid #9d4e09;outline-offset:3px}
+.hint{font-size:.96rem;margin-block:1em}
+.list{scroll-margin-top:7rem;margin-block:1.8rem 2.5rem}
+.list h2{font-size:1.45rem;letter-spacing:-.02em}
+.list h2 span{color:#346576;font-size:1rem}
+.list ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:0 1.55rem;padding:0;margin:0;list-style:none}
+.list li{padding:.94rem .1rem 1.05rem;border-top:1px solid #c1d4dc;min-width:0;overflow-wrap:anywhere}
+.list li p{font-size:.96rem;margin:.4em 0;color:#314d5d}
+.list .main{font-size:1.08rem;font-weight:680;text-underline-offset:.2em;text-decoration-color:#7ba8b8}
+.list .area{font-size:.88rem;color:#25596b}
+@media(max-width:520px){.find{padding:.85rem}.tabs{gap:.35rem}.page .tabs button{font-size:.91rem;padding:.35rem .5rem}.list h2{font-size:1.32rem}}
+
+.narrow{margin:.5rem 0 1.25rem;max-width:50rem}.narrow select{display:block;max-width:100%;font:inherit;padding:.5rem;border-radius:.4rem}
+.narrow label{display:block;padding:.6rem 0}.list summary,.narrow summary{cursor:pointer;color:#17546b;font-weight:600;font-size:.95rem}
+.list details{margin:.5rem 0}.list .main{display:block}
+.compact .list a{min-height:0;display:inline}.compact .list{line-height:1.5}.compact .list li{margin:0}.find label select{width:100%}

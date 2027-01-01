@@ -108,7 +108,7 @@ export const FRONT_DOOR = {
     { id: "policy-change", title: "Changing a waiver policy, rate or service", intro: "While alternatives are still open, it helps to look at who a change supports, who it may burden, and what would make it work better.", links: [
       { label: "Equity questions for a waiver or HCBS policy change", href: "/hcbs/equity-questions" },
       { label: "HCBS policy and program tools", href: POLICY_TOOLS, note: "scope and options, continuity safeguards, administrative burden, service pathways, partner readiness, accountability" },
-      { label: "DHS Equity Analysis Toolkit", href: "/r/dhs-equity-analysis-toolkit" },
+      { label: "DHS Equity Analysis Toolkit", href: "/learn/equity-toolkit/resources" },
       { label: "The Toolkit's drafting workspace", href: "/learn/equity-toolkit/practice" },
       { label: "Analyze a decision at the right depth", href: "/equity-review" },
       { label: "Equity in waiver and HCBS program design", href: "/r/dc-l22-equity-in-waiver-and-hcbs-program-design", note: "course" },
@@ -322,7 +322,7 @@ export const EQUITY_QUESTIONS = {
     caution: "A completed note is a starting point for sound judgment. It does not show that a change is equitable, and it does not take the place of hearing from the people affected.",
   },
   keepGoing: [
-    { label: "DHS Equity Analysis Toolkit", href: "/r/dhs-equity-analysis-toolkit" },
+    { label: "DHS Equity Analysis Toolkit", href: "/learn/equity-toolkit/resources" },
     { label: "The Toolkit's drafting workspace", href: "/learn/equity-toolkit/practice" },
     { label: "HCBS policy and program tools", href: POLICY_TOOLS },
     { label: "Equity in waiver and HCBS program design", href: "/r/dc-l22-equity-in-waiver-and-hcbs-program-design", note: "course" },

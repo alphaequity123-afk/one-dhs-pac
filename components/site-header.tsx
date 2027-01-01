@@ -17,6 +17,7 @@ function staffLinks(division: boolean) {
     ...(division ? [insideDsd] : []),
     ["Learn", "/learn"],
     ["Practice", "/one-dsd/workplace/practice"],
+    ["Data and dashboards", "/work/equity-data"],
     ["Act", "/work"],
     ["Across DHS", division ? "/across-dhs" : "/areas"],
     ["Leadership", "/learn/leadership"],

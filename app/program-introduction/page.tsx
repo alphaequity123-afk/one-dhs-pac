@@ -5,20 +5,41 @@ import short from "@/data/program-introduction-short.json";
 import { MediaFailure } from "@/components/media-failure";
 import { EquityChain } from "@/components/equity-toolkit/ecosystem-chain";
 import { SixGoalsLine } from "@/components/six-goals-line";
+import { AgencyOrientation } from "./agency-orientation";
+import { EQUITY_IN_PRACTICE_COURSE as course } from "@/lib/elearning/equity-in-practice";
+import { practiceByGoal } from "@/lib/elearning/goal-practice";
 import "./program-introduction.css";
+import "./agency-orientation.css";
 
 export const metadata = {
-  title: "An introduction to the program",
+  title: currentUnit().id === "dhs" ? { absolute: "What Brings Us Here" } : "An introduction to the program",
   description: "What People, Access and Culture is, who it is for, and what it gives the people who use it — in eleven short segments.",
 };
 
-/**
- * The program introduction serves both front doors (unlike /walkthrough, the One DSD site tour).
- * It is the same program story either way, so the narration names the program rather than one
- * application, and the one segment about the two front doors describes both by name.
- */
+// Agency staff can move from the welcome into any of the existing six narrated lessons.
 export default function ProgramIntroductionPage() {
   const unit = currentUnit();
+  if (unit.id === "dhs") {
+    const goals = course.modules.slice(1).map(({id}) => ({
+      href: course.basePath + "/" + id,
+      meaning: practiceByGoal[id].meaning,
+      check: practiceByGoal[id].check,
+    }));
+    return <div className="shell introduction-page agency-intro">
+      <nav className="orientation-home" aria-label="Breadcrumb"><a href="/">← Home</a></nav>
+      <h1 id="short-version">What Brings Us Here</h1>
+      <AgencyOrientation goals={goals} />
+      <details className="orientation-more" id="where-this-program-sits">
+        <summary>Where this program sits</summary>
+        <p>See how the DHS Equity Policy connects to decisions across the agency.</p>
+        <EquityChain />
+      </details>
+      <details className="orientation-more">
+        <summary>Read the full program introduction</summary>
+        <ProgramIntroduction />
+      </details>
+    </div>;
+  }
   return <div className="shell introduction-page">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › An introduction to the program</nav>
     <header>
@@ -28,12 +49,12 @@ export default function ProgramIntroductionPage() {
     </header>
     {/* The short version, about two minutes, read aloud (the reader is not named on the page): the landing page's "Start with the introduction"
         opens here (owner, 2026-12-21). */}
-    <section className="introduction-short" id="short-version" aria-labelledby="short-version-title">
-      <h2 id="short-version-title">The short version, about {Math.max(1, Math.round(short.seconds / 60))} minutes</h2>
-      <p>What this program is for, what you will find here, and where to start. Read aloud; the words are below.</p>
-      <MediaFailure message="This recording could not be loaded. Read the short version below, or try again."><audio controls preload="none" src={short.audio} aria-label="Listen: the short version of the introduction" /></MediaFailure>
+    <section className="introduction-short" id={unit.id==="dsd" ? "short-version" : undefined} aria-labelledby="short-version-title">
+      <h2 id="short-version-title">Listen to the welcome</h2>
+      <p>Hear how the program can help you bring an equity lens to everyday decisions.</p>
+      <MediaFailure message="This recording could not be loaded. Read the short version below, or try again."><audio controls preload="metadata" src={short.audio} aria-label="Listen to the welcome" /></MediaFailure>
       <details>
-        <summary>Read the short version</summary>
+        <summary>Read the welcome transcript</summary>
         {short.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       </details>
       <p className="introduction-short-next">The full introduction follows, in eleven short parts.</p>

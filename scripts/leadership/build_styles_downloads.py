@@ -21,8 +21,8 @@ UNITS = {
     "dhs": dict(short="One DHS", file="one-dhs",
                 served="every person the Minnesota Department of Human Services serves"),
 }
-SWOT = [("helps", "Where it helps"), ("falls_short", "Where it falls short"),
-        ("on_purpose", "When to use it on purpose"), ("at_risk", "What it puts at risk")]
+SWOT = [("helps", "Strengths to build on"), ("falls_short", "Where to adapt"),
+        ("on_purpose", "Opportunities for growth"), ("at_risk", "Effects to watch")]
 
 
 def labeled(d, items):
@@ -49,7 +49,7 @@ for unit_id, unit in UNITS.items():
                     "It shows up in ordinary moments: who is asked before a decision, how work is shared, which concerns are heard "
                     "and who is given the chance to grow.")
     d.add_paragraph("Every leader uses several styles. The aim is to see your own patterns clearly and choose your approach on purpose. "
-                    "Each style is described the same way: what it looks like, where it helps, where it costs, how it affects staff "
+                    "Each style is described the same way: what it looks like, where it helps, how to adapt it, how it affects staff "
                     "and the people they serve, and what to do. The guidance supports your judgment; decisions stay with you and the "
                     "person or area responsible.")
     d.add_heading("The styles", level=1)
@@ -78,7 +78,7 @@ for unit_id, unit in UNITS.items():
                 d.add_heading("What you might notice", level=3)
                 labeled(d, s["look"]["behaviors"])
 
-            d.add_heading("Where it helps and where it costs", level=2)
+            d.add_heading("Strengths and opportunities", level=2)
             for key, title in SWOT:
                 d.add_heading(title, level=3)
                 for text in s["swot"][key]:
@@ -92,6 +92,7 @@ for unit_id, unit in UNITS.items():
                 for text in point["text"]:
                     d.add_paragraph(text)
 
+            practice_start = len(d.paragraphs)
             d.add_heading("What to do", level=2)
             if s["impact"]["what_to_do_intro"]:
                 d.add_paragraph(s["impact"]["what_to_do_intro"])
@@ -99,6 +100,9 @@ for unit_id, unit in UNITS.items():
 
             related = [r for r in guide["styles"] if r["slug"] in s["related"]]
             if related:
+                # Keep the action steps with their related styles on the same page.
+                for paragraph in d.paragraphs[practice_start:]:
+                    paragraph.paragraph_format.keep_with_next = True
                 p = d.add_paragraph()
                 p.add_run("Often compared with: ").bold = True
                 p.add_run("; ".join(r["name"] for r in related) + ".")
@@ -106,3 +110,4 @@ for unit_id, unit in UNITS.items():
     path = os.path.join(OUT, f"{unit['file']}-leadership-styles-guide.docx")
     d.save(path)
     print("wrote", path)
+

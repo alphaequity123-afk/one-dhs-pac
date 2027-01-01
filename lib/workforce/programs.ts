@@ -37,6 +37,7 @@ export function programsByArea(first: string[] = []): { id: string; title: strin
  * (CADI, CFSS…) are added automatically; these are the ones the inventory does not spell out.
  */
 const EXTRA_ALIASES: Record<string, string[]> = {
+  'strategy-performance':['office of strategy and solutions','office of strategy and performance','office of strategy and strategic performance','business solutions office','oss'],
   "hcbs-disability-waivers": ["disability waiver", "disability waivers", "hcbs waiver", "hcbs waivers"],
   "cadi-waiver": ["cadi"],
   "bi-waiver": ["brain injury waiver", "bi waiver"],

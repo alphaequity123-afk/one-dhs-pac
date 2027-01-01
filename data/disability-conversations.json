@@ -1,0 +1,2357 @@
+{
+  "supports": {
+    "hub": [
+      "Disability Hub MN",
+      "https://disabilityhubmn.org/contact-us",
+      "Talk through support, housing, work or benefits by phone, chat or email."
+    ],
+    "parent": [
+      "PACER Center",
+      "https://www.pacer.org/ask-an-advocate/",
+      "Ask a parent advocate about a school meeting, an evaluation or supports for a young person in Minnesota."
+    ],
+    "voices": [
+      "Family Voices of Minnesota",
+      "https://familyvoicesofminnesota.org/parent-groups/",
+      "Explore parent groups and ways to connect with another family."
+    ],
+    "spanish": [
+      "Family Voices of Minnesota · En español",
+      "https://familyvoicesofminnesota.org/es/grupos-de-padres/",
+      "Explore parent support in Spanish and ask how to take part."
+    ],
+    "span": [
+      "Somali Parents Autism Network",
+      "https://www.somaliautism.org/what-we-do/",
+      "Find education and family support developed with Somali parents."
+    ],
+    "work": [
+      "CareerForce Minnesota",
+      "https://careerforce.mn.gov/disability-resources",
+      "Explore employment services, training and workplace supports."
+    ],
+    "tech": [
+      "PACER lending library",
+      "https://www.pacer.org/assistive-technology/lending-library/",
+      "Learn how to try communication tools and other assistive technology."
+    ],
+    "deafblind": [
+      "DeafBlind Services Minnesota",
+      "https://visionlossresources.org/programs/dbsm/",
+      "Explore supports for DeafBlind children, adults and families."
+    ],
+    "aging": [
+      "Minnesota Aging Pathways",
+      "https://mn.gov/aging-pathways/",
+      "Discuss options for living at home, caregiving and planning for changes."
+    ],
+    "tribal": [
+      "Minnesota counties and Tribal Nations",
+      "https://dcyf.mn.gov/directory-minnesota-counties-and-tribal-nations",
+      "Find public contact information. Follow the relevant Nation’s own process for work with its government."
+    ],
+    "white": [
+      "White Earth Nation",
+      "https://www.whiteearth.com/divisions/human-services/vocational-rehabilitation",
+      "Read how White Earth describes its vocational rehabilitation services."
+    ],
+    "red": [
+      "Red Lake Nation",
+      "https://www.redlakenation.org/vocational-rehabilitation/",
+      "Read Red Lake’s own guidance about individualized employment planning."
+    ],
+    "ausm": [
+      "Autism Society of Minnesota",
+      "https://ausm.org/multicultural-initiatives/",
+      "See which community partners are offering autism education and support."
+    ],
+    "access": [
+      "Minnesota DHS interpreter listings",
+      "https://mn.gov/deaf-hard-of-hearing/communication-access/interpreter/find/agencies.jsp",
+      "Locate sign language interpreting agencies. Ask about language, availability and access preferences before booking."
+    ],
+    "uhd": [
+      "United Hmong with Disabilities",
+      "https://unitedhmongwithdisabilities.org/",
+      "Explore community gatherings, leadership and help navigating home and community-based services."
+    ],
+    "pathways": [
+      "Pathways for BIPOC Families",
+      "https://ausm.org/pathways-for-bipoc-families-an-educational-series-centering-bipoc-experience/",
+      "Hear from Black parents, professionals and community leaders about supporting autistic children."
+    ],
+    "mcd": [
+      "Minnesota Council on Disability",
+      "https://www.disability.state.mn.us/technical-assistance/",
+      "Ask about access at work, transportation, accessible technology or other barriers in Minnesota."
+    ]
+  },
+  "briefs": {
+    "african-american": {
+      "kind": "MN",
+      "title": "Autism, trust and family support",
+      "intro": "A parent can welcome help for a child and still have good reasons to question how an evaluation will be used.",
+      "accounts": [
+        "In Minnesota, a Black interviewee connected caution about diagnosis to earlier harm and racism she saw in her family’s health care. That account gives a reason to ask about institutional trust. It cannot tell staff how another family will respond.",
+        "In a study of 23 Black caregivers of autistic children, families sent very different messages. Some relatives questioned the diagnosis. Others made the child welcome and helped the family. The same caregiver can need both privacy and practical help."
+      ],
+      "limits": "The interviews reflect particular families. In a separate 2017 Minnesota survey, 63% of 93 Black respondents strongly agreed that most people with developmental disabilities could be productive workers with training. A question about employment tells you little about trust in a particular provider.",
+      "act": "Before a referral, explain what the evaluation could change and who would see the results. Ask what support would help right now and whom the person wants to include.",
+      "ask": "What would make this conversation useful? Is there anything you’d like handled differently this time?",
+      "reading": [
+        [
+          "Minnesota Spokesman-Recorder · Trust and diagnosis",
+          "https://spokesman-recorder.com/2024/03/25/autism-diagnosis-education-disabilities/"
+        ],
+        [
+          "Black caregivers and family messages",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12618728/"
+        ],
+        [
+          "Minnesota’s 2017 attitudes survey, pp. 6, 53, 56",
+          "https://mn.gov/mnddc/extra/customer-research/MN-Racial-Ethnic-Communities-Survey2017.pdf"
+        ]
+      ],
+      "help": [
+        "pathways",
+        "voices",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/african-american.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "Imagine a parent asks for help at school."
+          },
+          {
+            "start": 2.731,
+            "text": "Then, when you bring up an evaluation, she asks,"
+          },
+          {
+            "start": 5.973,
+            "text": "“Who gets to read that?”"
+          },
+          {
+            "start": 7.467,
+            "text": "I’d stay with her question for a minute."
+          },
+          {
+            "start": 9.256,
+            "text": "In a Minnesota interview, one Black woman talked about how the racism her family had experienced"
+          },
+          {
+            "start": 14.12,
+            "text": "in health care made her cautious about a diagnosis."
+          },
+          {
+            "start": 17.363,
+            "text": "This parent has her own story."
+          },
+          {
+            "start": 19.184,
+            "text": "She may want help today and still want some answers first."
+          },
+          {
+            "start": 22.427,
+            "text": "Explain what the evaluation could change, and find out who would see it."
+          },
+          {
+            "start": 26.693,
+            "text": "Then ask, “While you’re thinking that over, what would help your child this week?”"
+          }
+        ]
+      }
+    },
+    "american": {
+      "kind": "US",
+      "title": "Rights, capability and judgment",
+      "intro": "Support for a right can change when someone starts judging capacity.",
+      "accounts": [
+        "U.S. online polls in 2017 and 2018 included 26,876 responses across national and city samples. Support for the rights of people with intellectual disabilities was high in several areas, including school and marriage. It weakened when respondents perceived less ability. Frequent contact was associated with greater support.",
+        "A separate meta-analysis of 12 studies found a negative average automatic association with disability. It measured something different from what people consciously endorse. The review found inconsistent evidence about demographic predictors."
+      ],
+      "limits": "An implicit measure cannot diagnose an individual’s conduct. The polls measure stated support, and their contact finding does not establish cause.",
+      "act": "In a sample of planning records, check how often staff ask what support would make a choice possible before turning to a substitute decision-maker. Look for the person’s own expressed preference.",
+      "ask": "Which part of this choice would you like help thinking through?",
+      "reading": [
+        [
+          "U.S. public opinion polls",
+          "https://pubmed.ncbi.nlm.nih.gov/33075851/"
+        ],
+        [
+          "Implicit bias review",
+          "https://pubmed.ncbi.nlm.nih.gov/37079819/"
+        ]
+      ],
+      "help": [
+        "work",
+        "tech",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/american.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "You’ve probably heard someone say, “Of course people should make their own decisions.”"
+          },
+          {
+            "start": 4.608,
+            "text": "In American surveys about intellectual disability,"
+          },
+          {
+            "start": 7.467,
+            "text": "support for some rights slipped when people doubted someone’s ability."
+          },
+          {
+            "start": 10.959,
+            "text": "It’s worth listening for that moment in a planning meeting."
+          },
+          {
+            "start": 13.732,
+            "text": "Imagine a man wants to move in with a friend."
+          },
+          {
+            "start": 16.164,
+            "text": "He’s having trouble comparing two leases."
+          },
+          {
+            "start": 18.554,
+            "text": "Who gets the next question? I’d start with him."
+          },
+          {
+            "start": 21.518,
+            "text": "“What matters to you about living there?"
+          },
+          {
+            "start": 23.48,
+            "text": "Would it help to put the costs side by side?”"
+          },
+          {
+            "start": 26.04,
+            "text": "When you read the plan back, can you hear his reasons for choosing a home?"
+          }
+        ]
+      }
+    },
+    "burmese": {
+      "kind": "INT",
+      "title": "Public visibility and expertise",
+      "intro": "Visibility can challenge assumptions and still expose someone to them.",
+      "accounts": [
+        "In Myanmar, UNESCO profiled a visually impaired presenter whose audience both praised her reporting and questioned how she could do the work. The same coverage showed a former wheelchair basketball player helping distribute assistive equipment.",
+        "A young woman with a physical disability in Yangon described discrimination and gaps in information and services. She also developed a business after working with a local disability organization."
+      ],
+      "limits": "These are selected accounts from a multilingual country in crisis. A connection to Myanmar cannot establish a person’s ethnicity, language, migration history or familiarity with disability services.",
+      "act": "Review who gets invited to interpret findings or lead public sessions. Include disabled people as paid contributors with subject expertise. Ask separately about preferred language and accessible materials.",
+      "ask": "What part of the project would you like to shape or lead, and what would make that possible?",
+      "reading": [
+        [
+          "UNESCO · Reporting with a visual disability",
+          "https://www.unesco.org/en/articles/they-are-trusted-their-people-why-media-key-changing-attitudes-disability-myanmar"
+        ],
+        [
+          "UNFPA · Disability inclusion in Myanmar",
+          "https://myanmar.unfpa.org/en/news/strengthening-support-and-inclusion-persons-disabilities-amid-humanitarian-crisis-myanmar"
+        ]
+      ],
+      "help": [
+        "work",
+        "tech",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/burmese.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "A presenter in Myanmar drew praise for her reporting."
+          },
+          {
+            "start": 3.243,
+            "text": "She also had people wondering how she could do that work with a visual disability."
+          },
+          {
+            "start": 7.595,
+            "text": "Think for a moment about the last panel you helped put together."
+          },
+          {
+            "start": 10.615,
+            "text": "If you invited a journalist like her, what would you ask her to speak about?"
+          },
+          {
+            "start": 14.497,
+            "text": "She might have a lot to say about the issue you’re actually covering."
+          },
+          {
+            "start": 17.612,
+            "text": "Ask what part she’d like to lead."
+          },
+          {
+            "start": 19.556,
+            "text": "Talk about pay, the language she wants to work in and how she’d like the materials."
+          },
+          {
+            "start": 24.292,
+            "text": "Then give her a chance to shape the questions before the first one gets asked."
+          }
+        ]
+      }
+    },
+    "khmer": {
+      "kind": "US",
+      "title": "Different explanations within families",
+      "intro": "Shared language did not produce a shared explanation of disability.",
+      "accounts": [
+        "Interviews with 11 Khmer-speaking Cambodian American parents found differences in what disability meant and how parents understood its causes. Social support, communication and school practices also shaped involvement.",
+        "A separate study of Cambodian refugee communities identified concerns about mental health stigma alongside accounts of relationships, food and cultural connection as resources for healing. Informants’ observations of mental health cannot explain any one child’s disability."
+      ],
+      "limits": "The school study concerns parents. The second study concerns a particular resettlement history. Neither warrants assuming trauma, silence or a particular explanation for a person in Minnesota.",
+      "act": "Let a family describe what they notice before introducing technical terms. Write down where the family and service team agree, which question remains open and how the learner will participate.",
+      "ask": "How would you explain the difficulty in your own words, and what has already helped?",
+      "reading": [
+        [
+          "Khmer-speaking parent interviews",
+          "https://docs.lib.purdue.edu/jsaaea/vol19/iss1/12/"
+        ],
+        [
+          "Cambodian refugee mental health study",
+          "https://www.mdpi.com/2076-328X/14/7/535"
+        ]
+      ],
+      "help": [
+        "parent",
+        "voices",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/khmer.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "Two people can use the same word for a disability and picture very different things."
+          },
+          {
+            "start": 5.248,
+            "text": "In interviews with Cambodian American parents who spoke Khmer,"
+          },
+          {
+            "start": 8.747,
+            "text": "families differed in how they understood their children’s disabilities."
+          },
+          {
+            "start": 12.019,
+            "text": "Imagine a parent tells you, “He joins in when his cousin shows him first.”"
+          },
+          {
+            "start": 16.414,
+            "text": "I’d want to hear more about that."
+          },
+          {
+            "start": 18.206,
+            "text": "What does his cousin do? What does he try next?"
+          },
+          {
+            "start": 21.022,
+            "text": "With the family’s permission, bring that example to the next school meeting."
+          },
+          {
+            "start": 24.749,
+            "text": "Ask the student how he’d like to try it in class."
+          },
+          {
+            "start": 27.949,
+            "text": "Now there’s something specific everyone can watch for,"
+          },
+          {
+            "start": 30.509,
+            "text": "even while bigger questions are still open."
+          }
+        ]
+      }
+    },
+    "chinese": {
+      "kind": "US",
+      "title": "Communication aids and identity",
+      "intro": "Concern about how others will respond can coexist with high expectations.",
+      "accounts": [
+        "In interviews with six first-generation Chinese American family participants in Los Angeles, parents valued communication progress, wanted ongoing training and worried both about social reactions and dependence on a communication device. Concern about stigma did not equate to shame about their children.",
+        "In a disability oral history, Alice and Tony Wong describe schooling, being labeled and growing up across different social settings. Their conversation adds disabled people’s perspectives to research often limited to parents."
+      ],
+      "limits": "The first study is small and historical. Neither source can establish preferences across languages or generations. The device user may have a different priority from relatives or school staff.",
+      "act": "Demonstrate how a person can join an ordinary exchange with their preferred communication method. Offer coaching to people they choose. Ask the user privately how the device works outside school.",
+      "ask": "Where do you most want people to wait for your answer, and what helps you give it?",
+      "reading": [
+        [
+          "Chinese American families and communication devices",
+          "https://journals.sagepub.com/doi/10.1177/10883576040190020701"
+        ],
+        [
+          "Disability Visibility Project · Oral history",
+          "https://disabilityvisibilityproject.com/2015/07/19/dvp-interview-alice-wong-and-tony-wong/"
+        ]
+      ],
+      "help": [
+        "tech",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/chinese.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "You ask a young person what she’d like for dinner."
+          },
+          {
+            "start": 2.773,
+            "text": "She starts putting a sentence together on her communication device."
+          },
+          {
+            "start": 5.973,
+            "text": "Somebody guesses, and the menus disappear."
+          },
+          {
+            "start": 8.832,
+            "text": "I wonder what she was going to say."
+          },
+          {
+            "start": 10.324,
+            "text": "In a small Los Angeles study, Chinese American parents valued their children’s progress"
+          },
+          {
+            "start": 15.018,
+            "text": "and had questions about how other people would respond to a device."
+          },
+          {
+            "start": 18.9,
+            "text": "A useful place to start is with the person using it."
+          },
+          {
+            "start": 21.823,
+            "text": "“How will I know when you’ve finished?"
+          },
+          {
+            "start": 23.53,
+            "text": "What would you like me to do while I wait?”"
+          },
+          {
+            "start": 25.621,
+            "text": "Try that at the next meal."
+          },
+          {
+            "start": 27.199,
+            "text": "Leave the menu where she can reach it."
+          }
+        ]
+      }
+    },
+    "colombian": {
+      "kind": "INT",
+      "title": "Peers, expectations and contact",
+      "intro": "The way students describe inclusion is only a first measure of belonging.",
+      "accounts": [
+        "In a nonrandom sample of 80 secondary students in Bogotá, attitudes toward peers with disabilities tended to be moderately positive. Researchers linked more favorable views to contact, closeness and participation in learning about disability.",
+        "In a public school in Palmira, 96 students in grades eight and nine showed generally favorable attitudes toward rights and abilities. Both studies asked peers for their views."
+      ],
+      "limits": "These school studies cannot establish that contact caused acceptance or that students with disabilities experienced inclusion. Neither measures the views of Colombian families in Minnesota.",
+      "act": "In a youth advisory group, compare a general inclusion question with private accounts of who gets a meaningful role, who gets heard and who is asked back.",
+      "ask": "Think of the last activity you joined. Did you get to choose what you did?",
+      "reading": [
+        [
+          "Bogotá secondary school study",
+          "https://ridum.umanizales.edu.co/items/e02ba0ef-ac61-495a-bb34-8eb727189752"
+        ],
+        [
+          "Palmira peer attitudes",
+          "https://libros.usc.edu.co/index.php/usc/es/catalog/book/493/chapter/2236"
+        ]
+      ],
+      "help": [
+        "spanish",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/colombian.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "Imagine a youth council planning a neighborhood festival."
+          },
+          {
+            "start": 3.371,
+            "text": "Everybody says the group is welcoming."
+          },
+          {
+            "start": 5.163,
+            "text": "One member who uses a wheelchair tells you he’s handed the attendance sheet at every meeting."
+          },
+          {
+            "start": 9.344,
+            "text": "He came to book the bands."
+          },
+          {
+            "start": 10.789,
+            "text": "Two studies in Colombia asked students how they felt about classmates with disabilities."
+          },
+          {
+            "start": 15.525,
+            "text": "Here’s the conversation I’d add."
+          },
+          {
+            "start": 17.445,
+            "text": "Ask the people taking part, privately, “How did you end up with your role?"
+          },
+          {
+            "start": 21.564,
+            "text": "Is there something else you’d like to try?”"
+          },
+          {
+            "start": 23.655,
+            "text": "At the next meeting, put the full list of jobs on the table."
+          },
+          {
+            "start": 27.324,
+            "text": "See who gets a say in the music this time."
+          }
+        ]
+      }
+    },
+    "cuban": {
+      "kind": "INT",
+      "title": "Learning a trade and employment",
+      "intro": "A person’s occupational interest can get lost when services focus on impairment.",
+      "accounts": [
+        "A Cuban teenager with hearing loss described in a UNICEF school profile was developing her skills in hairdressing. The account makes a specific ambition visible and shows how learning happens in the setting of the work.",
+        "Reporting on a small enterprise in western Cuba describes workers with disabilities contributing to production and workers valuing greater autonomy. These examples show participation and opportunity from within actual workplaces."
+      ],
+      "limits": "A profile and workplace report cannot establish how commonly people encounter acceptance, how fair wages are or what Cuban Minnesotans expect.",
+      "act": "Give applicants an accessible opportunity to demonstrate a task they care about. Review whether training and placement options follow their ambitions, including advancement beyond an entry role.",
+      "ask": "What would you like to learn next, and how would you prefer to show what you can do?",
+      "reading": [
+        [
+          "UNICEF Cuba · Learning a trade",
+          "https://www.unicef.org/cuba/historias/adolescentes-en-situacion-de-discapacidad-escuelas-de-oficios-guantanamo"
+        ],
+        [
+          "Inter Press Service · Inclusive employment",
+          "https://ipsnoticias.net/2023/12/pequena-empresa-estimula-desarrollo-local-inclusivo-en-occidente-de-cuba/"
+        ]
+      ],
+      "help": [
+        "work",
+        "spanish",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/cuban.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "A teenager in Cuba who was hard of hearing was learning to be a hairdresser."
+          },
+          {
+            "start": 4.267,
+            "text": "Reading about her, I found myself wondering what she’d want to learn next."
+          },
+          {
+            "start": 8.235,
+            "text": "That’s a good question to bring to a job placement meeting here."
+          },
+          {
+            "start": 11.122,
+            "text": "Imagine someone who’s learned to prepare a salon station and wants to start working with clients."
+          },
+          {
+            "start": 16.199,
+            "text": "The next training offer is another class on setting up the station."
+          },
+          {
+            "start": 19.68,
+            "text": "Before you sign her up, ask, “What would you like to show the instructor you can already do?”"
+          },
+          {
+            "start": 24.799,
+            "text": "Then find out how she’d like to learn the next skill."
+          }
+        ]
+      }
+    },
+    "ecuadorian": {
+      "kind": "INT",
+      "title": "Workplace assumptions and disclosure",
+      "intro": "An offer of work can carry a narrow expectation of what a person can do.",
+      "accounts": [
+        "In 2023 interviews and focus groups in Quito, Guayaquil and Cuenca, participants with a range of disabilities described changes in how colleagues treated them after disclosure or a crisis. Some reported being steered into customer service even when their education and interests lay elsewhere.",
+        "A separate teacher survey analyzed several attitudes independently, including beliefs about ability, rights and involvement. It used a nonrandom online sample. Agreement about rights cannot, by itself, tell a program whether staff will offer challenging roles."
+      ],
+      "limits": "The first source describes particular urban participants and the second concerns educators. A national comparison among teachers would be a poor basis for predicting Minnesota employment decisions.",
+      "act": "Compare applicants’ stated fields of interest with occupations offered by a placement service. Look at the range of roles offered after disclosure and ask participants what changed.",
+      "ask": "What skills would you like the placement team to consider that have not come up yet?",
+      "reading": [
+        [
+          "UNFPA Ecuador · Workplace interviews",
+          "https://ecuador.unfpa.org/sites/default/files/pub-pdf/situational_analysis_of_persons_with_disabilities_1_1.pdf#page=30"
+        ],
+        [
+          "Comparative survey of teacher attitudes",
+          "https://www.mdpi.com/2673-7272/6/2/25"
+        ]
+      ],
+      "help": [
+        "work",
+        "spanish",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/ecuadorian.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "Suppose you’re helping someone find work."
+          },
+          {
+            "start": 2.517,
+            "text": "She brought samples of her bookkeeping."
+          },
+          {
+            "start": 4.523,
+            "text": "Halfway through the conversation, she mentions a disability."
+          },
+          {
+            "start": 7.893,
+            "text": "By the time she leaves, every opening on her list is in customer service."
+          },
+          {
+            "start": 11.981,
+            "text": "What happened to those samples?"
+          },
+          {
+            "start": 13.815,
+            "text": "In interviews in Ecuador, some people described being pointed toward that kind of work regardless of their training."
+          },
+          {
+            "start": 19.917,
+            "text": "For this applicant, I’d put the list and her original goal side by side."
+          },
+          {
+            "start": 24.029,
+            "text": "Ask, “What would you like an employer to see in your work?”"
+          },
+          {
+            "start": 27.357,
+            "text": "Then look together for an opening where she can show it."
+          }
+        ]
+      }
+    },
+    "ethiopian": {
+      "kind": "US",
+      "title": "Autism, recognition and service availability",
+      "intro": "Concern about judgment and a shortage of suitable providers can both affect a family’s experience.",
+      "accounts": [
+        "Ethiopian and Eritrean American parents of autistic children described uneven experiences during diagnosis, service costs and shortages. Some said people around them knew little about autism. The U.S. findings cover two diasporas together.",
+        "In Ethiopia, parents of children with developmental disorders described stigmatizing encounters alongside support from relatives and others. They associated greater understanding with some of the helpful responses."
+      ],
+      "limits": "This evidence concerns specific developmental disabilities and a parent perspective. It cannot establish which languages people use or how Ethiopian adults understand their own disabilities.",
+      "act": "When reviewing time to first service, distinguish the date of recognition from the date a suitable provider became available. Offer a peer connection without requiring a person to discuss a diagnosis publicly.",
+      "ask": "What did you hope would happen after the referral, and which part has been hardest to arrange?",
+      "reading": [
+        [
+          "Ethiopian and Eritrean American parents",
+          "https://pubmed.ncbi.nlm.nih.gov/37667075/"
+        ],
+        [
+          "Stigma and support in Ethiopia",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322556/"
+        ]
+      ],
+      "help": [
+        "ausm",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/ethiopian.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "A parent has two dates circled on the calendar."
+          },
+          {
+            "start": 2.773,
+            "text": "One marks the day someone finally listened to a concern about their child’s development."
+          },
+          {
+            "start": 7.339,
+            "text": "The other is the first appointment they could get."
+          },
+          {
+            "start": 9.429,
+            "text": "A lot can happen in between."
+          },
+          {
+            "start": 10.998,
+            "text": "Ethiopian and Eritrean parents in an American study described the cost of services"
+          },
+          {
+            "start": 15.862,
+            "text": "and the difficulty of finding a provider for an autistic child."
+          },
+          {
+            "start": 19.574,
+            "text": "I’d ask, “What did you hope would happen after the referral?”"
+          },
+          {
+            "start": 22.756,
+            "text": "Maybe the family wants help comparing options."
+          },
+          {
+            "start": 25.273,
+            "text": "Maybe they’d welcome a private conversation with another parent."
+          },
+          {
+            "start": 28.26,
+            "text": "Find out what would be useful while they wait, and agree on when you’ll check back."
+          }
+        ]
+      }
+    },
+    "filipino": {
+      "kind": "US",
+      "title": "Help-seeking and participation",
+      "intro": "Family advocacy can happen outside a formal meeting.",
+      "accounts": [
+        "A Filipino American mixed-methods study found that religion and adaptation to the surrounding culture were related to seeking professional advice about autism. Interviews also explored support networks, care concerns and barriers. The findings do not establish a single direction for faith’s influence.",
+        "Two Filipina immigrant mothers in a New York City school study drew on language skills, personal research and social networks to secure support. This small study describes ways parents prepared and advocated that an attendance record might miss."
+      ],
+      "limits": "These studies concern caregivers and different decisions. They give no basis for assuming religiosity, English preference or a particular family structure.",
+      "act": "Allow a person or supporter to offer questions ahead of a review or privately afterward. Record how that input changed the proposed plan. Offer to review information the person found elsewhere.",
+      "ask": "Who or what has helped you think this through so far? Would you like to include any of that in the plan?",
+      "reading": [
+        [
+          "Filipino American beliefs and autism",
+          "https://scholarworks.uark.edu/etd/5633/"
+        ],
+        [
+          "Filipina parents in New York City",
+          "https://www.mdpi.com/2673-995X/6/3/136"
+        ]
+      ],
+      "help": [
+        "voices",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/filipino.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "Think about the work that goes into a school meeting before anybody walks through the door."
+          },
+          {
+            "start": 4.565,
+            "text": "In a New York study, two Filipina mothers drew on their own research,"
+          },
+          {
+            "start": 8.491,
+            "text": "language skills and people they knew to get support for their children."
+          },
+          {
+            "start": 11.81,
+            "text": "Here’s something you can try."
+          },
+          {
+            "start": 13.517,
+            "text": "When you send out a draft, invite the family to send you one question they’d like the meeting"
+          },
+          {
+            "start": 18.04,
+            "text": "to cover."
+          },
+          {
+            "start": 18.967,
+            "text": "A parent may have found a resource, or heard something from a friend,"
+          },
+          {
+            "start": 22.594,
+            "text": "that changes the conversation."
+          },
+          {
+            "start": 24.642,
+            "text": "When you send the plan back, point to the place where that question made a difference."
+          }
+        ]
+      }
+    },
+    "guatemalan": {
+      "kind": "INT",
+      "title": "Social response and material support",
+      "intro": "The same family can experience welcome, exclusion and practical hardship.",
+      "accounts": [
+        "A rural Guatemala study used 27 interviews with people with disabilities and relatives in four Indigenous and non-Indigenous areas. Researchers found varied, changing social responses. They cautioned against describing disability as uniformly stigmatized.",
+        "The report also describes connections between disability, poverty, curtailed livelihood opportunities and the absence of a financial safety net. Declining a service that threatens a household’s income can be a practical decision."
+      ],
+      "limits": "A qualitative rural sample cannot describe all Guatemalans or an Indigenous people. A Spanish-language form may be useful to some people and inaccessible to others.",
+      "act": "When a person declines a recurring appointment, test the cost of travel and time away from work alongside preferred language. Compare attendance after offering alternative times or locations.",
+      "ask": "What would it take to participate without losing something else you rely on?",
+      "reading": [
+        [
+          "Rural Guatemala qualitative report",
+          "https://www.lshtm.ac.uk/sites/default/files/2019-06/Guatemala-national-disability-study-Qualitative-Report.pdf#page=17"
+        ],
+        [
+          "Guatemala national disability study",
+          "https://www.lshtm.ac.uk/sites/default/files/2019-06/Guatemala-national-disability-study-Full-Report.pdf#page=70"
+        ]
+      ],
+      "help": [
+        "spanish",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/guatemalan.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "Suppose you offer somebody a standing appointment on Tuesday mornings. They turn it down."
+          },
+          {
+            "start": 5.163,
+            "text": "Before you write that they declined support, think about what a Tuesday morning might cost."
+          },
+          {
+            "start": 9.767,
+            "text": "In rural Guatemala, people with disabilities and their relatives described"
+          },
+          {
+            "start": 13.82,
+            "text": "how few options some households had for replacing lost income."
+          },
+          {
+            "start": 17.746,
+            "text": "Here in Minnesota, I’d ask, “What would you have to give up to get here each week?”"
+          },
+          {
+            "start": 22.292,
+            "text": "It could be a shift, a ride or another commitment entirely."
+          },
+          {
+            "start": 26.302,
+            "text": "If a different time or location would help, try arranging it."
+          },
+          {
+            "start": 29.972,
+            "text": "Then check whether the new offer worked."
+          }
+        ]
+      }
+    },
+    "hmong": {
+      "kind": "MN",
+      "title": "Visibility, pride and expectations",
+      "intro": "A plan can cover every appointment and still crowd out the part of the week someone looks forward to.",
+      "accounts": [
+        "At a Minnesota exhibit with United Hmong with Disabilities, one man described being the oldest brother and still feeling treated like the youngest. A mother spoke about including her daughter in family plans and about her daughter’s love of music and drawing. Those accounts raise a question about who gets to decide how a person spends the day.",
+        "In a 2002 U.S. study of seven Hmong families, parents valued their deaf or hard of hearing children’s education and wanted to participate. Some wanted more guidance. Researchers also found lower academic expectations for these children than for their hearing siblings. A Minnesota study of autism services documented obstacles families faced with providers and service systems."
+      ],
+      "limits": "Families in these accounts spoke at different times about different experiences. Ask the person what they want to pursue and whose help they welcome. A study of school experiences cannot tell you how an adult wants to live.",
+      "act": "A person wants to keep a weekly rehearsal. The proposed support schedule would make them miss it. Ask which times are flexible, check transportation home and offer a revised schedule. After the first week, find out whether they made it to rehearsal.",
+      "ask": "What would you like to keep doing each week, and what would need to change in this plan to make that possible?",
+      "reading": [
+        [
+          "Sahan Journal · Hmong disability photography",
+          "https://sahanjournal.com/arts-culture/hmong-disability-exhibit-minneapolis-walker-art-center/"
+        ],
+        [
+          "Hmong parents and deaf education",
+          "https://pubmed.ncbi.nlm.nih.gov/12448132/"
+        ],
+        [
+          "Minnesota qualitative autism research",
+          "https://www.leg.mn.gov/docs/2014/mandated/140404.pdf#page=8"
+        ]
+      ],
+      "help": [
+        "uhd",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/what-matters-to-you.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "Before you go, think about something you look forward to every week."
+          },
+          {
+            "start": 4.48,
+            "text": "If somebody were helping you plan your day, would they know to leave room for it?"
+          },
+          {
+            "start": 8.016,
+            "text": "When people talk about disability, you might hear pride,"
+          },
+          {
+            "start": 11.131,
+            "text": "frustration, a wish for privacy, or a little of each."
+          },
+          {
+            "start": 14.885,
+            "text": "Even people in the same family can see things differently."
+          },
+          {
+            "start": 17.769,
+            "text": "As you listen to the experiences shared here, ask yourself,"
+          },
+          {
+            "start": 21.225,
+            "text": "what might I be assuming?"
+          },
+          {
+            "start": 23.06,
+            "text": "And then ask the person, what matters to you,"
+          },
+          {
+            "start": 25.62,
+            "text": "and how would you like me to help?"
+          }
+        ]
+      }
+    },
+    "indian": {
+      "kind": "US",
+      "title": "Expectations, migration and future support",
+      "intro": "Ideas about disability may change when the service environment changes.",
+      "accounts": [
+        "A U.S. qualitative study interviewed 15 Asian Indian parents, including eight mothers and seven fathers, raising children with developmental conditions. Many compared their experiences in India and the U.S. They described the effects of social reactions and different ways people explained a disability.",
+        "Parents identified family support, access to resources and wider acceptance as consequential. Some worried about who would provide support later in life. This raises a planning question even when substantial family support is available today."
+      ],
+      "limits": "The evidence is one study. It says little about variation by language, religion, region, generation or the priorities of disabled adults. No particular belief can be inferred from Indian ancestry.",
+      "act": "Include the person directly in future planning. Ask who has agreed to each role, which formal options are acceptable and how the plan would change if a relative moved or became unavailable.",
+      "ask": "What would you want to stay the same if the people available to help you changed?",
+      "reading": [
+        [
+          "Asian Indian parents in the United States",
+          "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=miami1407773610&disposition=inline#page=2"
+        ]
+      ],
+      "help": [
+        "voices",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/indian.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "Picture someone who meets her father every Saturday to plan the week."
+          },
+          {
+            "start": 3.925,
+            "text": "It works so well that nobody has asked what she’d want if he moved away."
+          },
+          {
+            "start": 7.642,
+            "text": "In an American study, some parents from India who were raising children"
+          },
+          {
+            "start": 11.397,
+            "text": "with developmental conditions wondered who would be there in the years ahead."
+          },
+          {
+            "start": 15.493,
+            "text": "That’s a good reason to bring the person into the conversation early."
+          },
+          {
+            "start": 18.886,
+            "text": "“What do you like about those Saturdays? What would you want to keep?”"
+          },
+          {
+            "start": 22.342,
+            "text": "She might want help with the calendar and still want Saturday mornings with her dad."
+          },
+          {
+            "start": 26.609,
+            "text": "Those are two different things to make room for."
+          }
+        ]
+      }
+    },
+    "japanese": {
+      "kind": "US",
+      "title": "Aging, preference and available choices",
+      "intro": "A strong preference for family involvement can coexist with interest in formal care.",
+      "accounts": [
+        "Research with 1,142 older Japanese Americans found that availability of social support was related to intentions about nursing home use. Respondents tended to give more weight to the perceived wishes of relatives or friends than to those of wider community or religious figures.",
+        "A qualitative study describes how generations, history and the evolution of community-based services influenced Japanese American families’ long-term care choices. The service options themselves helped shape what families could imagine choosing."
+      ],
+      "limits": "These are historical long-term care studies. Preferences in a hypothetical situation can differ from later choices. Disability and aging overlap, and neither concept defines the other.",
+      "act": "Present home and residential options in equally usable detail, including schedules, relationships and activities. Check the individual’s preference before discussing what family members can offer.",
+      "ask": "What would a good day look like in each setting? Which relationships or routines matter most to that choice?",
+      "reading": [
+        [
+          "Older Japanese Americans and care preferences",
+          "https://pubmed.ncbi.nlm.nih.gov/8675923/"
+        ],
+        [
+          "Caregiving across generations",
+          "https://pubmed.ncbi.nlm.nih.gov/12484640/"
+        ]
+      ],
+      "help": [
+        "aging",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/japanese.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "How would you choose between staying at home with support and moving somewhere new"
+          },
+          {
+            "start": 4.395,
+            "text": "if you knew every detail about one option and almost nothing about the other?"
+          },
+          {
+            "start": 8.745,
+            "text": "In research with older Japanese Americans, the support people could count on"
+          },
+          {
+            "start": 12.756,
+            "text": "and the wishes of people close to them mattered when they thought about care."
+          },
+          {
+            "start": 16.127,
+            "text": "I’d invite the person to walk through an ordinary day in each place."
+          },
+          {
+            "start": 19.95,
+            "text": "When could a friend drop by? Who could help with dinner?"
+          },
+          {
+            "start": 23.022,
+            "text": "What would mornings be like?"
+          },
+          {
+            "start": 24.558,
+            "text": "Give both possibilities the same attention."
+          },
+          {
+            "start": 27.289,
+            "text": "Then ask, “Which day sounds more like the life you want?”"
+          }
+        ]
+      }
+    },
+    "karen": {
+      "kind": "MIX",
+      "title": "Help, dignity and the ability to decline",
+      "intro": "Receiving assistance can be valuable and still carry an uncomfortable sense of obligation.",
+      "accounts": [
+        "Ethnographic work with Karen refugees injured by landmines in Thailand describes care that sustained people yet sometimes made it hard to ask, decline or disagree. It gives a reason to examine how much control accompanies an offer.",
+        "The Karen Women’s Organisation describes Karen women running education and rights work for children with disabilities and families. A Minnesota review separately names Karen families among groups encountering language barriers in school planning."
+      ],
+      "limits": "The Minnesota source is secondary and addresses access. The overseas research is specific to a refugee setting. Neither establishes a Minnesota norm about accepting help. Ask which language and variety the person uses.",
+      "act": "Build in a private way to change an arrangement without going through the person providing the help. Check whether the language support offered works for this specific person.",
+      "ask": "If you wanted to change part of the support later, how would you like to let someone know?",
+      "reading": [
+        [
+          "Karen refugees’ experiences of help",
+          "https://www.tandfonline.com/doi/abs/10.1080/00141844.2018.1542411"
+        ],
+        [
+          "Karen Women’s Organisation · Education project",
+          "https://karenwomen.org/education-program/special-education-project/"
+        ],
+        [
+          "Minnesota intersectionality review, p. 5",
+          "https://www.disability.state.mn.us/wp-content/uploads/2025/08/CMb-LitReview_MN_Disability_Intersectionality_July30.pdf#page=5"
+        ]
+      ],
+      "help": [
+        "voices",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/karen.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "How easy would it be to change an arrangement if you had to ask the very person who was helping you?"
+          },
+          {
+            "start": 5.248,
+            "text": "In accounts from Thailand, some people who relied on care found it hard"
+          },
+          {
+            "start": 9.003,
+            "text": "to disagree with the people providing it."
+          },
+          {
+            "start": 10.959,
+            "text": "Here in Minnesota, families from this community have also run into language barriers at school meetings."
+          },
+          {
+            "start": 16.378,
+            "text": "There’s something you can offer before a plan ever starts."
+          },
+          {
+            "start": 19.304,
+            "text": "Ask privately, in the language the person chooses,"
+          },
+          {
+            "start": 22.035,
+            "text": "“If you wanted to change this later, how would you like to let someone know?”"
+          },
+          {
+            "start": 25.917,
+            "text": "Make sure there’s a way to do that on their own terms."
+          }
+        ]
+      }
+    },
+    "kenyan": {
+      "kind": "INT",
+      "title": "Visibility, work and self-advocacy",
+      "intro": "An assistive device can open a door and also change how others judge someone.",
+      "accounts": [
+        "In Kenyan research with people with and without disabilities, participants described how assistive technology made disability visible to others. Stereotypes about ability, expectations of what bodies should do and some spiritual interpretations influenced how people were treated.",
+        "Kenyan self-advocate Jane Akinyi, who speaks about intellectual disability, makes a different starting point explicit. She argues for access to work and the ability to decide how to live. Her testimony adds a demand for authority over decisions to evidence about other people’s reactions."
+      ],
+      "limits": "These sources discuss different disabilities and settings. Neither supports an inference about the judgment, work capacity or beliefs of a Kenyan Minnesotan.",
+      "act": "During an employment assessment, describe essential tasks before discussing equipment. Document the person’s account of how they would do the job and what equipment makes possible.",
+      "ask": "What would you like a prospective employer to understand about how you work?",
+      "reading": [
+        [
+          "Disability and stigma in Kenya",
+          "https://www.mdpi.com/1660-4601/18/8/4272"
+        ],
+        [
+          "Jane Akinyi · Employment and independent living",
+          "https://disabilityphilanthropy.org/wp-content/uploads/2020/07/intellectual-disability-rights.pdf#page=1"
+        ]
+      ],
+      "help": [
+        "work",
+        "tech",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/kenyan.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "What’s the first thing you picture when you hear the word equipment at work? A computer?"
+          },
+          {
+            "start": 4.736,
+            "text": "A scanner?"
+          },
+          {
+            "start": 6.187,
+            "text": "In research in Kenya, some people described how a visible piece of assistive equipment changed what others thought"
+          },
+          {
+            "start": 12.075,
+            "text": "they could do."
+          },
+          {
+            "start": 12.782,
+            "text": "Suppose an applicant uses a device to enter information."
+          },
+          {
+            "start": 15.939,
+            "text": "You have a stack of orders that needs to be processed accurately. Start there."
+          },
+          {
+            "start": 20.035,
+            "text": "“Would you show me how you’d handle one of these orders, using the tools you prefer?”"
+          },
+          {
+            "start": 23.766,
+            "text": "Pay attention to the finished order."
+          },
+          {
+            "start": 25.558,
+            "text": "What did you learn about the applicant that you couldn’t possibly have known by looking at the equipment?"
+          }
+        ]
+      }
+    },
+    "korean": {
+      "kind": "US",
+      "title": "Disclosure and privacy",
+      "intro": "Choosing who learns a diagnosis can be a way of protecting opportunities.",
+      "accounts": [
+        "First-generation Korean immigrant mothers in the U.S. described hesitating to share a child’s autism diagnosis even when they viewed the U.S. environment as relatively accepting. They considered possible social consequences as well as potential support.",
+        "A New York City Korean American project found that professionals and families encountered discomfort, stigma and discrimination around autism. It identified general child development information as a possible starting point for engagement."
+      ],
+      "limits": "The research concerns disclosure about children. It cannot predict an adult’s preference or justify hiding information from the person involved. Family and professional perspectives can diverge.",
+      "act": "Explain the audience and purpose of each request for information. Offer ways to learn about support privately. Check whether enrollment unnecessarily asks for public or group disclosure.",
+      "ask": "Who would it help to bring into this conversation, and what would you prefer to discuss privately?",
+      "reading": [
+        [
+          "Korean immigrant mothers and disclosure",
+          "https://www.tandfonline.com/doi/full/10.1080/09687599.2024.2304278"
+        ],
+        [
+          "New York City Korean Community Autism Project",
+          "https://pubmed.ncbi.nlm.nih.gov/29972327/"
+        ]
+      ],
+      "help": [
+        "ausm",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/korean.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "A mother comes to a workshop because she has questions about her son’s development."
+          },
+          {
+            "start": 4.267,
+            "text": "The first thing she’s asked to do is introduce herself and share his diagnosis."
+          },
+          {
+            "start": 8.448,
+            "text": "Would you have stayed?"
+          },
+          {
+            "start": 9.38,
+            "text": "Some Korean immigrant mothers in an American study described weighing the support they might gain against what could happen once"
+          },
+          {
+            "start": 15.311,
+            "text": "other people knew their child was autistic."
+          },
+          {
+            "start": 17.785,
+            "text": "Think about the invitation to your next workshop."
+          },
+          {
+            "start": 20.241,
+            "text": "Could somebody come just to listen? Say so up front."
+          },
+          {
+            "start": 23.569,
+            "text": "Offer a private way to ask questions, and let each person decide how much of their family’s story"
+          },
+          {
+            "start": 28.689,
+            "text": "to share."
+          }
+        ]
+      }
+    },
+    "lao": {
+      "kind": "INT",
+      "title": "Pride, communication and access to school",
+      "intro": "Family pride and experiences of rejection can occur together.",
+      "accounts": [
+        "A UNDP profile from Lao PDR describes an autistic teenager whose parents expressed pride in her strengths and character. Her mother recounted hurtful reactions from others. Slower conversation and support from family and an autism organization helped her participate in school.",
+        "A community inclusion baseline in Lao PDR reported broad expressions of support for inclusion while also identifying bullying, attitudes and gaps in educator preparation as barriers to schooling."
+      ],
+      "limits": "The profile follows one young person. The baseline concerns specific project areas. Neither represents Lao Minnesotans or sets a communication pace for any other autistic person.",
+      "act": "When requesting input on a service, share questions in advance, offer adequate response time and let the participant choose a response format. Record whether the participant contributed their own priorities.",
+      "ask": "What would make it easier to take part at your own pace?",
+      "reading": [
+        [
+          "UNDP · A teenager and her family",
+          "https://www.undp.org/laopdr/blog/nadias-story-living-autism-lao-pdr"
+        ],
+        [
+          "Lao PDR community inclusion baseline",
+          "https://laos.worlded.org/wp-content/uploads/2022/10/ENG_FULL_CBID_BASELINE_REPORT_FINAL_MAY2022.pdf#page=14"
+        ]
+      ],
+      "help": [
+        "tech",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/lao.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "Try to remember the last time somebody finished a thought for you. Did they get it right?"
+          },
+          {
+            "start": 4.821,
+            "text": "In a profile from Laos, the mother of an autistic teenager described her daughter’s strengths"
+          },
+          {
+            "start": 9.557,
+            "text": "and some hurtful reactions from others."
+          },
+          {
+            "start": 11.853,
+            "text": "One thing that helped was slowing the conversation down."
+          },
+          {
+            "start": 14.925,
+            "text": "Think about a service review where the questions come one after another."
+          },
+          {
+            "start": 18.808,
+            "text": "You could send them ahead of time."
+          },
+          {
+            "start": 20.159,
+            "text": "You could also ask, “Would you like to answer now,"
+          },
+          {
+            "start": 22.975,
+            "text": "write something down or come back to this later?”"
+          },
+          {
+            "start": 25.791,
+            "text": "If the person chooses later, leave the decision open long enough for their answer to count."
+          }
+        ]
+      }
+    },
+    "latino": {
+      "kind": "MN",
+      "title": "Support networks and access",
+      "intro": "A missed service can reflect many decisions made outside the family.",
+      "accounts": [
+        "A U.S. review of Latine caregivers’ experiences with autism services identified communication, provider support, logistics, immigration, beliefs and knowledge among factors affecting access. Mothers were better represented in the studies than fathers or extended family.",
+        "In Minnesota, a Spanish-language family group and a parent-led network offer opportunities to exchange practical knowledge. In the 2017 survey’s Hispanic sample of 78, 63% strongly expressed respect for companies employing people with developmental disabilities. These are distinct kinds of evidence."
+      ],
+      "limits": "Latino identity, Hispanic survey classification and preference for Spanish are different. The listed organizations demonstrate available approaches to peer support. Their presence cannot establish attitudes across communities.",
+      "act": "Ask the individual about a preferred language and support network. Offer a direct route to services alongside a peer connection. Follow referrals far enough to learn whether support actually began.",
+      "ask": "Would it be useful to hear how another person navigated this, or would you prefer to talk through the options directly?",
+      "reading": [
+        [
+          "Review of Latine caregiver perspectives",
+          "https://pubs.asha.org/doi/full/10.1044/2025_AJSLP-24-00128"
+        ],
+        [
+          "Minnesota Spanish-language support group",
+          "https://mn.gov/adresources/search/803011d5-f714-5baf-a975-0413805dff52/"
+        ],
+        [
+          "Family Voices of Minnesota",
+          "https://familyvoicesofminnesota.org/es/grupos-de-padres/"
+        ],
+        [
+          "Minnesota’s 2017 attitudes survey, pp. 6, 53, 56",
+          "https://mn.gov/mnddc/extra/customer-research/MN-Racial-Ethnic-Communities-Survey2017.pdf"
+        ]
+      ],
+      "help": [
+        "spanish",
+        "ausm",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/latino.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "Sometimes what you want is a clear answer about where to start."
+          },
+          {
+            "start": 3.755,
+            "text": "Other times, you want to hear from somebody who’s already been there."
+          },
+          {
+            "start": 7.128,
+            "text": "Research on Latino families looking for autism services describes"
+          },
+          {
+            "start": 10.883,
+            "text": "how much the help people received from providers could matter."
+          },
+          {
+            "start": 14.296,
+            "text": "Here in Minnesota, there are also places where families can trade practical advice"
+          },
+          {
+            "start": 18.477,
+            "text": "in Spanish."
+          },
+          {
+            "start": 19.478,
+            "text": "I’d offer both possibilities, in the language the person prefers."
+          },
+          {
+            "start": 23.702,
+            "text": "“Would you like me to go over the options with you?"
+          },
+          {
+            "start": 25.865,
+            "text": "Would talking with another parent be useful, too?”"
+          },
+          {
+            "start": 28.638,
+            "text": "Whichever way they go, check back."
+          },
+          {
+            "start": 31.113,
+            "text": "Did the support they wanted ever get started?"
+          }
+        ]
+      }
+    },
+    "lebanese": {
+      "kind": "INT",
+      "title": "Employment and intellectual disability",
+      "intro": "What looks like a shortage of qualified applicants may reflect earlier exclusions.",
+      "accounts": [
+        "Interviews with 11 public and private stakeholders in Lebanon linked barriers to employment for people with intellectual disabilities to stigma, segregated settings, limited resources and gaps between education and work. An application count cannot reveal who never got the chance to prepare.",
+        "A separate workplace study included six employers and three employees with disabilities. Its recommendations address accessible environments and hiring practice as well as how people interact at work."
+      ],
+      "limits": "Neither study measures attitudes in Minnesota. Stakeholders’ explanations are distinct from accounts by workers with intellectual disabilities. A small employer sample should not be generalized to a whole industry.",
+      "act": "Examine whether a training contract requires prior experience that the program was meant to provide. Offer an accessible work sample and ask people who did not complete the application what got in the way.",
+      "ask": "Which part of the selection process gave you the best chance to show your skills?",
+      "reading": [
+        [
+          "Employment and intellectual disability in Lebanon",
+          "https://link.springer.com/article/10.1186/s12889-026-29929-y"
+        ],
+        [
+          "Lebanese employers and employees",
+          "https://scholarworks.aub.edu.lb/items/6304e7cd-78c7-470c-b305-6c496074d345"
+        ]
+      ],
+      "help": [
+        "work",
+        "tech",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/lebanese.mp3",
+        "cues": [
+          {
+            "start": 0.341,
+            "text": "There’s a line in a job posting I’d like you to picture."
+          },
+          {
+            "start": 3.157,
+            "text": "“One year of experience required.”"
+          },
+          {
+            "start": 5.547,
+            "text": "Now imagine it’s an application for a training program that’s supposed to give people their first year of experience."
+          },
+          {
+            "start": 10.959,
+            "text": "In Lebanon, people examining employment for people with intellectual disabilities described a gap between school"
+          },
+          {
+            "start": 17.146,
+            "text": "and work."
+          },
+          {
+            "start": 18.127,
+            "text": "A rule like this can create a gap right here."
+          },
+          {
+            "start": 20.755,
+            "text": "If you’re reviewing a training contract, ask the provider what someone really needs"
+          },
+          {
+            "start": 24.894,
+            "text": "to know on day one."
+          },
+          {
+            "start": 26.387,
+            "text": "Could applicants show that skill with a work sample?"
+          },
+          {
+            "start": 28.947,
+            "text": "Who might get a first chance if you changed that line?"
+          }
+        ]
+      }
+    },
+    "liberian": {
+      "kind": "INT",
+      "title": "Stigma, trust and continuity of support",
+      "intro": "Social reactions and gaps in service availability can reinforce each other.",
+      "accounts": [
+        "Community-based disability research across three Liberian counties in 2018–21 documented stigma affecting people with mental health conditions and epilepsy. Researchers also reported incomplete information and inconsistent supplies at some facilities. A person can stop seeking help after repeated disappointments.",
+        "In a Liberian study of people receiving care for Buruli ulcer and leprosy, patients described shared needs for rehabilitation alongside gaps in care. The authors emphasized social participation as an outcome beyond completing medical treatment."
+      ],
+      "limits": "The conditions and contexts differ. Neither study describes Liberian Minnesotans’ attitudes or allows a diagnosis or treatment preference to be assumed. Some attitudes in the first report are described by participants rather than measured across the population.",
+      "act": "Trace what happens after a referral. Distinguish an unavailable service from someone declining it. Ask what participation the person wants to regain or maintain, including work and social roles.",
+      "ask": "What were you able to use from the support offered, and what did you still need?",
+      "reading": [
+        [
+          "Liberia · Community-based disability research",
+          "https://aifoliberia.org/wp-content/uploads/2022/07/Liberia_EDR_Full-Report.pdf#page=9"
+        ],
+        [
+          "Liberia · Rehabilitation and social participation",
+          "https://journals.plos.org/plosntds/article?id=10.1371%2Fjournal.pntd.0008030"
+        ]
+      ],
+      "help": [
+        "voices",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/liberian.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "Imagine telling three different people you’d like help getting back to work."
+          },
+          {
+            "start": 3.925,
+            "text": "Each one gives you the same address."
+          },
+          {
+            "start": 5.931,
+            "text": "You’ve already been there twice, and the service wasn’t available."
+          },
+          {
+            "start": 8.823,
+            "text": "In several counties in Liberia, researchers heard about stigma around some disabilities"
+          },
+          {
+            "start": 13.431,
+            "text": "and about gaps in the help people could actually get."
+          },
+          {
+            "start": 16.247,
+            "text": "Here, I’d pause before handing somebody another referral."
+          },
+          {
+            "start": 19.637,
+            "text": "“What happened the last time you went?"
+          },
+          {
+            "start": 21.386,
+            "text": "What are you hoping to get back to doing?”"
+          },
+          {
+            "start": 23.349,
+            "text": "If the service was unavailable, say that in the record."
+          },
+          {
+            "start": 26.378,
+            "text": "With permission, find out what’s available today before asking the person to make another trip."
+          }
+        ]
+      }
+    },
+    "mexican": {
+      "kind": "US",
+      "title": "Diagnostic pathways and disrupted services",
+      "intro": "A gap in a child’s record can conceal considerable family effort.",
+      "accounts": [
+        "Interviews with 38 Mexican-heritage mothers in the U.S. identified different routes to autism diagnosis and support. Some caregivers initially questioned a diagnosis. Immigration circumstances and abrupt service cancellations also complicated care. The study developed four cases to examine those differences.",
+        "A separate study followed two Mexican mothers in early intervention and described the constraints immigration circumstances placed on participation and communication. Its small size makes it useful for considering the process, with no estimate of how common any experience is."
+      ],
+      "limits": "Neither study justifies asking about immigration status on the basis of heritage. Both give a narrower view than a study including children, adults and fathers directly.",
+      "act": "When a service stops, find out what happened. Did the provider cancel? Did a transfer fall through? Did the person choose to stop? Offer a way back that lets them pick up where they left off.",
+      "ask": "What happened between the last service you received and the next one you were expecting?",
+      "reading": [
+        [
+          "Mexican-heritage families’ service pathways",
+          "https://link.springer.com/article/10.1007/s10803-022-05512-3"
+        ],
+        [
+          "Two Mexican mothers and early intervention",
+          "https://pubmed.ncbi.nlm.nih.gov/15481779/"
+        ]
+      ],
+      "help": [
+        "spanish",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/mexican.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "An empty stretch on a calendar can be hard to explain from a case file."
+          },
+          {
+            "start": 4.139,
+            "text": "In interviews with mothers of Mexican heritage in the United States,"
+          },
+          {
+            "start": 7.723,
+            "text": "some families looking for autism support described services ending abruptly."
+          },
+          {
+            "start": 11.934,
+            "text": "Think about a child who was seeing someone every Thursday. Then the visits stop."
+          },
+          {
+            "start": 16.03,
+            "text": "A note says, “Family hasn’t returned.”"
+          },
+          {
+            "start": 18.505,
+            "text": "I’d want to know who was expecting to hear from whom."
+          },
+          {
+            "start": 21.449,
+            "text": "Ask, “What was supposed to happen after that last Thursday?”"
+          },
+          {
+            "start": 24.881,
+            "text": "If a transfer fell through, help reconnect the family."
+          },
+          {
+            "start": 27.995,
+            "text": "Find out what can carry over so they don’t have to start from the beginning."
+          }
+        ]
+      }
+    },
+    "minnesota": {
+      "kind": "MN",
+      "title": "Public opinion and everyday treatment",
+      "intro": "Broad support for inclusion and barriers to everyday access can exist side by side.",
+      "accounts": [
+        "Minnesota’s 2022 attitudes report summarized roughly six in ten respondents as supporting people with developmental disabilities living on their own. The question was phrased in terms of whether people needed close supervision. Read the response scale before drawing conclusions.",
+        "The 2023 One Minnesota baseline asked about obstacles to needed products or services over the prior year. The disability samples reported obstacles at 67% in the White sample and 47% in the grouped BIPOC sample. Each included self-reports and people answering for someone they supported."
+      ],
+      "limits": "The surveys ask different questions of different samples. The latter figures are not statewide prevalence estimates and cannot rank communities by inclusion. The combined category conceals many distinct experiences.",
+      "act": "For a state program, pair a public support measure with reports of whether people got the service they chose. Include people who started a request but never received a service, with an accessible way to explain why.",
+      "ask": "What did you want to arrange, and how much choice did you actually have?",
+      "reading": [
+        [
+          "Minnesota 2022 attitudes report, p. 33",
+          "https://mn.gov/mnddc/extra/customer-research/MN-Attitudinal-Tracking-FFY2022-Report.pdf#page=33"
+        ],
+        [
+          "One Minnesota baseline survey, pp. 2–6",
+          "https://mn.gov/mnddc/extra/customer-research/2023-GCDD-Intersectionality-Study-Research-Report-Text.pdf#page=1"
+        ]
+      ],
+      "help": [
+        "tech",
+        "work",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/minnesota.mp3",
+        "cues": [
+          {
+            "start": 0.341,
+            "text": "There are two questions I’d love to see side by side in Minnesota."
+          },
+          {
+            "start": 4.011,
+            "text": "How many people believe someone with a developmental disability can live on their own?"
+          },
+          {
+            "start": 8.235,
+            "text": "And how many people who wanted a place of their own got the support to move in?"
+          },
+          {
+            "start": 11.981,
+            "text": "State surveys give us pieces of that picture."
+          },
+          {
+            "start": 14.626,
+            "text": "To understand your own program, listen to the people who never got as far as moving day."
+          },
+          {
+            "start": 19.277,
+            "text": "Maybe someone found an apartment, but the evening help they needed wasn’t available."
+          },
+          {
+            "start": 23.391,
+            "text": "Ask, “What choices did you actually have?”"
+          },
+          {
+            "start": 26.463,
+            "text": "That answer can show you where to look next in the program."
+          }
+        ]
+      }
+    },
+    "nigerian": {
+      "kind": "INT",
+      "title": "Whose expertise counts",
+      "intro": "An invitation to a meeting does little if participants’ judgment carries no weight.",
+      "accounts": [
+        "The British Council’s Next Generation Nigeria study reports advocates’ concerns that young people with disabilities can face doubts about their credibility and too few opportunities to be heard. This describes a barrier to influence as well as to attendance.",
+        "Research with people who had undergone limb amputation in Saki West, Oyo State, describes how changed daily activities and distress affected participation and self-perception. A person’s assessment of what they need may evolve as circumstances change."
+      ],
+      "limits": "The two sources address different groups and questions. Neither establishes a single Nigerian view. Do not assume a person’s willingness to speak from mobility, age or origin.",
+      "act": "Ask disabled participants to help set the agenda and decide what counts as a useful result. Keep a record of proposed changes and make clear who will respond and by when.",
+      "ask": "Which decision would you like a say in, and how would you like to hear what changed?",
+      "reading": [
+        [
+          "British Council · Next Generation Nigeria",
+          "https://www.britishcouncil.org.ng/sites/default/files/next_generation_nigeria_report_final_digital_web_copy_0.pdf#page=45"
+        ],
+        [
+          "Oyo State · Experiences after limb loss",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12045083/"
+        ]
+      ],
+      "help": [
+        "work",
+        "tech",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/nigerian.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "A young person makes a suggestion at an advisory meeting."
+          },
+          {
+            "start": 3.413,
+            "text": "Six months later, the invitation to the next meeting arrives."
+          },
+          {
+            "start": 6.784,
+            "text": "There’s still no word about the suggestion. Would you go back?"
+          },
+          {
+            "start": 9.81,
+            "text": "In research from Nigeria, advocates raised a concern about whether young people"
+          },
+          {
+            "start": 13.906,
+            "text": "with disabilities were taken seriously when they spoke."
+          },
+          {
+            "start": 17.063,
+            "text": "Think of one decision that’s still open in your program."
+          },
+          {
+            "start": 19.908,
+            "text": "Invite young people to help set the agenda while they can influence it."
+          },
+          {
+            "start": 23.577,
+            "text": "Before the meeting ends, name the person who’ll respond,"
+          },
+          {
+            "start": 26.692,
+            "text": "agree on a date, and ask, “How would you like to hear what happened to your idea?”"
+          }
+        ]
+      }
+    },
+    "oromo": {
+      "kind": "INT",
+      "title": "Language and exclusion from participation",
+      "intro": "A person who leaves a setting may be describing a failure of communication access.",
+      "accounts": [
+        "In a multilingual study in Ethiopia that included Afaan Oromo, an adolescent in East Hararghe described leaving school when he could not hear instruction. The research also describes social exclusion. The account points to a specific access failure that an attendance record would miss.",
+        "In Arsi Zone, parent interviews and group discussions described limited time, financial pressure and isolation alongside positive experiences of parenting and sources of support. Those families were connected to particular schools."
+      ],
+      "limits": "Neither location nor the study languages establish the identity of every participant. These findings are indirect for Oromo Minnesotans. A local, Oromo-specific account remains a priority.",
+      "act": "Check separately for a language barrier and for hearing, vision or other communication needs. Confirm that an interpreter or another aid actually works in the setting where participation is expected.",
+      "ask": "What could you follow comfortably, and at what point did the conversation or activity become difficult to take part in?",
+      "reading": [
+        [
+          "Adolescents in Ethiopia",
+          "https://link.springer.com/article/10.1057/s41287-021-00387-z"
+        ],
+        [
+          "Parents in Arsi Zone",
+          "https://www.tandfonline.com/doi/full/10.1080/23312521.2022.2078759"
+        ]
+      ],
+      "help": [
+        "tech",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/oromo.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "A teenager in Ethiopia described leaving school because he couldn’t hear the instruction."
+          },
+          {
+            "start": 4.779,
+            "text": "An attendance record could tell you when he stopped going. He could tell you why."
+          },
+          {
+            "start": 8.695,
+            "text": "That distinction matters when someone asks for language support here in Minnesota."
+          },
+          {
+            "start": 12.919,
+            "text": "Imagine the interpreter is there, the right language is being used,"
+          },
+          {
+            "start": 16.418,
+            "text": "and halfway through the meeting the person stops taking part."
+          },
+          {
+            "start": 19.768,
+            "text": "Ask, “What could you follow comfortably? Where did it get difficult?”"
+          },
+          {
+            "start": 23.907,
+            "text": "It might be the sound in that room, the pace, or something else."
+          },
+          {
+            "start": 27.875,
+            "text": "Try the change they suggest while you’re still together, so they can tell you if it helps."
+          }
+        ]
+      }
+    },
+    "puerto-rican": {
+      "kind": "US",
+      "title": "Reciprocity, family and disability labels",
+      "intro": "Receiving support can matter as much as retaining a role in other people’s lives.",
+      "accounts": [
+        "A qualitative study of older Puerto Ricans with physical disabilities described the importance of giving as well as receiving support. Expectations could be difficult to fulfill when family networks were geographically divided between Puerto Rico and the mainland.",
+        "In an earlier ethnographic study of 12 low-income parents, some questioned school disability classifications and pointed to language demands, family context and educational practices. Disagreement about a label conveyed an explanation of the situation that staff could investigate."
+      ],
+      "limits": "These studies span age groups, settings, eras and disability types. The school classifications reflect older terminology. Findings cannot be combined into a general family preference.",
+      "act": "Ask an adult which contributions they want to preserve. For a disputed school classification, document the family’s explanation and how it will be examined. Both steps preserve knowledge that a needs checklist can omit.",
+      "ask": "What do other people count on you for, and what would help you keep doing it?",
+      "reading": [
+        [
+          "Support and older Puerto Ricans",
+          "https://journals.sagepub.com/doi/10.1177/2158244017715337"
+        ],
+        [
+          "Puerto Rican parents and school labels",
+          "https://pubmed.ncbi.nlm.nih.gov/1396949/"
+        ]
+      ],
+      "help": [
+        "spanish",
+        "aging",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/puerto-rican.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "Who counts on you?"
+          },
+          {
+            "start": 1.664,
+            "text": "That’s a question I’d love to hear more often in support planning."
+          },
+          {
+            "start": 4.821,
+            "text": "In a study with older Puerto Ricans with physical disabilities,"
+          },
+          {
+            "start": 8.064,
+            "text": "people talked about the importance of giving help as well as receiving it."
+          },
+          {
+            "start": 11.679,
+            "text": "Distance could complicate both."
+          },
+          {
+            "start": 13.642,
+            "text": "Imagine a grandmother who reads with her grandson over video every afternoon."
+          },
+          {
+            "start": 17.78,
+            "text": "A new home visit is scheduled right in the middle of their story."
+          },
+          {
+            "start": 21.151,
+            "text": "Ask, “What do other people depend on you for?"
+          },
+          {
+            "start": 24.2,
+            "text": "What would you like to keep doing?”"
+          },
+          {
+            "start": 26.12,
+            "text": "Sometimes moving a visit by half an hour protects something important to two generations."
+          }
+        ]
+      }
+    },
+    "rural": {
+      "kind": "MN",
+      "title": "Geography, participation and reliability",
+      "intro": "A service can appear available even when reaching it depends on one person.",
+      "accounts": [
+        "A University of Minnesota transportation project included rural participants in Fergus Falls and a separate group of people with disabilities. A rural participant described missed appointments when the only out-of-town ride was booked. A disabled participant described unsafe winter waiting areas.",
+        "Minnesota’s 2025 developmental disability planning research also highlighted limited affordable and accessible transportation outside urban centers. Together these sources illustrate why repeated absences can be misread as a preference to disengage."
+      ],
+      "limits": "The study’s two speakers should not be merged into one story. Access evidence cannot establish a distinctive rural attitude toward disability. Communities differ in distance, service coverage, privacy and local networks.",
+      "act": "For an in-person assessment, ask about the entire trip. Is there a way home, including in winter? What would help if a ride fell through? Record when transportation gets in the way so a missed visit doesn’t turn into a mistaken assumption about interest.",
+      "ask": "If the usual ride were unavailable, what would give you another workable way to take part?",
+      "reading": [
+        [
+          "University of Minnesota · Travel experiences",
+          "https://www.cts.umn.edu/news-pubs/news/2024/april/underserved"
+        ],
+        [
+          "Minnesota 2025 quality of life study",
+          "https://mn.gov/mnddc/extra/customer-research/gcdd-5-year-plan-report-may-2025.pdf#page=42"
+        ]
+      ],
+      "help": [
+        "aging",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/rural.mp3",
+        "cues": [
+          {
+            "start": 0.341,
+            "text": "There’s a ride to town at eight."
+          },
+          {
+            "start": 2.048,
+            "text": "The appointment is at ten."
+          },
+          {
+            "start": 3.541,
+            "text": "The last ride home leaves at eleven. Would you book it?"
+          },
+          {
+            "start": 6.489,
+            "text": "In a Minnesota transportation project, one rural participant described missing appointments"
+          },
+          {
+            "start": 11.481,
+            "text": "when the only ride out of town was booked."
+          },
+          {
+            "start": 13.913,
+            "text": "Another participant, speaking about disability,"
+          },
+          {
+            "start": 16.729,
+            "text": "described unsafe places to wait in winter."
+          },
+          {
+            "start": 19.428,
+            "text": "When you’re arranging a visit, try planning the journey in both directions. “Where would you wait?"
+          },
+          {
+            "start": 24.59,
+            "text": "What happens if the meeting runs long?”"
+          },
+          {
+            "start": 26.639,
+            "text": "If the trip doesn’t work, offer another way to take part."
+          },
+          {
+            "start": 29.781,
+            "text": "Make sure the record explains what got in the way."
+          }
+        ]
+      }
+    },
+    "salvadoran": {
+      "kind": "INT",
+      "title": "Respect, help and autonomy",
+      "intro": "People can notice different treatment even when others intend to be helpful.",
+      "accounts": [
+        "A UNFPA analysis of El Salvador reports that in 2015 more than half of people with disabilities perceived different treatment related to offers of help or displays of respect. That wording matters. It does not tell staff what proportion experienced the interaction as welcome or unwelcome.",
+        "A UNICEF account of a child attending a school for blind students describes the work of a mother, a wider family network and several institutions in supporting participation. It illustrates the coordination behind access, with no basis for assuming that every family can provide it."
+      ],
+      "limits": "The survey question captures perceived treatment. A single child’s circumstances cannot describe adult preferences or Salvadoran families in Minnesota.",
+      "act": "Ask permission before assisting. When evaluating a service, separate the availability of help from whether people can choose who provides it, how and when.",
+      "ask": "When someone offers assistance, what makes the offer feel respectful to you?",
+      "reading": [
+        [
+          "UNFPA El Salvador · Perceived treatment",
+          "https://elsalvador.unfpa.org/sites/default/files/pub-pdf/analisis_personascondiscapacidad_elsalvador2023.pdf#page=144"
+        ],
+        [
+          "UNICEF El Salvador · Access and family life",
+          "https://www.unicef.org/elsalvador/historias/so%C3%B1ar-sin-obstaculos"
+        ]
+      ],
+      "help": [
+        "spanish",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/salvadoran.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "If a survey asked whether somebody had offered you help,"
+          },
+          {
+            "start": 3.2,
+            "text": "you could say yes and still have quite a story to tell."
+          },
+          {
+            "start": 6.238,
+            "text": "A study in El Salvador asked people with disabilities about differences"
+          },
+          {
+            "start": 9.907,
+            "text": "in the way others offered help or showed respect."
+          },
+          {
+            "start": 12.979,
+            "text": "What I’d love to know is how that offer felt."
+          },
+          {
+            "start": 15.519,
+            "text": "Imagine someone moving a chair for you just as you were getting settled."
+          },
+          {
+            "start": 18.932,
+            "text": "A moment earlier, a simple question could have changed the whole exchange."
+          },
+          {
+            "start": 23.183,
+            "text": "“Would you like a hand, or is this how you like it?”"
+          },
+          {
+            "start": 25.743,
+            "text": "Give the person time to answer."
+          },
+          {
+            "start": 27.62,
+            "text": "Let that answer guide what you do next."
+          }
+        ]
+      }
+    },
+    "somali": {
+      "kind": "MN",
+      "title": "Community language and meaning",
+      "intro": "The words used to describe autism can influence whether the conversation feels useful.",
+      "accounts": [
+        "Minnesota parents and community members helped develop Somali terms for autism. One proposed term, maangaar, highlights a distinctive mind. A parent described how it captured something she valued about her children. The process itself shows people actively shaping language.",
+        "A Minnesota qualitative report on autism describes obstacles involving recognition, stigma, communication, providers and waiting lists. A Somali parent study also describes trust and navigating special education. Knowing a word cannot resolve a long wait for a service."
+      ],
+      "limits": "A proposed term does not have universal acceptance. Autism does not represent every disability. The language an autistic person chooses may differ from the language a parent or interpreter prefers.",
+      "act": "Ask autistic people and families separately to review a translated introduction. Check whether each reader can explain what help is available, what will happen next and how to raise a concern.",
+      "ask": "What words would you like me to use, and is there a part of this explanation that does not fit your experience?",
+      "reading": [
+        [
+          "Sahan Journal via MPR News · Somali terminology",
+          "https://www.mprnews.org/story/2022/05/20/somalis-in-minnesota-create-new-terms-to-define-autism-and-build-acceptance-sahan"
+        ],
+        [
+          "Minnesota qualitative autism research",
+          "https://www.leg.mn.gov/docs/2014/mandated/140404.pdf#page=8"
+        ],
+        [
+          "Somali parents and special education",
+          "https://researchonline.stthomas.edu/esploro/outputs/doctoral/Somali-Parents-Experiences-with-Autism-and/991015220097903691"
+        ]
+      ],
+      "help": [
+        "span",
+        "parent",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/somali.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "What happens when a word in a service plan doesn’t sound anything like the person you know?"
+          },
+          {
+            "start": 4.864,
+            "text": "Here in Minnesota, Somali parents and community members helped develop language for talking"
+          },
+          {
+            "start": 9.557,
+            "text": "about autism."
+          },
+          {
+            "start": 10.495,
+            "text": "One parent valued a term that brought out the idea of a distinctive mind."
+          },
+          {
+            "start": 14.591,
+            "text": "Someone else might choose different words."
+          },
+          {
+            "start": 16.468,
+            "text": "I’d ask the person, “How would you like me to describe this? What am I missing?”"
+          },
+          {
+            "start": 21.134,
+            "text": "Then look at the next part of the plan together."
+          },
+          {
+            "start": 23.567,
+            "text": "Is it clear what help is available, who’s arranging it and when you’ll hear back?"
+          },
+          {
+            "start": 28.004,
+            "text": "A thoughtful choice of words deserves that kind of follow-through."
+          }
+        ]
+      }
+    },
+    "thai": {
+      "kind": "INT",
+      "title": "Dignity, expertise and public reactions",
+      "intro": "Being treated as a recipient of charity can obscure someone’s work.",
+      "accounts": [
+        "In interviews with 37 blind street musicians in metropolitan Bangkok, participants described how public responses affected dignity and opportunity. The author connected some paternalistic attitudes to particular religious interpretations. The interviews concern workers interpreting what happens to them in public.",
+        "A separate rural northern Thailand study asked people with disabilities about home adaptations and assistive products. Even experienced users reported difficulties obtaining support. Familiarity with equipment does not guarantee a usable service."
+      ],
+      "limits": "The studies cover distinct places and experiences. A researcher’s interpretation of religion cannot establish a person’s faith, beliefs or motives. Neither study measures attitudes among Thai Minnesotans.",
+      "act": "When inviting an artist, worker or reviewer with a disability, specify the expertise, compensation and access arrangements. Ask who controls decisions about the work and how the person wants to be introduced.",
+      "ask": "What do you want others to understand about the skill involved in what you do?",
+      "reading": [
+        [
+          "Blind musicians in Bangkok",
+          "https://www.dpublication.com/wp-content/uploads/2022/03/33-1032.pdf#page=1"
+        ],
+        [
+          "Assistive products in northern Thailand",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC12548968/"
+        ]
+      ],
+      "help": [
+        "work",
+        "tech",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/thai.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "Imagine a musician listening to someone introduce her."
+          },
+          {
+            "start": 3.072,
+            "text": "She’s rehearsed for weeks."
+          },
+          {
+            "start": 4.651,
+            "text": "The introduction tells the audience she’s blind and says almost nothing about the music."
+          },
+          {
+            "start": 8.78,
+            "text": "In Bangkok, blind street musicians described how people’s reactions affected their dignity"
+          },
+          {
+            "start": 13.729,
+            "text": "and their opportunities to work."
+          },
+          {
+            "start": 15.692,
+            "text": "If you were inviting an artist to a community event here,"
+          },
+          {
+            "start": 18.551,
+            "text": "what would you want to know?"
+          },
+          {
+            "start": 19.896,
+            "text": "I’d start with the work."
+          },
+          {
+            "start": 21.389,
+            "text": "“What would you like people to listen for?"
+          },
+          {
+            "start": 23.181,
+            "text": "How would you like me to introduce you?”"
+          },
+          {
+            "start": 24.973,
+            "text": "Agree on the fee and the arrangements she wants on stage."
+          },
+          {
+            "start": 28.259,
+            "text": "Then let her hear the introduction before you give it."
+          }
+        ]
+      }
+    },
+    "ukrainian": {
+      "kind": "INT",
+      "title": "Public sympathy and equal participation",
+      "intro": "Reactions may differ according to how people imagine a disability occurred.",
+      "accounts": [
+        "In a 2023 Ukrainian survey, respondents described more favorable public attitudes toward military personnel with disabilities than toward civilians with disabilities. Participants with disabilities commonly described being regarded with pity. The study distinguishes how people view others from how it feels to be viewed.",
+        "A later survey in six regions examined a risk of paternalism. Wheelchair access to transport and access to government websites for blind users were among the poorly rated areas. Good intentions do not resolve those barriers."
+      ],
+      "limits": "Wartime conditions and geography matter. Neither report supports assumptions about an individual’s service history, migration, trauma, cause of disability or preferred language.",
+      "act": "Check whether forms or outreach examples imply that someone must explain how they acquired a disability to be taken seriously. Test the same service route with people who use different access methods.",
+      "ask": "Which part of using the service would you like changed first?",
+      "reading": [
+        [
+          "Rating Group · 2023 national study",
+          "https://www.ratinggroup.ua/en/news/yak-naspravdi-ukrainske-suspilstvo-stavitsya-do-lyudey-z-invalidnistyu"
+        ],
+        [
+          "Rating Group · Six-region study",
+          "https://www.ratinggroup.ua/en/news/stigma-sep2025"
+        ]
+      ],
+      "help": [
+        "work",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/ukrainian.mp3",
+        "cues": [
+          {
+            "start": 0.256,
+            "text": "In a survey in Ukraine, people with disabilities described being looked at"
+          },
+          {
+            "start": 4.437,
+            "text": "with pity."
+          },
+          {
+            "start": 5.547,
+            "text": "The survey also found differences in how people thought the public viewed civilians"
+          },
+          {
+            "start": 9.6,
+            "text": "and military personnel with disabilities."
+          },
+          {
+            "start": 11.853,
+            "text": "Here’s what that makes me wonder about a form someone might encounter in Minnesota."
+          },
+          {
+            "start": 15.394,
+            "text": "How much of their personal history would they have to tell you just to get a document they can read?"
+          },
+          {
+            "start": 20.344,
+            "text": "Try asking, “Which format works best for you?”"
+          },
+          {
+            "start": 23.395,
+            "text": "Provide it, then check whether the person can use it."
+          },
+          {
+            "start": 26.339,
+            "text": "If the form gets in the way, that’s a good place to start making a change."
+          }
+        ]
+      }
+    },
+    "vietnamese": {
+      "kind": "US",
+      "title": "Speaking up and receiving a fair response",
+      "intro": "Silence in a meeting is an unreliable measure of agreement.",
+      "accounts": [
+        "A Vietnamese American family account describes conflicting advice about autism assessment, including concern that a label would expose a child to stigma. The reporting also documents organized family advocacy and efforts to make services more responsive.",
+        "A study of migrant Vietnamese parents of autistic children describes respect for teachers alongside concern that speaking up could have consequences for the family or child. The authors recommend support for parent and student advocacy as well as language choice."
+      ],
+      "limits": "These are family and education perspectives. They cannot predict how an adult will speak up in a Minnesota service setting. People may prefer written, private or direct feedback for many reasons.",
+      "act": "After a proposed plan, offer private and accessible ways to correct it. Tell participants when they will hear what changed. Review how frequently an objection results in a documented response.",
+      "ask": "What would you change about this plan, and would you like to tell me now or respond in another way?",
+      "reading": [
+        [
+          "USC health journalism · A Vietnamese American account",
+          "https://centerforhealthjournalism.org/our-work/reporting/living-autism-vietnamese-american-community"
+        ],
+        [
+          "Vietnamese parents and school partnership",
+          "https://www.sciencedirect.com/science/article/pii/S1750946723000429"
+        ]
+      ],
+      "help": [
+        "parent",
+        "voices",
+        "mcd",
+        "hub"
+      ],
+      "narration": {
+        "src": "/learning/disability-conversations/vietnamese.mp3",
+        "cues": [
+          {
+            "start": 0.299,
+            "text": "Have you ever thought of the words you wanted to use on the way home from a meeting?"
+          },
+          {
+            "start": 3.718,
+            "text": "In research with Vietnamese parents of autistic children,"
+          },
+          {
+            "start": 6.79,
+            "text": "some parents described respecting a teacher and also worrying about what might happen"
+          },
+          {
+            "start": 11.1,
+            "text": "if they disagreed."
+          },
+          {
+            "start": 12.636,
+            "text": "Think about the last question in a meeting."
+          },
+          {
+            "start": 14.83,
+            "text": "“Everybody comfortable with this?”"
+          },
+          {
+            "start": 16.196,
+            "text": "I’d leave the door open a little wider. “What would you change?"
+          },
+          {
+            "start": 19.908,
+            "text": "You can tell me now, or we can talk privately after you’ve had time to think.”"
+          },
+          {
+            "start": 23.771,
+            "text": "Agree on a way to respond in the person’s preferred language."
+          },
+          {
+            "start": 27.313,
+            "text": "When you follow up, explain what changed and what’s still open."
+          }
+        ]
+      }
+    }
+  }
+}

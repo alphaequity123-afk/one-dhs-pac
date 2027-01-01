@@ -1,0 +1,197 @@
+{
+  "pair": {
+    "minnesota-everyday-choices": "ltss-performance-dashboard-by-lead-agency",
+    "ltss-performance-dashboard-by-lead-agency": "minnesota-everyday-choices",
+    "olmstead-life-survey": "olmstead-plan-goal-progress",
+    "olmstead-plan-goal-progress": "olmstead-life-survey",
+    "cms-hcbs-quality": "ltss-program-performance-measures",
+    "ltss-program-performance-measures": "cms-hcbs-quality",
+    "dhs-fair-hearings-archive": "dhs-accommodations-and-service-complaints",
+    "dhs-accommodations-and-service-complaints": "dhs-fair-hearings-archive",
+    "cdc-dhds": "minnesota-health-access-survey",
+    "minnesota-health-access-survey": "cdc-dhds",
+    "acl-aging-data": "comprehensive-aging-survey",
+    "comprehensive-aging-survey": "acl-aging-data",
+    "mn-dd-attitudes": "disability-and-intersectionality-research",
+    "disability-and-intersectionality-research": "mn-dd-attitudes",
+    "connect-700-baseline": "enterprise-retention-dashboard",
+    "enterprise-retention-dashboard": "connect-700-baseline",
+    "state-procurement-office": "equitable-procurement-goals",
+    "equitable-procurement-goals": "state-procurement-office",
+    "ict-accessibility-testing": "office-of-accessibility-strategic-plan",
+    "office-of-accessibility-strategic-plan": "ict-accessibility-testing"
+  },
+  "guide": {
+    "minnesota-everyday-choices": [
+      "Can people receiving support make everyday decisions?",
+      "Pair this score with the share served in the community. Have case management leads ask about one choice the person wanted and could actually make.",
+      "Check whether people say their preferences were honored at the next plan review."
+    ],
+    "olmstead-life-survey": [
+      "Was a move followed by greater choice and connection?",
+      "Have transition teams check relationships and control over routines after moves. Return findings to participants for interpretation.",
+      "Ask again after the move and record whether the person can keep the relationships and routines they chose."
+    ],
+    "cms-hcbs-quality": [
+      "What does a valid comparison require?",
+      "Before publishing a local comparison, have analysts rehearse a numerator, denominator, exclusion and measurement period review. Cross-link the definition to the county view.",
+      "Recalculate a sample with a second reviewer and resolve differences before publishing."
+    ],
+    "dhs-fair-hearings-archive": [
+      "Where might the notice or service handoff be failing?",
+      "Appeals and communications leads can code a small redacted sample by issue, then test a revised notice for comprehension and ability to act.",
+      "Test whether readers can identify the reason, deadline and next step on a sample notice."
+    ],
+    "cdc-dhds": [
+      "Does the service pattern resemble broader health access barriers?",
+      "Ask research staff to compare a Minnesota access indicator by disability status and period with a compatible survey question. Examine uncertainty before prioritizing outreach.",
+      "Compare compatible groups and confidence intervals. Treat uncertain differences as questions."
+    ],
+    "acl-aging-data": [
+      "Who might be missing from aging outreach?",
+      "Compare the age and geography of participants in listening sessions with the local population aged 60 or older where appropriate. Invite partners to identify gaps in participation.",
+      "Ask previously missing partners whether their recommendations changed the outreach plan."
+    ],
+    "mn-dd-attitudes": [
+      "How can training address assumptions about competence?",
+      "Use the findings to design a case about who directs a planning meeting. Check whether staff subsequently document the person’s own priorities.",
+      "Check a later sample of plans for goals expressed by the person."
+    ],
+    "connect-700-baseline": [
+      "Where do candidates leave the hiring pathway?",
+      "With workforce partners, separate application, appointment, certification and two-year retention cohorts. Check the stage with the largest loss.",
+      "Compare rates at each hiring milestone using the correct group at risk."
+    ],
+    "state-procurement-office": [
+      "Who can change access to state purchasing?",
+      "Use the office description to identify a partner. Review where vendors drop out between outreach, bids, awards and first payment.",
+      "Compare first payments within agreed terms among similar contracts."
+    ],
+    "ict-accessibility-testing": [
+      "Can people complete the work after opening the dashboard?",
+      "Have product owners verify keyboard access, chart alternatives, downloads and form completion with assistive technology. Record barriers and retest after changes.",
+      "Retest the same task after remediation, including with keyboard and screen reader users."
+    ]
+  },
+  "fields": [
+    [
+      "Service delivery",
+      "Lead agency and provider operations",
+      "All people authorized for a given service with an agreed start date in the period",
+      "First agreed shift delivered on time",
+      "Identify missing start dates separately. Recheck missed shifts after 30 days. Count declines, unknowns and open waits separately."
+    ],
+    [
+      "Community influence",
+      "Engagement lead and decision owner",
+      "Recommendations received before the decision",
+      "Recommendations that changed the proposal",
+      "Record adoption, partial adoption, reasons and accessible responses. Ask contributors whether the response reflects their concerns."
+    ],
+    [
+      "Hiring and retention",
+      "HR analytics",
+      "Comparable new hires with two full years of possible follow-up",
+      "Employees still with the organization at two years",
+      "Distinguish internal moves and exits. Check recruitment and appointment separately."
+    ],
+    [
+      "Practice after training",
+      "Learning leads and supervisors",
+      "Comparable work samples reviewed before training and after 60 days",
+      "Samples meeting the agreed practice criteria",
+      "Use the same rubric and check reviewer agreement. Review case mix before attributing change to training."
+    ],
+    [
+      "Contracts and payment",
+      "Procurement and accounts payable",
+      "Eligible invoices due in the review period",
+      "Invoices paid within the agreed terms",
+      "Compare similar contracts by size and vendor group. Check bid and award stages separately."
+    ],
+    [
+      "Communication access",
+      "Language access and accessibility leads",
+      "Requests for assistance with a defined deadline",
+      "Requests fulfilled in the preferred format or language in time to act",
+      "Check whether the intended step was completed. Report unsuccessful contacts and missing preferences separately."
+    ]
+  ],
+  "examples": {
+    "employment-first-data-dashboards": [
+      "Paid work",
+      "Employment services and provider leads",
+      "People seeking paid work whose first 90 days after referral have elapsed",
+      "People with a confirmed first paycheck within 90 days",
+      "Count pending and unknown outcomes separately. Compare by county and review whether the job matched the person’s preference."
+    ],
+    "ltss-performance-dashboard-by-lead-agency": [
+      "Choice of setting",
+      "Case management and lead agency reviewers",
+      "People with a recorded preferred setting and a planned start in the review period",
+      "People who started in their preferred setting by the agreed date",
+      "Track missing preferences, provider shortages and changed choices separately. This is a proposed local check and cannot be read from the state rate."
+    ],
+    "mnchoices-assessment-tracking-and-review": [
+      "Assessment delays",
+      "Lead agency intake supervisors",
+      "Initial referrals still open on the review date",
+      "Open referrals waiting more than 20 working days",
+      "Report unknown dates separately and include the oldest wait. Compare interpreter scheduling delays. Review the applicable timing requirements separately."
+    ],
+    "census-minnesota-quickfacts": [
+      "Access to applications",
+      "Application support and digital services leads",
+      "Applications started during the same period with the same time to complete",
+      "Applications completed within that time",
+      "Compare assisted and online starts. Identify channel switches and abandoned attempts. Household broadband figures cannot measure completion."
+    ],
+    "minnesota-everyday-choices": [
+      "Everyday choice",
+      "Person-centered planning leads",
+      "People responding to a follow-up question about their chosen routine",
+      "People who report that their routine was honored",
+      "Count unanswered questions separately. This local question does not reproduce the survey scale."
+    ],
+    "dhs-fair-hearings-archive": [
+      "Notice comprehension",
+      "Appeals and communications leads",
+      "Voluntary participants testing the revised sample notice",
+      "Participants identifying the reason, deadline and next step correctly",
+      "Use a fictional notice. Track which part needs revision and avoid collecting individual appeal details."
+    ],
+    "direct-support-workforce-survey-2025": [
+      "Service delivery",
+      "Lead agency and provider operations",
+      "All people authorized for a given service with an agreed start date in the period",
+      "First agreed shift delivered on time",
+      "Identify missing start dates separately. Recheck missed shifts after 30 days. Count declines, unknowns and open waits separately."
+    ]
+  },
+  "references": [
+    [
+      "direct-support-workforce-survey-2025",
+      "Families described delays. The survey does not follow everyone from authorization to first service."
+    ],
+    [
+      "community-engagement-mini-contracts",
+      "Partner accounts show what people raised. A decision record is needed to see which proposals changed."
+    ],
+    [
+      "inclusion-and-two-year-retention",
+      "The statewide goal is a benchmark. A comparable local cohort is needed to measure retention."
+    ],
+    [
+      "office-of-inclusion-and-the-state-equity-analysis-tool",
+      "The tool describes a practice. Reviewed work samples can show whether staff use it."
+    ],
+    [
+      "equitable-procurement-goals",
+      "Purchasing totals cannot tell a supplier whether payment arrived on time."
+    ],
+    [
+      "language-access-service-fund-and-translations",
+      "Spending does not tell us if someone received the requested assistance before a deadline."
+    ]
+  ]
+}

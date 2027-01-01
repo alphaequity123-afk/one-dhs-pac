@@ -4,6 +4,13 @@
   font-weight: 400 750;
   font-display: swap;
 }
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("../fonts/google-sans-flex/google-sans-flex-latin-opsz-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
 :root {
   --ink: #062f50;
   --text: #324c60;
@@ -969,7 +976,7 @@ fieldset label {
 .mast .ask-link:hover {background:#eaf1f7}
 .mast .media-link {margin-right:.55rem}
 .program-hero {display:grid;background:#eef2f6;color:var(--navy);align-items:center}
-.program-title {padding:1.25rem 5% 1.5rem}
+.program-title {padding:1.25rem 5% 1.5rem;font-family:"Google Sans Flex",DSD,Arial,sans-serif}
 .program-title h1 {font-size:clamp(2rem,3.2vw,2.7rem);font-weight:600;line-height:1.1;letter-spacing:normal;color:inherit}
 .program-title .tagline {margin:.5rem 0 .875rem;font-weight:600}
 .program-title p:not(.tagline) {max-width:34ch;color:#1d2b3a}
@@ -1048,18 +1055,19 @@ fieldset label {
   .nav {gap:0 .8rem}
   .nav a {font-weight:610;justify-content:center}
   .primary {border-radius:.75rem}
-  .program-title h1, [data-view="inside"] .inside-copy h1 {
+  .program-title .program-unit, [data-view="inside"] .inside-copy h1 {
     font-weight:735;letter-spacing:.095em;font-size:clamp(.77rem,1.1vw,.9rem);
     line-height:1.4;text-transform:uppercase;display:flex;gap:.8rem;align-items:center;
     margin:0 0 clamp(.75rem,1.35vw,1.3rem);
   }
-  .program-title h1::before, .inside-copy h1::before {
+  .program-title .program-unit::before, .inside-copy h1::before {
     content:"";height:.25rem;width:2.2rem;border-radius:2rem;flex:none;background:#709c26;
   }
-  .program-title h1 {color:#285e47}
+  .program-title .program-unit {color:#285e47; text-transform:none; letter-spacing:.04em; font-size:1rem}
+  .program-title .tagline {font-size:clamp(1.18rem,1.9vw,1.55rem);line-height:1.25;text-wrap:balance;color:var(--ink)}
   .inside-copy h1 {color:#83e7f8}
   .inside-copy h1::before {background:currentColor}
-  .program-title .tagline, .inside-copy .tagline {
+  .program-title h1, .inside-copy .tagline {
     margin:0 0 clamp(1rem,1.6vw,1.45rem);letter-spacing:-.036em;font-weight:710;
     font-size:clamp(2.15rem,4.4vw,3.8rem);line-height:1.065;max-width:16ch;text-wrap:balance;
   }
@@ -1101,7 +1109,7 @@ fieldset label {
 @media screen and (max-width:48rem) {
   .mast .nav {grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .3rem}
   .mast .nav a {display:none;font-size:.94rem;min-height:2.75rem}
-  .mast .nav a:nth-child(-n+5),.mast .nav a[href*="#directory"] {display:flex}
+  .mast .nav a:nth-child(-n+5),.mast .nav a[href*="#welcome"],.mast .nav a[href*="#directory"] {display:flex}
   .mast .top {gap:.6rem;padding-block:.85rem}
   .mast .tools{width:100%;justify-content:center}
   .mast .tools .media-link {font-size:.88rem}
@@ -1113,7 +1121,7 @@ fieldset label {
   .inside-grid {gap:1.6rem}
   .inside-copy {padding-right:0}
   .inside-mosaic {aspect-ratio:1.73}
-  .program-title .tagline,.inside-copy .tagline {font-size:clamp(1.9rem,8vw,2.8rem)}
+  .program-title h1,.inside-copy .tagline {font-size:clamp(1.9rem,8vw,2.8rem)}
   .inside-paths {gap:1.25rem}
   .inside-paths li {border-left:5px solid var(--accent,#22bcd7);border-top:0;padding:0 0 0 1rem}
   .inside-paths li:nth-child(2){--accent:#da709f}
@@ -1138,6 +1146,19 @@ fieldset label {
   .inside-mosaic {display:none}
 }
 
+/* The welcome stays in the first row. The film loads only when requested. */
+body[data-program="dhs"][data-view="home"] .watch-welcome {
+  display:inline-flex;align-items:center;gap:.7rem;flex-wrap:wrap;justify-content:center;
+  min-height:3rem;max-width:100%;padding:.82rem 1.05rem;line-height:1.35;
+}
+.watch-welcome .film-length {font-size:.89em;font-weight:500;border-left:1px solid currentColor;padding-left:.7rem}
+
+body[data-program="dhs"][data-view="home"] .section-tile .tile-body > a {display:inline-block;margin-top:.45rem;font-weight:600}
+@media (max-width:39rem) {
+
+  body[data-program="dhs"][data-view="home"] .watch-welcome {gap:.55rem}
+}
+
 @media (max-width: 39rem) {
   .intro-link a,
   .tile h3 a,
@@ -1160,3 +1181,26 @@ fieldset label {
     margin-top: 0;
   }
 }
+
+/* The four starting points on Learn share one row on wide screens. */
+@media (min-width: 66.01rem) { .tiles.learning-start { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.learning-start ~ details.section { margin: 0; border-top: 1px solid #cad9e1; padding: .25rem 0; }
+.learning-start { margin-bottom: 1.5rem; }
+.learning-start ~ details.section > summary { cursor: pointer; padding: .85rem .15rem; font-weight: 700; color: #16456a; }
+
+/* Access routes stay available independently of the community directory. */
+.wrap .access-routes{margin-block:1.2rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f0f7fa;padding:1rem .5rem;border-radius:.8rem;border:1px solid #cfdee7;gap:.9rem 0}
+.wrap .access-routes div{padding:0 1rem;border-left:1px solid #bfd5e0;min-width:0}
+.wrap .access-routes div:first-child{border-left:none}
+.wrap .access-routes a{display:block;line-height:1.35;color:#075482;font-size:1.04rem;font-weight:680;text-decoration:underline;text-underline-offset:.19em;padding:.15rem 0}
+.wrap .access-routes span,.wrap .feature-rows span{display:block;color:#345365;font-size:.94rem;line-height:1.38;margin-top:.36rem;font-weight:400}
+.wrap .feature-rows li{align-items:start}
+.wrap .feature-rows a{width:100%;text-decoration:none}
+.wrap .feature-rows strong{text-decoration:underline;text-underline-offset:.18em}
+.wrap .feature-rows span{margin-bottom:.25rem}
+.wrap #more-briefs summary{cursor:pointer;color:#084e78;font-weight:650;padding:.8rem 0}
+#entries [hidden]{display:none!important}
+@media(max-width:67rem){.wrap .access-routes{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap .access-routes div:nth-child(odd){border-left:none}}
+@media(max-width:40rem){.wrap .access-routes{grid-template-columns:1fr;gap:0;padding:.5rem 1rem}.wrap .access-routes div{border:0;padding:.23rem 0}.wrap .access-routes a{padding:.55rem 0}.wrap .access-routes span{display:none}.wrap .feature-rows{grid-template-columns:1fr}}
+
+@media screen and (max-width:48rem){.mast .nav a.data-hub-link{display:flex;overflow-wrap:anywhere}}

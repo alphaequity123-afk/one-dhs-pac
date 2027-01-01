@@ -1,3 +1,4 @@
+import { findExample, guideHref, prompts, toolkitHome } from "@/lib/equity-toolkit/decision-guide";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SLIDE_COURSES } from "@/lib/courses/slides";
@@ -40,7 +41,7 @@ addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&toAsk(e.target
  * below set the player's own saved worksheet type before the player starts, so it opens in that mode. The person can
  * still switch it. Only the two known values are accepted, and nothing from the address is written into the page.
  */
-const START_LINK = '<a href="/work#start-decision">Find your starting point</a>';
+const START_LINK = '<a href="/learn/equity-toolkit/resources">Toolkit examples</a>';
 const TRACKS = new Set(["full", "scan"]);
 const PLAYER_SCRIPT = '<script src="/equity-toolkit-player/app.js"></script>';
 
@@ -51,23 +52,32 @@ const PLAYER_SCRIPT = '<script src="/equity-toolkit-player/app.js"></script>';
 const COURSE = SLIDE_COURSES.toolkit.path;
 const COURSE_TAB = '<a id="course-tab" href="#overview">Course</a>';
 const TO_COURSE = `<script>(()=>{"use strict";
+if(!location.hash && !location.search){location.replace("${toolkitHome}");return}
 const lesson=()=>/^(#overview|#lesson-\\d+)?$/.test(location.hash),open=()=>location.replace("${COURSE}"+(location.hash==="#overview"?"":location.hash));
 if(lesson()){document.documentElement.hidden=true;open()}
 addEventListener("hashchange",e=>{if(lesson()){e.stopImmediatePropagation();open()}});})();</script>`;
 
 const trackScript = (track: "full" | "scan") => `<script>try{const k="dhs-toolkit-player-v1",s=JSON.parse(localStorage.getItem(k)||"{}");s.mode="${track}";localStorage.setItem(k,JSON.stringify(s))}catch{}</script>`;
 
+// Offline previews call GET directly. Next supplies a Request for HTTP traffic.
+export function GET(): Promise<Response>;
+export function GET(request: Request): Promise<Response>;
 export async function GET(request?: Request) {
   const unit = currentUnit();
   const asked = request ? new URL(request.url).searchParams.get("track") : null;
   const track = asked && TRACKS.has(asked) ? asked as "full" | "scan" : null;
   const template = await readFile(join(process.cwd(), "public/equity-toolkit-player/index.html"), "utf8");
+  const example = request && findExample(new URL(request.url).searchParams.get("example"));
+  const detail = example ? JSON.stringify({ ...example, href: guideHref(example.id), prompts: prompts(example) }).replaceAll("<","\\u003c") : "";
+  const caseData = example ? '<script id="kit-example" type="application/json">'+detail+'</script>' : "";
+  const cue = '<script defer src="/equity-toolkit-additions/decision-example.js"></script>';
   const html = template
     .replace(PRIVATE_BADGE, `<a class="private" href="/learn" aria-label="Back to ${unit.short} Learn">${unit.short} · Learn</a>`)
     .replace('<meta name="robots" content="noindex,nofollow">', "")
     .replace(NAV_END, NAV_END.replace("</nav>", `<a href="/ask">Ask</a>${START_LINK}</nav>`))
     .replace(COURSE_TAB, COURSE_TAB.replace("#overview", COURSE))
-    .replace(PLAYER_SCRIPT, TO_COURSE + (track ? trackScript(track) : "") + PLAYER_SCRIPT)
+    .replace(PLAYER_SCRIPT, TO_COURSE + caseData + cue + (track && !example ? trackScript(track) : "") + PLAYER_SCRIPT)
+    .replace("</main>", '<aside style="max-width:70ch;margin:2rem auto;padding:1rem" aria-label="Apply the analysis"><details><summary>Try an example from disability services</summary><p>A program shortens the time to approval. People still wait for a worker. Compare the date of the request, the decision and the first visit. Keep people without a start date in view. Ask what support they wanted, then decide whose agreement is needed to change the handoff.</p><a href="/olmstead?case=wait#decision">Check how the state measures access</a></details></aside></main>')
     .replace("</body>", `${ASK_HANDOFF}</body>`);
   return new Response(html, {
     headers: {

@@ -17,8 +17,8 @@ export const GOALS_BAND = {
     lead: "The Aging and Disability Services Administration set six equity goals, and our division has made them its plan. Much of what you’ll find here connects to one of them, from a team conversation to a contract review. You don’t need to memorize them. Pick the one closest to your work and see what’s here for it.",
   },
   dhs: {
-    title: "Six goals from one administration, and how they fit yours",
-    lead: "The Aging and Disability Services Administration set six equity goals for its work. They show what the DHS equity ecosystem can look like inside one administration. Your area may have its own priorities; these are offered as a worked example. Pick the one closest to your work and see what’s here for it.",
+    title: "Six equity goals",
+    lead: "See how one administration applies equity to everyday decisions. Which goal connects with your work?",
   },
 } as const;
 

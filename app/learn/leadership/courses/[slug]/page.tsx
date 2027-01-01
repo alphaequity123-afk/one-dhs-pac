@@ -1,3 +1,4 @@
+import { leadershipMeaning } from "@/lib/learning/leadership-meanings";
 import { InPractice } from "@/components/in-practice";
 import Image from "next/image";
 import Link from "next/link";
@@ -71,6 +72,7 @@ export default async function CoursePage({ params }: Props) {
         <div>
           <p className="lo-kicker">{c.theme}</p>
           <h1>{c.title}</h1>
+          <p>{leadershipMeaning(c.id)}</p>
           <p className="lo-intro">{c.objective.replace(/[.!?]$/, "")}.</p>
           <a href="#situation">Try the case</a>
         </div>
@@ -86,7 +88,7 @@ export default async function CoursePage({ params }: Props) {
           />
         )}
       </header>
-      <InPractice key={c.id} subject={c.title} context="leadership" objective={c.objective} />
+      <InPractice key={c.id} subject={c.title} objective={c.objective} lesson={{meaning:leadershipMeaning(c.id), example:c.scenario, apply:c.transfer, check:c.followup}} />
       <div className="lo-reading">
         <section>
           <h2>What you’ll practice</h2>

@@ -40,7 +40,7 @@ export function AnalysisToolkit({ initialStage, initialTool, organization = 'One
   return <div className={styles.kit}>
     <header>
       <p className={styles.note}>{organization} · Practice Companion</p>
-      <h1 ref={!tool ? heading : undefined} tabIndex={-1}>Analysis toolkit</h1>
+      <h1 ref={!tool ? heading : undefined} tabIndex={-1}>21 methods for policy and program analysis</h1>
       <p>Twenty-one policy, program and data tools, arranged by the stage of the work where they help most. Each one keeps your notes together and produces a summary you can download and share. Use aggregate information only, never a person’s records.</p>
       <p><Link href="/practice/manual-companion?section=policy">Return to policy planning in the Practice Companion</Link> · <Link href={equityToolkitHref()}>Equity Analysis Toolkit</Link></p>
     </header>
@@ -86,8 +86,10 @@ function ToolView({ tool, ws, setField, setRows, headingRef, back, say, fail }: 
     <h2 id="tool-h" ref={headingRef} tabIndex={-1}>{tool.name}</h2>
     <p>{tool.purpose}</p>
     {guide && <div className={styles.callout}>
-      <h3>Start here</h3><p><strong>Example:</strong> {guide.example}</p>
+      <h3>Example</h3><p>{guide.example}</p>
+      <h3>Apply it in your work</h3>
       <ol>{guide.steps.map(step => <li key={step}>{step}</li>)}</ol>
+      <p><strong>What to look for</strong> · {guide.check}</p>
       <p className={styles.note}>{guide.caution}</p>
       <p><a href={guide.source.url}>{guide.source.title}</a></p>
     </div>}

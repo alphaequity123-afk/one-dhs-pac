@@ -52,6 +52,8 @@ export function WalkthroughPlaylist({ items }: { items: WalkthroughItem[] }) {
 
   if (!current) return null;
   const mediaId = walkthroughMediaId(current.id);
+  // Request a fresh local stream after the previously unavailable preview recordings were restored.
+  const track = process.env.NODE_ENV === "development" ? `${current.walkthrough.audio}?preview=clas-2` : current.walkthrough.audio;
 
   function select(next: number, play: boolean) {
     if (next < 0 || next >= items.length) return;
@@ -90,7 +92,7 @@ export function WalkthroughPlaylist({ items }: { items: WalkthroughItem[] }) {
 
   return <div className="clas-player clas-player--audio clas-playlist">
     <p className="clas-playlist-now"><strong>Now playing:</strong> Part {index + 1} of {items.length}, {current.title}{current.walkthrough.durationSeconds ? ` (${formatTime(current.walkthrough.durationSeconds)})` : ""}{time > 0 ? ` · ${formatTime(time)}` : ""}</p>
-    <audio key={current.id} ref={audio} controls preload="metadata" src={current.walkthrough.audio} aria-label={`Walkthrough, Part ${index + 1}: ${current.title}`}
+    <audio key={current.id} ref={audio} controls preload="metadata" src={track} aria-label={`Walkthrough, Part ${index + 1}: ${current.title}`}
       onPlay={event => { pauseOtherMedia(event.currentTarget); event.currentTarget.playbackRate = speed; }}
       onLoadedMetadata={onLoadedMetadata} onTimeUpdate={onTimeUpdate} onPause={onPause} onEnded={onEnded}
       onError={() => setStatus("This chapter could not be loaded. You can open it from its lesson page.")}>

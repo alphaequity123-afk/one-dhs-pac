@@ -37,5 +37,5 @@ export function unitRedirects(unit: UnitId = unitId()): Redirect[] {
 
 /** Where each site's Equity Analysis Toolkit link opens. Since phase 1 (2026-12-08) both sites have their own toolkit page. */
 export function equityToolkitHref(_unit: UnitId = unitId()) {
-  return "/learn/equity-toolkit";
+  return "/learn/equity-toolkit/resources";
 }

@@ -68,7 +68,7 @@ describe("one voice for each area", () => {
     expect(brief).toContain("/equity-toolkit-additions/audio/");
     expect(brief).not.toMatch(/KellySpeaker|speechSynthesis|\/api\/ask\//);
     const recorded = JSON.parse(read("data/brief-introductions.json")) as Record<string, unknown>;
-    expect(Object.keys(recorded)).toHaveLength(42);
+    expect(Object.keys(recorded)).toHaveLength(32);
     const page = read("app/r/[slug]/page.tsx");
     expect(page).toContain("BriefIntroduction");
     expect(page).not.toMatch(/LeadershipReadAloud|KellySpeaker/);

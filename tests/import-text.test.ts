@@ -35,7 +35,7 @@ describe("search keywords never reach a reader", () => {
     expect(withoutTrailingSearchKeywords("A sentence about consultation", ["consultation"])).toBe("A sentence about consultation");
     expect(withoutTrailingSearchKeywords("Text with no tags.")).toBe("Text with no tags.");
   });
-  it("leaves no built resource ending in its own keywords, the Tribal Nations brief included", () => {
+  it("leaves no built resource ending in its own keywords, and keeps retired Tribal content out of the published list", () => {
     const root = new URL("../", import.meta.url);
     const keywords = new Map<string, string>();
     for (const line of gunzipSync(readFileSync(new URL("data/kb/source/one-dsd-export.jsonl.gz", root))).toString("utf8").split("\n")) {
@@ -47,8 +47,6 @@ describe("search keywords never reach a reader", () => {
     const resources = readFileSync(new URL("data/kb/resources.jsonl", root), "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line) as { slug: string; legacy_id: string; summary: string; body: string });
     const leaking = resources.filter(resource => { const run = keywords.get(resource.legacy_id); return run && `${resource.summary}\n${resource.body}`.includes(run); }).map(resource => resource.slug);
     expect(leaking).toEqual([]);
-    const tribal = resources.find(resource => resource.slug === "community-tribal-nations")!;
-    expect(tribal.body.endsWith("which process and contacts apply.")).toBe(true);
-    expect(tribal.body).not.toMatch(/ICWA indian policy|Ojibwe Dakota English/);
+    expect(resources.some(resource => resource.slug === "community-tribal-nations")).toBe(false);
   });
 });

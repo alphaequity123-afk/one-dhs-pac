@@ -1,3 +1,5 @@
+import { TeachingNote } from "@/components/teaching-note";
+import { pageSubjects } from "@/lib/learning/page-subjects";
 import Link from "next/link";
 import { PageBand } from "@/components/page-band";
 import { WhereThisFits } from "@/components/where-this-fits";
@@ -14,6 +16,7 @@ export function WaysInPageView({ page }: { page: WaysInPage }) {
   return <div className={`shell ${styles.page}`}>
     <p className="crumbs"><Link href="/">Home</Link> › <Link href={page.crumb[1]}>{page.crumb[0]}</Link> › {page.title}</p>
     <PageBand title={page.title} lead={page.lead} />
+    <TeachingNote subject={pageSubjects[page.path]}/>
     <section className={styles.welcome} aria-label="About this page">
       {page.intro.map(text => <p key={text} className="reading">{text}</p>)}
       <p className={styles.authority}>{page.authority}</p>

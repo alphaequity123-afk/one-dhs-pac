@@ -1,3 +1,7 @@
+import { TeachingNote } from "@/components/teaching-note";
+import { leadershipMeaning } from "@/lib/learning/leadership-meanings";
+import { courses } from "@/lib/leadership/collection";
+import { practiceSubjects } from "@/lib/learning/teaching";
 import type { Metadata } from "next";
 import { byUnit, currentUnit } from "@/lib/unit";
 import Link from "next/link";
@@ -94,6 +98,7 @@ export default async function LeadershipReading({ params }: Props) {
   if (!page) notFound();
   const competency = competencies.find(c => c.id === page.competencyId);
   const revised = dsdLeadershipReading(page.id);
+  const article = courses.find(course => course.articleId === page.id);
   const { previous, next } = adjacentReadings(page);
   return <div className={`shell ${styles.shell} article-layout`}>
     <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
@@ -104,6 +109,9 @@ export default async function LeadershipReading({ params }: Props) {
     </nav>
     <article className={styles.article} aria-labelledby="reading-title">
       <h1 id="reading-title">{readingTitle(page)}</h1>
+      {revised ? <TeachingNote subject={practiceSubjects[revised.guide]} compact /> : article ? (
+        <TeachingNote guide={{meaning:leadershipMeaning(article.id), example:article.scenario, apply:article.transfer, check:article.followup}} />
+      ) : page.type === "research" ? <TeachingNote subject="evidence" compact /> : null}
       {styleForScenario(page.id) ? <p><Link href={styleHref(styleForScenario(page.id)!.slug)}>Read the full guide to {styleForScenario(page.id)!.name.toLowerCase()}</Link>: what it looks like, where it helps and costs, and how it affects staff.</p> : null}
       {revised ? <>
         <p className="learning-lede">{revised.opening}</p>

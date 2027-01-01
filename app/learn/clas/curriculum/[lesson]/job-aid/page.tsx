@@ -1,3 +1,5 @@
+import { TeachingNote } from "@/components/teaching-note";
+import { clasMeanings, clasOutcomeQuestions } from "@/lib/learning/lesson-meanings";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResourceDownloads } from "@/components/resource-downloads";
@@ -29,6 +31,12 @@ export default async function ClasJobAidPage({ params }: { params: Promise<{ les
     </nav>
     {aid
       ? <>
+        <div className="no-print">
+          <TeachingNote compact guide={{
+            meaning: clasMeanings[module.id], example: module.example.situation,
+            apply: module.example.response, check: clasOutcomeQuestions[module.id],
+          }} />
+        </div>
         <details className="clas-details"><summary>Download or share this lesson and its job aid</summary>
           <ResourceDownloads slug={`clas-curriculum-${module.id}-job-aid`} title={`Job aid: ${module.title}`} noun="job aid" download={`/api/downloads/page?path=${encodeURIComponent(`${lessonPath}/job-aid`)}`} share={`${lessonPath}/job-aid`} />
         </details>

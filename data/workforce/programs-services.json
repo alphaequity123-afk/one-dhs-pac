@@ -132,8 +132,8 @@
       "id": "waiver-reimagine",
       "name": "Waiver Reimagine (the new Disability Waiver Program)",
       "areaId": "dsd",
-      "description": "The redesign that consolidates the four disability waivers into two, moves people to individual budgets and expands self-direction; DHS delayed its launch past January 1, 2027 and has not set a new date.",
-      "sourceUrl": "https://mn.gov/dhs/partners-and-providers/news-initiatives-reports-workgroups/long-term-services-and-supports/waiver-reimagine/wr-july-2026-update.jsp",
+      "description": "Waiver Reimagine includes completed service changes and a proposed new Disability Waiver Program. DHS ruled out a 2027 launch of the new program. A forecast assumption does not establish a start date.",
+      "sourceUrl": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=mndhs-087942",
       "decisions": [
         "How individual budget ranges are set and checked for unequal effects on groups of people",
         "How people are moved from current waivers to the new ones and told what changes for them",
@@ -185,7 +185,8 @@
         "manual-companion-protocol",
         "dsd-practice-person-centered",
         "dc-s29-culturally-responsive-person-centered-planning",
-        "42-cfr-441-301-c-person-centered-service-plans-and-home-and-community-based-sett"
+        "42-cfr-441-301-c-person-centered-service-plans-and-home-and-community-based-sett",
+        "manual-companion-pcpf"
       ],
       "hcbs": true,
       "relatedUrls": [
@@ -213,7 +214,8 @@
         "community-based-services-manual-guide-to-encouraging-informed-choice-and-discuss",
         "supporting-informed-choice-and-person-centered-planning",
         "dc-l16-informed-choice-as-a-leadership-responsibility--carry-an-information-question-through-the-responsi",
-        "dc-s11-disability-history-in-minnesota-and-the-u-s--understand-community-integration-and-informed-choi"
+        "dc-s11-disability-history-in-minnesota-and-the-u-s--understand-community-integration-and-informed-choi",
+        "manual-companion-risk"
       ],
       "hcbs": true
     },
@@ -296,7 +298,9 @@
       "resources": [
         "manual-companion-cm",
         "disability-waiver-service-agreement-review-by-lead-agency-supervisors-2025-legis",
-        "manual-companion-noa"
+        "manual-companion-noa",
+        "manual-companion-sp",
+        "manual-companion-backup"
       ],
       "hcbs": true
     },
@@ -334,7 +338,7 @@
       "id": "cfss",
       "name": "Community First Services and Supports (CFSS)",
       "areaId": "dsd",
-      "description": "The service that replaced personal care assistance and the Consumer Support Grant, giving people more choice and control over help with daily activities, including a budget model.",
+      "description": "Community First Services and Supports provides agency and budget options for help with daily activities. The transition from personal care assistance and the Consumer Support Grant is phased.",
       "sourceUrl": "https://mn.gov/dhs/disability-aging/home-and-community-services/programs-and-services/cfss-consultation-services/index.jsp",
       "decisions": [
         "How people moving from PCA or the Consumer Support Grant are told what changes and when",
@@ -500,7 +504,8 @@
       ],
       "resources": [
         "42-cfr-441-301-c-person-centered-service-plans-and-home-and-community-based-sett",
-        "dsd-leading-system-change--the-frame-for-system-change-olmstead-settings-and"
+        "dsd-leading-system-change--the-frame-for-system-change-olmstead-settings-and",
+        "manual-companion-term"
       ],
       "hcbs": true,
       "relatedUrls": [
@@ -859,7 +864,8 @@
       ],
       "resources": [
         "dsd-practice-community-living",
-        "dsd-housing-instability--person-centered-housing-choice-and-the-most-integr"
+        "dsd-housing-instability--person-centered-housing-choice-and-the-most-integr",
+        "manual-companion-move"
       ],
       "hcbs": true
     },
@@ -959,9 +965,7 @@
         "engagement",
         "notices"
       ],
-      "resources": [
-        "community-tribal-nations"
-      ]
+      "resources": []
     },
     {
       "id": "deaf-hard-of-hearing-services",
@@ -980,7 +984,6 @@
       ],
       "resources": [
         "organization-dhs-deaf-deafblind-and-hard-of-hearing-state-services-divisi",
-        "community-deaf-deafblind-hard-of-hearing",
         "supervising-with-deaf-deafblind-and-hard-of-hearing-colleagues-job-aid"
       ],
       "areaInferred": true,
@@ -1097,10 +1100,10 @@
       "id": "tefra",
       "name": "TEFRA option for children with disabilities",
       "areaId": "health-care",
-      "description": "Medical Assistance for children with disabilities whose family income is too high for regular Medical Assistance, with a parental fee.",
+      "description": "Medical Assistance option for eligible children with disabilities. DHS stopped assessing TEFRA parental fees for services on or after July 1, 2023. Check earlier service periods separately.",
       "sourceUrl": "https://mn.gov/dhs/health-care/children-disability-blind/tefra/",
       "decisions": [
-        "How parental fees are set and explained",
+        "How families can distinguish an old fee notice from current TEFRA policy",
         "How families learn the option exists"
       ],
       "decisionKinds": [
@@ -1172,7 +1175,7 @@
       "id": "crisis-response",
       "name": "Mental health crisis response and 988",
       "areaId": "behavioral-health",
-      "description": "Mobile crisis teams and the 988 Suicide and Crisis Lifeline for people in a mental health crisis.",
+      "description": "Coordinate local mobile crisis response and access to the broader crisis system. The 988 Lifeline is a related resource with partners outside DHS.",
       "sourceUrl": "https://mn.gov/dhs/mental-health/crisis-response/index.jsp",
       "decisions": [
         "How crisis services respond to people who use other languages or are Deaf",
@@ -1233,7 +1236,7 @@
       "id": "ccbhc",
       "name": "Certified Community Behavioral Health Clinics (CCBHC)",
       "areaId": "behavioral-health",
-      "description": "Clinics that provide comprehensive mental health and substance use care; they move from certification to licensure on January 1, 2028.",
+      "description": "Certified clinics bring together mental health care, substance use treatment and related services. Confirm current licensing and certification rules.",
       "sourceUrl": "https://mn.gov/dhs/partners-and-providers/policies-procedures/behavioral-health/ccbhc/",
       "decisions": [
         "How the move to licensure is communicated and phased",
@@ -1250,7 +1253,7 @@
       "id": "substance-use-disorder",
       "name": "Substance use disorder services and the Behavioral Health Fund",
       "areaId": "behavioral-health",
-      "description": "Treatment and recovery services for substance use disorder, tobacco and problem gambling, with the Behavioral Health Fund paying for eligible people; DHS began determining fund eligibility for all applicants on July 1, 2026.",
+      "description": "Coordinate prevention, treatment and recovery services with multiple funding sources, including the Behavioral Health Fund.",
       "sourceUrl": "https://mn.gov/dhs/mental-health/addiction-and-recovery/index.jsp",
       "decisions": [
         "How the online Behavioral Health Fund application works for people without internet or in another language",
@@ -1628,7 +1631,7 @@
       "id": "equity-policy-toolkit",
       "name": "DHS Equity Policy and Equity Analysis Toolkit",
       "areaId": "equity-inclusion",
-      "description": "The agency's equity policy and the toolkit staff use to analyze how decisions affect different groups, supported by the Office of Innovation and Impact (formerly the Office for Equity and Inclusion).",
+      "description": "Apply DHS equity policy to everyday decisions, program changes, budgets and proposals. Verify the responsible policy and program offices.",
       "sourceUrl": "https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf",
       "decisions": [
         "Whether a decision needs a full equity analysis, a scan or an everyday pause",
@@ -1686,7 +1689,6 @@
         "budget-legislative"
       ],
       "resources": [
-        "community-tribal-nations",
         "dsd-leading-system-change--designing-with-self-advocates-counties-and-tribal"
       ],
       "relatedUrls": [
@@ -1782,8 +1784,8 @@
       "id": "strategy-performance",
       "name": "Strategy, performance and project management",
       "areaId": "agency-effectiveness",
-      "description": "The Office of Strategy and Performance and agency project and continuous improvement work.",
-      "sourceUrl": "https://mn.gov/dhs/about-us/outreach-engagement/public-participation/human-service-performance-council/index.jsp",
+      "description": "The Office of Strategy and Solutions brings together the former Office of Strategy and Performance and Business Solutions Office to connect strategic plans, project delivery and performance measures.",
+      "sourceUrl": "https://mn.gov/mmb-stat/documents/budget/research-and-data/2026/summary-of-agencies-programs-activities/human-services.pdf#page=10",
       "decisions": [
         "Which measures a project tracks and whether they are disaggregated",
         "How continuous improvement changes are tested with the people affected"
@@ -1796,8 +1798,7 @@
       "resources": [
         "dc-l34-disaggregated-data-why-averages-hide-inequity",
         "dsd-practice-data"
-      ],
-      "note": "The deck (slide 1) names the Office of Strategy and Performance as the evaluation's lead partner."
+      ]
     },
     {
       "id": "research-irb",
@@ -1982,13 +1983,15 @@
     },
     {
       "name": "State-operated services: psychiatric hospitals, Minnesota Security Hospital, Minnesota Sex Offender Program and state-operated community services",
-      "movedTo": "Direct Care and Treatment (DCT), a separate agency since July 1, 2024",
-      "sourceUrl": "https://www.house.mn.gov/NewLaws/consolidated/2024"
+      "movedTo": "Direct Care and Treatment • separate agency July 1, 2025",
+      "sourceUrl": "https://mn.gov/mmb-stat/documents/budget/research-and-data/2026/summary-of-agencies-programs-activities/human-services.pdf#page=109",
+      "note": "Direct Care and Treatment separated from DHS on July 1, 2025. Clinical treatment, community-based delivery, forensic services, the Minnesota Sex Offender Program and administration appear as historical DHS activities transferred to Direct Care and Treatment. DHS policy, payment and community supports still intersect with discharge and continuity."
     },
     {
       "name": "Housing Stabilization Services",
-      "movedTo": "Ended, not moved: the Medicaid benefit ended October 31, 2025",
-      "sourceUrl": "https://mn.gov/dhs/housing-resources/"
+      "movedTo": "Ended October 31, 2025",
+      "sourceUrl": "https://content.govdelivery.com/accounts/MNDHS/bulletins/3f98793",
+      "note": "The Medical Assistance Housing Stabilization Services benefit ended October 31, 2025. Historical records may still reference it. Remove obsolete referral instructions while preserving the record of prior service and any applicable review rights."
     }
   ],
   "counts": {

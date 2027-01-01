@@ -22,7 +22,8 @@
   // natural search such as "feedback across cultures" still finds something (usability check, 2026-12-21).
   function filter(list: string, query: string, limit: number, count: string) {
     const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
-    const items = [...byId(list).children as HTMLCollectionOf<HTMLElement>];
+    const group = list === "entries" ? document.querySelector<HTMLElement>("#primary-briefs") : null;
+    const items = group ? all<HTMLElement>("#entries li[data-key]") : [...byId(list).children as HTMLCollectionOf<HTMLElement>];
     const scores = items.map((li) => {
       const haystack = normalize(li.textContent + " " + li.dataset.key);
       return words.filter((word) => haystack.includes(word)).length;
@@ -35,6 +36,16 @@
       li.hidden = !found || ++matches > limit;
     });
     if (words.length === 0) matches = items.length;
+    if (group) {
+      group.hidden = !group.querySelector("li:not([hidden])");
+      const rest = document.querySelector<HTMLDetailsElement>("#more-briefs");
+      if (rest) {
+        const n = rest.querySelectorAll("li:not([hidden])").length;
+        rest.hidden = n === 0;
+        rest.open = n > 0 && words.length > 0;
+        rest.querySelector("summary")!.textContent = words.length ? n + (n === 1 ? " other brief" : " other briefs") : n + " more community briefs";
+      }
+    }
     const summary =
       matches === 0
         ? list === "results"

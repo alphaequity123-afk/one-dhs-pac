@@ -34,10 +34,9 @@ app = swap(app, '<h2>Meet ${esc(b.name)}</h2>', '<h2>Meet ${esc(b.name)}</h2>${s
 app += `
 function introduction(b){
  const item=(window.INTRODUCTIONS||{})[b.slug];if(!item)return '';
- const minutes=Math.max(1,Math.round(item.seconds/60));
- return \`<section class="introduction" aria-labelledby="introduction-title"><h2 id="introduction-title">An introduction to this brief</h2>
- <p id="introduction-help">Listen to a short introduction to this brief, about \${minutes===1?'1 minute':minutes+' minutes'}. The words are below.</p>
- <audio controls preload="none" aria-label="Listen: an introduction to \${esc(b.title)}" aria-describedby="introduction-help" src="/equity-toolkit-additions/audio/\${esc(b.slug)}.mp3"></audio>
+ if(!item.audio)return '';
+ return \`<section class="introduction" aria-labelledby="introduction-title"><h2 id="introduction-title">\${esc(item.title)}</h2>
+ <audio controls preload="metadata" aria-label="Introduction to \${esc(b.title)}" src="\${esc(item.audio)}"></audio>
  <details><summary>Read the introduction</summary>\${item.transcript.map(para).join('')}</details></section>\`;
 }
 function story(b){

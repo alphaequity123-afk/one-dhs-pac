@@ -100,7 +100,7 @@ export function resolveStart(input: StartInput = {}): Start {
   const lesson = step ? step.lessonHref : cell?.lesson ?? "/learn/equity-toolkit/curriculum/01";
   // At most three from the program, so the Toolkit resources for the decision always have room (ROUTING.md, example 1).
   const programResources = (program?.resources ?? []).slice(0, MAX_PROGRAM_RESOURCES);
-  const cellResources = cell?.resources ?? kind.resources;
+  const cellResources = (cell?.resources ?? kind.resources).filter(slug => !slug.startsWith("dhs-equity-analysis-toolkit--") && slug !== "operational-equity-review-canvas-eight-steps-for-any-decision");
   const resources = [...new Set([...programResources, ...cellResources])].slice(0, MAX_RESOURCES)
     .map(slug => ({ slug, title: resourceTitle(slug), href: `/r/${slug}` }));
   const adsa = (cell?.adsaGoals ?? kind.adsaGoals).map(id => ({ id, title: goalModel.goals.find(g => g.id === id)?.title ?? id }));

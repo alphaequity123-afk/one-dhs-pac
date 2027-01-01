@@ -78,7 +78,7 @@ async function zonePart(
 export async function GET(request: Request, { params }: Context) {
   const { id } = await params;
   const item = recordings.find((r) => r.id === id);
-  if (!item || (item.id !== "policy" && !bucketConfig() && !recordingOrigin()))
+  if (!item || (item.id !== "policy" && !item.id.startsWith("local-") && !bucketConfig() && !recordingOrigin()))
     return new Response(null, { status: 404 });
   const headers = new Headers({
     "Content-Type": item.type,
@@ -101,7 +101,7 @@ export async function GET(request: Request, { params }: Context) {
   if (range || request.method === "HEAD")
     headers.set("Content-Length", String(end - start + 1));
   if (request.method === "HEAD") return new Response(null, { status, headers });
-  if (item.id === "policy") {
+  if (item.id === "policy" || item.id.startsWith("local-")) {
     const source = createReadStream(join(process.cwd(), "public", item.path), {
       start,
       end,

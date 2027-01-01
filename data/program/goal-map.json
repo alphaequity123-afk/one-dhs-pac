@@ -79,6 +79,42 @@
   ],
   "routes": [
     {
+      "path": "/olmstead",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-2",
+        "equity-goal-3",
+        "equity-goal-4",
+        "equity-goal-5",
+        "equity-goal-6"
+      ],
+      "basis": "inferred",
+      "evidence": "Applications of the six goals to disability services and community inclusion"
+    },
+    {
+      "path": "/dsd-operations",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "hub",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-2",
+        "equity-goal-3",
+        "equity-goal-4",
+        "equity-goal-5",
+        "equity-goal-6"
+      ],
+      "basis": "inferred",
+      "evidence": "Applications of the six goals to disability services and community inclusion"
+    },
+    {
       "path": "/",
       "units": [
         "dsd",
@@ -961,6 +997,103 @@
       "basis": "stated",
       "evidence": "Contracts and grants: the way in for Contracts and Procurement",
       "exact": true
+    },
+    {
+      "path": "/r/employee-life-cycle-as-a-system",
+      "units": [
+        "dhs",
+        "dsd"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-3"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/equity-toolkit/resources",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/equity-toolkit/course",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "course",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-4"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/learn/workplace-practice",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-3"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/work/equity-data",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-2",
+        "equity-goal-3",
+        "equity-goal-4",
+        "equity-goal-5",
+        "equity-goal-6"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/work/programs",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "tool",
+      "goals": [
+        "equity-goal-1",
+        "equity-goal-2",
+        "equity-goal-3",
+        "equity-goal-4",
+        "equity-goal-5",
+        "equity-goal-6"
+      ],
+      "basis": "inferred"
+    },
+    {
+      "path": "/access-and-support",
+      "units": [
+        "dsd",
+        "dhs"
+      ],
+      "kind": "practice",
+      "goals": [
+        "equity-goal-3",
+        "equity-goal-4"
+      ],
+      "basis": "inferred"
     }
   ],
   "sections": [
@@ -1065,6 +1198,16 @@
       ],
       "goals": [
         "general"
+      ]
+    },
+    {
+      "name": "Leadership Development",
+      "units": [
+        "dhs"
+      ],
+      "goals": [
+        "equity-goal-4",
+        "equity-goal-3"
       ]
     }
   ],

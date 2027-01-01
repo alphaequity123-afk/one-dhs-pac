@@ -1,3 +1,4 @@
+import { publishedCopy } from "@/lib/downloads/published-copy";
 import type { NextRequest } from "next/server";
 import { downloadFileName, downloadFormatDetails, isAnyDownloadFormat, isDownloadFormat, type AnyDownloadFormat, type DownloadFormat, type ResourceDocument } from "@/lib/downloads/model";
 import { pageDocument } from "@/lib/downloads/page-document";
@@ -36,7 +37,9 @@ function copyablePath(value: string | null): string | null {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\") || value.length > 400) return null;
   const path = value.split("#")[0];
   if (/^\/(?:api|_next|dsd-api|manage|login|owner|share)(?:\/|$|\?)/.test(path) || /[\u0000-\u001f]/.test(path)) return null;
-  return path;
+  const u = new URL(path,"http://localhost");
+  if(u.pathname!==path.split("?")[0] || /^\/(?:ask|account|login|logout|journal|consultant|personal|settings|admin|auth|profile)(?:\/|$)/i.test(u.pathname))return null;
+  return path + (value.match(/#(?:analysis|lesson)-\d+$/)?.[0]??"");
 }
 
 /**
@@ -53,16 +56,19 @@ export async function GET(request: NextRequest) {
   const publicOrigin = /^[a-z0-9.-]+(:\d+)?$/i.test(host) && !host.startsWith("0.0.0.0") ? `${proto === "http" ? "http" : "https"}://${host}` : request.nextUrl.origin;
   // The page is read from this same server, as a visitor would see it.
   const internal = `http://127.0.0.1:${process.env.PORT ?? "3000"}`;
+  let document=publishedCopy(path,publicOrigin,currentUnit().name);
+  if(!document){
   let html: string;
   try {
-    const reply = await fetch(new URL(path, internal), { headers: { accept: "text/html", "x-forwarded-host": host, "x-forwarded-proto": proto, cookie: "pac_welcomed=1" }, redirect: "follow", signal: AbortSignal.timeout(25000), cache: "no-store" });
+    const reply = await fetch(new URL(path, internal), { headers: { accept: "text/html", "x-forwarded-host": host, "x-forwarded-proto": proto, cookie: "pac_welcomed=1" }, redirect: "manual", signal: AbortSignal.timeout(25000), cache: "no-store" });
     if (!reply.ok || !(reply.headers.get("content-type") ?? "").includes("text/html")) return problem(404, "This page is not available to copy.");
     html = await reply.text();
   } catch (error) {
     console.error("page_copy_fetch_failed", error instanceof Error ? error.message.slice(0, 300) : String(error).slice(0, 300));
     return problem(503, "This page could not be prepared for download.");
   }
-  const document = pageDocument(html, new URL(path, publicOrigin).href, currentUnit().name);
+  document = pageDocument(html, new URL(path, publicOrigin).href, currentUnit().name);
+  }
   if (!document) return problem(404, "This page has nothing to copy.");
   const { renderHtml, renderText } = await import("@/lib/downloads/exporters/text");
   if (!isDownloadFormat(format)) return attachment(format === "txt" ? renderText(document) : renderHtml(document), format, document.title);

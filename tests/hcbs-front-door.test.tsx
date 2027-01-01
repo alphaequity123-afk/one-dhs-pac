@@ -20,7 +20,7 @@ const everything = Object.values(pages).join("\n") + JSON.stringify({ FRONT_DOOR
  * own title), plus the three pages added here. A new link must be checked the same way before it is added to this list.
  */
 const CHECKED = new Set([
-  "/ask", "/equity-review", "/hcbs", "/hcbs/equity-questions", "/hcbs/waiver-reimagine", "/learn/equity-toolkit/practice",
+  "/ask", "/equity-review", "/hcbs", "/hcbs/equity-questions", "/hcbs/waiver-reimagine", "/learn/equity-toolkit/practice", "/learn/equity-toolkit/resources",
   "/one-dsd/amplify", "/one-dsd/team", POLICY_TOOLS, ...["options", "continuity", "burden", "funnel", "readiness", "accountability"].map(id => `${POLICY_TOOLS}?tool=${id}`),
   "/practice/analysis-toolkit?tool=equitydash", "/practice/clas", "/practice/disability/community-living", "/practice/disability/data", "/practice/disability/employment-first",
   "/practice/disability/outreach", "/practice/disability/person-centered", "/practice/manual-companion", "/practice/plain-language",

@@ -1,3 +1,5 @@
+import { TeachingNote } from "@/components/teaching-note";
+import { teamExamples } from "@/lib/learning/team-examples";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/print-button";
@@ -42,6 +44,7 @@ export default async function PracticeSheetPage({ params }: { params: Promise<{ 
         <p className="eyebrow">Team sheet {sheet.number} of {PRACTICE_TOGETHER_SHEETS.length} · {sheet.category}</p>
         <h1>{sheet.title}</h1>
         <p>{sheet.purpose}</p>
+        <div className="no-print"><TeachingNote compact guide={teamExamples[sheet.slug]} /></div>
         <p className="meta"><strong>Who can use it:</strong> {sheet.audience} · <strong>Time:</strong> {sheet.time}</p>
         <div className="downloads no-print" role="group" aria-label={`Print or download ${sheet.title}`}>
           <PrintButton />

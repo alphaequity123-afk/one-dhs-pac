@@ -179,13 +179,13 @@ export function applySalience<T extends { slug: string; resourceId: string; titl
  */
 const NATIVE_SOURCES = new Set(["community-native-american", "community-alaska-native", TRIBAL_NATIONS_SLUG]);
 const ABOUT_PEOPLE_FROM_INDIA = /\b(?:indian[- ]americans?|asian[- ]indians?|south[- ]asians?|southern[- ]asia|india)\b/i;
-const ABOUT_NATIVE_PEOPLE = /\b(?:american[- ]indians?|native[- ]americans?|alaska[n]?[- ]natives?|tribal[- ]nations?)\b/i;
+const ABOUT_NATIVE_PEOPLE = /\b(?:american[- ]indians?|native[- ]americans?|alaska[n]?[- ]natives?|indian (?:elder desk|policy)|tribal[- ]nations?)\b/i;
 const INDIA_SLUGS = /^(?:community-indian|cultural-intelligence-indian|cq-southern-asia)(?:--|$)/;
 
 export function lookalikeCommunityFilter(question: string): ((row: { slug: string; title: string }) => boolean) | null {
   const named = new Set(matchCanonicalSources(question, 6).map(match => match.source.id));
-  const native = [...named].some(id => NATIVE_SOURCES.has(id));
-  const india = named.has("community-indian");
+  const native = /\bindian (?:education|child welfare|health service)\b/i.test(question) || ABOUT_NATIVE_PEOPLE.test(question) || [...named].some(id => NATIVE_SOURCES.has(id));
+  const india = ABOUT_PEOPLE_FROM_INDIA.test(question) || named.has("community-indian");
   if (native === india) return null;
   if (native) return row => !INDIA_SLUGS.test(row.slug) && !ABOUT_PEOPLE_FROM_INDIA.test(`${row.title} ${row.slug.replace(/-/g, " ")}`);
   return row => !NATIVE_SOURCES.has(row.slug.split("--")[0]) && !ABOUT_NATIVE_PEOPLE.test(`${row.title} ${row.slug.replace(/-/g, " ")}`);

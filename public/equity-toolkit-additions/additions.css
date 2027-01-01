@@ -26,3 +26,10 @@
 .openphoto span{width:auto;height:auto;min-height:44px;padding:0 16px;border-radius:6px;font-size:15px;font-weight:650;line-height:1.2}
 /* The lesson list button, the recording controls and the briefs sort list meet the 44px touch target. */
 #menu,.playcontrols>*,.libtools select{min-height:44px}
+
+.analysis .case-note {background:#eff6f7;color:#173954;padding:1rem 1.2rem;border-left:4px solid #5e9525;border-radius:6px;margin:0 0 1rem;overflow-wrap:anywhere}
+.analysis .case-note h2 {font-size:1.25rem;margin:.45rem 0}
+.analysis .case-note .case-question {font-weight:650}
+.analysis .case-note a {color:#004b72;text-decoration:underline}
+.analysis .case-note summary {cursor:pointer;font-weight:600;padding:.45rem}
+.analysis .case-note details {margin:.55rem 0;background:#fff}

@@ -1,6 +1,19 @@
-import { BlackMinnesotans } from "@/components/black-minnesotans";
+import { operationsHref } from "@/lib/olmstead/href";
+import { courseSlugs, planPdf } from "@/lib/olmstead/connections";
+import { CommunityService } from "@/components/community-service";
+import { CommunityContributions, DisabilityConversation } from "@/components/brief-conversation";
+import { BriefHero } from "@/components/brief-hero";
+import briefLayout from "@/components/community-lesson.module.css";
+import { BriefGoals, BriefIntroduction } from "@/components/brief-introduction";
+import { CommunityLesson } from "@/components/community-life";
+import { toolkitHome, toolkitSlug } from "@/lib/equity-toolkit/decision-guide";
+import { QuickPractice } from "@/components/focused-learning";
+import { practiceFor } from "@/lib/learning/focus";
+import { CourseLocation, RelatedLearning } from "@/components/catalog-choices";
+import { courseDecision } from "@/lib/learning/course-organization";
+import { TeachingNote } from "@/components/teaching-note";
+import { resourceTeaching } from "@/lib/learning/teaching";
 import { InPractice } from "@/components/in-practice";
-import { BriefPractice } from "@/components/brief-practice";
 import { WhereThisFits } from "@/components/where-this-fits";
 import AgreementSlips from "@/components/agreement-slips";
 import NewcomerConversations from "@/components/newcomer-conversations";
@@ -23,7 +36,6 @@ import { currentOwner } from "@/lib/auth";
 import { kindLabel, tierLabel } from "@/lib/labels";
 import { Unavailable } from "@/components/unavailable";
 import { MediaFailure } from "@/components/media-failure";
-import { CoursePodcast } from "@/components/course-podcast";
 import { LessonPractice } from "@/components/lesson-practice";
 import { LessonVideo } from "@/components/lesson-video";
 import { lessonVideo } from "@/lib/rise/videos";
@@ -38,7 +50,6 @@ import { LearningContext } from "@/components/learning-context";
 import { resourceAskHref } from "@/lib/learning/ask-links";
 import { AppliedLearning } from "@/components/applied-learning";
 import { PracticeMoment } from "@/components/practice-moment";
-import { BriefIntroduction } from "@/components/brief-introduction";
 import { COMMUNITY_PRACTICE_SKILL, practiceForSlug } from "@/lib/community-practice/practices";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import { directorySummary, readableBody, sentenceCase, wholeSentences } from "@/lib/downloads/resource";
@@ -57,10 +68,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return resource ? { title: resource.parent_title ? resource.title + " — " + resource.parent_title : resource.title, description: resource.summary.slice(0, 160) } : {};
 }
 
-export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<{ path?: string; family?: string }> }) {
+export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams?: Promise<{ path?: string; family?: string; original?: string }> }) {
   const requestedSlug = (await params).slug;
+  if (requestedSlug === "dhs-equity-analysis-toolkit-2" && (await searchParams)?.original !== "1") permanentRedirect(toolkitHome);
+  if (requestedSlug === toolkitSlug && !(await searchParams)?.path && (await searchParams)?.original !== "1") {
+    permanentRedirect(toolkitHome);
+  }
   if (requestedSlug.startsWith("dsd-practice-")) { const { guides } = await import("@/lib/dsd-practice/guides"); const guide = guides.find(g => `dsd-practice-${g.id}` === requestedSlug); if(guide) permanentRedirect(`/practice/disability/${guide.id}`); }
   // The HCBS pages are pages of this application; Ask's and search's links to them land there.
+  const programPage = operationsHref(requestedSlug);
+  if(programPage) permanentRedirect(programPage);
   const hcbsPage = hcbsPageHref(requestedSlug);
   if (hcbsPage) permanentRedirect(hcbsPage);
   // Ask's passage about the application itself opens the page that explains taking part.
@@ -89,8 +106,9 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   // The summary is already visible above the reading area; omit only an exact opening duplicate.
   if (resource.summary && paragraphs[0]?.trim() === resource.summary.trim()) paragraphs.shift();
   const engagementContext = /community|co.design|engagement|consultation/i.test(resource.title + " " + resource.summary + " " + resource.body) ? <EngagementContext compact /> : null;
+  const brief = practiceFor(resource.slug);
   const pills = <div>
-    <span className="pill">{kindLabel(resource.kind)}</span>
+    <span className="pill">{brief?.format ?? kindLabel(resource.kind)}</span>
     {resource.tier ? <span className={`pill ${resource.tier}`}>{tierLabel(resource.tier)}</span> : null}
     {resource.outcome_title ? <span className="pill">{resource.outcome_title}</span> : null}
     {resource.origin_unit === "dsd" ? <span className="pill">From the Disability Services Division</span> : null}
@@ -100,17 +118,20 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const ownerLink = <>{resource.slug === "div-a11-white-supremacy-culture" ? <p><Link href="/learn/leadership/development/organizational-culture-dsd">Explore a DSD practice conversation</Link></p> : null}<p className="resource-ask"><Link href={resourceAskHref(resource, context.path, context.family)}>Ask about this resource</Link></p>{trainingHref ? <p><Link className="button" href={trainingHref}>Open the interactive training</Link></p> : null}{owner ? <p><Link className="button secondary" href={`/manage/${resource.id}`}>Edit or unpublish</Link></p> : null}</>;
   // Authored parts keep their own teaching, transcript and sources.
   // Word, Excel, PowerPoint and PDF copies plus sharing, on every course and resource (owner rule, 2026-11-10).
-  const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={resource.kind === "course" || resource.kind === "lesson" ? "course" : "resource"} />;
+  const downloads = <ResourceDownloads slug={resource.slug} title={resource.title} noun={!brief && (resource.kind === "course" || resource.kind === "lesson") ? "course" : "resource"} />;
   const applied = <AppliedLearning title={resource.title} slug={resource.slug} path={context.path} family={context.family} />;
   // A community course carries one worked situation, where one has been written (docs/APPLIED-PRACTICE-OPPORTUNITIES.md).
   const written = practiceForSlug(resource.slug);
   const practice = written ? <PracticeMoment moment={written} skill={COMMUNITY_PRACTICE_SKILL} /> : null;
+  const guide = resourceTeaching(resource);
   const added = findAddedCourse(resource.slug);
-  if (added) return <AddedCourseView course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}</>} />;
+  if (added) return <AddedCourseView guide={guide} course={added.course} part={added.part} title={resource.title} summary={resource.summary} header={<>{engagementContext}{learningContext}{pills}{downloads}{ownerLink}</>} references={resourceReferences(resource, added.course.sources)} after={<>{practice}{applied}</>} />;
   const sourceLinks = await publishedSourceLinks(resource.body);
   // Catalog courses read as Rise-style lessons (owner direction 2026-12-20) while the published text is the text the
   // lesson blocks were checked against; an edited lesson, or one without blocks, keeps the reading view below.
-  const riseFile = !community && (resource.kind === "course" || resource.kind === "lesson") ? riseCourseFile(resource.legacy_href) : null;
+  const courseSlug = resource.parent_slug || resource.slug;
+  const reading = courseDecision(courseSlug)?.action === "Read only";
+  const riseFile = !reading && !community && (resource.kind === "course" || resource.kind === "lesson") ? riseCourseFile(resource.legacy_href) : null;
   const riseParent = resource.kind === "lesson" ? resource.parent_id : resource.id;
   // If the lesson list cannot be read, the page stays in the reading view rather than failing.
   const riseLessons = riseFile && riseParent ? await publishedChildrenWithHash(riseParent).catch(() => []) : [];
@@ -130,7 +151,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     ...(versions.working ? [{ id: "working" as const, label: "Working", words: versions.working.words, reading: <ResourceReading paragraphs={part(versions.working.text)} internalLinks={sourceLinks} resourceSlug={resource.slug} /> }] : []),
     { id: "full", label: "Full", words: versions.words, reading: <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} /> },
   ]} /> : null;
-  if (resource.slug === "community-african-american") {
+  if (community && !resource.parent_slug && resource.kind === "community_brief") {
     const groups = new Map<string, typeof children>();
     for (const child of children) {
       const label = sentenceCase(child.title);
@@ -138,14 +159,14 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       items.push(child);
       groups.set(label, items);
     }
-    return <div className="shell">
-      <p className="crumbs"><Link href="/library?collection=minnesota-communities">Minnesota Communities</Link></p>
-      <h1>{resource.title}</h1>
+    return <div className={`shell ${briefLayout.story}`}>
+      <p className="crumbs"><Link href="/community-briefs#directory">Minnesota Communities</Link> · <Link href="/access-and-support#language">Language assistance</Link></p>
+      <BriefHero slug={resource.slug} title={resource.title} />
       <BriefIntroduction slug={resource.slug} title={resource.title} />
-      {learningContext}
-      <BlackMinnesotans />
-      <details className="transcript">
-        <summary id="full-brief">Full brief and sources</summary>
+      <CommunityLesson slug={resource.slug} title={resource.title} goals={<><CommunityContributions slug={resource.slug} /><BriefGoals slug={resource.slug} /></>} />
+      <CommunityService slug={resource.slug} />
+      <details className="transcript" id={resource.slug==="community-african-american"?undefined:"brief-reading"}>
+        <summary id="full-brief">Read the full brief and sources</summary>
         {engagementContext}
         <ResourceSources references={resourceReferences(resource)} />
         {resource.summary && <p>{resource.summary}</p>}
@@ -163,22 +184,51 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       </details>
       <details className="transcript">
         <summary>Downloads and other tools</summary>
-        {downloads}{ownerLink}{pills}{practice}{applied}
+        {downloads}{ownerLink}{pills}
+        {["community-american", "community-minnesota"].includes(resource.slug) && <WhereThisFits place="community-brief" />}
       </details>
-      <WhereThisFits place="community-brief" />
+      <DisabilityConversation slug={resource.slug} />
+      <p><Link href="/community-briefs#directory">Find another community brief</Link></p>
     </div>;
   }
+  if (brief) return <article className="shell">
+    <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn">Learn</Link> › {brief.format}</nav>
+    <h1>{brief.title}</h1>
+    <QuickPractice item={brief} />
+    {learningContext}
+    <RelatedLearning slug={resource.slug} />
+    <details className="focus-choices">
+      <summary>Explore the background and examples ({children.length})</summary>
+      {resource.summary && <p>{resource.summary}</p>}
+      <ol>{children.map(child => <li key={child.slug}><Link prefetch={false} href={"/r/"+child.slug+sequenceQuery}>{child.title}</Link></li>)}</ol>
+      <ResourceSources references={resourceReferences(resource)} />
+      {paragraphs.length > 0 && <div className="reading resource-body">{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div>}
+      {engagementContext}
+      {ownerLink}
+    </details>
+    <details className="focus-choices">
+      <summary>More ways to practice</summary>
+      <TeachingNote guide={guide} compact />
+      {practice}{applied}
+    </details>
+    {downloads}
+  </article>;
   return <div className="shell">
     <p className="crumbs">
       {resource.collection_id ? <Link href={resource.collection_id === "courses" ? "/learn" : `/library?collection=${resource.collection_id}`}>{resource.collection_title}</Link> : null}
       {resource.parent_slug ? <> › <Link href={`/r/${resource.parent_slug}${sequenceQuery}`}>{resource.parent_title}</Link></> : null}
     </p>
     <PageBand title={resource.title} lead={intro.lead.trim() === resource.title.trim() ? "" : intro.lead} image={hero?.src ?? null}>{intro.rest ? <p className="reading">{intro.rest}</p> : null}</PageBand>
-    {resource.kind === "course" ? <CoursePodcast slug={resource.slug} title={resource.title} /> : null}
+    {courseSlug === toolkitSlug && <p className="note">This reading is from an earlier edition. <Link href={toolkitHome}>Open the current six-step toolkit</Link>.</p>}
+    {(courseSlugs.includes(courseSlug) || courseSlug.startsWith("minnesota-s-olmstead-plan-2026") || courseSlug==="sm-senior-leader-sessions") && <p className="note">The Subcabinet approved the plan on December 11, 2026. For current goals, use the <Link href="/olmstead">guide to Minnesota’s Olmstead Plan</Link> or the <a href={planPdf}>approved plan (PDF)</a>. Earlier proposals give historical context.</p>}
+    <CourseLocation slug={courseSlug} />
+    <TeachingNote guide={guide} context={resource.kind==="reading" ? "A related idea to explore in your work" : undefined} compact={community || Boolean(resource.parent_slug) || !["course","tool","job_aid","practice_note","curriculum","learning_module","learning_lesson","program_framework","checklist"].includes(resource.kind)}>
+      {(resource.kind==="course" || resource.kind==="lesson") && !community && !reading && <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} objectiveShown lesson={guide} />}
+    </TeachingNote>
+    {resource.kind === "course" && <RelatedLearning slug={resource.slug} />}
     {resource.slug === "dc-t23-writing-a-team-agreement" && <AgreementSlips unit={currentUnit().id} />}
     {resource.slug === "dc-t14-welcoming-new-team-members" && <NewcomerConversations unit={currentUnit().id} />}
     {resource.parent_slug === "dc-t14-welcoming-new-team-members" && <p><Link href={`/r/dc-t14-welcoming-new-team-members${sequenceQuery}#newcomer-conversations`}>Use the newcomer conversations guide</Link></p>}
-    {community && !resource.parent_slug ? <BriefIntroduction slug={resource.slug} title={resource.title} /> : null}
     {engagementContext}
     {learningContext}
     {pills}
@@ -190,17 +240,16 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     <ResourceSources references={resourceReferences(resource)} />
     {resource.kind === "lesson" && video ? <LessonVideo video={video} title={resource.title} /> : null}
     {riseLesson ? <RiseLessonView key={resource.slug} course={riseLesson.nav} lessonId={riseLesson.lessonId} blocks={riseLesson.blocks} sources={riseLesson.sources} links={sourceLinks} format={riseLesson.format} /> : null}
-    {resource.kind === "lesson" ? <LessonPractice legacyHref={resource.legacy_href} /> : null}
-    {community ? <BriefPractice slug={resource.parent_slug?.startsWith("community-") ? resource.parent_slug : resource.slug} title={resource.title} />
-      : resource.kind === "course" || resource.kind === "lesson"
+    {!reading && resource.kind === "lesson" ? <LessonPractice legacyHref={resource.legacy_href} /> : null}
+    {!community && !reading && !guide && (resource.kind === "course" || resource.kind === "lesson")
         ? <InPractice key={resource.slug} subject={resource.title} context={resource.parent_title ?? resource.slug} objective={resource.summary} objectiveShown={!intro.rest} />
         : null}
     {riseCourse ? <RiseCourseOverview course={riseCourse} /> : children.length ? <>
-      <h2>{resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
+      <h2>{reading ? "In this reading" : resource.kind === "course" ? "Lessons" : "In this resource"}</h2>
       <ol className="list" style={{ listStyle: "decimal", paddingLeft: "2.75rem" }}>{children.map(child => <li key={child.slug}><Link href={`/r/${child.slug}${sequenceQuery}`}><strong>{sentenceCase(child.title)}</strong></Link><p>{wholeSentences(child.summary.replace(/^\s*[-*•]\s+/, ""))}</p></li>)}</ol>
     </> : null}
     {riseLesson ? null : paragraphs.length && resource.body.trim() !== resource.summary.trim() ? children.length ? <details className="transcript resource-context" open={Boolean(depthReading)}>
-      <summary>{resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
+      <summary>{!reading && resource.kind === "course" ? "Read the course overview and context" : "Read the full resource and context"}</summary>
       {/* A reading with a Brief opens on it here too, so the short version is in view under the list of parts. */}
       <div className="reading resource-body">{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div>
     </details> : <div className="reading resource-body" style={{ marginTop: "1.25rem" }}>{depthReading ?? <ResourceReading paragraphs={paragraphs} internalLinks={sourceLinks} resourceSlug={resource.slug} />}</div> : null}

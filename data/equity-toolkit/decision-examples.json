@@ -1,0 +1,1919 @@
+[
+  {
+    "id": "policy",
+    "label": "Developing or revising policy",
+    "route": "service-design",
+    "terms": [
+      "policy change",
+      "policy revision",
+      "policy development"
+    ],
+    "examples": [
+      {
+        "id": "service-design",
+        "route": "service-design",
+        "question": "Would a single intake line make it easier to get help?",
+        "evidence": "DHS is revising its intake policy. Average call time fell during a pilot. People who needed an interpreter described being transferred twice and repeating the reason for their call. The timer restarted at each transfer.",
+        "paths": [
+          [
+            "Centralize intake",
+            "Call times may fall while transfers and repeat calls still take up a caller’s day."
+          ],
+          [
+            "Before expanding the pilot, the program lead compares a direct interpreter connection with a scheduled call back. Callers help test both options.",
+            "Consider interpreter availability and missed callbacks when deciding which option to extend."
+          ]
+        ],
+        "review": "After four weeks, the lead checks time from first contact to a resolved request, including transfers. The team shares the result with callers who tested the change.",
+        "prompts": [
+          "Describe what a successful first contact would mean to the person seeking help.",
+          "Trace the whole request, including transfers, repeat calls and people who leave the queue.",
+          "Invite callers and interpreters to identify the point where information gets lost.",
+          "Who could miss a callback during work hours? What would a direct connection require of staff?",
+          "Give one team responsibility for the request until the handoff is confirmed.",
+          "Compare time to resolution across language needs and report what will change before expansion."
+        ],
+        "course": {
+          "slug": "dc-l21-applying-an-equity-analysis-to-policy-changes",
+          "title": "Applying an equity analysis to policy changes",
+          "reason": "Compare alternatives while the policy is still open to revision."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        },
+        "terms": [
+          "intake",
+          "interpreters"
+        ]
+      },
+      {
+        "id": "address",
+        "route": "service-design",
+        "question": "Which proof of address should a new policy recognize?",
+        "evidence": "A draft assumes everyone receives a utility bill. People sharing housing describe having no bill in their name.",
+        "voices": "Applicants in shared housing and eligibility workers",
+        "paths": [
+          [
+            "Keep the bill as the only example",
+            "Reviewers may request documents that an applicant can never obtain."
+          ],
+          [
+            "Confirm acceptable alternatives with the policy owner and show several examples",
+            "More people can supply evidence on the first try. Staff need consistent guidance for unusual cases."
+          ]
+        ],
+        "review": "After one cycle the policy lead checks repeat document requests and asks which evidence was still difficult to provide.",
+        "terms": [
+          "proof of address",
+          "utility bill"
+        ],
+        "course": {
+          "slug": "dc-l21-applying-an-equity-analysis-to-policy-changes",
+          "title": "Applying an equity analysis to policy changes",
+          "reason": "Compare alternatives while a policy can still change."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        }
+      },
+      {
+        "id": "renewal-policy",
+        "route": "service-design",
+        "question": "Would one annual renewal date help everyone?",
+        "evidence": "A common deadline simplifies scheduling. Seasonal workers report that it falls during their busiest weeks.",
+        "voices": "Seasonal workers and staff handling renewals",
+        "paths": [
+          [
+            "Set one date with advance reminders",
+            "Staff can prepare together, but demand for help may peak when workers have little flexibility."
+          ],
+          [
+            "Compare staggered dates within the permitted window",
+            "Support may be easier to reach, though some households may have several deadlines to track."
+          ]
+        ],
+        "review": "The policy owner compares late renewals, support wait times and missed notices after the first cycle.",
+        "terms": [
+          "renewal date",
+          "seasonal workers"
+        ],
+        "course": {
+          "slug": "dc-l21-applying-an-equity-analysis-to-policy-changes",
+          "title": "Applying an equity analysis to policy changes",
+          "reason": "Compare alternatives while a policy can still change."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        }
+      }
+    ]
+  },
+  {
+    "id": "legislation",
+    "label": "Legislative proposals",
+    "route": "budget-legislative",
+    "terms": [
+      "legislative proposal",
+      "fiscal note",
+      "legislation"
+    ],
+    "examples": [
+      {
+        "id": "budget-legislative",
+        "route": "budget-legislative",
+        "question": "Where would the savings come from?",
+        "evidence": "A legislative proposal would replace staffed appointments with an online process. The estimate counts fewer office hours. People using the service describe paying for travel and printing to submit documents.",
+        "paths": [
+          [
+            "Estimate savings from moving appointments online",
+            "An office saving may become a travel or printing expense for someone else."
+          ],
+          [
+            "The analyst compares online-only service with a mix of remote and scheduled support. The proposal shows both agency costs and costs people may absorb.",
+            "Test how much staffed support is needed and whether the cost estimate still holds."
+          ]
+        ],
+        "review": "The budget lead identifies which assumptions need testing. If adopted, the team reviews completion, help requests and costs at the first budget check-in.",
+        "prompts": [
+          "What service result does the proposal need to preserve alongside the budget goal?",
+          "Separate agency savings, implementation costs and expenses people could face. Which estimates are uncertain?",
+          "Ask staff and people who use appointments what makes completing the process possible.",
+          "Compare who gains flexibility and who would lose meaningful access under each option.",
+          "Identify the approvals, funding and staffing needed to keep a usable route open.",
+          "Who will compare actual costs and successful completions with the forecast and explain a shortfall?"
+        ],
+        "course": {
+          "slug": "dc-l25-equity-in-legislative-proposals-and-fiscal-notes",
+          "title": "Equity in legislative proposals and fiscal notes",
+          "reason": "Separate cost assumptions from the evidence about who benefits or carries a new burden."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        },
+        "terms": [
+          "online appointments",
+          "savings"
+        ]
+      },
+      {
+        "id": "bill-start",
+        "route": "budget-legislative",
+        "question": "When should a proposed benefit expansion begin?",
+        "evidence": "The bill draft assumes applications can open in July. Partners say accessible and translated materials would arrive several weeks later.",
+        "voices": "Potential applicants and community navigators",
+        "paths": [
+          [
+            "Open immediately with one format",
+            "Some households get an early opportunity while others lose time waiting for usable instructions."
+          ],
+          [
+            "Cost accessible materials and outreach into the proposal",
+            "The estimate rises. More applicants could begin together if the work is funded early."
+          ]
+        ],
+        "review": "Before submission the legislative lead checks production times. If enacted, compare the first usable application date by format.",
+        "terms": [
+          "bill",
+          "benefit expansion",
+          "legislative timeline"
+        ],
+        "course": {
+          "slug": "dc-l25-equity-in-legislative-proposals-and-fiscal-notes",
+          "title": "Equity in legislative proposals and fiscal notes",
+          "reason": "Separate a proposal’s fiscal assumptions from its likely effects on households."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        }
+      },
+      {
+        "id": "bill-proof",
+        "route": "budget-legislative",
+        "question": "What would a new reporting requirement cost households?",
+        "evidence": "A proposal calls for monthly wage reports. A fiscal estimate assumes one upload per household, but some people have several employers.",
+        "voices": "Workers with multiple jobs and eligibility staff",
+        "paths": [
+          [
+            "Estimate staff processing time only",
+            "The estimate is simpler but misses repeated submissions and lost work time."
+          ],
+          [
+            "Model monthly reporting alongside a less frequent alternative",
+            "Legislators can weigh differences in workload and timeliness. Some estimates may need a range."
+          ]
+        ],
+        "review": "The analyst records assumptions in the briefing and identifies how staff would review missing reports after launch.",
+        "terms": [
+          "wage reporting",
+          "reporting requirement"
+        ],
+        "course": {
+          "slug": "dc-l25-equity-in-legislative-proposals-and-fiscal-notes",
+          "title": "Equity in legislative proposals and fiscal notes",
+          "reason": "Separate a proposal’s fiscal assumptions from its likely effects on households."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        }
+      }
+    ]
+  },
+  {
+    "id": "budget",
+    "label": "Agency and administration budgets",
+    "route": "budget-legislative",
+    "terms": [
+      "budget",
+      "budget reduction",
+      "funding allocation"
+    ],
+    "examples": [
+      {
+        "id": "provider-rates",
+        "route": "provider-rates",
+        "question": "Would the same rate change improve access across regions?",
+        "evidence": "An administration is setting its budget for contracted services. A proposal uses the statewide average cost per visit. Rural providers describe long travel times between visits. People with approved services report openings too far away to use.",
+        "paths": [
+          [
+            "Apply one rate increase everywhere",
+            "More funding per visit may still leave distant referrals unfilled."
+          ],
+          [
+            "The fiscal team compares the original proposal with a travel-sensitive option and names the approvals each would need. People who use services help define a workable visit.",
+            "A travel allowance may help in some regions. Check what it displaces in the same budget."
+          ]
+        ],
+        "review": "If a change is approved, the program lead compares time to the first completed visit by region next quarter and checks where providers still decline referrals.",
+        "prompts": [
+          "What improvement would someone waiting for a provider notice?",
+          "Look at completed visits, declined referrals, travel time and the limits of the cost data.",
+          "Ask people awaiting support, small providers and lead agencies what makes a referral usable.",
+          "Compare where each option changes incentives and who could lose access within a fixed budget.",
+          "Identify the fiscal and program decisions, approval steps and communication each option needs.",
+          "When will the team compare service starts with projected access and explain any difference?"
+        ],
+        "course": {
+          "slug": "dc-l23-equity-in-rate-setting-and-budget-decisions",
+          "title": "Equity in rate setting and budget decisions",
+          "reason": "Compare costs and access across regions and explain the limits of each estimate."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        },
+        "terms": [
+          "provider rates",
+          "rate change",
+          "travel time"
+        ]
+      },
+      {
+        "id": "language-budget",
+        "route": "budget-legislative",
+        "question": "How much should the budget reserve for interpretation?",
+        "evidence": "Last year’s invoices show low spending. Scheduling notes also show appointments cancelled when an interpreter was unavailable.",
+        "voices": "People requesting interpretation and scheduling staff",
+        "paths": [
+          [
+            "Base the budget on paid invoices",
+            "Unfilled requests disappear from the estimate. Access gaps can repeat."
+          ],
+          [
+            "Include requests that could not be filled and compare coverage options",
+            "The budget reflects unmet demand. The team must check whether interpreters are available at the needed times."
+          ]
+        ],
+        "review": "Each quarter the budget lead compares requests, fulfilled appointments and cancellations by language where reporting is safe.",
+        "terms": [
+          "interpreter budget",
+          "interpretation costs"
+        ],
+        "course": {
+          "slug": "dc-l23-equity-in-rate-setting-and-budget-decisions",
+          "title": "Equity in rate setting and budget decisions",
+          "reason": "Compare how a budget decision distributes resources and changes access."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        }
+      },
+      {
+        "id": "budget-cut",
+        "route": "budget-legislative",
+        "question": "Which office hours would a cost reduction remove?",
+        "evidence": "A spending proposal removes low-volume evening hours. Intake notes show many evening visitors cannot leave work during the day.",
+        "voices": "Hourly workers and reception teams",
+        "paths": [
+          [
+            "Shorten hours equally at every office",
+            "The change is easy to administer but may remove the only usable appointment for some workers."
+          ],
+          [
+            "Compare rotating evening coverage with identical cuts",
+            "One evening option may remain. Travel time and staff scheduling could still be barriers."
+          ]
+        ],
+        "review": "The area director compares savings, missed appointments and travel burden after the first month before extending the change.",
+        "terms": [
+          "budget cut",
+          "office hours"
+        ],
+        "course": {
+          "slug": "dc-l23-equity-in-rate-setting-and-budget-decisions",
+          "title": "Equity in rate setting and budget decisions",
+          "reason": "Compare how a budget decision distributes resources and changes access."
+        },
+        "aid": {
+          "slug": "equity-impact-questions-for-policy-budget-technology-and-procurement",
+          "title": "Equity impact questions for policy, budget, technology, and procurement"
+        }
+      }
+    ]
+  },
+  {
+    "id": "strategy",
+    "label": "Strategic planning",
+    "route": "review-results",
+    "terms": [
+      "strategic plan",
+      "strategic planning",
+      "strategic priorities"
+    ],
+    "examples": [
+      {
+        "id": "strategy-goal",
+        "route": "review-results",
+        "question": "How will a strategic plan define faster service?",
+        "evidence": "The draft tracks days to approval. Local partners say the largest delays occur after approval while people search for a provider.",
+        "voices": "People waiting for support and referral partners",
+        "paths": [
+          [
+            "Use approval speed alone",
+            "The measure is easy to report. Delays after approval remain invisible."
+          ],
+          [
+            "Track completed service starts alongside approvals",
+            "The team can see where time is lost. Missing start dates need separate attention."
+          ]
+        ],
+        "review": "At the next strategy review, the sponsor compares both measures and assigns someone to investigate unresolved referrals.",
+        "terms": [
+          "strategic goal",
+          "service speed"
+        ],
+        "course": {
+          "slug": "gc-setting-direction",
+          "title": "Setting Direction and Priorities With an Equity Lens",
+          "reason": "Turn a strategic priority into a result that staff and communities can recognize."
+        },
+        "aid": {
+          "slug": "hosting-a-senior-leader-decision-session",
+          "title": "Hosting a senior leader decision session"
+        }
+      },
+      {
+        "id": "strategy-reach",
+        "route": "review-results",
+        "question": "Where should outreach expand next year?",
+        "evidence": "The most applications come from cities with several partners. Rural areas have few applications and few places to seek help.",
+        "voices": "Rural residents and local outreach partners",
+        "paths": [
+          [
+            "Prioritize application volume",
+            "High-demand sites can serve more people. Low awareness elsewhere may perpetuate low counts."
+          ],
+          [
+            "Compare volume with potential reach and pilot rural visits",
+            "The team can test whether low use reflects missing access. Travel limits the number of visits."
+          ]
+        ],
+        "review": "The planning lead reviews new contacts that reach an application after three months and shares the next funding choice.",
+        "terms": [
+          "outreach strategy",
+          "rural outreach"
+        ],
+        "course": {
+          "slug": "gc-setting-direction",
+          "title": "Setting Direction and Priorities With an Equity Lens",
+          "reason": "Turn a strategic priority into a result that staff and communities can recognize."
+        },
+        "aid": {
+          "slug": "hosting-a-senior-leader-decision-session",
+          "title": "Hosting a senior leader decision session"
+        }
+      },
+      {
+        "id": "strategy-retain",
+        "route": "review-results",
+        "question": "What should a retention priority measure?",
+        "evidence": "Overall turnover is falling while employees in a bilingual job series describe leaving because advancement opportunities are scarce.",
+        "voices": "Employees in bilingual roles and workforce analysts",
+        "paths": [
+          [
+            "Set a single division retention target",
+            "The aggregate could improve while a specific job series continues losing experienced staff."
+          ],
+          [
+            "Pair retention with access to paid development",
+            "Leaders see a possible lever. Small teams need a careful way to discuss patterns without identifying people."
+          ]
+        ],
+        "review": "At six months, HR reviews access, participation and retention with staff and reports the changes it can support.",
+        "terms": [
+          "retention strategy",
+          "turnover"
+        ],
+        "course": {
+          "slug": "gc-workforce-data-life-cycle",
+          "title": "Reading Workforce Data Across the Employee Life Cycle",
+          "reason": "Turn a strategic priority into a result that staff and communities can recognize."
+        },
+        "aid": {
+          "slug": "hosting-a-senior-leader-decision-session",
+          "title": "Hosting a senior leader decision session"
+        }
+      }
+    ]
+  },
+  {
+    "id": "area-leadership",
+    "label": "Administration and area leadership",
+    "route": "service-design",
+    "terms": [
+      "administration leadership",
+      "area leadership",
+      "executive decision"
+    ],
+    "examples": [
+      {
+        "id": "shared-team",
+        "route": "service-design",
+        "question": "How should leaders distribute a shared translation team?",
+        "evidence": "One division submits work far in advance. Another receives urgent notices with short response periods. First-come scheduling favors the first division.",
+        "voices": "Language access staff and people receiving urgent notices",
+        "paths": [
+          [
+            "Keep a single queue by date received",
+            "Work is predictable, yet urgent notices may arrive after a useful response window."
+          ],
+          [
+            "Reserve some capacity for time-sensitive requests",
+            "Urgent work may arrive sooner. Publish criteria so other requests do not wait indefinitely."
+          ]
+        ],
+        "review": "The administration lead reviews delivery against deadlines and age of outstanding requests monthly with each division.",
+        "terms": [
+          "shared translation",
+          "translation queue"
+        ],
+        "course": {
+          "slug": "di-governance-accountability-resourcing",
+          "title": "Governance, Accountability and Resourcing",
+          "reason": "Clarify who can commit resources and who answers for the results."
+        },
+        "aid": {
+          "slug": "hosting-a-senior-leader-decision-session",
+          "title": "Hosting a senior leader decision session"
+        }
+      },
+      {
+        "id": "regional-support",
+        "route": "service-design",
+        "question": "Where should a shared technical support position sit?",
+        "evidence": "A central office resolves many portal questions. Satellite staff report long gaps before anyone can observe problems on site.",
+        "voices": "Regional staff and residents who use local offices",
+        "paths": [
+          [
+            "Place the position at headquarters",
+            "Common issues may be resolved quickly while regional problems are harder to reproduce."
+          ],
+          [
+            "Pilot rotating on-site hours with remote coverage",
+            "Regional issues become visible. The schedule may reduce immediate central coverage."
+          ]
+        ],
+        "review": "After six weeks the area director compares unresolved tickets, repeat trips and time to help by region.",
+        "terms": [
+          "regional support",
+          "technical support"
+        ],
+        "course": {
+          "slug": "di-governance-accountability-resourcing",
+          "title": "Governance, Accountability and Resourcing",
+          "reason": "Clarify who can commit resources and who answers for the results."
+        },
+        "aid": {
+          "slug": "hosting-a-senior-leader-decision-session",
+          "title": "Hosting a senior leader decision session"
+        }
+      },
+      {
+        "id": "shared-approval",
+        "route": "service-design",
+        "question": "Should all divisions use one approval queue?",
+        "evidence": "Internal requests vary from routine purchases to urgent communication supports. The draft assigns equal processing time to every request.",
+        "voices": "Approvers and teams waiting for access supports",
+        "paths": [
+          [
+            "Route all requests in order of arrival",
+            "Staff understand the order. A time-sensitive support request can miss the event it was intended for."
+          ],
+          [
+            "Test a clear time-sensitive review route",
+            "Staff can flag consequences of delay. Decision makers need to monitor who can use that route."
+          ]
+        ],
+        "review": "The director samples fulfilled requests and missed deadlines across divisions at the next leadership meeting.",
+        "terms": [
+          "approval queue",
+          "shared approval"
+        ],
+        "course": {
+          "slug": "di-governance-accountability-resourcing",
+          "title": "Governance, Accountability and Resourcing",
+          "reason": "Clarify who can commit resources and who answers for the results."
+        },
+        "aid": {
+          "slug": "hosting-a-senior-leader-decision-session",
+          "title": "Hosting a senior leader decision session"
+        }
+      }
+    ]
+  },
+  {
+    "id": "division-leadership",
+    "label": "Division leadership",
+    "route": "workforce",
+    "terms": [
+      "division leadership",
+      "divisional leadership",
+      "division decision"
+    ],
+    "examples": [
+      {
+        "id": "caseload",
+        "route": "workforce",
+        "question": "What would a fair workload assignment look like?",
+        "evidence": "Teams have equal case counts. One unit spends considerable time coordinating language access and complex handoffs.",
+        "voices": "Staff across units and the people awaiting callbacks",
+        "paths": [
+          [
+            "Distribute the same number of files",
+            "Case counts look balanced while staff time and callback delays may diverge."
+          ],
+          [
+            "Pilot assignments based on effort and continuity",
+            "Work may become more manageable. Reassignment can disrupt relationships if handled abruptly."
+          ]
+        ],
+        "review": "After a month the division lead reviews wait time, repeat handoffs and staff feedback before changing assignments again.",
+        "terms": [
+          "caseload",
+          "workload"
+        ],
+        "course": {
+          "slug": "dc-l91-leading-equity-through-organizational-change",
+          "title": "Leading equity through organizational change",
+          "reason": "Test how a change in responsibilities could affect staff and service."
+        },
+        "aid": {
+          "slug": "team-climate-action-plan-template",
+          "title": "Team climate action plan template"
+        }
+      },
+      {
+        "id": "meeting-voice",
+        "route": "workforce",
+        "question": "Whose concerns reach a leadership meeting?",
+        "evidence": "The division hears verbal updates from supervisors. Staff on rotating shifts say written concerns rarely appear in the final agenda.",
+        "voices": "Rotating-shift staff and section representatives",
+        "paths": [
+          [
+            "Add five minutes for live comments",
+            "People in the room gain time. Others still lack a way to shape the agenda."
+          ],
+          [
+            "Collect written input in advance and report back on themes",
+            "More concerns may surface. Leaders need to protect sensitive details and follow through."
+          ]
+        ],
+        "review": "At the next two meetings the chair reviews which concerns received an answer and invites corrections from sections.",
+        "terms": [
+          "leadership meeting",
+          "meeting agenda"
+        ],
+        "course": {
+          "slug": "dc-l91-leading-equity-through-organizational-change",
+          "title": "Leading equity through organizational change",
+          "reason": "Test how a change in responsibilities could affect staff and service."
+        },
+        "aid": {
+          "slug": "team-climate-action-plan-template",
+          "title": "Team climate action plan template"
+        }
+      },
+      {
+        "id": "reassignment",
+        "route": "workforce",
+        "question": "How will a reorganization affect continuity of support?",
+        "evidence": "A draft merges two units. Staff flag that existing access arrangements and contact preferences may be lost during transfer.",
+        "voices": "Employees changing teams and people whose contacts would change",
+        "paths": [
+          [
+            "Transfer files on a single date",
+            "The move is quick. People may have to explain access needs again."
+          ],
+          [
+            "Assign transition contacts and confirm support before handoff",
+            "Continuity may improve, though temporary overlap requires staffing."
+          ]
+        ],
+        "review": "The division lead checks unresolved support gaps and repeat requests two weeks after the move and communicates the fixes.",
+        "terms": [
+          "reorganization",
+          "reassignment"
+        ],
+        "course": {
+          "slug": "dc-l91-leading-equity-through-organizational-change",
+          "title": "Leading equity through organizational change",
+          "reason": "Test how a change in responsibilities could affect staff and service."
+        },
+        "aid": {
+          "slug": "team-climate-action-plan-template",
+          "title": "Team climate action plan template"
+        }
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "label": "Special projects",
+    "route": "implementation",
+    "terms": [
+      "special project",
+      "cross unit project",
+      "pilot project"
+    ],
+    "examples": [
+      {
+        "id": "implementation",
+        "route": "implementation",
+        "question": "Will the change work on the first evening shift?",
+        "evidence": "A new referral process is ready for launch. Day staff completed a live demonstration. Evening staff received slides, and their first trial referral went to an unmonitored inbox.",
+        "paths": [
+          [
+            "Launch the referral pilot after the daytime demonstration",
+            "The team could launch quickly while evening referrals go unanswered."
+          ],
+          [
+            "The implementation lead arranges a practice handoff on every shift, assigns backup coverage and agrees on an escalation route before launch.",
+            "A trial across shifts may reveal missing coverage before anyone waits for a response."
+          ]
+        ],
+        "review": "For the first two weeks, supervisors compare time to confirmation by shift and ask staff which referrals required a workaround. An owner reports back on each open issue.",
+        "prompts": [
+          "What should someone experience after a referral on any shift?",
+          "Compare trials across shifts. Where does the referral wait for a person or system to respond?",
+          "Ask sending and receiving staff and people awaiting support how a missed handoff becomes visible.",
+          "Compare shared coverage, scheduled callbacks and backup reviewers. Who bears a delay under each option?",
+          "Assign the handoff, a backup and a response time. Run a trial when the usual lead is away.",
+          "Review confirmation times after two weeks and tell each shift which issues were resolved."
+        ],
+        "course": {
+          "slug": "di-change-management-and-implementation",
+          "title": "Change Management and Implementation",
+          "reason": "Work through responsibility, dependencies and follow-up when a change reaches staff."
+        },
+        "aid": {
+          "slug": "thirteen-conversations-before-the-decision",
+          "title": "Thirteen conversations before the decision"
+        },
+        "terms": [
+          "pilot launch",
+          "referral pilot",
+          "implementation"
+        ]
+      },
+      {
+        "id": "pilot-sites",
+        "route": "implementation",
+        "question": "Which offices should test a new intake process?",
+        "evidence": "Three volunteer offices have large teams and reliable internet. Small offices have asked for offline options.",
+        "voices": "Small-office staff and people with limited connectivity",
+        "paths": [
+          [
+            "Test only where teams volunteered",
+            "The pilot can start soon. The results may say little about sites with fewer resources."
+          ],
+          [
+            "Fund participation at a smaller site as well",
+            "The project can identify offline needs. It may have to adjust the launch date."
+          ]
+        ],
+        "review": "At the pilot review the sponsor compares completion and staff effort by site before deciding whether to expand.",
+        "terms": [
+          "pilot site",
+          "pilot sites"
+        ],
+        "course": {
+          "slug": "dc-l38-equity-in-program-evaluation",
+          "title": "Equity in program evaluation",
+          "reason": "Agree on who can act, who contributes and how to hand work across teams."
+        },
+        "aid": {
+          "slug": "thirteen-conversations-before-the-decision",
+          "title": "Thirteen conversations before the decision"
+        }
+      },
+      {
+        "id": "handoff",
+        "route": "implementation",
+        "question": "Who owns a referral that crosses two programs?",
+        "evidence": "A special project joins two intake teams. Each reports a successful handoff when it sends an email, and neither checks receipt.",
+        "voices": "Intake staff from both programs and people who made referrals",
+        "paths": [
+          [
+            "Count sent referrals as complete",
+            "Each team may meet its target while people still wait."
+          ],
+          [
+            "Assign a receiving contact and confirm acceptance",
+            "The next step becomes visible. Staff need a backup when the contact is absent."
+          ]
+        ],
+        "review": "The project lead checks unconfirmed referrals weekly and follows up with people whose referrals stalled.",
+        "terms": [
+          "cross program",
+          "project handoff"
+        ],
+        "course": {
+          "slug": "dc-t29-team-charters-for-cross-unit-projects",
+          "title": "Team charters for cross-unit projects",
+          "reason": "Agree on who can act, who contributes and how to hand work across teams."
+        },
+        "aid": {
+          "slug": "thirteen-conversations-before-the-decision",
+          "title": "Thirteen conversations before the decision"
+        }
+      }
+    ]
+  },
+  {
+    "id": "training",
+    "label": "Training and workshops",
+    "route": "workforce",
+    "terms": [
+      "training design",
+      "training",
+      "workshop",
+      "staff development"
+    ],
+    "examples": [
+      {
+        "id": "workshop-time",
+        "route": "workforce",
+        "question": "Who can practice during a training session?",
+        "evidence": "A live workshop runs at noon. Call center staff can watch a recording but cannot practice with a facilitator.",
+        "voices": "Staff covering phones and supervisors scheduling relief",
+        "paths": [
+          [
+            "Offer the recording as the only alternative",
+            "More people can watch, while access to feedback depends on shift."
+          ],
+          [
+            "Run short coached sessions across shifts with coverage",
+            "More employees can practice. Managers need to protect time for attendance."
+          ]
+        ],
+        "review": "After a month the training lead asks each shift to describe how they applied the skill and what feedback they received.",
+        "terms": [
+          "workshop time",
+          "training schedule"
+        ],
+        "course": {
+          "slug": "ipe-35-inclusive-learning-design",
+          "title": "Inclusive Learning and Knowledge Design",
+          "reason": "Practice designing learning that staff can access and use on the job."
+        },
+        "aid": {
+          "slug": "access-checks-before-a-meeting-outreach-or-session",
+          "title": "Access checks before a meeting, outreach, or session"
+        }
+      },
+      {
+        "id": "learning-access",
+        "route": "workforce",
+        "question": "Can everyone participate in a workshop exercise?",
+        "evidence": "The exercise asks participants to drag items across a shared board. A keyboard user can read the prompts but cannot move them.",
+        "voices": "Participants using assistive technology and facilitators",
+        "paths": [
+          [
+            "Ask a colleague to move items for others",
+            "The group can finish, but some participants lose independent control of their responses."
+          ],
+          [
+            "Offer a keyboard-accessible format with the same influence on the result",
+            "Participants can contribute directly. Facilitators need to integrate both formats before decisions are made."
+          ]
+        ],
+        "review": "Before the next workshop the designer tests the exercise end to end and verifies contributions are reflected in the summary.",
+        "terms": [
+          "workshop accessibility",
+          "training accessibility"
+        ],
+        "course": {
+          "slug": "di-accessible-content-and-digital-learning",
+          "title": "Accessible Content and Digital Learning Design",
+          "reason": "Practice designing learning that staff can access and use on the job."
+        },
+        "aid": {
+          "slug": "access-checks-before-a-meeting-outreach-or-session",
+          "title": "Access checks before a meeting, outreach, or session"
+        }
+      },
+      {
+        "id": "on-job",
+        "route": "workforce",
+        "question": "Does finishing a course change the next decision?",
+        "evidence": "A team records full attendance at a plain-language workshop. Reviewers still see letters with buried deadlines.",
+        "voices": "Letter writers, reviewers and readers",
+        "paths": [
+          [
+            "Repeat the presentation",
+            "The main points are reinforced. The approval template that buries the deadline remains unchanged."
+          ],
+          [
+            "Revise a sample letter together and examine the template",
+            "Staff can apply the skill immediately. A template owner may need to approve the revision."
+          ]
+        ],
+        "review": "The training lead samples the next mailing and asks readers to find the action and deadline without coaching.",
+        "terms": [
+          "training outcome",
+          "course completion"
+        ],
+        "course": {
+          "slug": "ipe-35-inclusive-learning-design",
+          "title": "Inclusive Learning and Knowledge Design",
+          "reason": "Practice designing learning that staff can access and use on the job."
+        },
+        "aid": {
+          "slug": "access-checks-before-a-meeting-outreach-or-session",
+          "title": "Access checks before a meeting, outreach, or session"
+        }
+      }
+    ]
+  },
+  {
+    "id": "procedures",
+    "label": "Internal policies and procedures",
+    "route": "notices",
+    "terms": [
+      "internal procedure",
+      "administrative procedure",
+      "division policy",
+      "notice",
+      "letter"
+    ],
+    "examples": [
+      {
+        "id": "notices",
+        "route": "notices",
+        "question": "Did everyone have time to respond?",
+        "evidence": "In a review of the mailing procedure, 45 of 50 people who received standard print replied on time. For large print it was 12 of 20. Staff traced the mailing dates and found that large print went out five days later.",
+        "paths": [
+          [
+            "Send an extra reminder before the deadline",
+            "A reminder may help some people but leaves less time for those waiting for a usable copy."
+          ],
+          [
+            "The team had planned a reminder. After talking with readers, they arrange to prepare both formats together and test whether the deadline is easy to find.",
+            "Coordinated dispatch restores response time. Check whether readers also understand the next step."
+          ]
+        ],
+        "review": "At the next mailing, the notice lead checks time to respond and on-time replies by format. A change from 12 to 16 of 20 would be promising. Ask what else changed before crediting the new process.",
+        "prompts": [
+          "What should a person be able to do after reading this notice, and by when?",
+          "Compare the days available to respond by format and language. Count on-time replies out of all notices in each group.",
+          "Ask readers to find the next action, explain the deadline and show where they would get help.",
+          "Would a reminder give someone back the days lost waiting for an accessible copy? Compare it with changing the production schedule.",
+          "Who will coordinate translation, formatting and dispatch, and who can resolve a delay?",
+          "After the next mailing, share the results with readers. If replies still differ, what part of the process will you revisit?"
+        ],
+        "course": {
+          "slug": "dc-s56-plain-language-for-policy-and-bulletins",
+          "title": "Plain language for policy and bulletins",
+          "reason": "Practice making the action and deadline clear while keeping the policy accurate."
+        },
+        "aid": {
+          "slug": "checklist-for-changing-a-form-notice-or-letter",
+          "title": "Checklist for changing a form, notice, or letter"
+        },
+        "terms": [
+          "large print",
+          "notice",
+          "letter"
+        ]
+      },
+      {
+        "id": "expense",
+        "route": "notices",
+        "question": "Who can afford to attend an off-site meeting?",
+        "evidence": "The travel procedure assumes employees can pay up front. Staff report declining development opportunities while waiting for reimbursement.",
+        "voices": "Employees who declined travel and finance staff",
+        "paths": [
+          [
+            "Send clearer reimbursement instructions",
+            "People know how to claim expenses. Up-front costs can still prevent participation."
+          ],
+          [
+            "Check which advance or direct-payment arrangements finance can support",
+            "Participation may widen. The team needs a fair way to request support privately."
+          ]
+        ],
+        "review": "Finance reviews processing time and anonymous feedback after the next travel cycle and explains available options.",
+        "terms": [
+          "travel expense",
+          "reimbursement"
+        ],
+        "course": {
+          "slug": "ipe-30-policy-procedure-governance",
+          "title": "Equitable Policy and Procedure Governance",
+          "reason": "Distinguish a local procedure from the policy it puts into effect."
+        },
+        "aid": {
+          "slug": "checklist-for-changing-a-form-notice-or-letter",
+          "title": "Checklist for changing a form, notice, or letter"
+        }
+      },
+      {
+        "id": "routing",
+        "route": "notices",
+        "question": "How should staff request accessible materials?",
+        "evidence": "Each unit has a different process. New employees learn whom to ask only after a publication deadline has passed.",
+        "voices": "New employees, format specialists and readers",
+        "paths": [
+          [
+            "Publish a longer contact list",
+            "More contacts are visible. Staff still have to know which person is responsible."
+          ],
+          [
+            "Test one request route with a named backup and expected response window",
+            "Ownership becomes clearer. A single route can become a bottleneck without coverage."
+          ]
+        ],
+        "review": "The operations lead checks repeat requests, delivery time and missed dates after six weeks.",
+        "terms": [
+          "accessible materials",
+          "request procedure"
+        ],
+        "course": {
+          "slug": "ipe-30-policy-procedure-governance",
+          "title": "Equitable Policy and Procedure Governance",
+          "reason": "Distinguish a local procedure from the policy it puts into effect."
+        },
+        "aid": {
+          "slug": "checklist-for-changing-a-form-notice-or-letter",
+          "title": "Checklist for changing a form, notice, or letter"
+        }
+      }
+    ]
+  },
+  {
+    "id": "committee",
+    "label": "Equity committee decisions and practices",
+    "route": "engagement",
+    "terms": [
+      "equity committee",
+      "committee decision",
+      "committee process"
+    ],
+    "examples": [
+      {
+        "id": "committee-agenda",
+        "route": "engagement",
+        "question": "How does the committee decide which concerns to take up?",
+        "evidence": "The agenda reflects the sections with regular attendees. Staff in a smaller unit describe a recurring concern they have never seen discussed.",
+        "voices": "Section representatives and staff unable to attend",
+        "paths": [
+          [
+            "Choose topics by votes in the room",
+            "The group can decide quickly. Sections with fewer attendees have less influence."
+          ],
+          [
+            "Collect themes from each section and explain how priorities were chosen",
+            "The committee can consider wider input. It must protect sensitive details and respond to deferred items."
+          ]
+        ],
+        "review": "At its next meeting the chair checks whether each section heard what happened to its concern and asks what was missed.",
+        "terms": [
+          "committee agenda",
+          "committee priorities"
+        ],
+        "course": {
+          "slug": "dc-l74-building-psychological-safety-on-teams",
+          "title": "Building psychological safety on teams",
+          "reason": "Practice inviting a concern, responding and following through."
+        },
+        "aid": {
+          "slug": "accessible-and-culturally-responsive-meetings-before-during-and-after",
+          "title": "Accessible and culturally responsive meetings: before, during, and after"
+        }
+      },
+      {
+        "id": "committee-report",
+        "route": "engagement",
+        "question": "How should a committee report staff feedback?",
+        "evidence": "A small team raises a concern about access to mentoring. Including job titles in the minutes could identify people.",
+        "voices": "Staff who raised the concern and committee representatives",
+        "paths": [
+          [
+            "Publish the detailed example in the minutes",
+            "Leaders see specifics, but colleagues may infer who spoke and future concerns may go unreported."
+          ],
+          [
+            "Agree on a summary of the pattern and a separate route for sensitive follow-up",
+            "Staff may feel safer. Leaders still need a clear description of the decision requested."
+          ]
+        ],
+        "review": "The lead asks whether the summary is accurate and reports the response and next date to the section.",
+        "terms": [
+          "committee minutes",
+          "committee feedback"
+        ],
+        "course": {
+          "slug": "dc-l74-building-psychological-safety-on-teams",
+          "title": "Building psychological safety on teams",
+          "reason": "Practice inviting a concern, responding and following through."
+        },
+        "aid": {
+          "slug": "accessible-and-culturally-responsive-meetings-before-during-and-after",
+          "title": "Accessible and culturally responsive meetings: before, during, and after"
+        }
+      },
+      {
+        "id": "committee-follow",
+        "route": "engagement",
+        "question": "What happens after a recommendation goes to leadership?",
+        "evidence": "The committee has sent three suggestions. Members cannot tell which were considered or what staff should expect next.",
+        "voices": "The recommending sections and the leader authorized to respond",
+        "paths": [
+          [
+            "List recommendations sent in the quarterly update",
+            "The activity is visible, but staff cannot tell whether anything changed."
+          ],
+          [
+            "Agree on a response date, a decision owner and a way to explain delays",
+            "People can track the decision. Leaders must make time to communicate unresolved issues."
+          ]
+        ],
+        "review": "The committee reviews responses and implementation at the next meeting, then shares what changed and what remains pending.",
+        "terms": [
+          "committee recommendation",
+          "committee report"
+        ],
+        "course": {
+          "slug": "di-governance-accountability-resourcing",
+          "title": "Governance, Accountability and Resourcing",
+          "reason": "Practice inviting a concern, responding and following through."
+        },
+        "aid": {
+          "slug": "accessible-and-culturally-responsive-meetings-before-during-and-after",
+          "title": "Accessible and culturally responsive meetings: before, during, and after"
+        }
+      }
+    ]
+  },
+  {
+    "id": "technology",
+    "label": "IT funding and modernization",
+    "route": "technology",
+    "terms": [
+      "it funding",
+      "modernization",
+      "technology",
+      "digital form",
+      "portal"
+    ],
+    "examples": [
+      {
+        "id": "technology",
+        "route": "technology",
+        "question": "Can someone finish the form and get a receipt?",
+        "evidence": "A team is deciding what to fund in a portal upgrade. The form works with a keyboard in a page test. During a full trial, a screen reader user reaches a timed sign-in code and loses the saved information before submission.",
+        "paths": [
+          [
+            "Fund the form update and leave sign-in unchanged",
+            "The form may work perfectly while someone still loses their place before submission."
+          ],
+          [
+            "The product lead brings the sign-in team into the review and compares an accessible recovery path with assisted submission. Participants test the entire process through confirmation.",
+            "An end-to-end test can expose recovery problems. Funding and support may need to extend across systems."
+          ]
+        ],
+        "review": "Before release, the team verifies that participants can recover and submit independently. After release, the service desk checks where repeat contacts occur.",
+        "prompts": [
+          "What will let a person know the submission was received?",
+          "Where do people lose progress between sign-in and confirmation? Look at recovery attempts as well as successful submissions.",
+          "Invite people who use assistive technology or a shared phone to test recovery in a safe practice setting.",
+          "Compare accessible recovery with calling a help desk. Who would lose time, independence or privacy?",
+          "Who owns sign-in, saved progress and confirmation, and how will they test the parts together?",
+          "Can participants recover and finish? Review support requests after release for barriers the trial missed."
+        ],
+        "course": {
+          "slug": "ipe-16-digital-equity-technology",
+          "title": "Digital Equity and Accessible Technology",
+          "reason": "Review sign-in, assistive technology and support across a whole service."
+        },
+        "aid": {
+          "slug": "dc-s61-why-digital-accessibility-matters",
+          "title": "Why digital accessibility matters"
+        },
+        "terms": [
+          "sign in",
+          "portal",
+          "screen reader"
+        ]
+      },
+      {
+        "id": "it-funds",
+        "route": "technology",
+        "question": "Which accessibility work belongs in the first funding request?",
+        "evidence": "A budget includes a new portal and defers testing with assistive technology until after launch. An earlier release needed costly corrections.",
+        "voices": "People using assistive technology and procurement staff",
+        "paths": [
+          [
+            "Reserve funds for fixes after launch",
+            "The first estimate is lower. Some users may have to wait for basic access."
+          ],
+          [
+            "Include testing during design and acceptance in the funding request",
+            "The team can address problems earlier. Funding estimates must include participant time and fixes."
+          ]
+        ],
+        "review": "The product owner checks which core tasks people can finish before acceptance and tracks unresolved barriers after launch.",
+        "terms": [
+          "accessibility budget",
+          "technology funding"
+        ],
+        "course": {
+          "slug": "di-governance-accountability-resourcing",
+          "title": "Governance, Accountability and Resourcing",
+          "reason": "Review the full experience of using a digital service with assistive technology."
+        },
+        "aid": {
+          "slug": "accessible-technology-and-learning-from-the-start",
+          "title": "Accessible Technology and Learning from the Start"
+        }
+      },
+      {
+        "id": "mobile",
+        "route": "technology",
+        "question": "Should a new system require a smartphone to sign in?",
+        "evidence": "A pilot works for employees with agency devices. Some residents share a phone or change numbers frequently.",
+        "voices": "Residents using shared devices and support staff",
+        "paths": [
+          [
+            "Offer only a phone-based route",
+            "Setup is simpler. Someone without a stable number may lose access to their account."
+          ],
+          [
+            "Work with the security team to test another supported verification option",
+            "More people may regain access independently. The alternative must meet the same security needs."
+          ]
+        ],
+        "review": "The service owner compares recovery success and repeat support calls by available option in the next release.",
+        "terms": [
+          "smartphone",
+          "verification option"
+        ],
+        "course": {
+          "slug": "ipe-16-digital-equity-technology",
+          "title": "Digital Equity and Accessible Technology",
+          "reason": "Review the full experience of using a digital service with assistive technology."
+        },
+        "aid": {
+          "slug": "accessible-technology-and-learning-from-the-start",
+          "title": "Accessible Technology and Learning from the Start"
+        }
+      }
+    ]
+  },
+  {
+    "id": "workforce",
+    "label": "Recruitment, hiring, onboarding and retention",
+    "route": "workforce",
+    "terms": [
+      "workforce",
+      "staff retention",
+      "recruitment",
+      "hiring",
+      "onboarding"
+    ],
+    "examples": [
+      {
+        "id": "recruit",
+        "route": "workforce",
+        "question": "Which qualifications does the job actually require?",
+        "evidence": "A posting asks for prior state employment. The hiring team can name the policy writing skill it needs but has not considered comparable work elsewhere.",
+        "voices": "Recruiters, people doing the job and prospective applicants",
+        "paths": [
+          [
+            "Keep prior state experience as the screen",
+            "Familiarity may shorten orientation. Qualified people from other sectors may be screened out."
+          ],
+          [
+            "Confirm essential qualifications with HR and compare relevant work samples consistently",
+            "Applicants have another way to demonstrate skill. Reviewers need shared criteria and accessible options."
+          ]
+        ],
+        "review": "The hiring lead reviews the applicant pool at each stage and checks whether criteria predicted the skills needed on the job.",
+        "terms": [
+          "job posting",
+          "screening",
+          "recruitment",
+          "hiring"
+        ],
+        "course": {
+          "slug": "dc-l53-reducing-bias-in-hiring-and-selection",
+          "title": "Reducing bias in hiring and selection",
+          "reason": "Identify the point in the employee life cycle where opportunity narrows."
+        },
+        "aid": {
+          "slug": "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+          "title": "Inclusive hiring lifecycle: eight stages from role design to outcomes"
+        }
+      },
+      {
+        "id": "onboard",
+        "route": "workforce",
+        "question": "Can every new employee start using essential tools on day one?",
+        "evidence": "A remote employee waits a week for access. Office-based staff resolve the same problem by walking over to a colleague.",
+        "voices": "New employees in different locations and support teams",
+        "paths": [
+          [
+            "Send everyone the same checklist on day one",
+            "Instructions are consistent. A person without system access may be unable to read them."
+          ],
+          [
+            "Confirm readiness before the start date and offer a reachable contact in each location",
+            "Problems surface sooner. The team needs a backup if a request is delayed."
+          ]
+        ],
+        "review": "After 30 days the supervisor compares time to first independent task and asks new hires which support was missing.",
+        "terms": [
+          "onboarding",
+          "first day"
+        ],
+        "course": {
+          "slug": "onboarding-and-first-90-days",
+          "title": "Onboarding and the First 90 Days",
+          "reason": "Identify the point in the employee life cycle where opportunity narrows."
+        },
+        "aid": {
+          "slug": "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+          "title": "Inclusive hiring lifecycle: eight stages from role design to outcomes"
+        }
+      },
+      {
+        "id": "workforce",
+        "route": "workforce",
+        "question": "Who gets a fair chance to lead a project?",
+        "evidence": "A manager invites volunteers at a morning meeting. A stay interview reveals that evening staff often learn about assignments after someone has already been selected.",
+        "paths": [
+          [
+            "Continue filling development opportunities at the morning meeting",
+            "The manager can fill assignments quickly. Staff on other shifts may never hear about them in time."
+          ],
+          [
+            "The manager posts the opportunity across shifts, makes time for questions and shares the work sample and selection criteria before anyone applies.",
+            "A shared window improves visibility. The manager still needs to cover shifts so people can participate."
+          ]
+        ],
+        "review": "After two rounds, the manager reviews who heard about the role, expressed interest and was selected. Staff from each shift describe whether the process felt usable.",
+        "prompts": [
+          "What skill will this opportunity build, and what experience does the work actually require?",
+          "Compare who received the invitation, applied and was selected across shifts. Where do opportunities narrow?",
+          "Invite feedback from staff who did not apply, with a private way to respond.",
+          "Who benefits from accepting the first volunteer? Compare that with a shared response window and clear criteria.",
+          "Who will coordinate coverage so the selected employee has time to do the work?",
+          "After two rounds, ask whether staff could participate and what development opportunities followed."
+        ],
+        "course": {
+          "slug": "dc-l53-reducing-bias-in-hiring-and-selection",
+          "title": "Reducing bias in hiring and selection",
+          "reason": "Use evidence of the work and keep selection criteria consistent during deliberation."
+        },
+        "aid": {
+          "slug": "inclusive-hiring-lifecycle-eight-stages-from-role-design-to-outcomes",
+          "title": "Inclusive hiring lifecycle: eight stages from role design to outcomes"
+        },
+        "terms": [
+          "retention",
+          "stay interview",
+          "workforce",
+          "development assignment"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "engagement",
+    "label": "Community and partner engagement",
+    "route": "engagement",
+    "terms": [
+      "community engagement",
+      "partner engagement",
+      "community input",
+      "outreach"
+    ],
+    "examples": [
+      {
+        "id": "engagement",
+        "route": "engagement",
+        "question": "When can participants still change the priorities?",
+        "evidence": "People using accessible transportation arrive after the priority vote. Attendance records count everyone equally, even though several participants heard only the final discussion.",
+        "paths": [
+          [
+            "Keep the vote at the start and circulate minutes",
+            "Everyone receives the decision. People arriving later still have no opportunity to influence it."
+          ],
+          [
+            "The facilitator moves the decision to a time participants can reach, offers another way to contribute and circulates a draft before the next meeting.",
+            "A later decision with input in several formats can widen participation. Verify whose suggestions affected the outcome."
+          ]
+        ],
+        "review": "At the next meeting, the facilitator shows which suggestions changed the priorities and explains which decisions remain open. Participants can correct the account.",
+        "prompts": [
+          "Which decision is still open, and what influence can participants expect?",
+          "Compare arrival times, available formats and ways to respond with the time choices were made.",
+          "Ask people who missed the vote how they would prefer to shape the next discussion.",
+          "Who can use a live meeting, written response or supported conversation? What would each option cost participants?",
+          "Set an accessible response window and name the person who will bring each contribution into deliberation.",
+          "Send the proposed priorities back in usable formats. What corrections did participants make?"
+        ],
+        "course": {
+          "slug": "ipe-15-stakeholder-partnership",
+          "title": "Equitable Stakeholder Partnership",
+          "reason": "Plan when and how people can influence a decision and what you will offer in return."
+        },
+        "aid": {
+          "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+          "title": "Reporting back: what we heard, what changed, what could not, and why"
+        },
+        "terms": [
+          "accessible transportation",
+          "priority vote",
+          "engagement"
+        ]
+      },
+      {
+        "id": "partner-input",
+        "route": "engagement",
+        "question": "When should community partners see the proposal?",
+        "evidence": "An invitation asks partners to review a finished plan. The budget is fixed, but the way services will reach people is still open.",
+        "voices": "Community partners and people who would use the service",
+        "paths": [
+          [
+            "Ask for broad feedback on the entire plan",
+            "People may spend time proposing changes the team has no authority to make."
+          ],
+          [
+            "Show what is open and invite partners to compare delivery options",
+            "Feedback can shape a choice. The team needs to name who owns the final decision."
+          ]
+        ],
+        "review": "The engagement lead returns a revised plan before approval and asks partners to identify any missed advice.",
+        "terms": [
+          "partner feedback",
+          "proposal feedback"
+        ],
+        "course": {
+          "slug": "ipe-15-stakeholder-partnership",
+          "title": "Equitable Stakeholder Partnership",
+          "reason": "Agree on what people can influence and when the team will report back."
+        },
+        "aid": {
+          "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+          "title": "Reporting back: what we heard, what changed, what could not, and why"
+        }
+      },
+      {
+        "id": "outreach-channel",
+        "route": "engagement",
+        "question": "Who can respond to a digital listening session?",
+        "evidence": "An online consultation receives many replies from existing subscribers. People who recently moved or use limited data plans rarely appear in the responses.",
+        "voices": "Community connectors and residents outside existing mailing lists",
+        "paths": [
+          [
+            "Extend the online response period",
+            "More subscribers can respond. People outside the list may remain absent."
+          ],
+          [
+            "Offer phone and in-person options through trusted partners",
+            "Participation may broaden. Staff must combine feedback across formats before priorities are set."
+          ]
+        ],
+        "review": "The outreach lead compares themes across channels and reports which priorities changed in formats participants can use.",
+        "terms": [
+          "digital outreach",
+          "listening session"
+        ],
+        "course": {
+          "slug": "ipe-15-stakeholder-partnership",
+          "title": "Equitable Stakeholder Partnership",
+          "reason": "Agree on what people can influence and when the team will report back."
+        },
+        "aid": {
+          "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+          "title": "Reporting back: what we heard, what changed, what could not, and why"
+        }
+      }
+    ]
+  },
+  {
+    "id": "procurement",
+    "label": "Requests for proposals, contracts and procurement",
+    "route": "contracts-grants",
+    "terms": [
+      "procurement",
+      "rfp",
+      "contract",
+      "contracts",
+      "grant",
+      "grants",
+      "request for proposals"
+    ],
+    "examples": [
+      {
+        "id": "contracts-grants",
+        "route": "contracts-grants",
+        "question": "Which part of the application keeps qualified groups from bidding?",
+        "evidence": "A grant team sees the same few applicants each year. At an open listening session, smaller organizations describe an inaccessible budget file and a request for prior state contracts.",
+        "paths": [
+          [
+            "Offer a longer submission window alone",
+            "An extension may help current bidders while an inaccessible file and experience criteria still exclude others."
+          ],
+          [
+            "Before the next posting, the lead asks procurement which evidence is essential. The team tests an accessible budget file and explores whether comparable project experience can demonstrate capacity.",
+            "Testing the file and clarifying capacity requirements could support wider participation while preserving review standards."
+          ]
+        ],
+        "review": "After the round, procurement compares starts, completed applications and eligible submissions from first-time and returning applicants. The team shares what it learned before the next posting.",
+        "prompts": [
+          "What capability does a successful applicant need to demonstrate to deliver the work?",
+          "Where did first-time applicants leave the process? Include people who could not open the form.",
+          "Use an open, accessible process to hear from prospective applicants, including disability-owned firms.",
+          "Compare a prior-contract requirement with evidence of similar work. Which risks does each address?",
+          "Who can authorize a change to the criteria and test the files with assistive technology before posting?",
+          "Compare completion and eligibility across rounds. Share which barriers remain and who will address them."
+        ],
+        "course": {
+          "slug": "dc-l26-equity-in-grants-and-contracting",
+          "title": "Equity in grants and contracting",
+          "reason": "Practice choosing evidence of capacity and reviewing criteria before publication."
+        },
+        "aid": {
+          "slug": "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+          "title": "Equity in contracts, grants, and procurement: where the questions belong"
+        },
+        "terms": [
+          "rfp",
+          "grant",
+          "grant application",
+          "bidding"
+        ]
+      },
+      {
+        "id": "payment",
+        "route": "contracts-grants",
+        "question": "How might payment timing affect who can deliver a contract?",
+        "evidence": "A draft requires three months of service before the first reimbursement. Smaller organizations describe having to borrow to cover payroll.",
+        "voices": "Prospective vendors, contract managers and fiscal staff",
+        "paths": [
+          [
+            "Keep quarterly payment dates",
+            "Processing is simpler. Organizations with smaller cash reserves may be unable to compete."
+          ],
+          [
+            "Ask procurement and finance to compare authorized milestone payments",
+            "Earlier payment could broaden participation. More frequent review needs staff capacity."
+          ]
+        ],
+        "review": "After the first quarter the contract lead checks payment delays, missed milestones and provider feedback before the next solicitation.",
+        "terms": [
+          "contract payment",
+          "reimbursement timing"
+        ],
+        "course": {
+          "slug": "dc-l26-equity-in-grants-and-contracting",
+          "title": "Equity in grants and contracting",
+          "reason": "Compare ways to assess vendor capacity and identify barriers before posting."
+        },
+        "aid": {
+          "slug": "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+          "title": "Equity in contracts, grants, and procurement: where the questions belong"
+        }
+      },
+      {
+        "id": "vendor-access",
+        "route": "contracts-grants",
+        "question": "How will a software vendor demonstrate accessibility?",
+        "evidence": "Every proposal includes a statement of accessibility. The demonstration skips the part where a person attaches evidence and confirms submission.",
+        "voices": "Procurement reviewers and users of assistive technology",
+        "paths": [
+          [
+            "Score the written assurances alone",
+            "Review is fast. A barrier in a key task may be discovered only after purchase."
+          ],
+          [
+            "Before posting, include a consistent accessible task demonstration and a plan for addressing problems",
+            "Reviewers can compare actual performance. The test must be feasible and explained to all vendors."
+          ]
+        ],
+        "review": "At acceptance the contract owner repeats the same task and records unresolved barriers, owners and correction dates.",
+        "terms": [
+          "vendor accessibility",
+          "software procurement"
+        ],
+        "course": {
+          "slug": "dc-l26-equity-in-grants-and-contracting",
+          "title": "Equity in grants and contracting",
+          "reason": "Compare ways to assess vendor capacity and identify barriers before posting."
+        },
+        "aid": {
+          "slug": "equity-in-contracts-grants-and-procurement-where-the-questions-belong",
+          "title": "Equity in contracts, grants, and procurement: where the questions belong"
+        }
+      }
+    ]
+  },
+  {
+    "id": "recovery",
+    "label": "Business impact and recovery planning",
+    "route": "implementation",
+    "terms": [
+      "business impact",
+      "business continuity",
+      "recovery plan",
+      "outage",
+      "disruption"
+    ],
+    "examples": [
+      {
+        "id": "outage",
+        "route": "implementation",
+        "question": "Which services should return first after an outage?",
+        "evidence": "The portal has the most users. A lower-volume phone service is the only route some people can use to report a time-sensitive change.",
+        "voices": "Call center staff and people who rely on telephone support",
+        "paths": [
+          [
+            "Restore services in order of transaction volume",
+            "Many users regain access quickly. A small group may have no working route before a deadline."
+          ],
+          [
+            "Compare deadline risks and keep an accessible backup available during recovery",
+            "Urgent needs can surface sooner. Staff need clear responsibility for logging and resolving requests."
+          ]
+        ],
+        "review": "At the recovery review the incident lead checks missed deadlines and unresolved requests by channel and revises the continuity plan.",
+        "terms": [
+          "phone outage",
+          "portal outage",
+          "service outage"
+        ],
+        "course": {
+          "slug": "ipe-32-complaints-incident-learning",
+          "title": "Quality, Complaints and Incident Learning",
+          "reason": "Use what people experienced during a disruption to improve the next response."
+        },
+        "aid": {
+          "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+          "title": "Reporting back: what we heard, what changed, what could not, and why"
+        }
+      },
+      {
+        "id": "closure",
+        "route": "implementation",
+        "question": "What would an office closure interrupt?",
+        "evidence": "A building will close for repairs. The alternate office is open, but there is no direct accessible transit route between the locations.",
+        "voices": "Visitors who use transit and reception staff",
+        "paths": [
+          [
+            "Post directions to the alternate building",
+            "People with transportation can reroute. Others may miss a time-sensitive visit."
+          ],
+          [
+            "Test an accessible drop-off option and arrange supported remote appointments where appropriate",
+            "More people can keep an appointment. Staff need to explain which visits still require in-person service."
+          ]
+        ],
+        "review": "During the closure the site lead reviews missed visits and requests for alternatives weekly and updates the public notice.",
+        "terms": [
+          "office closure",
+          "building closure"
+        ],
+        "course": {
+          "slug": "ipe-32-complaints-incident-learning",
+          "title": "Quality, Complaints and Incident Learning",
+          "reason": "Use what people experienced during a disruption to improve the next response."
+        },
+        "aid": {
+          "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+          "title": "Reporting back: what we heard, what changed, what could not, and why"
+        }
+      },
+      {
+        "id": "backlog",
+        "route": "implementation",
+        "question": "How will a backlog be handled when service resumes?",
+        "evidence": "After a disruption, online requests have timestamps. Paper and telephone requests were recorded on separate logs that have yet to be entered.",
+        "voices": "Intake teams and people who used backup channels",
+        "paths": [
+          [
+            "Clear the electronic queue first",
+            "Throughput looks strong while earlier requests on other channels continue waiting."
+          ],
+          [
+            "Reconcile all logs and confirm authorized priority rules before sequencing work",
+            "Earlier requests become visible. Reconciliation needs staff time and checks for duplicates."
+          ]
+        ],
+        "review": "The recovery lead reviews the oldest unresolved request by channel daily and reports how missed contacts were addressed.",
+        "terms": [
+          "recovery backlog",
+          "restoring service"
+        ],
+        "course": {
+          "slug": "ipe-32-complaints-incident-learning",
+          "title": "Quality, Complaints and Incident Learning",
+          "reason": "Use what people experienced during a disruption to improve the next response."
+        },
+        "aid": {
+          "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+          "title": "Reporting back: what we heard, what changed, what could not, and why"
+        }
+      }
+    ]
+  },
+  {
+    "id": "service",
+    "label": "Delivering services",
+    "route": "individual-planning",
+    "terms": [
+      "service delivery",
+      "access to services",
+      "service access"
+    ],
+    "examples": [
+      {
+        "id": "eligibility",
+        "route": "eligibility",
+        "question": "What happens between a renewal request and a complete file?",
+        "evidence": "Renewals stall when proof of income is missing. A review of the instructions finds one example, a monthly pay stub. Workers with irregular schedules describe several different pay periods.",
+        "paths": [
+          [
+            "Repeat the monthly pay stub example in a reminder",
+            "Another reminder may help someone who overlooked the request while workers with several pay periods remain unsure."
+          ],
+          [
+            "The policy team confirms the acceptable forms of evidence and tests clearer examples with applicants and eligibility staff before revising the instructions.",
+            "Clear examples of accepted evidence could reduce repeat requests. Test that staff use the same guidance."
+          ]
+        ],
+        "review": "After one renewal cycle, the supervisor checks repeat requests, time to completion and closures for missing information. Staff bring unresolved patterns back for review.",
+        "prompts": [
+          "What needs to be clear for someone to complete a renewal the first time?",
+          "How many renewals started, needed another request or closed without a response during the same period?",
+          "Ask applicants with changing pay schedules and staff which instructions leave them guessing.",
+          "Compare clearer examples with an earlier offer of help. Who would have to make another trip or call?",
+          "Confirm the approved evidence options with the policy owner and agree who will update all formats.",
+          "Review repeat requests and closures together. Ask applicants whether the examples answered their question."
+        ],
+        "course": {
+          "slug": "dc-l32-reading-disparity-data-as-a-leader",
+          "title": "Reading disparity data as a leader",
+          "reason": "Compare completion rates using the same time period and a clear denominator."
+        },
+        "aid": {
+          "slug": "questions-about-the-steps-time-and-effort-a-process-requires",
+          "title": "Questions about the steps, time, and effort a process requires"
+        },
+        "terms": [
+          "eligibility",
+          "renewal",
+          "proof of income"
+        ]
+      },
+      {
+        "id": "individual-planning",
+        "route": "individual-planning",
+        "question": "Do the options reflect what matters to the person?",
+        "evidence": "Two providers have openings. During planning, the person explains that attending a weekly community gathering matters to them. Neither schedule leaves that time free.",
+        "paths": [
+          [
+            "Offer only the two earliest provider openings",
+            "Support could begin sooner but the person may lose a weekly activity they value."
+          ],
+          [
+            "The planner asks how the person wants to compare options and checks flexibility with providers. The person chooses which possibilities to pursue.",
+            "Checking schedule flexibility could protect a priority. Ask the person how they weigh timing and choice."
+          ]
+        ],
+        "review": "At the agreed check-in, the planner asks whether the schedule works in daily life. If it changed, they revisit the options together.",
+        "prompts": [
+          "What does the person want to be able to do in an ordinary week?",
+          "Which options are actually available at the times and places the person prefers?",
+          "How would the person like to communicate, and who do they want involved?",
+          "Compare travel, timing, choice and support for each option. Which tradeoffs matter to the person?",
+          "Agree who will confirm availability and how the person will hear back.",
+          "Set a time to ask whether the arrangement supports the person’s priorities and what they would change."
+        ],
+        "course": {
+          "slug": "cn-culture-in-informed-choice",
+          "title": "Culture in Informed Choice",
+          "reason": "Practice asking about cultural priorities and following through on a person’s preferences."
+        },
+        "aid": {
+          "slug": "manual-companion-protocol",
+          "title": "Person-Centered, Informed Choice and Transition Protocol"
+        },
+        "terms": [
+          "support plan",
+          "informed choice",
+          "individual planning"
+        ]
+      },
+      {
+        "id": "appointment",
+        "route": "individual-planning",
+        "question": "Can people actually use the next available appointment?",
+        "evidence": "The scheduling system offers the earliest appointment first. Interpreters are booked separately and sometimes arrive on a different day.",
+        "voices": "People requesting interpretation, interpreters and scheduling teams",
+        "paths": [
+          [
+            "Offer the earliest appointment and confirm language support later",
+            "The recorded wait appears shorter while some people make a trip without receiving service."
+          ],
+          [
+            "Offer confirmed paired appointments and explain available alternatives",
+            "More visits may be completed on the first trip. People need a way to raise urgent needs if the wait grows."
+          ]
+        ],
+        "review": "The service manager checks completed visits, repeat travel and time to an interpreted appointment after one month.",
+        "terms": [
+          "interpreted appointment",
+          "appointment scheduling"
+        ],
+        "course": {
+          "slug": "ipe-13-program-service-design",
+          "title": "Program and Service Design",
+          "reason": "Trace the service from first contact to the result a person needs."
+        },
+        "aid": {
+          "slug": "questions-about-the-steps-time-and-effort-a-process-requires",
+          "title": "Questions about the steps, time, and effort a process requires"
+        }
+      }
+    ]
+  },
+  {
+    "id": "other",
+    "label": "Other opportunities to apply equity",
+    "route": "review-results",
+    "terms": [
+      "results review",
+      "evaluation",
+      "measure results",
+      "other opportunities"
+    ],
+    "examples": [
+      {
+        "id": "data-evaluation",
+        "route": "data-evaluation",
+        "question": "Where is the higher rate of incomplete applications?",
+        "evidence": "Office A had 20 incomplete applications out of 200. Office B had 12 out of 40. The larger count is in A, while the share is 10 percent in A and 30 percent in B.",
+        "paths": [
+          [
+            "Assign all extra help to the office with the most incomplete files",
+            "The team addresses the largest count but may miss a much higher rate in a smaller office."
+          ],
+          [
+            "The analyst checks that both offices count the same event over the same period. The team asks each office where people get stuck before deciding how to distribute assistance.",
+            "Compare counts and rates, then check the reasons for incomplete files before distributing help."
+          ]
+        ],
+        "review": "Next month, the analyst repeats both comparisons and flags missing records. The team checks whether people completed the process and whether either office lost support it needed.",
+        "prompts": [
+          "What decision will this comparison inform, and whose outcome matters?",
+          "Use the same event, eligible group and time window. What different questions do counts and rates answer?",
+          "Ask staff and applicants what the records leave out about completing the process.",
+          "Compare directing help by volume with directing it by rate. What happens to people in the smaller office?",
+          "Agree on the definitions, how to protect small groups and who will review the interpretation.",
+          "Repeat the comparison and explain the limits of any finding before changing support."
+        ],
+        "course": {
+          "slug": "ipe-33-responsible-data-evaluation",
+          "title": "Responsible Data and Evaluation",
+          "reason": "Check who reaches the count and how the findings can be interpreted responsibly."
+        },
+        "aid": {
+          "slug": "dc-l34-disaggregated-data-why-averages-hide-inequity",
+          "title": "Disaggregated data: why averages hide inequity"
+        },
+        "terms": [
+          "data analysis",
+          "incomplete applications",
+          "disparity rate",
+          "dashboard"
+        ]
+      },
+      {
+        "id": "oversight",
+        "route": "oversight",
+        "question": "What does a missing record actually tell us?",
+        "evidence": "A review flags several providers for missing reports. A sample shows that some files reached the portal but never appeared in the reviewer’s queue.",
+        "paths": [
+          [
+            "Request replacement files from every flagged provider",
+            "Some reports may arrive sooner. People who already submitted may repeatedly do the same work."
+          ],
+          [
+            "The review lead checks submission receipts and separates technical errors from unresolved reports. The team confirms who can correct records and how providers can respond.",
+            "Receipt checks may prevent incorrect flags. Keep a way to investigate genuinely missing reports."
+          ]
+        ],
+        "review": "The next review compares repeat flags, corrections and time to resolution by submission method. The lead checks for any service interruptions linked to an error.",
+        "prompts": [
+          "What harm is the review intended to prevent, and what other harm could a mistaken flag cause?",
+          "Check a sample against original submission receipts. How often does the flag reflect a system error?",
+          "Ask reviewers and providers how they learn of an error and how they can correct it.",
+          "Compare checking receipts first with immediately requesting new documentation. Who would bear the effort?",
+          "Confirm who can correct the record and explain the available review and response options.",
+          "Track repeat errors, time to correction and disruptions. How will people learn the outcome?"
+        ],
+        "course": {
+          "slug": "pi-equitable-oversight-design",
+          "title": "Equitable Oversight Design for Program Integrity Leaders",
+          "reason": "Consider the consequences of missed concerns and of acting on an incorrect flag."
+        },
+        "aid": {
+          "slug": "pi-equitable-oversight-design--due-process-notice-appeal-rights-and-continuity-of",
+          "title": "Due process: notice, appeal rights and continuity of care"
+        },
+        "terms": [
+          "audit",
+          "oversight",
+          "missing report"
+        ]
+      },
+      {
+        "id": "review-results",
+        "route": "review-results",
+        "question": "Did faster approval mean support started sooner?",
+        "evidence": "Approvals are faster after a process change. People still describe weeks of waiting. The dashboard stops at approval, before a provider accepts the referral.",
+        "paths": [
+          [
+            "Close the improvement project when approvals speed up",
+            "Approval targets may be met while the delay in starting services goes undetected."
+          ],
+          [
+            "The team follows referrals through the first completed visit and includes people still waiting. Community partners help interpret where delays occur.",
+            "Tracking first visits shows where referrals stall. Record unknown dates separately and ask what people experienced."
+          ]
+        ],
+        "review": "At the next quarterly review, the program lead reports the percentage of approved requests that led to service within the agreed window, where delays remain and when the team will check again.",
+        "prompts": [
+          "What would count as timely access from the perspective of someone waiting for support?",
+          "Of everyone approved during the same period, how many received a first visit? Account for people still waiting and unknown start dates.",
+          "Invite people waiting for support and providers to interpret the difference between approval and service.",
+          "Compare speeding up approvals further with addressing referral capacity. Which delay does each option reach?",
+          "Who will follow the referral after approval and coordinate a response when service has not started?",
+          "Set the next review date and tell people how to see the results, correct the account and follow the next action."
+        ],
+        "course": {
+          "slug": "dc-l38-equity-in-program-evaluation",
+          "title": "Equity in program evaluation",
+          "reason": "Choose a measure that reflects people’s experience and examine who may be missing."
+        },
+        "aid": {
+          "slug": "reporting-back-what-we-heard-what-changed-what-could-not-and-why",
+          "title": "Reporting back: what we heard, what changed, what could not, and why"
+        },
+        "terms": [
+          "approval time",
+          "service start",
+          "review results"
+        ]
+      }
+    ]
+  }
+]

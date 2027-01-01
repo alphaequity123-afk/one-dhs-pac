@@ -1,0 +1,82 @@
+.narrated.welcome-film {
+  --deep:#003865; --light:#d5e2ed; --pad: clamp(.67rem,1.7vw,1.25rem);
+  background:var(--deep); color:white; border-radius:1rem; overflow:hidden;
+  box-shadow:0 6px 26px #00386515; container-type:inline-size;
+}
+.narrated .welcome-picture { background:white; padding:clamp(.45rem,1.6cqw,.88rem); border:1px solid var(--light); border-bottom:0; border-radius:1rem 1rem 0 0 }
+.narrated .welcome-picture video { display:block; width:100%; aspect-ratio:16/9; height:auto; max-height:none; background:white; border:none; border-radius:.57rem; margin:0; cursor:pointer; object-fit:contain }
+.narrated .welcome-controls { padding:0 var(--pad) .38rem; color:#fff; background:var(--deep) }
+.narrated.welcome-film .welcome-seek {
+  display:block; width:100%; height:1.65rem; min-height:0; cursor:pointer; appearance:none;
+  margin:0; padding:0; border:0; border-radius:0; box-shadow:none;
+  background:linear-gradient(#b0dd67,#b0dd67) left center no-repeat,linear-gradient(#8aa8c1,#8aa8c1) left center no-repeat;
+  accent-color:#b0dd67;
+}
+.narrated .welcome-seek::-webkit-slider-thumb { appearance:none; width:14px; height:14px; background:#fff; border-radius:50%; border:2px solid #b0dd67 }
+.narrated .welcome-seek::-moz-range-thumb { width:12px; height:12px; background:#fff; border-radius:50%; border:2px solid #b0dd67 }
+.narrated .welcome-buttons { display:flex; align-items:center; gap:clamp(.12rem,1cqw,.65rem); margin-top:-.22rem }
+.narrated .welcome-buttons :is(button,select) {
+  flex:none; display:inline-flex; align-items:center; justify-content:center; background:transparent;
+  min-width:2.55rem; min-height:2.55rem; color:#fff; padding:0; margin:0;
+  font:inherit; font-weight:600; border:0; box-shadow:none; border-radius:.55rem; cursor:pointer;
+}
+.narrated .welcome-buttons svg { display:block; flex-shrink:0; color:inherit }
+.narrated .welcome-buttons .play-film { background:#fff; color:var(--deep); border-radius:50% }
+.narrated .welcome-buttons :is(button,select):hover { background:#255b84 }
+.narrated .welcome-buttons .play-film:hover { background:#dcf2ff }
+.narrated .welcome-buttons select { width:3.55rem; font-size:.95rem; text-align:center; appearance:none }
+.narrated .welcome-buttons option { color:var(--deep); background:white }
+.narrated.welcome-film :focus-visible { outline:3px solid #f9ce60; outline-offset:1px; box-shadow:none }
+.narrated .welcome-clock { font-variant-numeric:tabular-nums; font-size:clamp(.88rem,3.8cqw,1.02rem); font-weight:550; color:white; white-space:nowrap; margin-right:auto; padding-left:.35rem }
+.narrated .welcome-clock span { color:#bed3e6; margin:0 .14rem }
+.narrated .welcome-cc span { font-size:.84rem; line-height:1.13; font-weight:750; border:1.6px solid #fff; border-radius:.25rem; padding:.07rem .22rem }
+.narrated .welcome-cc[aria-pressed=true] span { color:var(--deep); background:white; box-shadow:0 .23rem 0 -.08rem #b0dd67 }
+.narrated .welcome-captions {
+  display:grid; place-items:center; padding:.45rem 1rem;
+  text-align:center; color:white; background:#344f66; border-top:1px solid #ffffff36;
+  line-height:1.38; font-size:clamp(1.05rem,3.18cqw,1.32rem); min-height:calc(2lh + .9rem + 1px);
+}
+.narrated .welcome-captions span { color:inherit; line-height:inherit; max-width:53ch; text-wrap:balance }
+@container (max-width:21rem) {
+  .narrated .welcome-captions { min-height:calc(3lh + .9rem + 1px) }
+}
+.narrated.welcome-film:fullscreen { display:flex; flex-direction:column; border-radius:0; width:100vw; height:100dvh }
+.narrated.welcome-film:fullscreen .welcome-picture { min-height:0; flex:1; border-radius:0; background:var(--deep); border:0 }
+.narrated.welcome-film:fullscreen video { height:100% }
+.narrated.welcome-film:fullscreen .welcome-captions { font-size:clamp(1.05rem,2.6vw,2rem) }
+@container (max-width:22rem) {
+  .narrated .welcome-buttons :is(button,select) { min-width:2rem; min-height:2.25rem }
+  .narrated .welcome-buttons select { max-width:2.8rem; font-size:.83rem }
+  .narrated .welcome-clock { padding-left:.12rem; font-size:.83rem }
+  .narrated .welcome-clock span { margin:0 }
+  .narrated .welcome-captions { padding-inline:.6rem }
+}
+@container (max-width:18.5rem) {
+  .narrated .welcome-buttons { flex-wrap:wrap; justify-content:space-between }
+  .narrated .welcome-clock { margin-right:0 }
+}
+@media(forced-colors:active) {
+  .narrated.welcome-film .welcome-seek { appearance:auto }
+  .narrated .welcome-cc[aria-pressed=true] span { outline:2px solid Highlight }
+}
+
+@layer staff-surfaces {
+  @media screen {
+    .narrated .welcome-captions, .narrated .welcome-captions span { line-height:1.4 !important }
+    .narrated .welcome-buttons :is(button,select) {
+      transform:none !important; translate:none !important; transition:background-color .14s ease !important;
+      padding:0 !important; min-width:0 !important; min-height:0 !important;
+      width:clamp(2.125rem,10cqw,2.75rem) !important; height:clamp(2.125rem,10cqw,2.75rem) !important;
+      border:0 !important; border-radius:50% !important; box-shadow:none !important;
+      background:transparent !important; color:white !important;
+    }
+    .narrated .welcome-buttons select {
+      width:3.1rem !important; border-radius:.5rem !important; text-align-last:center;
+      font-size:clamp(.85rem,4.15cqw,.98rem) !important;
+    }
+    .narrated .welcome-buttons :is(button,select):hover { background:#255b84 !important }
+    .narrated .welcome-buttons .play-film { background:white !important; color:#003865 !important }
+    .narrated .welcome-buttons .play-film:hover { background:#e2f3ff !important }
+    .narrated.welcome-film :focus-visible { outline:3px solid #f9ce60 !important; outline-offset:1px !important }
+  }
+}

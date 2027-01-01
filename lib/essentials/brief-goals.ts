@@ -24,7 +24,7 @@ export function briefGoals(view: View, division: boolean, href: (path: string) =
       '</p><p><a href="' + href(paths.communities) + '">Explore community stories</a> and ask whose perspective is missing.</p><h3>Practice</h3><p>' +
       esc(l.practice) + '</p><details class="choice"><summary>Compare your approach</summary><p>' + esc(l.act) +
       '</p></details><h3>Act</h3><p>Agree on a next step, who will follow up and when. ' + esc(l.check) +
-      '</p><p><a href="' + href("/learn/equity-toolkit") + '">Use the Equity Analysis Toolkit</a> to examine options with the people affected.</p>' +
+      '</p><p>Compare options with the people affected.</p>' +
       (examples ? '<details><summary>Related budget activities and handoffs</summary><ul>' + examples + '</ul></details>' : '') + '</div></details>';
   }).join("");
   return '<section class="section" id="brief-goals"><h2>Bring a community brief to your work</h2><p>' + connection +

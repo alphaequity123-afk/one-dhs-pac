@@ -19,13 +19,19 @@ describe("landing cards, one per section", () => {
     expect(leadership.pick.short).toContain("Sixteen");
   });
 
-  it("covers every section in the main menu, with pages that exist and pictures that are described", () => {
+  it("keeps agency features fixed and division weekly choices separate, with pages that exist and pictures that are described", () => {
     for (const unit of ["dsd", "dhs"] as const) {
       const names = sections(unit).map((s) => s.name);
-      for (const name of ["Learn", "Practice", "Act", "Leadership", "Workplace", "Communities"]) expect(names).toContain(name);
-      // Not only tasks (owner, 2026-12-21): a card that celebrates sits in the top row.
-      expect(names.slice(0, 4)).toContain(unit === "dsd" ? "Amplify Equity" : "Celebrate");
-      expect(names.slice(0, 4)).toContain("Leadership");
+      if (unit === "dsd") {
+        for (const name of ["Learn", "Practice", "Act", "Leadership", "Workplace", "Communities"]) expect(names).toContain(name);
+        expect(names.slice(0,4)).toContain("Amplify Equity");
+        expect(names.slice(0,4)).toContain("Leadership");
+      } else {
+        expect(names).toEqual(["Communities", "Practice", "Workplace", "Leadership Development"]);
+        for (const section of sections(unit)) expect(section.picks).toHaveLength(1);
+        const links = ["/community-briefs#welcome","/learn/equity-toolkit/resources#overview","/learn/workplace-practice","/learn/leadership?full=1#leadership-overview"];
+        for(const month of [0,3,6,9]) expect(picksThisWeek(unit,new Date(2027,month,2)).map(s=>s.pick.href)).toEqual(links);
+      }
       for (const section of sections(unit)) {
         expect(section.who.startsWith("For "), section.name).toBe(true);
         expect(existsSync(`public/essentials/${section.image}-small.avif`), section.image).toBe(true);
@@ -54,13 +60,14 @@ describe("landing cards, one per section", () => {
     expect(html).not.toContain("What happens next?");
   });
 
-  it("shows eight section cards on the landing page, and no round button", () => {
+  it("shows four agency features on the landing page, and no round button", () => {
     const html = render("home" as never, { available: true, owner: false, updates: [], communities: [], pathways: [] } as never);
-    expect(html.match(/class="tile section-tile"/g)).toHaveLength(8);
-    expect(html).toContain('<p class="tile-section">Leadership</p>');
-    expect(html).toContain("For anyone who leads a team, a meeting or a project");
+    expect(html.match(/class="tile section-tile"/g)).toHaveLength(4);
+    expect(html).toContain('<p class="tile-section">Leadership Development</p>');
+    expect(html).toContain("16 leadership styles");
+    expect(html).not.toMatch(/new every Monday|Save DHS news and providers|Save Amplify Equity|Save The water we swim in/);
     expect(html).toMatch(/href="[^"]*#directory"/);
-    expect(html).toContain('href="/program-introduction">Read the introduction</a>');
+    expect(html).toContain('href="/program-introduction#introduction-help">Read the full program introduction</a>');
     expect(html).not.toContain("briefs-circle");
     expect(html).not.toContain("home-communities");
     // All twelve tasks are still there: six in view and six one press away.

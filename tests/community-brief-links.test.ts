@@ -10,7 +10,7 @@ const briefBlock = manifests.find(block => block.id === 'ref-community-briefs')!
 
 describe('community brief learning connections', () => {
   it('keeps every brief connected to real classified resources without introducing orphans', () => {
-    expect(briefBlock.items).toHaveLength(42);
+    expect(briefBlock.items).toHaveLength(32);
     expect(validateManifests(manifests, TaxonomySchema.parse(read('data/blocks/_taxonomy.json'))).size).toBe(0);
     const targets = new Map(manifests.flatMap(block => block.items).map(item => [item.id, item]));
     for (const brief of briefBlock.items) {
@@ -28,11 +28,11 @@ describe('community brief learning connections', () => {
     expect(briefBlock.items.filter(item => item.links.some(link => link.to === somaliTarget)).map(item => item.id))
       .toEqual(['community-somali']);
     expect(briefBlock.items.find(item => item.id === 'community-hmong')?.links.some(link => link.to === 'dc-s34-working-respectfully-with-hmong-communities')).toBe(true);
-    expect(briefBlock.items.find(item => item.id === 'community-deaf-deafblind-hard-of-hearing')?.links.some(link => link.to === 'dc-s18-deaf-deafblind-and-hard-of-hearing-communities')).toBe(true);
+    for (const archived of ["amharic","arabic-speaking","deaf-deafblind-hard-of-hearing","russian-speaking","french","european-american","bosnian","tribal-nations","native-american","alaska-native"]) expect(briefBlock.items.some(item => item.id === "community-" + archived)).toBe(false);
   });
 
   it('keeps general brief-use guidance separate from a claim of community-specific coverage', () => {
-    for (const id of ['community-alaska-native', 'community-native-american', 'community-tribal-nations', 'community-amharic', 'community-arabic-speaking', 'community-french']) {
+    for (const id of ['community-chinese', 'community-khmer']) {
       const item = briefBlock.items.find(brief => brief.id === id)!;
       expect(item.links.every(link => link.kind === 'related'), id).toBe(true);
       expect(item.links.some(link => link.to === 'gc-using-community-briefs'), id).toBe(true);

@@ -13,3 +13,7 @@
 .frame textarea,.frame input { display:block; width:100%; box-sizing:border-box; font:inherit; padding:.55rem; border:1px solid currentColor; border-radius:.4rem; color:inherit; background:transparent; }
 .footer { justify-content:space-between; margin-bottom:0; }
 @media(max-width:32rem) { .intro { display:block; }  .steps button { flex:1 0 44%; } }
+.plan {padding-inline: .5rem;}
+.plan > summary {min-block-size: 44px; display: list-item; padding: .65rem .35rem; cursor: pointer;}
+.plan textarea,.plan input {font:inherit; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.35rem; padding:.5rem}
+.plan label,.plan textarea,.plan input {display:block;box-sizing:border-box;inline-size:100%;min-block-size:44px;margin-block:.45rem .8rem}

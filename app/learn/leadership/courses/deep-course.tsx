@@ -1,3 +1,4 @@
+import { leadershipMeaning } from "@/lib/learning/leadership-meanings";
 import { InPractice } from "@/components/in-practice";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,6 +33,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
             {c.series} · {c.theme}
           </p>
           <h1>{c.title}</h1>
+          <p>{leadershipMeaning(c.id)}</p>
           <p className="lo-intro">{c.objective}</p>
           {(
             <Listen
@@ -70,7 +72,7 @@ export default function DeepCoursePage({ c }: { c: DeepCourse }) {
           />
         )}
       </header>
-      <InPractice key={c.id} subject={c.title} context="leadership" objective={c.objective} />
+      <InPractice key={c.id} subject={c.title} objective={c.objective} lesson={{meaning:leadershipMeaning(c.id), example:c.simulation.setup, apply:c.jobAid.use, check:c.plan.prompts.at(-1) || c.simulation.debrief}} />
       <div className="lo-reading">
         <section>
           <h2>What you will be able to do</h2>

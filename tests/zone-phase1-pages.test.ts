@@ -37,12 +37,13 @@ const redirectOf = async (run: () => unknown) => {
 const noProgramNaming = (text: string, name = "") => {
   // Calendar entries describe festivals' programs of events ("announces the program each year"); that is not the site.
   if (name === "full calendar") return;
+  if(name==="hub") text=text.replace(/<details><summary>Read the transcript<\/summary>[\s\S]*?<\/details>/gi,"");
   const found = /\b(?:this|the|our) program\b(?! (?:area|staff|leadership))/i.exec(text);
   expect(found ? text.slice(Math.max(0, found.index - 100), found.index + 40) : null, name).toBeNull();
 };
 
 const pages = (): Array<[string, () => Promise<string>]> => [
-  ["hub", () => html(Hub())],
+  ["hub", () => html(Hub({}))],
   ["goals", () => html(Goals())],
   ["practice", () => html(Practice())],
   ["policy review", () => html(PolicyReview())],
@@ -72,8 +73,10 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
 
   it("frames the toolkit hub for each unit", async () => {
     as("dhs");
-    const dhs = await html(Hub());
-    expect(hubTitle.title).toBe("Equity Analysis Toolkit resources");
+    const dhs = await html(Hub({}));
+    expect(hubTitle.title).toBe("State of Minnesota Equity Analysis Tool");
+    expect(dhs).toContain("Equity Analysis in Practice");
+    expect(dhs).toContain("equity-analysis-toolkit.pdf#page=4");
     const agency = await (await toolkit()).text();
     // The owner's toolkit player replaced the earlier interactive toolkit here on 2026-12-20.
     expect(agency).toContain('src="/equity-toolkit-player/app.js"');
@@ -81,17 +84,24 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     expect(agency).not.toContain(">Private<");
     expect(existsSync("public/equity-analysis")).toBe(false);
     expect(dhs).toContain("Department of Human Services Equity Policy");
+    expect(dhs).toContain('href="/learn/equity-toolkit/course"');
+    expect(dhs).toContain("Find your work area");
+    expect(dhs).toContain("Minnesota’s guide (PDF)");
+    expect(dhs).not.toContain("14 narrated");
+    expect(dhs.indexOf("Find your work area")).toBeLessThan(dhs.indexOf("Which decision are you considering?"));
     expect(dhs).toContain('href="/practice/analysis-toolkit"');
     expect(dhs).not.toContain('href="/practice/clas"');
     expect(dhs).not.toContain('href="/equity-review/toolkit"');
     as("dsd");
-    const dsd = await html(Hub());
-    expect(hubTitle.title).toBe("Equity Analysis Toolkit resources");
+    const dsd = await html(Hub({}));
+    expect(hubTitle.title).toBe("State of Minnesota Equity Analysis Tool");
+    expect(dsd).toContain("Equity Analysis in Practice");
+    expect(dsd).toContain("equity-analysis-toolkit.pdf#page=4");
     const division = await (await toolkit()).text();
     expect(division).toContain('src="/equity-toolkit-player/app.js"');
     expect(division).toContain("One DSD · Learn");
     expect(division).toContain('src="/equity-toolkit-additions/introductions.js"');
-    expect(dsd).toContain('href="/equity-review/toolkit"');
+    expect(dsd).toContain('href="/learn/equity-toolkit#analysis-1"');
     expect(dsd).toContain('href="/practice/clas"');
   });
 
@@ -122,12 +132,13 @@ describe("pages moved from the original One DSD app (zone retirement phase 1)", 
     expect(app).toContain("isDone()?'Completed · Undo':'Mark lesson complete'");
     expect(app).toContain('<span class="finished">Completed</span>');
     expect(app).toContain('<label class="search"><span>Find a community</span><input type="search" id="filter" aria-label="Find a community"');
-    expect(app).toContain('aria-label="View full-size image" title="View full-size image">');
-    expect(app).toContain("<span>View full-size image</span></button>");
+    expect(app).toContain('<figcaption><a href="/equity-toolkit-player/images/');
+    expect(app).toContain("View full-size image (opens in a new tab)</a>");
     // Short scenario-line recordings were dropped (owner, 2026-12-20); the words and speaker stay on the page.
     expect(app).not.toContain("listen-line");
     expect(readFileSync("public/equity-toolkit-player/course-data.js", "utf8")).not.toContain('"id":"line-');
-    expect(app).toContain("An introduction to this brief");
+    expect(app).toContain("location.replace('/minnesota-communities/'+encodeURIComponent(b.slug))");
+    expect(app).toContain("B.length+' briefs'");
     expect(app).not.toMatch(/Gary|Banks/);
     const style = file("style.css");
     expect(style).toContain('summary:after{content:"Show"');

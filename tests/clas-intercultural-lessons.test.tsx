@@ -94,8 +94,8 @@ describe("CLAS and intercultural lessons (plan step 9)", () => {
       expect(lessonQuestion(module), module.id).not.toBeNull();
     }
     expect(INTERCULTURAL.modules.map(module => module.id)).toEqual(["01", "02", "03", "04", "05", "06", "07"]);
-    expect(communitiesFor()).toHaveLength(42);
-    expect(INTERCULTURAL.modules.map(module => communitiesFor(module.id).length)).toEqual([4, 5, 17, 6, 3, 7, 0]);
+    expect(communitiesFor()).toHaveLength(32);
+    expect(INTERCULTURAL.modules.map(module => communitiesFor(module.id).length)).toEqual([3,3,13,6,3,4,0]);
     expect(INTERCULTURAL.modules.map(module => resourcesFor(module.id).length)).toEqual([3, 3, 3, 1, 3, 2, 3]);
     for (const module of INTERCULTURAL.modules) expect(lessonMedia(module.id), module.id).toBeDefined();
   });
@@ -143,10 +143,18 @@ describe("CLAS and intercultural lessons (plan step 9)", () => {
       for (const module of CLAS.modules) {
         const page = rendered.get(`/learn/clas/curriculum/${module.id}`)!;
         expect(page).toContain(`<h1>${module.title.replace(/'/g, "&#x27;")}</h1>`);
-        expect(sources(page)).toEqual(expect.arrayContaining([module.video, module.captions, module.walkthrough!.audio]));
+        expect(sources(page)).toEqual(expect.arrayContaining([module.video, module.captions]));
+        // One DSD archived optional discussions. The instructional media stays in both units.
+        if (unit === "dsd") {
+          expect(sources(page)).not.toContain(module.walkthrough!.audio);
+          expect(page).not.toContain('aria-label="Podcast"');
+        } else {
+          expect(sources(page)).toContain(module.walkthrough!.audio);
+        }
         expect(page).toContain(`poster="/learning/clas-curriculum/${module.id}/poster.png"`);
         const text = words(textOf(page));
-        for (const cue of [...cuesFor(module.id).video, ...cuesFor(module.id).walkthrough]) expect(text, `${module.id}: ${cue.text}`).toContain(words(decode(cue.text)));
+        const cues = cuesFor(module.id);
+        for (const cue of [...cues.video, ...(unit === "dhs" ? cues.walkthrough : [])]) expect(text, `${module.id}: ${cue.text}`).toContain(words(decode(cue.text)));
         for (const section of module.sections) expect(text).toContain(words(section.title));
         expect(page).toContain(`href="/learn/clas/curriculum/${module.id}/job-aid"`);
         expect(textOf(page)).toContain("Guidance for this question");
@@ -161,8 +169,9 @@ describe("CLAS and intercultural lessons (plan step 9)", () => {
         for (const section of transcriptFor(module.id)) expect(text).toContain(words(section.text));
         for (const resource of resourcesFor(module.id)) expect(hrefs(page)).toContain(resource.href);
       }
-      expect(hrefs(rendered.get("/learn/intercultural/curriculum")!).filter(href => href.startsWith("/minnesota-communities/"))).toHaveLength(42);
+      expect(hrefs(rendered.get("/learn/intercultural/curriculum")!).filter(href => href.startsWith("/minnesota-communities/"))).toHaveLength(32);
       const overview = rendered.get("/learn/clas/curriculum")!;
+      expect(overview.includes('aria-label="Podcast"')).toBe(unit === "dhs");
       for (const standard of CLAS.standards) expect(textOf(overview)).toContain(standard.focus);
       expect(hrefs(overview).filter(href => /^\/learn\/clas\/curriculum\/\d\d\/job-aid$/.test(href))).toHaveLength(9);
     });

@@ -1,0 +1,60 @@
+/* One DHS orientation. Keep the controls and caption area outside the film itself. */
+.agency-intro {
+  --deep: #003865;
+  --sea: #005ea5;
+  --light: #d5e2ed;
+  max-width: 76rem;
+  color: #193e5a;
+  padding-block: clamp(.8rem, 2.2vw, 2rem) 3rem;
+}
+.agency-intro .orientation-home { margin-bottom: .6rem }
+.agency-intro .orientation-home a, .agency-intro .back-to-film {
+  display: inline-block; font-weight: 600; padding-block: .35rem;
+}
+.agency-intro h1#short-version { color: var(--deep); font-size:clamp(1.85rem,4vw,3rem); line-height:1.14; margin:0 0 .65em; letter-spacing:-.035em }
+.agency-intro .orientation-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(20rem,32%); gap:clamp(1.2rem,3.2vw,3.3rem); align-items:start; margin-bottom:1.45rem }
+.agency-intro .orientation-current { min-width:0; scroll-margin-top:.85rem }
+.agency-intro .orientation-current:focus { outline:none; box-shadow:none }
+.agency-intro .welcome-transcript { margin:0; padding:0 .22rem; border:0; background:white }
+.agency-intro summary { cursor:pointer; padding:.8rem 0; color:var(--deep); font-size:1.05rem; font-weight:650 }
+.agency-intro details p { line-height:1.6; max-width:66ch; margin:0 0 .85rem }
+.agency-intro .orientation-continue { margin-top:.25rem; padding-top:.55rem; border-top:1px solid var(--light) }
+.agency-intro .orientation-continue a, .agency-intro .orientation-plan {
+  display:inline-block; font-size:1.06rem; color:var(--sea); padding:.52rem 0;
+  text-decoration:none; font-weight:700; line-height:1.4;
+}
+.agency-intro .orientation-continue a span:first-child:not(:only-child) { font-weight:450; color:#415d73; margin-right:.35rem }
+.agency-intro .orientation-continue a:hover, .agency-intro .orientation-plan:hover { text-decoration:underline }
+.agency-intro .orientation-list h2 { font-size:1.55rem; color:var(--deep); margin:0 0 .46rem; letter-spacing:-.02em; line-height:1.25 }
+.agency-intro .orientation-list p { color:#425c72; font-size:1.04rem; line-height:1.5; margin:0 0 .9rem }
+.agency-intro .orientation-list ol { list-style:none; padding:0; margin:0 0 .64rem }
+.agency-intro .orientation-list li { padding:0; margin:0; border-top:1px solid var(--light) }
+.agency-intro .orientation-list li:last-child { border-bottom:1px solid var(--light) }
+.agency-intro .orientation-list li a {
+  display:grid; grid-template-columns:2rem 1fr auto; align-items:center; gap:.7rem;
+  text-decoration:none; padding:.86rem .22rem; font-weight:600; font-size:1.03rem; color:var(--deep); line-height:1.28;
+}
+.agency-intro .orientation-no { display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:#e8f3fa; color:var(--deep); font-weight:650 }
+.agency-intro .orientation-duration { font-size:.925rem; font-weight:450; font-variant-numeric:tabular-nums; color:#435c72 }
+.agency-intro .orientation-list li a:is(:hover,[aria-current]) { background:#f1f7fb }
+.agency-intro .orientation-list li a:is(:hover,[aria-current]) .orientation-no { color:white; background:var(--deep) }
+.agency-intro .orientation-current .dsd-narr { max-width:none; margin:.6rem 0 1rem }
+.agency-intro .orientation-apply p { margin:0 0 .75rem }
+.agency-intro .orientation-apply { margin-bottom:1.5rem }
+.agency-intro :is(.orientation-overview,.orientation-more) { margin:0; padding:.15rem 0; border:0; border-top:1px solid var(--light); background:white }
+.agency-intro .orientation-overview span { color:#4b677e; font-size:.92rem; padding-left:.6rem; font-weight:500 }
+.agency-intro .orientation-overview audio { width:min(100%,44rem) }
+@media (max-width:56rem) {
+  .agency-intro .orientation-layout { grid-template-columns:minmax(0,1fr) }
+  .agency-intro .orientation-list { padding-top:.5rem }
+}
+/* Keep the site-wide form and disclosure styles out of the player. */
+@layer staff-surfaces {
+  @media screen {
+    .agency-intro :is(.welcome-transcript,.orientation-overview,.orientation-more) {
+      background:transparent !important; padding:0 !important; box-shadow:none !important;
+      border:none !important; border-radius:0 !important; overflow:visible !important;
+    }
+    .agency-intro :is(.orientation-overview,.orientation-more) { border-top:1px solid #cbdae6 !important }
+  }
+}

@@ -1,3 +1,4 @@
+import {quickWork} from "@/lib/search/connected";
 import { PageBand } from "@/components/page-band";
 import { descriptionBeyondTitle, resourceCount } from "@/lib/kb/list-labels";
 import { byUnit } from "@/lib/unit";
@@ -68,6 +69,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     {page < pages ? <Link href={collectionPageHref(selected.id, page + 1, includeReferences)} rel="next">Next</Link> : <span />}
   </nav> : null;
 
+  const direct = query && !selected ? quickWork(query).slice(0,5) : [];
   const landing = !query && !selected;
   // Changing what is included keeps the person where they are: the same collection and the same search. The page
   // number is left out because the number of pages differs between the two views. A collection that was asked for
@@ -80,6 +82,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     <p className="crumbs"><Link href="/library">Library</Link>{selected ? ` › ${selected.title}` : ""}</p>
     {landing ? <PageBand title={"Library"} lead="Find a source that helps you decide what to do next." image="/images/home/research.jpg"><p className="reading">{byUnit({ dhs: "Find guidance, courses and supporting resources by topic, program or task. You can also browse a collection to explore related material. Each source provides context to help you decide how the guidance applies to your work.", dsd: "When a question deserves a closer look, a useful source can help you understand the options and decide what to do next. Explore disability rights, person-centered practice, employment, culture and access, with guidance for the decisions DSD staff and leaders share." })}</p></PageBand> : <><h1>{selected ? selected.title : "Library"}</h1>
     <p className="reading">Read around the question you are considering. These resources offer different kinds of support—from practice examples to policy and research. Check each source’s purpose and scope as you decide what it means for the people affected.</p></>}
+    {selected?.id === "minnesota-communities" && <p className="reading"><Link href="/community-briefs#directory">Explore the featured community briefs</Link> · <Link href="/access-and-support#language">Language assistance</Link></p>}
     {collection && !selected ? <p className="notice">That collection could not be found. It may have been renamed{includeReferences ? "" : ", or it may hold only program and policy references, which are not included right now"}. {query ? "This search covers all collections." : "You can choose a collection on this page or search the Library."}</p> : null}
     <MovedNote kind={movedKind(params.moved)} searched={Boolean(query)} />
     {landing ? <p><Link href="/audio-library">Explore the Audio library</Link> for conversations and course recordings.</p> : null}
@@ -93,6 +96,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} placeholder={landing ? byUnit<string | undefined>({ dhs: undefined, dsd: "Try Connect 700, employment, access or person-centered practice" }) : undefined} aria-describedby={landing ? "library-search-help" : undefined} /><button className="button" type="submit">Search</button></div>
     </form>
     {selected ? <p className="library-scope">Searching within: <strong>{selected.title}</strong>. <Link href={query ? `/library?q=${encodeURIComponent(query)}` : "/library"} prefetch={false}>Search all resources</Link></p> : null}
+    {direct.length ? <section className="library-best-bets" aria-labelledby="related-work"><h2 id="related-work">Related work and tools</h2><ul className="list">{direct.map(x=><li key={x.href}><a href={x.href}><strong>{x.title}</strong></a><p>{x.excerpt}</p></li>)}</ul></section> : null}
     {query && !selected ? <SiteBestBets query={query} /> : null}
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>

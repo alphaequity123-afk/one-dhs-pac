@@ -38,16 +38,16 @@ describe("the landing band: what we're working toward together", () => {
   const home = render("home");
   const band = home.slice(home.indexOf('id="working-toward"'), home.indexOf("</section>", home.indexOf('id="working-toward"')));
 
-  it("keeps tasks before the eight section cards and the goals below them", () => {
+  it("keeps the task shortcut above the four agency features and the task list after the goals", () => {
     const cards = home.indexOf('class="tiles"');
     const at = home.indexOf('id="working-toward"');
     const tasks = home.indexOf('id="tasks"');
     expect(cards).toBeGreaterThan(-1);
     expect(at).toBeGreaterThan(cards);
     expect(tasks).toBeGreaterThan(-1);
-    expect(tasks).toBeLessThan(cards);
-    // Still eight cards: the band is not a ninth card.
-    expect(home.match(/class="tile section-tile"/g)?.length).toBe(8);
+    expect(home.indexOf('href="#tasks"')).toBeLessThan(cards);
+    expect(tasks).toBeGreaterThan(at);
+    expect(home.match(/class="tile section-tile"/g)?.length).toBe(4);
   });
 
   it("shows six plain rows with the exact goal titles, each linking to its anchor on the goals page", () => {
@@ -69,7 +69,7 @@ describe("the landing band: what we're working toward together", () => {
     const dhs = goalsBand("dhs", plain, esc);
     expect(dhs).toContain(esc(GOALS_BAND.dhs.title));
     expect(GOALS_BAND.dhs.lead).toContain("one administration");
-    expect(GOALS_BAND.dhs.lead).toContain("worked example");
+    expect(GOALS_BAND.dhs.lead).toContain("your work");
     expect(GOALS_BAND.dhs.lead).not.toMatch(/our division|DHS-wide|department-wide goals/);
   });
 
@@ -241,7 +241,7 @@ describe("the owner's By goal totals", () => {
     expect(page).toContain("if(!await currentOwner())redirect('/manage/login')");
   });
 
-  it("never reaches staff-facing code: only the landing band and the owner report read the map", () => {
+  it("limits goal mapping to the approved report, brief, plan and goal displays", () => {
     const readers: string[] = [];
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
@@ -251,7 +251,7 @@ describe("the owner's By goal totals", () => {
       }
     };
     for (const dir of ["app", "components", "lib"]) walk(dir);
-    expect(readers.sort()).toEqual(["app/manage/quality/page.tsx", "lib/essentials/goals-band.ts", "lib/program/goal-map.ts"]);
+    expect(readers.sort()).toEqual(["app/manage/quality/page.tsx", "app/olmstead/page.tsx", "components/brief-introduction.tsx", "lib/essentials/goals-band.ts", "lib/program/goal-map.ts"]);
     // The band uses only titles and the "in your work" line; no route or tag reaches a staff page.
     expect(readFileSync("lib/essentials/goals-band.ts", "utf8")).not.toMatch(/goalsFor|routesFor|totalsByGoal/);
   });

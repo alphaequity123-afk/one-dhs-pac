@@ -25,7 +25,7 @@ const FIVE = ['1', '2', '3', '4', '5'];
 
 export const TOOLS: Tool[] = [
   { id: 'needs', name: 'Needs assessment', stage: 0, family: 'Data', calc: 'needs',
-    purpose: 'Find where a service falls short, then decide which gaps need attention first.',
+    purpose: 'A needs assessment compares the support people say they need with what is actually available.',
     when: 'Early, before choosing a solution, or when deciding where limited resources should go first.',
     basis: 'A discussion score combines the unmet share of a target with a severity rating. It is not a validated priority rule: compare compatible measures, affected people and evidence before deciding.',
     parts: [
@@ -35,7 +35,7 @@ export const TOOLS: Tool[] = [
       { type: 'list', key: 'voices', label: 'What people receiving services, families and staff told you', hint: 'One point per line.' }
     ] },
   { id: 'rootcause', name: 'Root cause analysis', stage: 0, family: 'Data',
-    purpose: 'Look past the first explanation to the conditions that keep a problem in place.',
+    purpose: 'Root cause analysis examines the conditions behind a recurring problem so a team can test possible explanations.',
     when: 'When a problem keeps coming back, or a quick fix has not held.',
     basis: 'Five Whys and a cause-and-effect (fishbone) diagram, with categories adapted for human services.',
     parts: [
@@ -46,12 +46,12 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'root', label: 'Most likely root cause, and how you will test it', multiline: true }
     ] },
   { id: 'pestle', name: 'PESTLE scan', stage: 0, family: 'Policy', calc: 'pestle',
-    purpose: 'Scan the outside forces that could shape a policy or program.',
+    purpose: 'A PESTLE scan looks at political, economic, social, technological, legal and environmental conditions outside a team that could affect a decision.',
     when: 'During planning, before a legislative session, or when forecasting a rollout.',
     basis: 'Political, economic, social, technological, legal and environmental factors, rated by likelihood and impact.',
     parts: [{ type: 'rows', key: 'rows', label: 'Factors', columns: [{ key: 'factor', label: 'Factor', type: 'select', options: ['Political', 'Economic', 'Social', 'Technological', 'Legal', 'Environmental'] }, { key: 'item', label: 'What is happening' }, { key: 'effect', label: 'Likely effect on people served' }, { key: 'likelihood', label: 'Likelihood', type: 'select', options: LEVEL }, { key: 'impact', label: 'Impact', type: 'select', options: LEVEL }] }] },
   { id: 'swot', name: 'SWOT analysis', stage: 0, family: 'Policy',
-    purpose: 'Take stock of internal strengths and weaknesses and outside opportunities and threats.',
+    purpose: 'A SWOT analysis compares strengths and weaknesses within a team with opportunities and threats outside it.',
     when: 'Strategic planning, program redesign or preparing a proposal.',
     basis: 'Strengths, weaknesses, opportunities and threats, followed by strategies that connect them.',
     parts: [
@@ -60,13 +60,13 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'strategies', label: 'Strategies: which strengths meet which opportunities, and which weaknesses need protection from which threats', multiline: true }
     ] },
   { id: 'stake', name: 'Stakeholder analysis', stage: 1, family: 'Policy', calc: 'stake',
-    purpose: 'Map who is affected and who has influence, and plan how each will shape the work.',
+    purpose: 'Stakeholder analysis identifies who experiences a decision, who can influence it and whose perspective may be missing.',
     when: 'Before engagement begins, and again when the proposal changes.',
     basis: 'Influence and interest grid, with an added check for people directly affected but with little formal influence.',
     parts: [{ type: 'rows', key: 'rows', label: 'Stakeholders', hint: 'Name groups or roles, not individuals. Influence and interest: 1 is low, 5 is high.',
       columns: [{ key: 'name', label: 'Group or role' }, { key: 'influence', label: 'Influence', type: 'select', options: FIVE }, { key: 'interest', label: 'Interest', type: 'select', options: FIVE }, { key: 'affected', label: 'Directly affected?', type: 'select', options: ['Yes', 'No'] }, { key: 'plan', label: 'How they will shape the work' }] }] },
   { id: 'cbpr', name: 'Community partnership planner', stage: 1, family: 'Practice',
-    purpose: 'Plan how communities share the work at each phase, not only at the end.',
+    purpose: 'Community partnership planning sets out how community members will share decisions, resources and interpretation of findings.',
     when: 'Designing engagement, research or evaluation with communities affected by a decision.',
     basis: 'Community-based participatory research principles and the spectrum of community engagement.',
     parts: [
@@ -83,7 +83,7 @@ export const TOOLS: Tool[] = [
         ['Capacity is built in both directions', 'Agency staff learn from community expertise, not only the reverse.']] }
     ] },
   { id: 'equityia', name: 'Equity impact assessment', stage: 2, family: 'Policy',
-    purpose: 'Examine how a policy or change could affect different groups, before it is final.',
+    purpose: 'An equity impact assessment examines who may benefit or face barriers under a proposed change while options are still open.',
     when: 'Any policy, rule, notice, budget or program change that affects people served or staff.',
     basis: 'Common equity impact questions. Use alongside the Equity Analysis Toolkit and confirm the process required for your decision with the responsible agency.',
     parts: [
@@ -97,7 +97,7 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'measure', label: 'How you will know: the measure, the groups it is broken down by and the check-in date', multiline: true }
     ] },
   { id: 'equitydash', name: 'Equity data dashboard', stage: 2, family: 'Data', calc: 'equity',
-    purpose: 'Compare the share of people reaching an outcome across groups, then decide what needs a closer look.',
+    purpose: 'An equity data dashboard compares the share of people reaching a result in different groups. The group each rate starts with affects its meaning.',
     when: 'Monitoring access or outcomes by race, ethnicity, disability, age, language, geography or other groups.',
     basis: 'Outcome percentages with Wilson 95% confidence intervals and a ratio to a reference group. These intervals assume independent yes/no observations; they do not correct for survey weights, clustering, missing data or bias. Display suppression is not a privacy guarantee.',
     parts: [
@@ -107,7 +107,7 @@ export const TOOLS: Tool[] = [
       { type: 'rows', key: 'rows', label: 'Groups', hint: 'Use non-identifying group labels and aggregate counts for the same outcome and time period. Each person must be counted once within a group. Do not enter weighted survey estimates here.', columns: [{ key: 'group', label: 'Group' }, { key: 'numerator', label: 'Reached the outcome', type: 'number' }, { key: 'denominator', label: 'Total in group', type: 'number' }] }
     ] },
   { id: 'bench', name: 'Benchmarking', stage: 2, family: 'Data', calc: 'bench',
-    purpose: 'Compare performance across programs, agencies, regions or time periods against a standard.',
+    purpose: 'Benchmarking compares results with a relevant reference point using consistent definitions and time periods.',
     when: 'Setting targets, finding peers to learn from, or checking progress over time.',
     basis: 'Comparison to a benchmark with tied ranks and differences. Match definitions, eligibility, reporting periods and population context. These ranks do not account for statistical uncertainty.',
     parts: [
@@ -118,7 +118,7 @@ export const TOOLS: Tool[] = [
       { type: 'rows', key: 'rows', label: 'Comparison units', columns: [{ key: 'unit', label: 'Program, agency, region or period' }, { key: 'period', label: 'Reporting period' }, { key: 'value', label: 'Value', type: 'number' }] }
     ] },
   { id: 'map', name: 'County map', stage: 2, family: 'Data', calc: 'map',
-    purpose: 'See geographic patterns in access, supply or outcomes across Minnesota’s 87 counties.',
+    purpose: 'A county map shows where an indicator varies across Minnesota and helps identify questions for local partners.',
     when: 'Planning rollouts, spotting service deserts, or comparing metro and Greater Minnesota.',
     basis: 'County areas shaded in up to five groups based on the entered values, with a full data table. Ties can make groups uneven. Maps describe patterns, not causes or individual circumstances. Tribal Nation entries are separate; county boundaries do not represent Tribal jurisdiction.',
     parts: [
@@ -128,7 +128,7 @@ export const TOOLS: Tool[] = [
       { type: 'rows', key: 'tribal', label: 'Tribal Nation values (optional)', columns: [{ key: 'nation', label: 'Tribal Nation' }, { key: 'value', label: 'Value', type: 'number' }] }
     ] },
   { id: 'cba', name: 'Cost-benefit analysis', stage: 3, family: 'Policy', calc: 'cba',
-    purpose: 'Compare the costs and benefits of an option in today’s dollars.',
+    purpose: 'Cost-benefit analysis compares costs and benefits that can reasonably be valued in money on a common time basis.',
     when: 'Funding and resource decisions where benefits can reasonably be put in dollars.',
     basis: 'Bring future costs and benefits to the same starting date, then subtract costs from benefits. The benefit-cost ratio divides total discounted benefits by costs. Low, middle and high are matching input estimates, not best- and worst-case bounds. Missing entries make results incomplete.',
     parts: [
@@ -143,7 +143,7 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'next', label: 'What needs checking before a decision?', hint: 'Name an owner and check-in date. Consider who gains or loses, affordability and how uncertain estimates could change the choice.', multiline: true }
     ] },
   { id: 'cea', name: 'Cost-effectiveness analysis', stage: 3, family: 'Policy', calc: 'cea',
-    purpose: 'Compare what each option costs to achieve the same kind of outcome.',
+    purpose: 'Cost-effectiveness analysis compares the cost of different ways to achieve the same measurable result.',
     when: 'When outcomes, such as people housed or months employed, cannot easily be put in dollars.',
     basis: 'Cost per outcome and the added cost for each added outcome compared with the first option.',
     parts: [
@@ -153,7 +153,7 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'next', label: 'What would make an option worth its added cost?', hint: 'Record your decision criteria, uncertainty, effects on different groups and the person who will review them. A lower average cost alone does not select the best option.', multiline: true }
     ] },
   { id: 'toc', name: 'Theory of change', stage: 4, family: 'Program',
-    purpose: 'Spell out how and why a change is expected to happen, and what has to be true along the way.',
+    purpose: 'A theory of change explains why an action is expected to lead to a result and which assumptions connect the two.',
     when: 'Designing or rethinking a program, and before choosing what to measure.',
     basis: 'Backward mapping from the long-term change through preconditions, with stated assumptions.',
     parts: [
@@ -165,7 +165,7 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'indicators', label: 'How you will know each condition has been reached', multiline: true }
     ] },
   { id: 'cfir', name: 'Implementation check (CFIR)', stage: 4, family: 'Program',
-    purpose: 'Understand why a change may succeed or struggle in real settings.',
+    purpose: 'The Consolidated Framework for Implementation Research helps teams examine conditions that help or hinder a change in practice.',
     when: 'Before a rollout, and when results differ across agencies or regions.',
     basis: 'The five domains of the updated Consolidated Framework for Implementation Research (CFIR).',
     parts: [
@@ -178,12 +178,12 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'strategies', label: 'Strategies for the strongest barriers', multiline: true }
     ] },
   { id: 'reaim', name: 'RE-AIM planning', stage: 4, family: 'Program', calc: 'reaim',
-    purpose: 'Plan and judge a program on who it reaches, what it changes and whether it lasts.',
+    purpose: 'RE-AIM looks at reach, effectiveness, adoption, implementation and maintenance. These questions connect who benefits with whether a change lasts.',
     when: 'Planning a rollout or pilot, and reviewing it after launch.',
     basis: 'Reach, Effectiveness, Adoption, Implementation and Maintenance, with an equity question for each.',
     parts: [] },
   { id: 'logic', name: 'Logic model', stage: 5, family: 'Program', calc: 'logic',
-    purpose: 'Show what a program puts in, what it does and what difference it is meant to make.',
+    purpose: 'A logic model connects resources, activities and outputs to the changes people are expected to experience.',
     when: 'Planning, funding requests and setting up an evaluation.',
     basis: 'Inputs, activities, outputs, short-, medium- and long-term outcomes, and impact.',
     parts: [
@@ -192,7 +192,7 @@ export const TOOLS: Tool[] = [
       { type: 'list', key: 'impact', label: 'Impact' }, { type: 'text', key: 'external', label: 'Outside factors that could help or get in the way', multiline: true }
     ] },
   { id: 'rba', name: 'Results-Based Accountability', stage: 5, family: 'Program', calc: 'rba',
-    purpose: 'Connect a population result to program performance, and ask whether anyone is better off.',
+    purpose: 'Results-Based Accountability connects a broader community result to what a service does, how well it does it and whether people are better off.',
     when: 'Setting shared results with partners and reviewing performance.',
     basis: 'Population and performance accountability: how much did we do, how well did we do it, and is anyone better off.',
     parts: [
@@ -206,7 +206,7 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'actions', label: 'What works, and what you will do next', multiline: true }
     ] },
   { id: 'evalfw', name: 'Evaluation planner', stage: 5, family: 'Program', calc: 'evalfw',
-    purpose: 'Choose the kind of evaluation that fits the question and plan it.',
+    purpose: 'An evaluation plan sets out what a team hopes to learn, whose experience matters and what evidence can answer the question.',
     when: 'Before a program starts, at midpoints, and before decisions about continuing or scaling.',
     basis: 'Formative, process, outcome and impact evaluation.',
     parts: [
@@ -218,12 +218,12 @@ export const TOOLS: Tool[] = [
       { type: 'text', key: 'voices', label: 'How people served and community partners shape the evaluation', multiline: true }
     ] },
   { id: 'kpi', name: 'Performance dashboard', stage: 5, family: 'Data', calc: 'kpi',
-    purpose: 'Track key measures against their targets and see which need attention.',
+    purpose: 'A key performance indicator is a measure chosen to track progress toward a specific result. A dashboard makes changes in that measure easier to see.',
     when: 'Ongoing monitoring and regular performance reviews.',
     basis: 'Progress = (current - baseline) / (target - baseline). Labels describe movement, not whether work is on schedule. Set a dated target and expected progress with the people responsible; review context before acting.',
     parts: [{ type: 'rows', key: 'rows', label: 'Measures', columns: [{ key: 'kpi', label: 'Measure' }, { key: 'baseline', label: 'Baseline', type: 'number' }, { key: 'target', label: 'Target', type: 'number' }, { key: 'current', label: 'Current', type: 'number' }, { key: 'period', label: 'Current reporting period' }, { key: 'due', label: 'Target due date' }, { key: 'owner', label: 'Owner (role)' }, { key: 'next', label: 'Next step and review date' }] }] },
   { id: 'trauma', name: 'Trauma-informed evaluation check', stage: 6, family: 'Practice',
-    purpose: 'Make sure gathering and using information does not cause harm.',
+    purpose: 'Trauma-informed evaluation considers how asking for information may affect people and protects their choice over what they share.',
     when: 'Any interview, survey, focus group, case review or listening session.',
     basis: 'The six principles of a trauma-informed approach (SAMHSA), applied to evaluation.',
     parts: [{ type: 'checklist', key: 'principles', label: 'Principles in practice', items: [
@@ -234,7 +234,7 @@ export const TOOLS: Tool[] = [
       ['Empowerment, voice and choice', 'People choose how to take part and can review how their words are used.'],
       ['Cultural, historical and gender issues', 'The work recognizes historical trauma, including government harm to Tribal Nations and communities of color, and responds to culture and gender.']] }] },
   { id: 'cre', name: 'Culturally responsive evaluation check', stage: 6, family: 'Practice',
-    purpose: 'Center the culture and context of the people a program serves throughout an evaluation.',
+    purpose: 'Culturally responsive evaluation involves people in deciding what success means and interpreting findings in their own context.',
     when: 'Designing and carrying out any evaluation or data review.',
     basis: 'The stages of the culturally responsive evaluation framework (Frierson, Hood, Hughes and Thomas).',
     parts: [{ type: 'checklist', key: 'stages', label: 'Stages', items: [

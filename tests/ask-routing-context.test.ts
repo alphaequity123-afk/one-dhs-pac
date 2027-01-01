@@ -35,7 +35,7 @@ describe("Ask's tentative routing signal", () => {
 
   it("keeps Tribal consultation with the offices responsible for it", () => {
     const block = routingContext({ question: "Do we need Tribal consultation before changing the CADI waiver notice?" });
-    expect(block).toContain("Office of Indian Affairs");
+    expect(block).toContain("Office of Indian Policy");
     expect(block).toContain("does not describe a consultation");
   });
 

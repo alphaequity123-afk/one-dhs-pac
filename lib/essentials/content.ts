@@ -45,7 +45,7 @@ export const reference = [
   ["Begin with equity", "/start"],
   ["Understanding into Action", "/understanding-into-action"],
   ["Equity-centered practice", "/equity-centered-practice"],
-  ["Equity Analysis Toolkit", "/learn/equity-toolkit"],
+  ["Equity Analysis Toolkit", "/learn/equity-toolkit/resources"],
   ["Program introduction", "/program-introduction"],
   [
     "DHS Equity Policy",
@@ -78,6 +78,7 @@ type Hub = {
   image: string;
   action: [label: string, href: string];
   group: string;
+  featured?: Card[];
   cards: Card[];
   /** Program areas with their own front door, listed by name under the cards. */
   programs?: [title: string, href: string][];
@@ -120,7 +121,7 @@ const inside: Card = [
 const toolkit: Card = [
   "Equity Analysis Toolkit",
   "Examine who a decision affects and how.",
-  "/learn/equity-toolkit",
+  "/learn/equity-toolkit/resources",
   "plan",
 ];
 const role: Card = [
@@ -164,7 +165,7 @@ export const hubs: Record<View, Hub> = {
     image: "team",
     lead: "A place to learn, practice and act. Find practical ways to bring equity into your work with colleagues and the Minnesotans you serve.",
     action: ["Find help by task", "#tasks"],
-    group: "What’s here for you",
+    group: "Explore by topic",
     cards: [
       ["Your work", "Find practical tools for your role.", paths.work, "plan"],
       [
@@ -268,11 +269,17 @@ export const hubs: Record<View, Hub> = {
     image: "learn",
     lead: "Learning for the work you do. Choose a task, a role or a course to practice a decision you face at work.",
     action: ["Browse all courses", "/learn?browse=all"],
-    group: "Find your next course",
+    group: "Where would you like to start?",
+    featured: [
+      ["Six equity goals", "See how everyday decisions affect access, staff and communities.", "/learn/equity-in-practice/course", "plan"],
+      ["DHS Equity Analysis Toolkit", "Compare options before changing a policy, form or service.", "/learn/equity-toolkit/resources", "team"],
+      ["Minnesota Communities", "Explore community perspectives and prepare for a conversation.", paths.communities + "#directory", "community"],
+      ["Leadership development", "Consider how 16 leadership styles affect staff and the people we serve.", paths.leadership, "lead"],
+      ["Disability in practice", "Make two decisions, see their effects and prepare a follow-up in any of 32 courses.", "/disability-courses/index.html", "team"],
+    ],
     cards: [
       // The owner's narrated slide courses (2026-12-22; lib/courses/slides.ts).
       ["Cultural Humility", "Ask what an experience means to someone, and check your assumptions.", "/learn/cultural-humility", "listen"],
-      ["DHS Equity Analysis Toolkit", "Follow one DHS team through the six steps, then use them yourself.", "/learn/equity-toolkit/course", "team"],
       ["National CLAS Standards", "Follow one ordinary notice, and help it work for the people it is for.", "/learn/clas/course", "meeting"],
       ["Ethnocultural Empathy", "Understand experiences that are not your own, and respond well when a colleague shares one.", "/learn/ethnocultural-empathy", "meeting"],
       role,
@@ -300,10 +307,10 @@ export const hubs: Record<View, Hub> = {
     title: "Leadership",
     section: "One DHS",
     image: "lead",
-    lead: "See how different ways of leading affect your team. Choose a situation to practice or a discussion to lead.",
+    lead: "See how a leadership decision shapes what staff feel able to say and what changes for the people we serve.",
     action: [
-      "Explore leadership styles",
-      "/learn/leadership?full=1#find-a-style",
+      "Watch the leadership introduction",
+      "/learn/leadership?full=1#leadership-overview",
     ],
     group: "Support your team",
     cards: [

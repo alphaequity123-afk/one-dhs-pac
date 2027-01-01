@@ -1,3 +1,4 @@
+import { TeachingNote } from "@/components/teaching-note";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUnit } from "@/lib/unit";
@@ -48,9 +49,10 @@ function ChoiceGroup({ title, description, items }: { title: string; description
 export default function ApplyToolkitPage() {
   if (currentUnit().id !== "dsd") redirect("/learn/equity-toolkit/practice");
   return <div className="shell">
-    <p className="crumbs"><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> › <Link href="/learn/equity-toolkit/goals">Six goals and work plan</Link> › Apply</p>
+    <p className="crumbs"><Link href="/learn/equity-toolkit/resources">Equity Analysis Toolkit</Link> › <Link href="/learn/equity-toolkit/goals">Six goals and work plan</Link> › Apply</p>
     <h1>Apply the toolkit to your work</h1>
     <p className="reading">Choose a DSD area of work or the kind of work you do. Each example helps you use the DHS Equity Analysis Toolkit in a real decision.</p>
+    <TeachingNote subject="equity-lens-and-equity-analysis-of-policy" compact />
     <section aria-labelledby="apply-start">
       <h2 id="apply-start">Find your starting point</h2>
       <ChoiceGroup title="By area of work" description="Choose the part of DSD's work closest to your decision." items={areas} />

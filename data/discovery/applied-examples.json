@@ -1,0 +1,638 @@
+{
+  "privilege-class-and-unearned-advantage": {
+    "meaning": "Unearned advantage is a head start someone gets from how a process works or who they know. It can shape who gets a chance to participate.",
+    "example": "An advisory group reimburses travel a month later. Only members who can pay for an accessible ride up front can attend.",
+    "apply": "Ask what makes participation costly and explore advance arrangements with the people who manage the budget.",
+    "check": "Who could take part after the change?"
+  },
+  "race-and-talking-about-race": {
+    "meaning": "Racism can operate through everyday decisions that distribute opportunity and credibility unevenly by race. Anti-racism involves recognizing and changing those patterns.",
+    "example": "A team repeatedly asks Black applicants for an extra explanation of gaps in disability support records.",
+    "apply": "Compare similar requests against the same criteria. Ask what prompted the extra step and where it could be removed.",
+    "check": "Did the difference in requests and delays narrow?"
+  },
+  "protected-classes-and-civil-rights-law": {
+    "meaning": "A protected class is a characteristic covered by a particular civil rights law. The protections that apply depend on the setting and the decision.",
+    "example": "A job applicant requests a different way to complete a timed task because of a disability.",
+    "apply": "Identify the skill the task measures. Consult the applicable guidance and the people responsible for accommodations before deciding how to proceed.",
+    "check": "Could the applicant demonstrate that skill?"
+  },
+  "intersectionality": {
+    "meaning": "Intersectionality describes how systems of power and barriers overlap in a person’s experience. A single group average can miss that experience.",
+    "example": "A Deaf person who reads Somali receives a translated invitation. The meeting still offers only spoken English.",
+    "apply": "Ask how the person would like to contribute. Consider language, disability and other circumstances together when arranging access.",
+    "check": "Could the person influence the decision in their preferred way?"
+  },
+  "disability-history-and-the-rights-movement": {
+    "meaning": "The disability rights movement brought people with disabilities together to challenge exclusion and claim a voice in decisions about their lives.",
+    "example": "An advisory group has long relied on providers to describe what makes a good home.",
+    "apply": "Trace who shaped the current criteria. Invite people who use services to decide which parts need reconsideration.",
+    "check": "Which priorities came from people choosing where to live?"
+  },
+  "models-of-disability-and-ableism": {
+    "meaning": "Ableism gives an advantage to people whose bodies, communication or ways of thinking fit an assumed norm. Examining the environment can reveal what to change.",
+    "example": "A planning group treats quick spoken answers as evidence of readiness. A member using a communication device rarely finishes before the next item.",
+    "apply": "Share questions ahead of time and agree on how members will signal that they have more to say.",
+    "check": "Whose ideas now appear in decisions?"
+  },
+  "person-centered-practice-and-informed-choice": {
+    "meaning": "Person-centered planning begins with what someone wants for their life. Informed choice means having options they understand and can realistically use.",
+    "example": "A person wants to garden with neighbors on Fridays. The only visit offered is Tuesday.",
+    "apply": "Ask what matters about Friday. Explore alternatives with the person and agree on who will check back.",
+    "check": "Did the person get to plant with neighbors at the time they chose?"
+  },
+  "olmstead-and-integrated-settings": {
+    "meaning": "An integrated setting lets a person live and participate in community life alongside people with and without disabilities, with meaningful choices about everyday routines.",
+    "example": "A person moves closer to a library but the shared ride leaves before the book club starts.",
+    "apply": "Ask which activities the person wants and examine the schedule and support options together.",
+    "check": "Can the person join the book club as often as they wish?"
+  },
+  "equity-equality-and-core-terms": {
+    "meaning": "Equality offers the same opportunity on the same terms. Equity considers what different people need to make use of that opportunity.",
+    "example": "Every applicant receives the same online form. A person who uses a keyboard cannot reach the submit button.",
+    "apply": "Arrange a usable way to apply while the form is repaired. Try the full task with people who use different access methods.",
+    "check": "Can applicants submit and receive confirmation independently?"
+  },
+  "how-systems-and-neutral-rules-create-unequal-outcomes": {
+    "meaning": "A rule can apply to everyone in the same words and still place a greater burden on some people. Structural inequity arises when that pattern is built into how services work.",
+    "example": "A callback window ends before interpreters become available. Some callers repeatedly lose their place.",
+    "apply": "Trace the rule from the caller’s perspective. Explore a way to preserve the original request while arranging language support.",
+    "check": "Did callers who needed interpreters receive help sooner?"
+  },
+  "your-role-in-equity-and-where-to-get-help": {
+    "meaning": "Equity in a staff role means using the decisions within reach and bringing barriers to someone who can change them.",
+    "example": "A staff member notices that appointment letters routinely arrive after the reply date in one area.",
+    "apply": "Document the pattern without personal details, bring it to the notice team and agree on when to check again.",
+    "check": "Did people have time to respond?"
+  },
+  "program-purpose-the-dhs-equity-policy-and-executive-order-23-12": {
+    "meaning": "Equity policy guides how an organization considers who benefits, who faces barriers and whose experience shapes a decision. The current policy explains the formal expectations.",
+    "example": "A team proposes moving renewals online. People who use screen readers have only seen the draft notice.",
+    "apply": "Check the governing text for the decision. Invite people to test the renewal itself while changes are still possible.",
+    "check": "What changed in the renewal process because of their experience?"
+  },
+  "disability-language-and-etiquette": {
+    "meaning": "Respectful disability communication gives the person a direct voice in how they are addressed, described and included.",
+    "example": "At a planning meeting, a question about transportation goes to a support person first.",
+    "apply": "Address the person making the trip, allow time for a response and ask how they want others involved.",
+    "check": "Whose choice shaped the transportation plan?"
+  },
+  "employment-first": {
+    "meaning": "Employment First means exploring paid work in the community as a starting point with people with disabilities. The person’s interests and choices guide the conversation.",
+    "example": "Someone wants a job at a bakery. Available morning support starts after the shift begins.",
+    "apply": "Ask about the work the person wants. Explore the schedule, transportation and support needed to pursue it.",
+    "check": "Could the person pursue the job they chose?"
+  },
+  "specific-disability-communities-non-apparent-deaf-blind-mental-health-": {
+    "meaning": "Access needs can be visible, less apparent or different from day to day. The person can explain what helps with a particular activity.",
+    "example": "A colleague can take part in a short call but loses track of decisions in a long meeting with several speakers.",
+    "apply": "Offer a written agenda and pauses. Ask privately what would help without requesting a diagnosis.",
+    "check": "Could the colleague follow the discussion and contribute?"
+  },
+  "positive-supports-and-reducing-restrictive-practices": {
+    "meaning": "Positive supports help people meet needs, exercise choice and participate by changing conditions around them and building on what works.",
+    "example": "A person leaves a noisy waiting area before appointments. Earlier visits in a quiet room went well.",
+    "apply": "Ask what makes the visit easier and explore a quieter option with the person and support team.",
+    "check": "Did the person feel comfortable enough to take part as planned?"
+  },
+  "rights-of-people-receiving-services": {
+    "meaning": "Service rights protect people’s ability to make choices, raise concerns and seek a response. Specific rights and procedures depend on the service.",
+    "example": "A person wants to question a schedule change but the contact instructions are in a format they cannot read.",
+    "apply": "Find the current rights information, offer it in the preferred format and explain the available support for raising a concern.",
+    "check": "Could the person reach the appropriate contact and understand the response?"
+  },
+  "dignity-of-risk-and-supported-decision-making": {
+    "meaning": "Supported decision-making lets a person choose help while keeping the decision. Dignity of risk recognizes their freedom to weigh benefits and risks in ordinary life.",
+    "example": "A person wants to travel independently. A relative worries about missing the return bus.",
+    "apply": "Ask what the trip means to the person. Explore a trial ride or backup plan if they want one.",
+    "check": "Who made the final choice, and did the agreed support work?"
+  },
+  "culture-and-disability-together": {
+    "meaning": "Culture and disability can shape how a person understands support, family involvement and independence. Only the person can say what matters in this decision.",
+    "example": "A family member offers to discuss all the service options. The person has yet to say how they want to take part.",
+    "apply": "Ask the person how they prefer to communicate, who should join and which decisions they want to discuss privately.",
+    "check": "Does the resulting plan reflect the person’s own priorities?"
+  },
+  "reasonable-accommodation-and-supporting-a-coworker": {
+    "meaning": "A workplace accommodation is an adjustment that addresses a barrier to doing the job or participating at work. Finding a useful adjustment starts with the task.",
+    "example": "A new scheduling tool is difficult to operate with assistive technology.",
+    "apply": "Discuss which step is difficult and explore options through the appropriate accommodation process. Keep personal details private.",
+    "check": "Can the employee now complete the scheduling task?"
+  },
+  "generalizations-stereotypes-and-prejudice": {
+    "meaning": "A generalization describes a possible pattern. A stereotype treats that pattern as true of an individual before hearing from them.",
+    "example": "A colleague assumes that a person will want family members at a planning meeting based on a community brief.",
+    "apply": "Use the reading to prepare an open question about who the person would like to invite.",
+    "check": "Did the person decide who attended?"
+  },
+  "intercultural-development-the-continuum-from-denial-to-adaptation": {
+    "meaning": "Intercultural development involves recognizing differences in perspective and adapting how we work across them. It takes practice to notice what feels familiar to us.",
+    "example": "A facilitator interprets a quiet meeting as agreement. Participants later raise concerns in writing.",
+    "apply": "Compare the two settings and offer more than one way to contribute before a decision closes.",
+    "check": "Which concerns surfaced when the format changed?"
+  },
+  "what-culture-is-and-your-own-cultural-identity": {
+    "meaning": "Culture includes learned ways of making sense of the world. Personal history, community and professional habits all influence what feels familiar.",
+    "example": "A team values direct disagreement. A new member prefers to think through a proposal before responding.",
+    "apply": "Name the team’s usual approach and invite people to describe what helps them contribute.",
+    "check": "Did different perspectives shape the final proposal?"
+  },
+  "the-minnesota-disability-service-system": {
+    "meaning": "Disability services connect a person’s goals with available supports. An approval, a provider match and the first day of service are different points in that experience.",
+    "example": "A person has approval for morning support. Every provider on the list starts too late for the ride to work.",
+    "apply": "Trace the request with the person. Find out where it stalled and who can help explore a workable option.",
+    "check": "Did support arrive in time for the ride?"
+  },
+  "cultural-humility-and-curiosity": {
+    "meaning": "Cultural humility is the practice of examining assumptions and staying open to correction from people about their own lives.",
+    "example": "A planner learns that an appointment described as convenient conflicts with a household’s most important weekly gathering.",
+    "apply": "Acknowledge the assumption. Ask what timing would work and what else the planner may have missed.",
+    "check": "Does the new arrangement fit the person’s week?"
+  },
+  "cultural-value-frameworks-individualism-power-distance-time-and-others": {
+    "meaning": "A cultural framework offers ways to explore how people understand time, authority or relationships. Individual preferences can vary within any community.",
+    "example": "A team treats a supervisor’s opening suggestion as a decision. The supervisor meant it as an invitation to discuss.",
+    "apply": "Clarify what is open and invite views before sharing a preferred option.",
+    "check": "Whose alternatives did the group consider?"
+  },
+  "cultural-intelligence-cq": {
+    "meaning": "Cultural intelligence is the ability to learn about an unfamiliar setting, check your interpretation and adapt your response.",
+    "example": "A service designer’s group workshop draws little discussion. Individual conversations reveal useful suggestions.",
+    "apply": "Ask participants which setting works for them, try another approach and compare what people can contribute.",
+    "check": "What did the second approach bring into the design?"
+  },
+  "intercultural-communication": {
+    "meaning": "Intercultural communication involves checking how words, gestures and expectations are understood across different experiences.",
+    "example": "A person nods during a conversation. One colleague hears agreement and another hears acknowledgment.",
+    "apply": "Pause before recording a decision. Ask what the person would like to happen next in a way that supports their communication preferences.",
+    "check": "Does the written decision match what the person meant?"
+  },
+  "minnesota-communities": {
+    "meaning": "Community context includes histories, relationships and local conditions that shape access. A brief can help staff prepare a question that leaves room for the individual’s own experience.",
+    "example": "A team learns about several ways residents exchange information, then asks local partners which channels reach people who use communication supports.",
+    "apply": "Offer a choice of ways to connect. Ask whose experience is missing and which approach they prefer.",
+    "check": "Who heard about the opportunity in time to participate?"
+  },
+  "conflict-across-cultures": {
+    "meaning": "Conflict across differences can arise when people attach different meanings to the same behavior. Understanding the impact gives a conversation a starting point.",
+    "example": "One colleague sees a quick interruption as enthusiasm. Another repeatedly loses the chance to finish an idea.",
+    "apply": "Describe the interruption, ask about its effect and agree on a way to make room for a full response.",
+    "check": "Did both colleagues have space to finish their ideas at the next meeting?"
+  },
+  "immigration-acculturation-and-identity-across-cultures": {
+    "meaning": "Acculturation describes how people adapt to a new cultural setting while maintaining or reshaping connections to other communities. Experiences vary even within a family.",
+    "example": "Someone who speaks English at work prefers another language for a conversation about long-term supports.",
+    "apply": "Ask about language and format for this decision. Offer appropriate language assistance and confirm who the person wants involved.",
+    "check": "Could the person compare the options in a way that felt comfortable?"
+  },
+  "language-access-interpreters-and-translation": {
+    "meaning": "Language access means being able to understand and participate in a preferred language. Interpretation supports live communication. Translation supports written material.",
+    "example": "Someone schedules an appointment in English and asks for an interpreter to discuss service choices. The draft plan also needs an accessible format.",
+    "apply": "Confirm language and communication preferences for each part of the conversation and arrange the appropriate support.",
+    "check": "Could the person ask questions and review the plan before deciding?"
+  },
+  "linguistic-and-accent-bias": {
+    "meaning": "Accent bias occurs when listeners use a person’s speech patterns to judge skill or credibility beyond what the evidence supports.",
+    "example": "A reviewer describes a clear answer as less convincing because its delivery sounds unfamiliar.",
+    "apply": "Return to what the speaker explained. Compare the evidence with the same criteria used for other speakers.",
+    "check": "Did the assessment reflect the substance of the answer?"
+  },
+  "plain-language": {
+    "meaning": "Plain language helps readers find what they need, understand it and use it. The test is whether a person can take the intended next step.",
+    "example": "A renewal letter lists policy details first. The reader still needs to know where to send a pay stub by Friday.",
+    "apply": "Put the document, destination and deadline together. Invite someone to try the instructions with a sample document.",
+    "check": "Could the reader send it and tell that it arrived?"
+  },
+  "accessible-documents-and-digital-accessibility": {
+    "meaning": "Digital accessibility means people can use information and complete tasks with different senses, devices and ways of navigating.",
+    "example": "A screen reader announces every field on a renewal form, but the confirmation appears only as a color change.",
+    "apply": "Try the full submission with a keyboard and screen reader. Provide a clear confirmation in text and make the update available to assistive technology.",
+    "check": "Can the person tell the renewal arrived without asking for help?"
+  },
+  "accessible-everyday-communication": {
+    "meaning": "Accessible communication lets people receive information and respond in a way they can use. Both directions matter.",
+    "example": "A person receives an accessible appointment reminder, then finds that changes can only be made by phone.",
+    "apply": "Ask how the person would like to respond. Test that route all the way to a confirmed appointment.",
+    "check": "Could the person make and confirm the change?"
+  },
+  "what-an-inclusive-team-culture-is": {
+    "meaning": "An inclusive team culture is built through everyday habits that give colleagues meaningful opportunities to contribute and influence decisions.",
+    "example": "A project team settles questions after the formal meeting when several colleagues are already back on calls.",
+    "apply": "Bring open decisions into a shared space and leave time for responses across schedules.",
+    "check": "Which ideas from people outside the informal conversation shaped the result?"
+  },
+  "belonging": {
+    "meaning": "Belonging means being able to participate as yourself and knowing that your contribution matters.",
+    "example": "A colleague who relies on captions is invited to a team event. The informal planning conversation happens in a room without captions.",
+    "apply": "Ask how the colleague prefers to participate and make the planning conversation accessible too.",
+    "check": "Could the colleague help shape the event?"
+  },
+  "trust-and-psychological-safety": {
+    "meaning": "Psychological safety is the confidence that raising a concern or admitting uncertainty will be met with a fair hearing.",
+    "example": "A staff member points out that a referral list includes providers who no longer take new requests.",
+    "apply": "Thank the person, verify the pattern and share what the team changed as a result.",
+    "check": "Do people feel able to flag the next problem early?"
+  },
+  "accessible-meetings-and-events": {
+    "meaning": "An accessible meeting gives people ways to prepare, contribute and follow the decision in formats they can use.",
+    "example": "An advisory group shares a chart on screen. A participant using a screen reader receives the file after the vote.",
+    "apply": "Share an accessible version early, describe the key comparison aloud and allow time to respond before deciding.",
+    "check": "Could the participant influence the decision while it was open?"
+  },
+  "microaggressions-and-how-to-respond": {
+    "meaning": "A microaggression is an everyday comment or action that can communicate a demeaning assumption about someone’s identity. Repetition can compound the harm.",
+    "example": "A presenter is repeatedly described as surprisingly articulate. The conversation shifts from their findings to expectations about their background.",
+    "apply": "Name the assumption in the comment and return attention to the contribution. Offer support privately and respect the person’s preferences.",
+    "check": "Did the group engage with the presenter’s work, and did the pattern change?"
+  },
+  "bias-in-everyday-decisions": {
+    "meaning": "Bias is a pattern in how we weigh information that can favor some people over others even when the stated criteria are the same.",
+    "example": "Two similar requests arrive. One is marked urgent because the reviewer knows the referring provider.",
+    "apply": "Compare both requests against the same evidence of need. Look for differences by referral source and community where privacy allows.",
+    "check": "Did comparable requests get comparable attention?"
+  },
+  "respectful-workplace-harassment-and-retaliation": {
+    "meaning": "Workplace respect includes being able to raise a concern without losing opportunities for doing so. Retaliation concerns deserve careful attention to what changed and why.",
+    "example": "Someone loses a visible assignment after raising an access concern. The timing prompts questions about the decision.",
+    "apply": "Review the stated reasons and current reporting options with the appropriate support. Protect privacy and avoid presuming a legal conclusion.",
+    "check": "Was the concern heard, and was access to assignments reviewed fairly?"
+  },
+  "harm-apology-and-repair": {
+    "meaning": "Repairing harm means acknowledging the effect of a decision, agreeing on a concrete change and following through.",
+    "example": "A meeting ends before a participant using a communication device can respond. The group records consensus.",
+    "apply": "Acknowledge the missed contribution. Invite a response, revisit the decision if it is still open and explain what can change.",
+    "check": "Was the person’s contribution reflected in the record and the next discussion?"
+  },
+  "allyship": {
+    "meaning": "Allyship means using an opportunity or influence to support another person’s participation while respecting their choices.",
+    "example": "A colleague’s proposal receives attention only when someone else repeats it.",
+    "apply": "Credit the original contributor and offer them the chance to develop the idea in their own words.",
+    "check": "Did the person receive credit and a say in the next decision?"
+  },
+  "religious-and-cultural-observance": {
+    "meaning": "An observance can affect availability, travel or participation in ways that vary from person to person. Calendar information can prompt a conversation about timing.",
+    "example": "An outreach team considers a community event on the same day as an observance. Local partners describe different needs.",
+    "apply": "Ask about workable dates and ways to participate without asking anyone to explain personal beliefs.",
+    "check": "Did people who wanted to contribute have a workable option?"
+  },
+  "inclusive-language-pronouns-and-lgbtq-inclusion": {
+    "meaning": "Inclusive language makes room for people to describe themselves and their relationships in their own words.",
+    "example": "A service form asks for a husband or wife when the team needs to know whom the person wants contacted.",
+    "apply": "Ask for the contact the person chooses and use their preferred terms. Keep information relevant to the purpose of the form.",
+    "check": "Could the person name the right contact without disclosing unrelated details?"
+  },
+  "inclusive-meetings-and-shared-decisions": {
+    "meaning": "Shared decision-making makes clear which choices participants can influence, who decides and how input will be used.",
+    "example": "An advisory panel is asked to choose a meeting date after the schedule has already been sent.",
+    "apply": "Identify a decision that remains open, explain the constraints and invite input while alternatives are possible.",
+    "check": "Can participants see how their input affected the choice?"
+  },
+  "feedback-across-difference": {
+    "meaning": "Useful feedback connects a specific observation with its effect and leaves space for the other person’s perspective.",
+    "example": "A reviewer calls a colleague’s communication style unprofessional without showing what made the message hard to use.",
+    "apply": "Point to the sentence that left the deadline unclear, ask what was intended and try a revision together.",
+    "check": "Can the next reader find the deadline?"
+  },
+  "forming-teams-and-sharing-work-fairly": {
+    "meaning": "Fair distribution of work considers who carries routine tasks and who gains experience, recognition and influence.",
+    "example": "One bilingual colleague handles most informal language requests and keeps missing project assignments.",
+    "apply": "Review workloads and access to development opportunities. Arrange appropriate language support and discuss preferences before reallocating work.",
+    "check": "Did colleagues gain time for the opportunities they wanted?"
+  },
+  "hybrid-and-remote-work": {
+    "meaning": "Hybrid access means being able to contribute whether working on site or remotely. Decisions made outside the meeting can change who has influence.",
+    "example": "A remote participant shares a concern in chat. People in the room vote before anyone reads it.",
+    "apply": "Include a pause to review written input and make the decision record available in an accessible format.",
+    "check": "Was the concern considered before the decision closed?"
+  },
+  "everyday-team-communication": {
+    "meaning": "Clear team communication creates a shared understanding of what happened, what is needed and who will follow up.",
+    "example": "Two colleagues each believe the other has confirmed a person’s preferred appointment time.",
+    "apply": "Describe the missed handoff without guessing intent. Agree on who will call and where the result belongs.",
+    "check": "Did the person receive a clear confirmation?"
+  },
+  "working-across-units-and-agencies": {
+    "meaning": "A handoff transfers responsibility for a next step. A complete handoff gives the receiving team what it needs and lets the person know what to expect.",
+    "example": "One unit forwards a support request and closes it. The receiving unit is waiting for clarification.",
+    "apply": "Agree on who will confirm receipt, resolve the open question and update the person in their preferred format.",
+    "check": "Did the support reach the person?"
+  },
+  "wellbeing-and-sustainable-workloads": {
+    "meaning": "A sustainable workload leaves people enough time, support and recovery to do careful work consistently.",
+    "example": "A queue gets shorter when staff skip follow-up calls. More people then call back because their questions remain open.",
+    "apply": "Review both the queue and repeat contacts. Ask the team which work needs protected time and what could be simplified.",
+    "check": "Did more people get a useful answer without increasing pressure on staff?"
+  },
+  "trauma-informed-practice": {
+    "meaning": "Trauma-informed practice considers how past harm can affect trust and gives people meaningful choice, predictability and control in the present.",
+    "example": "Someone is asked to repeat a difficult history at each handoff.",
+    "apply": "Explain why information is needed and what choices the person has. Check what can appropriately be reused before asking again.",
+    "check": "Could the person move forward with fewer unwanted repetitions?"
+  },
+  "employee-resource-groups": {
+    "meaning": "Employee resource groups are voluntary spaces for connection, learning and shared interests. Members decide how they want to contribute.",
+    "example": "A team wants a staff group to approve a public message on behalf of a whole community.",
+    "apply": "Invite specific feedback, clarify the limits of the request and seek input from people who will use the message.",
+    "check": "Did contributors have a choice and hear what changed?"
+  },
+  "hiring-and-selection": {
+    "meaning": "Inclusive hiring gives applicants a fair chance to demonstrate the skills a job requires. Outreach, the application and the assessment all affect who reaches a decision.",
+    "example": "A timed writing exercise rewards typing speed for a role that mainly requires careful analysis.",
+    "apply": "Identify the skill being assessed, explain accommodation options and use consistent criteria to review the work.",
+    "check": "Who reached the next stage, and what evidence supported each decision?"
+  },
+  "onboarding": {
+    "meaning": "Onboarding helps someone learn how work gets done, where to find support and how to contribute from the start.",
+    "example": "A new employee receives a folder of scanned instructions that their screen reader cannot read.",
+    "apply": "Provide accessible materials and offer a walkthrough of a real task with a colleague. Ask which parts still need explanation.",
+    "check": "Can the person complete the task and find help independently?"
+  },
+  "performance-assignments-and-promotion": {
+    "meaning": "Fair advancement depends on how people gain experience, receive feedback and demonstrate readiness for new responsibilities.",
+    "example": "The same people are invited to lead projects because they already have leadership experience.",
+    "apply": "Share the criteria and invite interest across shifts. Offer support for someone leading a project for the first time.",
+    "check": "Who gained experience that counts toward advancement?"
+  },
+  "mentoring-career-growth-and-coaching": {
+    "meaning": "Mentoring shares knowledge and advice. Sponsorship uses influence to open a specific opportunity that aligns with the person’s goals.",
+    "example": "A colleague receives advice about project leadership but hears about each opening after the selection.",
+    "apply": "Ask which experience the colleague wants. Make openings visible and offer an introduction with their permission.",
+    "check": "Was the person able to pursue an opportunity they wanted?"
+  },
+  "retention-age-and-the-employee-life-cycle": {
+    "meaning": "Retention concerns what helps people stay and grow at work. Circumstances and ambitions can change at any career stage.",
+    "example": "A manager assumes a long-serving employee has little interest in a new training opportunity.",
+    "apply": "Share the invitation widely and ask about development goals and access needs without relying on age or tenure.",
+    "check": "Who took part and found a reason to keep developing here?"
+  },
+  "leading-multicultural-and-multilingual-teams": {
+    "meaning": "Leading across cultures and languages means making the expectations behind a decision clear and adapting how people can participate.",
+    "example": "A multilingual team receives an unfamiliar acronym and a request for immediate agreement.",
+    "apply": "Explain the proposal in familiar language, allow time to review it and invite questions in more than one format.",
+    "check": "Could each team member identify what was decided and what remains open?"
+  },
+  "equity-lens-and-equity-analysis-of-policy": {
+    "meaning": "Equity analysis examines how a proposed decision may distribute benefits and burdens across people and communities. It brings evidence and lived experience into the choice between options.",
+    "example": "A policy team proposes online-only renewals. Completion data omit people who could never start the form.",
+    "apply": "Compare the options with people who use different languages, devices and access supports. Identify a barrier the proposal can still address.",
+    "check": "Who could complete the renewal after the change, and who still needed help?"
+  },
+  "budget-rates-grants-and-contracts": {
+    "meaning": "Resource allocation is how funding decisions shape what is available, where and to whom. A rate or contract can change which providers can participate.",
+    "example": "A uniform payment covers a short trip in town. Providers say longer trips leave too little time for visits in rural areas.",
+    "apply": "Compare actual travel demands and provider availability with people’s accounts of missed visits. Examine options with the responsible team.",
+    "check": "Did people in places with fewer options receive the support they chose?"
+  },
+  "fair-oversight-and-program-integrity": {
+    "meaning": "Fair oversight uses evidence to protect public resources while considering the burden and consequences of a review.",
+    "example": "A documentation alert is triggered by a submission format used by several small providers.",
+    "apply": "Check the format issue before drawing conclusions. Compare how often similar alerts are resolved without findings and who experiences delays.",
+    "check": "Did the review address the risk while preserving timely access?"
+  },
+  "designing-programs-services-and-training": {
+    "meaning": "Inclusive design involves people who will use a service in shaping and testing it while changes are possible.",
+    "example": "A new orientation works on a desktop. People using phones cannot reach the final step.",
+    "apply": "Invite people with different devices and access needs to try the whole task. Revise the point where they lose their place.",
+    "check": "Can people reach the result in the settings where they use the service?"
+  },
+  "equity-data-disparities-and-measurement": {
+    "meaning": "A disparity is a measurable difference in outcomes between groups. Comparable starting points help show the size of a gap. People’s experiences help explain it.",
+    "example": "Of 48 people approved in each of two communities, 36 started support in one and 24 in the other. The start rates are 75% and 50%.",
+    "apply": "Compare the same period and groups. Ask people still waiting what happened after approval. Explore differences across disability, race and location where privacy allows.",
+    "check": "Did waits fall for the people facing the longest delays?"
+  },
+  "leading-equity-commitment-modeling-and-accountability": {
+    "meaning": "Equity leadership means taking responsibility for how a decision affects people and making it possible to revisit the result.",
+    "example": "A team reports that every notice was sent. People who use audio formats say the notice arrived too late to act.",
+    "apply": "Agree on who will review delivery times and bring the results back to people affected. Make room for a change in approach.",
+    "check": "Which recipients had enough time to act after the change?"
+  },
+  "building-a-learning-culture": {
+    "meaning": "A learning culture gives people opportunities to try a skill, receive useful feedback and adapt what they do next.",
+    "example": "Staff attend a session on accessible documents. The next public notice still uses an unreadable scanned attachment.",
+    "apply": "Work together on a sample notice and ask someone to navigate it with assistive technology. Share the revision for the next notice.",
+    "check": "Can readers find the next step on a new notice?"
+  },
+  "leading-change-and-responding-to-resistance": {
+    "meaning": "Leading change involves understanding what a proposed change asks of people, addressing barriers and learning from early results.",
+    "example": "A new referral process combines two steps. Partner agencies report that requests disappear between teams.",
+    "apply": "Invite accounts of where the change breaks down and test a handoff with a clear owner and confirmation.",
+    "check": "Do people receive a timely response across both teams?"
+  },
+  "community-engagement-and-designing-with-people": {
+    "meaning": "Community engagement gives people who are affected a meaningful opportunity to shape decisions. It includes explaining what is open and what happened to their input.",
+    "example": "An advisory group is considering new appointment hours. Someone using a communication device is still composing a response when discussion moves on.",
+    "apply": "Share options in advance, allow time for different ways of responding and explain how the suggestions shaped the schedule.",
+    "check": "Did the people who raised the barrier gain a time they could use?"
+  },
+  "partnership-with-counties-providers-and-other-agencies": {
+    "meaning": "Partnership means agreeing on a shared result and on who will act when work crosses organizations.",
+    "example": "A county sends a referral. The provider expects a separate confirmation, and the person receives no start date.",
+    "apply": "Agree on who confirms the handoff, who contacts the person and what happens if the first provider is unavailable.",
+    "check": "Did the person receive the support, and did both partners learn where a delay occurred?"
+  },
+  "self-direction": {
+    "meaning": "Self-direction means having a real say in how support is arranged. Independent living includes choosing when, where and from whom to get help.",
+    "example": "A person wants support before the bus to work. A proposed schedule fits the provider’s route but starts after the bus leaves.",
+    "apply": "Invite the person to describe the morning they want. Explore available alternatives and agree on who will follow up if the first plan falls through.",
+    "check": "Did the person choose the arrangement and get to work when they planned?"
+  },
+  "accessible-purchasing": {
+    "meaning": "Inclusive procurement considers who has a fair chance to compete for a contract and who can use what is purchased. Both shape access to opportunity.",
+    "example": "A disability-owned firm learns about a bid too late. In a demonstration, a person using a screen reader can open the service but cannot confirm an appointment.",
+    "apply": "With procurement partners, review outreach, timing and the submission process. Include disability-owned businesses in outreach and ask bidders to demonstrate the whole task.",
+    "check": "Who could submit a bid, and could people use the service independently?"
+  },
+  "hcbs": {
+    "meaning": "Home and community-based services, often called HCBS, support people with everyday life at home and in their communities. The person’s priorities give those supports a purpose.",
+    "example": "An approved evening visit ends before a person gets back from choir practice.",
+    "apply": "Ask what the person wants to keep doing. Explore timing and support options with the people responsible for the plan.",
+    "check": "Could the person keep singing with the group and get the support they chose?"
+  },
+  "easy-read": {
+    "meaning": "Easy Read pairs familiar words and short ideas with images that help readers understand the meaning. People differ in which formats work for them.",
+    "example": "A person receives a page of symbols about renewing support. The symbol for the deadline looks like a meeting date.",
+    "apply": "Ask which format is useful. Try a version that puts one action beside an image and names when it is due.",
+    "check": "Can the person explain the next step in their preferred way?"
+  },
+  "clas": {
+    "meaning": "The National Culturally and Linguistically Appropriate Services Standards, often called CLAS, guide organizations in making services responsive to people’s cultures, languages and communication needs.",
+    "example": "A person uses an interpreter to choose a service. The confirmation comes in a language and format they cannot use.",
+    "apply": "Trace the steps from first contact through follow-up. Ask what language, format and communication support would help at each point.",
+    "check": "Could the person review and change the arrangement if needed?"
+  },
+  "tribal": {
+    "meaning": "Tribal sovereignty is the inherent authority of Tribal Nations to govern themselves. A government-to-government relationship is distinct from an individual’s participation in a public meeting.",
+    "example": "A team receives useful comments from individual participants and wonders what the Nation has decided.",
+    "apply": "Keep individual comments in context. Consult the responsible Tribal relations office and current guidance for the appropriate government-to-government process.",
+    "check": "Whose views are documented, and which questions still belong with the Nation?"
+  },
+  "evidence": {
+    "meaning": "Evidence is information that helps answer a specific question. The people included, the measures used and the setting affect what a finding can tell us.",
+    "example": "A study reports a smooth intake experience for people who completed a form. Those who stopped midway were never asked.",
+    "apply": "Identify who contributed and whose experience may differ locally. Compare the finding with what people say about a similar decision here.",
+    "check": "What can the evidence support, and what would change the decision?"
+  },
+  "logic": {
+    "meaning": "A logic model links the resources and work a team contributes to what it produces and the change people should experience.",
+    "example": "A team funds evening interpreters and offers more appointments. The number of appointments offered is an output. People being able to make informed choices is an outcome.",
+    "apply": "Trace one activity to a result the person values. Ask how to check that result and whose experience the measure might miss.",
+    "check": "Did people have the information and support to make the decision they wanted?"
+  },
+  "referral": {
+    "meaning": "A useful referral connects someone with a service that fits their priorities. A listing is a starting point for checking availability, access and fit.",
+    "example": "A listed provider offers the right service but cannot provide it at the time a person needs to leave for work.",
+    "apply": "Check the current service area, communication options and availability with the organization. Ask the person whether the option fits before making a connection.",
+    "check": "Did the person reach a useful contact and get a workable next step?"
+  },
+  "community-reading": {
+    "meaning": "A community brief offers historical and local context for a conversation. People within a community have different experiences and preferences.",
+    "example": "A reader learns about a community network and wonders whether it would be a useful place to share accessible information about services.",
+    "apply": "Ask local partners who uses the network and who may be missed. Offer people a choice of ways to hear about and discuss services.",
+    "check": "Did people who wanted to participate get information they could use in time?"
+  },
+  "reading": {
+    "meaning": "A reading offers a perspective to examine alongside the experiences of people affected by a decision. Its setting matters when applying an idea elsewhere.",
+    "example": "A team finds a useful idea in a reading. A colleague asks whether the author heard from people who use communication supports.",
+    "apply": "Choose a claim, trace what supports it and ask whose experience might change its meaning in your setting.",
+    "check": "Which assumption would you check before acting on the idea?"
+  },
+  "policy": {
+    "meaning": "Policy guidance connects a person’s question to the rules, options and responsibilities that apply in a particular situation. The current official text is the authority for a decision.",
+    "example": "A person wants to know whether a proposed change to support hours affects an existing plan.",
+    "apply": "Check the relevant program, dates and conditions in the official source. Explain what is clear in the person’s preferred format and identify who can resolve what is still open.",
+    "check": "Could the person tell what applies to them and how to follow up?"
+  },
+  "racism": {
+    "meaning": "Racism can shape whose needs are believed and whose access is delayed. Anti-racism means identifying racial inequity and changing the decisions and conditions that sustain it.",
+    "example": "A service team finds more requests from one racial group returned for extra documentation, even when initial records appear comparable.",
+    "apply": "Examine the criteria and whose judgment is accepted. Review the pattern with the people affected and test a change where extra steps lack a clear basis.",
+    "check": "Did delays and unnecessary requests decline for the people affected?"
+  },
+  "communication-support": {
+    "meaning": "Communication support helps a person understand, express a choice and be heard. Language services and disability accommodations can be needed at the same time.",
+    "example": "A person uses a communication device and requests an interpreter. The meeting allows time for interpretation but moves on before the person finishes composing a reply.",
+    "apply": "Ask the person which supports they want and how to signal that they are still responding. Plan time for both processes.",
+    "check": "Did the person’s own answer shape the decision?"
+  },
+  "mnchoices": {
+    "meaning": "MnCHOICES is a Minnesota assessment and support planning system. The conversation helps identify what matters to the person and what assistance they may need.",
+    "example": "A person is describing a new work schedule when it is almost time for their ride.",
+    "apply": "Ask which topic is most important to finish together and arrange a way to return to outstanding questions.",
+    "check": "Does the person recognize the goals and circumstances reflected in the plan?"
+  },
+  "connect-700": {
+    "meaning": "Connect 700 is a Minnesota state hiring program that gives eligible applicants with disabilities a way to demonstrate their skills through an on-the-job trial.",
+    "example": "A hiring team can describe the job in detail but has yet to decide which work samples would show what success looks like.",
+    "apply": "Review current program guidance with the hiring partner. Identify essential tasks and discuss accessible ways to demonstrate them.",
+    "check": "Could the applicant show the relevant skills under the agreed conditions?"
+  },
+  "assertive": {
+    "meaning": "Assertive communication is a way to state a concern and make a specific request while leaving space for another perspective.",
+    "example": "A referral arrives without the communication format a person requested. Two teams are unsure who will confirm it.",
+    "apply": "Describe the missing information and its effect. Ask who can confirm the preference with the person before the next contact.",
+    "check": "Did the person receive the information in the format they chose?"
+  },
+  "disaggregation": {
+    "meaning": "Disaggregating data means looking at group results separately to see what an overall figure might hide.",
+    "example": "The average wait falls after a scheduling change. Waits in rural areas rise for people who need language assistance.",
+    "apply": "Compare the same measure over the same period and protect small groups from identification. Ask about the experience behind the pattern.",
+    "check": "Whose wait changed and whose experience is still missing?"
+  },
+  "plan": {
+    "meaning": "An action plan connects a specific change to someone who can carry it forward and a way to see whether it helped.",
+    "example": "A team revises a letter and records the rewrite as complete. People still call to ask where to send a document.",
+    "apply": "Name a person responsible for testing the revised instructions, a point to check back and a way to hear from people who use them.",
+    "check": "Can readers send the document and confirm it reached the right place?"
+  },
+  "review": {
+    "meaning": "A progress review connects the work completed with evidence about how people experienced it and what remains unresolved.",
+    "example": "A team reports that it translated a form. People using screen readers say the translated file still needs a usable reading order.",
+    "apply": "Separate the activity from the result. Share an aggregate finding, a remaining barrier and the next change to check without identifying anyone.",
+    "check": "Could people use the form in their preferred language and format?"
+  },
+  "facilitation": {
+    "meaning": "Facilitation helps a group hear different perspectives, clarify choices and decide what to carry forward.",
+    "example": "A few quick responses fill the discussion before someone using a communication device has time to join.",
+    "apply": "Share the question early, offer several ways to respond and pause before summarizing. Invite corrections to the summary.",
+    "check": "Whose contribution changed what the group decided?"
+  },
+  "skill": {
+    "meaning": "Professional learning builds the ability to use an idea in a real situation. The change in practice shows what the learning made possible.",
+    "example": "A colleague can explain informed choice but finds it difficult to discuss limited options without steering the answer.",
+    "apply": "Try one opening question with a colleague. Ask how much room it leaves for the person’s own priorities, then revise it.",
+    "check": "Did the next conversation give the person more room to choose?"
+  },
+  "leadership-style": {
+    "meaning": "A leadership style is a pattern in how someone shares information, makes decisions and supports others. Different situations can call for different approaches.",
+    "example": "A team needs an immediate response to a missed visit and a longer discussion about why visits keep falling through.",
+    "apply": "Compare what the approach offers in each situation. Decide where to give direction and where to make room for staff and service users to shape the response.",
+    "check": "Was the immediate need addressed, and who influenced the longer-term change?"
+  },
+  "service-design": {
+    "meaning": "Accessible service design looks at the entire experience of getting support, including the steps between organizations.",
+    "example": "A renewal is easy to start online. A required attachment can only be submitted in person during work hours.",
+    "apply": "Walk through every step with people who use different languages and access methods. Ask where the next step became difficult and what would make it workable.",
+    "check": "Did more people reach the result they wanted?"
+  },
+  "word-documents": {
+    "meaning": "Word documents are easier to use when their headings, lists and links describe the structure a reader needs to follow.",
+    "example": "In a renewal notice, the deadline is in bold. A person who navigates by headings has to read the entire document to find it.",
+    "apply": "Give the deadline and the response options descriptive headings. Try moving between them with the keyboard in each language offered.",
+    "check": "Can a reader find what to send, when it is due and how to ask for help?"
+  },
+  "slide-order": {
+    "meaning": "Reading order is the sequence in which assistive technology presents the elements of a slide.",
+    "example": "A slide compares two support options. A screen reader announces both costs before naming either option.",
+    "apply": "Review the reading order. Group each option with its cost and describe the comparison aloud during the meeting.",
+    "check": "Can a participant match each option to its cost and take part in the decision?"
+  },
+  "accessible-spreadsheets": {
+    "meaning": "An accessible workbook keeps each value connected to its label, unit and meaning as someone moves through the table.",
+    "example": "A service report has a blank cell for a language group. A reviewer reads it as zero people waiting, although the count has yet to be reported.",
+    "apply": "Give the table clear headers and explain missing or suppressed counts in a key. Check the screen reader output with sample data.",
+    "check": "Can a reviewer distinguish zero, missing and withheld counts before comparing groups?"
+  },
+  "accessible-pdf-forms": {
+    "meaning": "An accessible PDF form connects each field to its label, instructions and place in the reading order.",
+    "example": "The accessible ride request form looks complete. When someone tabs through it, the pickup time field is announced only as “edit.”",
+    "apply": "Label the field in the source, check the exported PDF and try the full request using a keyboard and a screen reader.",
+    "check": "Can a rider identify the pickup time, correct an entry and find the next step?"
+  },
+  "captioned-media": {
+    "meaning": "Accessible media makes essential information available to people who cannot see the picture, hear the sound or use a mouse.",
+    "example": "In a service walkthrough, the narrator says “choose this one” while a pointer moves to the interpreter request button.",
+    "apply": "Name the button aloud. Check the captions and transcript against the final recording, then try the player with a keyboard.",
+    "check": "Can someone find the interpreter option with the sound off or without seeing the pointer?"
+  },
+  "teams-participation": {
+    "meaning": "Access in Teams means being able to follow the conversation, use the material and contribute to the decision.",
+    "example": "Live captions help a Deaf colleague follow a discussion, but a revised schedule is visible only in a screen share.",
+    "apply": "Share an accessible copy, describe what changed and leave room for input in the channel the colleague prefers.",
+    "check": "Could the colleague examine the revision and influence the decision before the meeting ended?"
+  },
+  "event-access": {
+    "meaning": "Event access covers the whole experience, from the invitation through the chance to shape what happens next.",
+    "example": "An accessible room is available, but a small group activity moves to a space a wheelchair user cannot enter.",
+    "apply": "Check each activity space and ask about participation needs in advance. If access changes, bring the group back together in a usable space.",
+    "check": "Could everyone join the discussion and help shape the group’s recommendation?"
+  },
+  "hybrid-opportunities": {
+    "meaning": "Proximity bias occurs when physical visibility influences whose contributions receive recognition or lead to opportunities.",
+    "example": "A stretch assignment goes to someone who joined an office conversation. A colleague who works remotely as an accommodation never heard about it.",
+    "apply": "Share the opportunity through a channel the whole team can use. Explain the selection criteria and invite interest without asking anyone to disclose a disability.",
+    "check": "Over time, who hears about opportunities, who applies and who gets selected?"
+  },
+  "values-in-decisions": {
+    "meaning": "A team value guides a decision when it changes how people compare the available options.",
+    "example": "A team values speed and choice. The earliest support slot conflicts with the person’s work schedule.",
+    "apply": "Compare start dates with the times the person can use. Ask which option supports the commitments they want to keep.",
+    "check": "Did the person receive support at a time that worked for them?"
+  },
+  "regional-context": {
+    "meaning": "A regional framework summarizes patterns in a group. An individual’s preferences can differ from that pattern.",
+    "example": "A staff member expects a family to speak for someone because a regional study describes shared decision-making.",
+    "apply": "Ask the person who they want involved, how they prefer to communicate and which decisions they want to discuss privately.",
+    "check": "Did the person choose who took part and how their views were shared?"
+  }
+}

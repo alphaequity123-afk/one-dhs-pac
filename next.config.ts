@@ -20,6 +20,8 @@ function buildCommit(): string {
 }
 
 const nextConfig: NextConfig = {
+  // Keep the development badge off the player controls in the local review pane.
+  ...(process.env.PAC_LOCAL_PGLITE === "1" ? { devIndicators: false as const } : {}),
   output: "standalone",
   experimental: { proxyTimeout: 300_000 },
   poweredByHeader: false,
@@ -37,6 +39,10 @@ const nextConfig: NextConfig = {
   // The Word, Excel, PowerPoint and PDF exporters load from node_modules at run time instead of being bundled.
   serverExternalPackages: ["docx", "exceljs", "pptxgenjs", "jszip", "pdfkit", "pdfjs-dist"],
   outputFileTracingIncludes: {
+    "/library": ["./data/search/staff-index.json.gz","./data/search/asset-index.json.gz"],
+    "/library/asset/*": ["./data/search/asset-links.json"],
+    "/api/ask*": ["./data/search/staff-index.json.gz","./data/search/asset-index.json.gz"],
+    "/api/search": ["./data/search/staff-index.json.gz","./data/search/asset-index.json.gz"],
     // Ask reads attached PDFs with pdf.js, which loads its worker file at run time.
     "/api/ask-attachment": ["./node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"],
     "/api/downloads/r/[slug]": ["./node_modules/pdfjs-dist/standard_fonts/LiberationSans-*.ttf", "./node_modules/pdfjs-dist/standard_fonts/LICENSE_LIBERATION"],
