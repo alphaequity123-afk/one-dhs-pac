@@ -57,6 +57,68 @@ describe("dates of sources are removed", () => {
   ])("source label: %s", (text, expected) => expect(withoutSourceDate(text)).toBe(expected));
 });
 
+// Found by reading the running pages: forms the first version of the rule missed.
+describe("dates of sources in library records are removed", () => {
+  it.each([
+    ["Multicultural, not specific to Karen people.\n2026-10-30\n\nSahan Journal", "Multicultural, not specific to Karen people.\n\nSahan Journal"],
+    ["A for-profit company with a nonprofit fiscal sponsor.\n2026-10-30", "A for-profit company with a nonprofit fiscal sponsor."],
+    ["Federal policy from Washington. 2026-10-30 Punch", "Federal policy from Washington. Punch"],
+    ["Subminimum wage data report available, 2025-06-03. https://www.dhs.state.mn.us", "Subminimum wage data report available. https://www.dhs.state.mn.us"],
+    ["directory (Independent Living Research Utilization), 2026-11-05. https://www.ilru.org", "directory (Independent Living Research Utilization). https://www.ilru.org"],
+    ["everyone else.\nEffective: 2017-03-27.\nLast updated: 2017-05.\nSource: Person-Centered", "everyone else.\nEffective: 2017-03-27.\nSource: Person-Centered"],
+    ["more often than needed.\nEffective: 2025-12.\nLast updated: 2025-12.\nSource: 2025 MnCHOICES", "more often than needed.\nSource: 2025 MnCHOICES"],
+    ["supervisor evaluations. File metadata dated 2011; historical. (https://seattle.gov", "supervisor evaluations. Historical. (https://seattle.gov"],
+    ["goals and timetables are set. Published 2009; read with current statutes", "goals and timetables are set. Read with current statutes"],
+    ["(lesson 3). Revised October 20, 2025; confirm agency procedure with HR.", "(lesson 3). Confirm agency procedure with HR."],
+    ["the data needed. Dated 2014 and focused on race; applied here", "the data needed. Focused on race; applied here"],
+    ["MMB's Policy 1433 (last revised July 27, 2017 on its face) gives you", "MMB's Policy 1433 gives you"],
+    ["EEOC guidance dated October 17, 2002 says no magic words", "EEOC guidance says no magic words"],
+    ["The page was last updated in 2011; the allocations page explains", "The allocations page explains"],
+    ["The page is dated 2010, so current eligibility details are on", "Current eligibility details are on"],
+    ["The page was last updated in June 2023 and predates the removal", "The page predates the removal"],
+    ["A daily news site for Latino Minnesotans, with stories dated October 2026.", "A daily news site for Latino Minnesotans, with recent stories."],
+    ["Its Khmer site was carrying stories dated October 30, 2026, when we looked. Its funding", "Its Khmer site was carrying recent stories. Its funding"],
+    ["the Vietnamese site was posting new articles dated October 30, 2026 when checked.", "the Vietnamese site was posting new articles."],
+    ["As of October 2026, Joseph Haj, who arrived in 2015, is artistic director.", "Joseph Haj, who arrived in 2015, is artistic director."],
+    ["As of October 2026 its website names Kyaw Kyaw Lwin as executive director.", "Its website names Kyaw Kyaw Lwin as executive director."],
+    ["Disability rights rules. Checked as up to date as of October 23, 2026. Supports", "Disability rights rules. Supports"],
+    ["Department of Human Services Equity Policy (issue date August 4, 2023; initial effective date February 27, 2017; revised December 31, 2022), 2023-08-04. https://mn.gov", "Department of Human Services Equity Policy. https://mn.gov"],
+  ])("%s", (text, expected) => expect(withoutSourceDates(text)).toBe(expected));
+
+  it.each([
+    ["Its limits are worth naming. It was published in 2012, and it is short.", "Its limits are worth naming. It is short."],
+    ["It was published in 2008. So it does not reflect more recent developments", "It is older, so it does not reflect more recent developments"],
+    ["It was published in 2002 and does not cover more recent events", "It does not cover more recent events"],
+    ["It was published in 2019 by Bold Type Books, an imprint", "It was published by Bold Type Books, an imprint"],
+    ["Because it was published in 1981, the book does not cover", "The book is older, so it does not cover"],
+    ["It was first published in 2005 and revised in later editions.", "It was revised in later editions."],
+    ["It was first issued in 1981 and reissued by Kitchen Table: Women of Color Press in 1983. Its editors", "It was reissued by Kitchen Table: Women of Color Press. Its editors"],
+    ["The book is scholarly and was published in 1999. It centers on", "The book is scholarly. It centers on"],
+    ["A second edition published in 2021 revised the text.", "A second edition revised the text."],
+    ["A second edition, written with Lisa Spanierman and published in 2020, updated the book", "A second edition, written with Lisa Spanierman, updated the book"],
+    ["The fourth edition, published in 2017, adds a framework", "The fourth edition adds a framework"],
+    ["A revised and expanded edition came out in 2023 with new questions", "A revised and expanded edition came out with new questions"],
+    ["A second edition appeared in 2017 and added a chapter", "A second edition added a chapter"],
+    ["reentry to the home culture, and a second edition appeared in 2001.", "reentry to the home culture, and a second edition followed."],
+    ["A 2016 paperback edition added a new preface.", "A later paperback edition added a new preface."],
+    ["Review of 79 studies. 2011. (Oreg, Vakola & Armenakis)", "Review of 79 studies. (Oreg, Vakola & Armenakis)"],
+    ["The book was revised and updated in 2008 to carry the story", "The book was revised and updated to carry the story"],
+  ])("book: %s", (text, expected) => expect(withoutSourceDates(text)).toBe(expected));
+
+  it.each([
+    "June 19.\nDates: 2026-06-19 (confirmed); 2027-06-19 (confirmed)",
+    "5,320 students with Karen as their primary home language in 2024-25, 3,419 of them",
+    "people want to use.\nEffective: 2026-05-27.\nSource: Laws of Minnesota 2026, chapter 121",
+    "As of October 2026, Title VI still bars national-origin discrimination.",
+    "As of October 2026, Minnesota Statutes section 13.43 lists among public personnel data",
+    "As of January 1, 2026, providers must use the updated worksheet.",
+    "A 2024 edition (weekend of Sept. 14) drew visitors to the market.",
+    "As of 2018, Worthington had grown 17 percent since 2000.",
+    "The federal rule published January 16, 2014 and effective March 17, 2014 that defines",
+    "The Star reports that the union was formed in 1981 and the hall opened in 1983.",
+  ])("stays: %s", (text) => expect(withoutSourceDates(text)).toBe(text));
+});
+
 describe("dates that are the subject stay", () => {
   it.each([
     "MNopedia dates the first family, Dang Her and Shoua Moua, to November 5, 1975.",
