@@ -100,6 +100,22 @@ const IN_RECORDS: [RegExp, string | ((...found: string[]) => string)][] = [
 const SEEN = new RegExp(`(^|[.!?)]["”’]? |${LINE})As of (?:October|November|December) (?:\\d{1,2}, )?2026,? ([^.]{3,400})`, "g");
 const ABOUT_LAW = /\b(?:court|law|laws|lawful|[Ss]tatutes?|United States v|Title|Act|federal|Federal|TPS|Status|EEOC|HHS|DOJ|Department|Order|suits?|sues|suing|suit|lawsuits?|Stat|rules?|cases?|protected|guidance|duties|duty|disability duties|Supreme|Circuit|v\.|which|MPR News|reported|injuries)\b/;
 
+/** The day we looked at a person's page, a roster or a listing. A case, a count and the law keep their day. */
+const LOOK = "(?:September |October |November |December )(?:\\d{1,2}, )?2026";
+const LISTED = /^[^.]{0,110}?\b(?:lists|website|site|staff page|describes|is open|teaches)\b(?![^.]*\b(?:injuries|ruling|suing|lawsuit)\b)/;
+const PAGE_SEEN: [RegExp, string | ((...found: string[]) => string)][] = [
+  [new RegExp(`(^|[.!?)]["”’]? |${LINE}|")As of ${LOOK},? ([^.]{3,400})`, "g"), (all, before, rest) => LISTED.test(rest) ? capital(before, rest[0]) + rest.slice(1) : all],
+  [new RegExp(`(; |, and )as of ${LOOK},? (?=(?:the county|the center|the Carlson|its staff|KOM|she|he|von Ahn)\\b)`, "g"), "$1"],
+  [new RegExp(`( and| where),? as of (?:${LOOK}|2026), (?=(?:is listed|has no|he is|she is) )`, "g"), "$1 "],
+  [new RegExp(`(\\b(?:lists|shows)) as of ${LOOK}(?=\\.)`, "g"), "$1"],
+  [new RegExp(`(\\bDepartment of [A-Z][A-Za-z ]+), as of ${LOOK}(?=\\.)`, "g"), "$1"],
+  [new RegExp(`(\\bIn (?:her|his) \\d0s) as of ${LOOK}`, "g"), "$1"],
+  [new RegExp(`(\\b(?:summary|report|survey|brief|plan)), ${MONTH} ${YEAR}(?=, pages? \\d)`, "g"), "$1"],
+];
+/** A source's name that ends with its date and no comma: "DHS Waiver Reimagine update July 6 2026". */
+const ENDS_WITH_DATE = new RegExp(`(\\b(?:update|proposal|summary|report|notice|memo|bulletin|FAQ)) (?:${FULL}|${MONTH} ${YEAR})$`, "i");
+const EDITION_YEAR = new RegExp(`, ${YEAR} (?=[a-z]+-edition )`, "g");
+
 const inAddress = (all: string, offset: number) => /https?:\/\/[^\s"')\]]*$/.test(all.slice(Math.max(0, offset - 300), offset));
 
 /** Remove source dates from running text. Taking one date out can bring another to the end of its line, so it repeats. */
@@ -132,6 +148,7 @@ function onePass(text: string): string {
     .replace(VERB_THEN_PLACE, (_match, before: string, verb: string) => before + verb);
   for (const [find, put] of IN_RECORDS) out = typeof put === "string" ? out.replace(find, put) : out.replace(find, (...found) => put(...(found as string[])));
   out = out.replace(SEEN, (match: string, before: string, rest: string) => ABOUT_LAW.test(rest) ? match : capital(before, rest[0]) + rest.slice(1));
+  for (const [find, put] of PAGE_SEEN) out = typeof put === "string" ? out.replace(find, put) : out.replace(find, (...found) => put(...(found as string[])));
   for (let last = ""; last !== out;) {
     last = out;
     out = out.replace(CITED, (match: string, open: string, name: string, offset: number, all: string) => inAddress(all, offset) ? match : open + name);
@@ -146,7 +163,7 @@ function onePass(text: string): string {
 
 /** Remove the date from the name of a source, such as the text of its link. */
 export function withoutSourceDate(label: string): string {
-  return withoutSourceDates(label).replace(IN_LABEL, "").replace(TRAILING, "");
+  return withoutSourceDates(label).replace(IN_LABEL, "").replace(TRAILING, "").replace(ENDS_WITH_DATE, "$1").replace(EDITION_YEAR, ", ");
 }
 
 /**
@@ -155,6 +172,7 @@ export function withoutSourceDate(label: string): string {
  */
 export function withoutSourceDatesInFile(file: string): string {
   return withoutSourceDates(file)
+    .replace(new RegExp(`\\\\n${YEAR}-\\d\\d-\\d\\d(?=\\\\?")`, "g"), "")
     .replace(/"((?:[^"\\\n]|\\.){2,240})"(?=\s*,\s*(?:"[^"\n]{0,80}"\s*,\s*)?(?:"(?:href|url|link|sourceUrl)"\s*:\s*)?"https?:)/g, (_match, label: string) => `"${withoutSourceDate(label)}"`)
     .replace(/(<a\b[^>]*\bhref=\\?"https?:[^>]*>)([^<>]{2,240})(?=<\/a>)/g, (_match, open: string, label: string) => open + withoutSourceDate(label));
 }

@@ -56,4 +56,7 @@ export const WITHOUT_ITS_DATE: [string, string][] = [
   ["The manual page was last reviewed in 2018; the asset limit it lists", "The asset limit the manual page lists"],
   ["A 2012 edition added a new afterword, and Lia died later that year at age thirty", "A later edition added a new afterword, and Lia died in 2012 at age thirty"],
   ["Consideration Checklist Last updated June 2026 As", "Consideration Checklist As"],
+  ["DHS’s July 2026 update explains", "DHS’s update explains"],
+  ["The July 2026 DHS update says", "The DHS update says"],
+  ["Its 2026 survey summary raises", "Its survey summary raises"],
 ];

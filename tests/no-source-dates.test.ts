@@ -154,3 +154,48 @@ it("cleans the names a stored file keeps beside a web address, and leaves the fi
   expect(JSON.parse(withoutSourceDatesInFile(stored))).toEqual({ links: [["Sahan Journal", "https://a.org/2025/07/x"], ["Further reading", "MNopedia", "", "https://b.org"]], books: [{ title: "Lao athletes", href: "https://c.org" }] });
   expect(withoutSourceDatesInFile('<a href="https://wcco.com/1">WCCO, May 9, 2025</a>')).toBe('<a href="https://wcco.com/1">WCCO</a>');
 });
+
+describe("the day we looked at a person's page or a listing is removed", () => {
+  it.each([
+    ["Senator since 2020.\",\"As of October 2026, the café's website lists her as owner and operator", "Senator since 2020.\",\"The café's website lists her as owner and operator"],
+    ["commission on November 13. As of October 2026, the court lists her as a district judge, with chambers", "commission on November 13. The court lists her as a district judge, with chambers"],
+    ["He no longer holds the seat; as of October 2026 the county lists Roberto J. Gonzalez as the commissioner.", "He no longer holds the seat; the county lists Roberto J. Gonzalez as the commissioner."],
+    ["in Honolulu in 2007 and, as of October 2026, is listed there as a professor.", "in Honolulu in 2007 and is listed there as a professor."],
+    ["language-learning app, and as of October 2026 von Ahn is its chief executive.", "language-learning app, and von Ahn is its chief executive."],
+    ["McKnight Foundation, where, as of October 2026, he is a program officer", "McKnight Foundation, where he is a program officer"],
+    ["he is not on the board list KOM shows as of October 2026. He has spoken", "he is not on the board list KOM shows. He has spoken"],
+    ["Creative Writing, the title his site lists as of October 2026. He is", "Creative Writing, the title his site lists. He is"],
+    ["Department of Curriculum and Instruction, as of October 2026.", "Department of Curriculum and Instruction."],
+    ["In her 80s as of October 2026", "In her 80s"],
+    ["for the theater.\",\"As of October 2026 TeAda lists him as associate artistic director.", "for the theater.\",\"TeAda lists him as associate artistic director."],
+    ["Luis Cruz Azaceta.\",\"As of October 2026 it is open daily, with a permanent exhibit", "Luis Cruz Azaceta.\",\"It is open daily, with a permanent exhibit"],
+    ["in 2024 and, as of 2026, has no permanent location, MNopedia reports", "in 2024 and has no permanent location, MNopedia reports"],
+    ["political analyst, and as of September 2026 she was appearing as a political analyst", "political analyst, and she was appearing as a political analyst"],
+  ])("%s", (dated, plain) => expect(withoutSourceDates(dated)).toBe(plain));
+
+  it.each([
+    "(opened 2004, a former lumberyard; as of October 2026, Stearns Bank is suing over about $6.6 million",
+    "No Board of Pardons decision on the Rochester case had been reported as of October 31, 2026.",
+    "received 496 requests for help and served 447 people as of October 2026. Those are the clinic's own figures",
+    "held approved status under that designation as of September 8, 2026. That figure",
+    "As of October 2026 its website reports at least 21 injuries and one death from explosive ordnance so far in 2026",
+    "Temporary Protected Status, as of October 2026\nTemporary Protected Status for El Salvador was set to expire",
+  ])("a case, a count or the law keeps its day: %s", text => expect(withoutSourceDates(text)).toBe(text));
+});
+
+it("takes the day someone checked an entry off the end of a stored text", () => {
+  expect(withoutSourceDatesInFile('{"text":"Call or text 988.\\n2026-10-30","sourceUrl":null}')).toBe('{"text":"Call or text 988.","sourceUrl":null}');
+  expect(withoutSourceDatesInFile('{"date":"2026-10-30"}')).toBe('{"date":"2026-10-30"}');
+});
+
+it("reads the source lists of the self-directed courses", () => {
+  const stored = JSON.stringify([["HHS: Enhanced National CLAS Standards, revised June 2025", "HHS: Enhanced National CLAS Standards"], ["DHS Waiver Reimagine update July 6 2026", "DHS Waiver Reimagine update"],
+    ["DHS Summary of survey responses to the intervention services redesign proposal August 2026", "DHS Summary of survey responses to the intervention services redesign proposal"],
+    ["ATSDR: Principles of Community Engagement, 2025 third-edition summary", "ATSDR: Principles of Community Engagement, third-edition summary"], ["MMB: Assessing and Setting Qualifications (June 2019)", "MMB: Assessing and Setting Qualifications"],
+    ["CDC — Program Evaluation Framework, 2024", "CDC — Program Evaluation Framework"], ["Minnesota Laws 2026 Chapter 121 Article 9 Section 51", "Minnesota Laws 2026 Chapter 121 Article 9 Section 51"]].map(([title, plain]) => ({ title, url: "https://a.org", plain })));
+  for (const entry of JSON.parse(withoutSourceDatesInFile(stored))) expect(entry.title).toBe(entry.plain);
+  expect(withoutSourceDates("DHS intervention services survey summary, August 2026, page 11.")).toBe("DHS intervention services survey summary, page 11.");
+  expect(withoutSourceDates("DHS’s July 2026 update explains that a new launch date had not been determined.")).toBe("DHS’s update explains that a new launch date had not been determined.");
+  expect(withoutSourceDates("The July 2026 DHS update says no new launch date has been set.")).toBe("The DHS update says no new launch date has been set.");
+  expect(withoutSourceDates("Its 2026 survey summary raises concerns")).toBe("Its survey summary raises concerns");
+});
