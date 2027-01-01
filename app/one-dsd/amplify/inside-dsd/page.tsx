@@ -42,7 +42,7 @@ export default async function InsideDSD() {
           </div>
         </div>
         <div className="inside-mosaic">
-          {insidePhotos.map(photo => <Image key={photo.src} {...photo} loading="eager" unoptimized />)}
+          {insidePhotos.map(photo => <Image key={photo.src} {...photo} loading="eager" sizes="(max-width: 62rem) 48vw, 28vw" />)}
         </div>
       </div>
     </div>

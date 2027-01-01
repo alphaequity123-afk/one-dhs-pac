@@ -31,4 +31,21 @@ describe("Slate look", () => {
     expect(layout).toContain(slateImport);
     expect(layout.indexOf(slateImport)).toBeLessThan(layout.indexOf('import "./globals.css";'));
   });
+
+  it("keeps the cover label large, bold and beside its green bar on both programs", () => {
+    const label = css.match(/#main :is\(\.program-title, \.inside-copy\) h1 \{([^}]*)\}/)?.[1] ?? "";
+    expect(Number(label.match(/font-size: clamp\((\d+)px/)?.[1])).toBeGreaterThanOrEqual(17);
+    expect(Number(label.match(/font-weight: (\d+)/)?.[1])).toBeGreaterThanOrEqual(800);
+    expect(label).toContain("color: var(--sl-navy)");
+    // The bar belongs to the label itself, not to one program or to the unit name above it.
+    expect(css).toMatch(/#main \.program-title h1::before \{\s*content: ""/);
+    expect(css).toMatch(/#main \.program-title \.program-unit::before \{\s*display: none/);
+    expect(css).not.toContain('body[data-program="dsd"] #main .program-title h1::before');
+  });
+
+  it("leaves room around the text inside every panel", () => {
+    expect(css).toMatch(/#main \.pac-band--text-only \{\s*padding: 28px/);
+    expect(css).toMatch(/#main \.style-page \{\s*padding: 28px/);
+    expect(css).toMatch(/#main \.intro \.primary \+ p \{\s*margin-top: 16px/);
+  });
 });
