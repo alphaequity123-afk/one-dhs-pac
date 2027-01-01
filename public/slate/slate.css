@@ -746,4 +746,11 @@
     position: relative !important;
     z-index: 1 !important;
   }
+
+  /* ---------- Cover page label: the green bar shows in both layouts of One DSD ---------- */
+  body[data-program="dsd"] #main .program-title h1::before {
+    content: "" !important;
+    display: block !important;
+    flex: none !important;
+  }
 }
