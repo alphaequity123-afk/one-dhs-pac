@@ -15,9 +15,7 @@ export default function ClasCurriculumPage() {
   const ids = CLAS.modules.map(module => module.id);
   const walkthroughs: WalkthroughItem[] = CLAS.modules.flatMap(module => module.walkthrough ? [{ id: module.id, title: module.title, walkthrough: module.walkthrough }] : []);
   return <div className="clas-study">
-    <details className="clas-details"><summary>Download or share this curriculum</summary>
-      <ResourceDownloads slug="clas-curriculum" title={CLAS.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share={BASE} />
-    </details>
+    <ResourceDownloads slug="clas-curriculum" title={CLAS.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share={BASE} />
     <nav aria-label="CLAS learning">
       <Link prefetch={false} href="/access-and-support#language">DHS language assistance</Link>
       <Link prefetch={false} href="/learn/clas/collection">Shareable curriculum collection</Link>

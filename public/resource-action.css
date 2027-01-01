@@ -1,0 +1,118 @@
+/* Shared by the course players, compact directory and resource pages. */
+.pac-file-actions.downloads {
+  display:flex; align-items:center; justify-content:flex-end;
+  width:100%; min-width:0; gap:0; margin:.5rem 0 0; padding:0; border:0; background:none;
+}
+.pac-file-actions .pac-file-trigger {
+  display:inline-flex !important; align-items:center; justify-content:center; flex:0 0 auto;
+  width:36px !important; min-width:36px !important; height:36px !important; min-height:36px !important;
+  margin:0 !important; padding:0 !important; background:transparent !important;
+  border:1px solid #93acbf !important; border-radius:9px !important;
+  color:#073f67 !important; box-shadow:none !important; cursor:pointer;
+}
+.pac-file-actions .pac-file-trigger svg { width:18px; height:18px; display:block; pointer-events:none; }
+.pac-file-actions .pac-file-trigger:hover,
+.pac-file-actions:has(:popover-open) .pac-file-trigger { background:#e8f3f9 !important; border-color:#376c8d !important; }
+.pac-file-actions .pac-file-menu {
+  position:fixed !important; margin:0 !important; inset:auto;
+  top:var(--file-y,0); left:var(--file-x,0); overflow:auto;
+  width:min(210px, calc(100vw - 24px)); max-height:min(310px,calc(100dvh - 24px));
+  box-sizing:border-box; padding:6px !important;
+  background:white !important; color:#153955 !important; text-align:left;
+  border:1px solid #abc0ce !important; border-radius:12px !important;
+  box-shadow:0 6px 22px #00386522 !important; font:inherit;
+}
+.pac-file-actions .pac-file-menu:not(:popover-open) { display:none; }
+.pac-file-actions .pac-file-menu :is(a[download],.pac-file-copy) {
+  display:flex !important; align-items:center; justify-content:space-between; gap:10px;
+  width:100%; box-sizing:border-box; min-height:38px !important; margin:0 !important;
+  padding:7px 10px !important; border:0 !important; border-radius:6px !important;
+  background:white !important; color:#073f67 !important; text-align:left;
+  font:inherit; font-size:14px !important; font-weight:600 !important; line-height:1.4 !important;
+  letter-spacing:normal !important; text-decoration:none !important; cursor:pointer; box-shadow:none !important;
+}
+.pac-file-actions .pac-file-menu a[download] small { color:#526a7e !important; font-size:12px !important; font-weight:400; }
+.pac-file-actions .pac-file-menu .pac-file-copy { border-top:1px solid #d5e1e8 !important; border-radius:0 !important; }
+.pac-file-actions .pac-file-menu :is(a[download],.pac-file-copy):hover { background:#ebf4fa !important; }
+.pac-file-actions .pac-file-menu [role=status]:not(:empty) { display:block; overflow-wrap:anywhere; padding:6px 10px; font-size:13px; }
+.pac-file-actions :is(button,a):focus-visible { outline:3px solid #005a8b !important; outline-offset:-3px !important; }
+body > .pac-file-actions { max-width:min(72rem,92%); margin:12px auto 24px; }
+#controls .actions > .pac-file-actions { width:auto; margin:0 0 0 3px; }
+@media (max-width:640px) {
+  #controls:has(.pac-file-actions) { display:grid; grid-template-columns:1fr auto; gap:8px 12px; }
+  #controls:has(.pac-file-actions) .track { width:100%; }
+  #controls:has(.pac-file-actions) .actions { grid-column:1/-1; justify-content:flex-end; flex-wrap:wrap; }
+  #controls:has(.pac-file-actions) .actions > button { padding-inline:10px; }
+}
+@media (pointer:coarse) {
+  .pac-file-actions .pac-file-trigger, #main .rows li > .pac-file-actions .pac-file-trigger { min-width:44px !important; min-height:44px !important; }
+  .pac-file-actions .pac-file-menu :is(a[download],.pac-file-copy) { min-height:44px !important; }
+}
+@media print { .pac-file-actions { display:none !important; } }
+@media (forced-colors:active) { .pac-file-actions .pac-file-trigger { border-color:ButtonText !important; } }
+
+@layer minnesota {
+/* One DSD · measured live resource grid. Use the content width, including in the sidebar edition. */
+@media screen {
+ body[data-view] #main .section:has(> .tiles), body[data-view] #main .wrap:has(> .tiles) {container: resource-list / inline-size}
+ body[data-view] #main .tiles {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(.85rem,1.55vw,1.35rem)!important;max-width:84rem!important;margin-inline:auto!important}
+ body[data-view] #main .tiles > article.tile {display:flex!important;flex-direction:column!important;align-items:stretch!important;position:relative!important;min-width:0!important;padding:0!important;margin:0!important;overflow:hidden;border:1px solid #cbdbe5!important;border-radius:1rem!important;background:#fff!important;box-shadow:none!important}
+ body[data-view] #main .tiles > article.tile > img {display:block!important;position:static!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:1.94!important;object-fit:cover!important;margin:0!important;float:none!important}
+ body[data-view] #main .tiles article.tile .tile-body {padding:clamp(.8rem,1.2vw,1.18rem)!important;margin:0!important;width:auto!important;min-width:0;overflow-wrap:anywhere;flex:1;display:flex;flex-direction:column}
+ body[data-view] #main .tiles article.tile .tile-body h3,body[data-view] #main .tiles article.tile .tile-body h3 a {color:#08385d!important;font-size:clamp(1.12rem,1.3vw,1.32rem)!important;font-weight:680!important;line-height:1.2!important;margin:0!important}
+ body[data-view] #main .tiles article.tile .tile-body p {font-size:1rem!important;line-height:1.45!important;color:#24435a!important;margin:.5rem 0 0!important}
+ body[data-view] #main .tiles article.tile p.tile-section {font-size:.82rem!important;margin:0 0 .4rem!important;letter-spacing:.055em}
+ body[data-view] #main .tiles article.tile p.tile-who {font-size:.91rem!important;margin-top:auto!important;padding-top:.72rem!important}
+ body[data-view] #main .tiles article.tile p:has(+ .tile-who){padding-bottom:.8rem}
+ body[data-view] #main .tiles article.tile > button.pin {position:absolute!important;top:.55rem!important;left:.55rem!important;right:auto!important;bottom:auto!important;min-height:36px!important;padding:4px 10px!important;box-shadow:none!important;border-radius:9px!important;font-size:.875rem!important;background:#fff!important;color:#093b60!important;border:1px solid #728899!important}
+ body[data-view] #main .tiles article.tile > button.pin[aria-pressed=true]{background:#053658!important;color:white!important}
+ body[data-view] #main .tiles article.tile > .pac-file-actions,.pac-card-item > .pac-file-actions {position:absolute!important;top:.55rem!important;right:.55rem!important;bottom:auto!important;margin:0!important;width:auto!important;z-index:3!important}
+ .pac-card-item {position:relative;min-width:0}
+ .pac-file-actions .pac-file-trigger {background:white!important;border-color:#728899!important}
+ .pac-file-actions .pac-file-trigger:hover {background:#ebf4fa!important}
+ .pac-file-actions .pac-file-menu a::after {content:none!important}
+ .pac-file-actions .pac-file-menu {text-align:left!important;font-size:1rem!important;line-height:1.4!important}
+ .pac-file-actions .pac-file-menu :is(button,a) {min-height:40px!important}
+ body[data-view] #main .tiles article.tile:focus-within {outline:3px solid #075887;outline-offset:2px}
+ @media(max-width:60rem){body[data-view] #main .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ @media(max-width:35rem){body[data-view] #main .tiles{grid-template-columns:1fr!important}}
+ @container resource-list (width < 46rem){body[data-view] #main .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ @container resource-list (width < 31rem){body[data-view] #main .tiles{grid-template-columns:1fr!important}}
+}
+@media screen and (min-width: 60.01rem) {
+ body.mmb[data-view] {--mn-width:min(96vw,106rem)}
+ body.mmb[data-view] .mn-grid {grid-template-columns: minmax(12rem,19%) minmax(0,1fr);gap:1.4rem}
+ body.mmb[data-view] #main .tiles article.tile {gap:0!important}
+ body.mmb[data-view] #main .tiles article.tile .tile-body {max-width:none!important}
+ body[data-view] #main .wrap:has(.tiles){width:min(94%,84rem)}
+}
+@media screen and (min-width:62rem) and (max-width:76rem){
+ body.mmb[data-view] #main .tiles article.tile .tile-body {padding:.82rem!important}
+}
+@media screen{
+ #main .tiles article.tile {gap:0!important}
+ body[data-view] #main .tiles article.tile .tile-body h3 a::after {content:""!important;position:absolute!important;inset:0!important}
+ body[data-view] #main .tiles article.tile .tile-body h3 a {position:static!important}
+ #main .tiles .tile-body :is(.tile-section,.tile-who){overflow-wrap:anywhere}
+}
+
+
+@media screen{
+ body[data-view] #main .tiles article.tile > button.pin {width:fit-content!important;height:36px!important;z-index:2!important}
+ body[data-view] #main .tiles article.tile > .pac-file-actions {height:36px!important;left:auto!important}
+ body[data-view] #main .tiles article.tile .tile-body {position:static!important}
+ body[data-view] #main .tiles article.tile .tile-body h3 a {text-decoration:none!important}
+ body[data-view] #main .tiles article.tile .tile-body h3 a:hover {text-decoration:underline!important}
+}
+}
+
+@layer minnesota {
+ @media screen {
+  #main :is(.rows,#entries) li:has(> .pac-file-actions) {display:flex!important;align-items:flex-start!important;gap:.6rem!important}
+  #main :is(.rows,#entries) li:has(> .pac-file-actions) > a {min-width:0;flex:1;overflow-wrap:anywhere}
+  #main :is(.rows,#entries) li > .pac-file-actions {width:fit-content!important;flex:none!important;margin:.5rem 0 .5rem auto!important}
+  main article:not(.tile):has(> .pac-file-actions) {position:relative}
+  main article:not(.tile):has(> .pac-file-actions) > :first-child {padding-inline-end:3.5rem}
+  main article:not(.tile) > .pac-file-actions {position:absolute;inset:.6rem .6rem auto auto;width:fit-content;margin:0;z-index:2}
+ }
+}

@@ -37,9 +37,7 @@ export default async function ClasJobAidPage({ params }: { params: Promise<{ les
             apply: module.example.response, check: clasOutcomeQuestions[module.id],
           }} />
         </div>
-        <details className="clas-details"><summary>Download or share this lesson and its job aid</summary>
-          <ResourceDownloads slug={`clas-curriculum-${module.id}-job-aid`} title={`Job aid: ${module.title}`} noun="job aid" download={`/api/downloads/page?path=${encodeURIComponent(`${lessonPath}/job-aid`)}`} share={`${lessonPath}/job-aid`} />
-        </details>
+        <ResourceDownloads slug={`clas-curriculum-${module.id}-job-aid`} title={`Job aid: ${module.title}`} noun="job aid" download={`/api/downloads/page?path=${encodeURIComponent(`${lessonPath}/job-aid`)}`} share={`${lessonPath}/job-aid`} />
         <JobAidActions fileName={`CLAS-part-${module.id}-job-aid.txt`} text={jobAidText(module.title, aid)} />
         <JobAidSheet aid={aid} lessonTitle={module.title} part={index + 1} standards={module.standards} />
       </>

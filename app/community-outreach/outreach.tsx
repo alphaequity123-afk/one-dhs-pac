@@ -54,11 +54,8 @@ function PlanningResources() {
         <li><a href="https://mn.gov/olmstead/assets/2017-03-27-mn-person-centered-informed-choice-transition-protocol_R_tcm1143-509245.pdf">Person-Centered, Informed Choice and Transition Protocol (PDF)</a></li>
       </ul>
     </details>
-    <details>
-      <summary>Download or share a blank plan</summary>
-      <ResourceDownloads slug="community-outreach-plan" title="Plan an engagement" noun="blank plan"
+    <ResourceDownloads slug="community-outreach-plan" title="Plan an engagement" noun="blank plan"
         download="/api/downloads/page?path=%2Fcommunity-outreach%2Fplan" share="/community-outreach#plan-title" />
-    </details>
   </div>;
 }
 

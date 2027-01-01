@@ -87,9 +87,7 @@ function BlockView({ block, ctx }: { block: Block; ctx: Ctx }): ReactNode {
       ? <video className="reference-media" controls playsInline preload="metadata" poster={block.poster} aria-label={block.label || undefined}><source src={block.src} />{block.tracks.filter(track => track.src).map((track, i) => <track key={i} src={track.src ?? undefined} kind={track.kind ?? "captions"} srcLang={track.srclang ?? "en"} label={track.label ?? "English"} default={i === 0} />)}Your browser cannot play this video.</video>
       : <audio className="reference-media" controls preload="metadata" src={block.src} aria-label={block.label || undefined} />}</MediaFailure>;
     case "choice": return block.feedback ? <PracticeChoice legend={block.legend} options={block.options} feedback={block.feedback} /> : null;
-    case "downloads": return <details className="reference-downloads"><summary>Download or share this page</summary>
-      <ResourceDownloads slug={ctx.path.replace(/\W+/g, "-")} title={ctx.doc.title} noun="page" download={`/api/downloads/page?path=${encodeURIComponent(ctx.path)}`} share={ctx.path} />
-    </details>;
+    case "downloads": return <ResourceDownloads slug={ctx.path.replace(/\W+/g, "-")} title={ctx.doc.title} noun="page" download={`/api/downloads/page?path=${encodeURIComponent(ctx.path)}`} share={ctx.path} />;
     case "widget": return ctx.widgets[block.name] ?? null;
     default: return null;
   }

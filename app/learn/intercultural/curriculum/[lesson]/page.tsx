@@ -33,9 +33,7 @@ export default async function InterculturalLessonPage({ params }: { params: Prom
     <header><p className="intercultural-eyebrow">SELF-DIRECTED LEARNING</p><h1>{lesson.title}</h1><p>{interculturalMeanings[lesson.id]}</p></header>
     <p>Part {index + 1} of {modules.length}</p>
     {media && <InterculturalLessonVideo id={lesson.id} title={lesson.title} media={media} transcript={transcriptFor(lesson.id)} />}
-    <details><summary>Download or share this lesson</summary>
-      <ResourceDownloads slug={`intercultural-curriculum-${lesson.id}`} title={lesson.title} noun="lesson" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />
-    </details>
+    <ResourceDownloads slug={`intercultural-curriculum-${lesson.id}`} title={lesson.title} noun="lesson" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />
     <section><h2>Read and reflect</h2>{lesson.sections.map((section, n) => <section key={`${n}-${section.title}`}><h3>{section.title}</h3>{section.paragraphs.flatMap(text => sentenceGroups(String(text))).map((paragraph, i) => <p key={i}>{paragraph}</p>)}</section>)}</section>
     <InterculturalDecision key={lesson.id} id={lesson.id} question={lesson.practice.question} options={lesson.practice.options} />
     <InterculturalNote key={`note-${lesson.id}`} id={lesson.id} title={lesson.title} reflection={lesson.practice.reflection} artifact={lesson.practice.artifact} companion={companionText(modules)} />

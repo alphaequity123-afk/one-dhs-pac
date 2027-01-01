@@ -26,9 +26,7 @@ export function CollaborationPage({ filters }: { filters: CollaborationFilters }
       <h1>Teams and Cross-Collaboration</h1>
       <p>Good collaboration helps people contribute, understand one another, and carry shared work forward. Explore learning for your team, work across the Disability Services Division and the Aging and Disability Services Administration, and relationships with partners.</p>
       <p>Choose the situation that fits your work. Each course brings together explanation, examples, reflection, and practice you can return to when it is useful.</p>
-      <details className="reference-downloads"><summary>Download or share this page</summary>
-        <ResourceDownloads slug="collaboration" title="Teams and Cross-Collaboration" noun="page" download={`/api/downloads/page?path=${encodeURIComponent(collaborationHref(filters))}`} share={collaborationHref(filters)} />
-      </details>
+      <ResourceDownloads slug="collaboration" title="Teams and Cross-Collaboration" noun="page" download={`/api/downloads/page?path=${encodeURIComponent(collaborationHref(filters))}`} share={collaborationHref(filters)} />
     </header>
 
     <nav className="reference-nav" aria-label="Choose your collaboration focus">
