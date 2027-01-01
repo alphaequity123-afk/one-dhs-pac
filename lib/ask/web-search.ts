@@ -93,7 +93,7 @@ function citationTitle(raw: string): string {
     .replace(/&lt;|&#60;/gi, "<").replace(/&gt;|&#62;/gi, ">")
     .replace(/<\/?[a-z][^<>]*>/gi, " ").replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ").trim().replace(/^#{1,6}\s+/, "");
-  return HAS_WORDS.test(title) && !/[<>]/.test(title) ? title : "";
+  return HAS_WORDS.test(title) && title.length <= 180 && !/[<>]/.test(title) ? title : "";
 }
 /** Markdown links that the search writes inline, such as ([mn.gov](https://...)), become their plain words. */
 const plainText = (text: string) => text.replace(/\(\s*\[([^\]]+)\]\([^)]+\)(?:\s*[,;]\s*\[([^\]]+)\]\([^)]+\))*\s*\)/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
