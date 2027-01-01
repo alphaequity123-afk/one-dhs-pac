@@ -61,6 +61,9 @@ import { applicationHref } from "@/lib/ask/application-evidence";
 
 export const dynamic = "force-dynamic";
 
+/** The community briefs index has a different address on each site. */
+const briefsIndex = () => currentUnit().id === "dsd" ? "/minnesota-communities#directory" : "/community-briefs#directory";
+
 // These links are part of the authored division guides, independent of the catalog.
 const divisionLinks: Record<string, string> = Object.fromEntries([
   "/one-dsd/team", "/one-dsd/amplify", "/one-dsd/team/listening",
@@ -183,7 +186,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       groups.set(label, items);
     }
     return <div className={`shell ${briefLayout.story}`}>
-      <p className="crumbs"><Link href="/community-briefs#directory">Minnesota Communities</Link> · <Link href="/access-and-support#language">Language assistance</Link></p>
+      <p className="crumbs"><Link href={briefsIndex()}>Minnesota Communities</Link> · <Link href="/access-and-support#language">Language assistance</Link></p>
       <BriefHero slug={resource.slug} title={resource.title} />
       <BriefIntroduction slug={resource.slug} title={resource.title} />
       <CommunityLesson slug={resource.slug} title={resource.title} goals={<><CommunityContributions slug={resource.slug} /><BriefGoals slug={resource.slug} /></>} />
@@ -210,7 +213,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         {["community-american", "community-minnesota"].includes(resource.slug) && <WhereThisFits place="community-brief" />}
       </details>
       <DisabilityConversation slug={resource.slug} />
-      <p><Link href="/community-briefs#directory">Find another community brief</Link></p>
+      <p><Link href={briefsIndex()}>Find another community brief</Link></p>
     </div>;
   }
   if (brief) return <article className="shell">
