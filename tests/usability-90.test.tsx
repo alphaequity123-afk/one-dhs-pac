@@ -111,8 +111,21 @@ describe("Ask reads an answer aloud only through a voice that can be reached", (
     expect(await voiceReachable("kelly", broken as never)).toBe(true);
     const speaker = read("components/ask-speech.ts");
     expect(speaker).toContain('await voiceReachable(this.voice) ? await fetch("/api/ask/speak", request) : new Response(null, { status: 503 })');
-    // John's second route is still John, asked by name; Kelly has none, so no other voice reads her text.
-    expect(speaker).toContain('if (this.voice === "john" && !reply.ok');
+    // A failed Kelly reading must leave the text available and send nothing to an alternate reader.
+    expect(speaker).not.toContain("/api/ask/read-aloud");
+    vi.resetModules();
+    const { KellySpeaker } = await import("@/components/ask-speech");
+    vi.stubGlobal("AudioContext", class {});
+    const requests: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      requests.push(url);
+      return url.includes("?") ? Response.json({voice:"kelly",available:true}) : new Response(null,{status:503});
+    }));
+    const failed = vi.fn();
+    const voice = new KellySpeaker(vi.fn(), failed, "ask");
+    await voice.speak("A sample answer.");
+    expect(failed).toHaveBeenCalledTimes(1);
+    expect(requests).toEqual(["/api/ask/speak?voice=kelly", "/api/ask/speak"]);
   });
 });
 
