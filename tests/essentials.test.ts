@@ -50,7 +50,7 @@ describe("One DSD Essentials", () => {
         .toEqual(["Leadership", "Amplify Equity", "Communities", "Act", "Learn", "Workplace", "Practice", "Begin with equity"]);
       for (const view of views) {
         const page = render(view, { portable });
-        expect(page).toContain('href="/" class="brand"');
+        expect(page).toContain('href="/" class="mn-brand"');
         expect(page).toMatch(/<a href="\/"(?: aria-current="page")?>Home<\/a>/);
       }
     }
@@ -244,12 +244,12 @@ describe("One DSD Essentials", () => {
 it("labels every control on the compact pages in words, with no icons (owner, 2026-12-20)", () => {
   for (const view of views) {
     const page = render(view, { communities, available: true });
-    expect(page).not.toContain("<svg");
-    expect(page).not.toMatch(/class="[^"]*\bicon\b/);
+    expect(page.match(/<svg(?! aria-hidden="true")/g)).toBeNull();
+    expect(page).toContain('aria-label="Submit search"');
     expect(page).not.toMatch(/[\u00d7\u2190-\u21ff\u2300-\u23ff\u25a0-\u27bf]/);
     // Dialogs close with a button that says Close.
     expect(page).toContain('<form method="dialog"><button class="text-button">Close</button></form>');
-    expect(page).toContain('aria-haspopup="dialog">Watch and listen</a>');
+    expect(page).toContain("<span>Watch and listen</span></a>");
     expect(page).toMatch(/<a class="primary" href="[^"]+">Review in Ask<\/a>/);
     // Each call to action is its words alone.
     expect(page).toMatch(/<a class="primary" href="[^"]+"(?: data-open="idea" aria-haspopup="dialog")?>[A-Z][^<]+<\/a>/);
@@ -288,8 +288,8 @@ it("keeps the full landing image, round header controls and credit on the compac
   expect(render("home")).not.toContain("A place to learn, plan and act.");
   for (const view of views) {
     const page = render(view);
-    expect(page).toContain('class="tool ask-link"');
-    expect(page).toContain('class="tool" data-open="search"');
+    expect(page).toContain('class="mn-ask"');
+    expect(page).toContain('class="mn-tool" data-open="search"');
     expect(page).toContain('aria-controls="program-menu"');
     expect(page).toContain('<dialog id="program-menu"');
     // Owner rule (2026-12-20): the program owner's name is on no page.

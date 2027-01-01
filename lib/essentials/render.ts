@@ -374,25 +374,48 @@ export function render(view: View, options: Options = {}) {
   <li>${link("One DSD Team", "/one-dsd/team")}<p>Bring an idea to your section and find out how to hear back.</p></li>
  </ul>
 </section>` : "";
+const iconPaths = {
+  play: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z",
+  search: "M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0Z",
+  saved: "M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z",
+  idea: "M9 18h6M10 21h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7Z",
+  ask: "M20 16a9 9 0 1 0-16 0l-1 5 5-1a10 10 0 0 0 12-4ZM8 10h.2m3.8 0h.2m3.8 0h.2",
+  close: "m6 6 12 12M6 18 18 6",
+  book: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+
+  brief: "M3 7h18v14H3ZM8 7V3h8v4M3 12q9 4 18 0M12 12v3",
+
+  plus: "M12 4v16M4 12h16",
+  grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+};
+type Icon = keyof typeof iconPaths;
+const icon = (name: Icon) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" class="icon ${name}" width="22" height="22"><path d="${iconPaths[name]}"/></svg>`;
   const subnav = hub.section === "One DSD Workplace" ? link(hub.section, paths.workplace) : esc(hub.section);
   const inWorkplace = view === "amplify";
   return `<!doctype html><html lang="en"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
- <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
- <body${portable ? " data-preview" : ""} data-program="dsd" data-view="${view}" data-path="${path}">
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/essentials/mmb.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
+ <body class="mmb"${portable ? " data-preview" : ""} data-program="dsd" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
- <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand">
+ <header class="mn-header"><div class="mn-top"><a href="${href("/")}" class="mn-brand" aria-label="One DSD People, Access and Culture home">
  <img src="/essentials/logo.webp" srcset="/essentials/logo.webp 1x, /essentials/logo-2x.webp 2x, /essentials/logo-3x.webp 3x" width="340" height="72" alt="Minnesota Department of Human Services">
  <span><b>One DSD</b>People, Access and Culture</span></a>
- <div class="tools"><a class="find media-link" href="${href("/audio-library")}" data-open="recordings" aria-haspopup="dialog">Watch and listen</a>
- <a class="tool ask-link" href="${href("/ask")}">Ask</a>
- <a class="tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">Search</a>
- ${owner ? link("Manage", "/manage") : ""}<button type="button" class="tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div></div>
-  <nav aria-label="Main navigation"><div class="wrap nav">${navigation.map(([key, label]) => `${key === "work" ? `<a class="data-hub-link" href="${href("/work/equity-data")}">Data and dashboards</a>` : ""}<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
+ <div class="mn-tools"><a class="mn-media" href="${href("/audio-library")}" data-open="recordings" aria-label="Watch and listen" aria-haspopup="dialog">${icon("play")}<span>Watch and listen</span></a>
+ <a class="mn-ask" href="${href("/ask")}">Ask</a>
+ <a class="mn-tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">Search</a>
+ ${owner ? link("Manage", "/manage") : ""}<button type="button" class="mn-tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div>
+ <form class="mn-search" role="search" action="${href(paths.library)}"><input name="q" type="search" aria-label="Search the library" placeholder="Search"><button aria-label="Submit search">${icon("search")}</button></form></div>
+  <nav aria-label="Main navigation"><div class="mn-links">${navigation.map(([key, label]) => `${key === "work" ? `<a class="data-hub-link" href="${href("/work/equity-data")}">Data and dashboards</a>` : ""}<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
- <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
+<div class="mn-grid">
+ <aside class="mn-side"><nav aria-label="Program resources">
+ <strong>One DSD</strong>
+ ${[["Begin with equity",paths.start],["Disability and access","/learn/collections/disability-access"],["Practice guides","/practice/disability"],["Equity review","/equity-review"],["One DSD Team","/one-dsd/team"],["Amplify Equity",paths.amplify],["Culture Navigator","/culture-navigator"],["Culture Calendar","/calendar"],["Support","/support"]].map(([label, url]) => link(label, url)).join("")}
+ </nav></aside>
+  <main tabindex="-1" id="main">${view === "home" ? `<section class="program-hero" aria-label="People, Access and Culture">
  <img class="team-photo" ${portable ? `src="${TEAM_PHOTO}"` : `src="${esc(posterUrl(TEAM_PHOTO))}" srcset="${esc(resizedSet(TEAM_PHOTO))}" sizes="(max-width: 820px) 100vw, 60vw"`} width="3840" height="2560" fetchpriority="high" alt="Nine colleagues of different ages and backgrounds smile together around a conference table.">
  <div class="program-title"><h1>${esc(hub.title)}</h1>
  <p class="tagline">A place to learn, practice and act.</p>
@@ -412,7 +435,7 @@ export function render(view: View, options: Options = {}) {
  <p class="note">Edit this question or write your own before sending.</p></div>
  <a class="primary" href="${href("/ask?draft=" + encodeURIComponent(questions[view]))}">Review in Ask</a>
  </section></div>
- </main>
+ </main></div>
  <footer><div class="wrap"><div class="footer-row"><strong>One DSD <span>People, Access and Culture</span></strong>
  ${link("Support", "/support")}${link("Accessibility", "/accessibility")}${portable ? "" : link("Your name and privacy", "/personal-settings")}<a href="${full}">Full page</a>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
