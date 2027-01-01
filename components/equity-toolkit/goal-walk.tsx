@@ -1,3 +1,4 @@
+import {resizedSet} from "@/lib/poster-image";
 import {studies,assignments,type Study} from "./goal-studies";
 import {roles,lenses,walk} from "./teaching";
 export function GoalLinks(){
@@ -15,7 +16,7 @@ export function GoalLinks(){
 const photos:Record<number,[string,string]>={0:["Colleagues","Three colleagues review a proposal together."],2:["Evidence","A fiscal analyst compares a printed report and the source records."],3:["Listening","A colleague listens and takes notes during a video meeting."],7:["Recommendation","A program specialist presents the comparison for review."]};
 export function WorkPhoto({step}:{step:number}){
  const pair=photos[step];
- return pair?<img width="1672" height="941" src={"/equity-learning/"+pair[0]+".webp"} alt={pair[1]} loading="lazy"/>:null;
+ return pair?<img width="1672" height="941" src={"/equity-learning/"+pair[0]+".webp"} srcSet={resizedSet("/equity-learning/"+pair[0]+".webp")} sizes="(max-width: 60rem) 92vw, 50vw" alt={pair[1]} loading="lazy"/>:null;
 }
 export function StudyGuide({s,step,choice,pick,family}:{s:Study;step:number;choice:string;pick:(v:string)=>void;family:string}){
  const goal=lenses[s.goal],task=assignments[family];

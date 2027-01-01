@@ -2,8 +2,9 @@
 import {useEffect,useRef,useState} from "react";
 import timing from "./overview-data.json";
 import {lenses,walk} from "./teaching";
+import {resizedSet} from "@/lib/poster-image";
 const {blocks,captions,len}=timing;
-const base="/equity-learning/";
+const base="/equity-learning/",wide="(max-width: 70rem) 94vw, 66rem";
 const images=[
  ["Colleagues","Three colleagues discuss a program proposal together."],
  ["Evidence","A fiscal analyst compares a printed report with the records on her screen."],
@@ -67,7 +68,7 @@ function Scene({n,time}:{n:number;time:number}){
     <div>Change <b>{time>=262.48?"−$80,000":"…"}</b></div>
    </div>:<div className="ea-detail">{img===-4&&time>=412.48?goals[goal]:detail}</div>}
   </div>
-  {src&&<img src={base+src+".webp"} alt={alt}/>}
+  {src&&<img src={base+src+".webp"} srcSet={resizedSet(base+src+".webp")} sizes={wide} alt={alt}/>}
  </div>;
 }
 export function Film(){
@@ -94,8 +95,8 @@ export function Film(){
   <h1 className="ea-hidden" id="training-title">State of Minnesota Equity Analysis Tool</h1>
   <div ref={frame} className="ea-player">
     <div className="ea-stage">
-     {playing&&<div hidden>{images.map(([n])=><img alt="" key={n} src={base+n+".webp"}/>)}</div>}
-     {time<13?<img src={base+"Entry.webp"} alt="State of Minnesota Equity Analysis Tool. Equity Analysis in Practice. Two men review a document together at a community meeting." className="ea-opening" style={{opacity:Math.min(1,(13-time)/.32)}} fetchPriority="high"/>:
+     {playing&&<div hidden>{images.map(([n])=><img alt="" key={n} src={base+n+".webp"} srcSet={resizedSet(base+n+".webp")} sizes={wide}/>)}</div>}
+     {time<13?<img src={base+"Entry.webp"} srcSet={resizedSet(base+"Entry.webp")} sizes={wide} alt="State of Minnesota Equity Analysis Tool. Equity Analysis in Practice. Two men review a document together at a community meeting." className="ea-opening" style={{opacity:Math.min(1,(13-time)/.32)}} fetchPriority="high"/>:
        <Scene key={i===13?12:i===24?23:i} n={i} time={time}/>}
 
     </div>

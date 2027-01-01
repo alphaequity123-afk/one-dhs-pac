@@ -3,6 +3,7 @@
 import {useState} from "react";
 import type {GuideQuestion} from "./guided-review";
 import {home, roles} from "./teaching";
+import {resizedSet} from "@/lib/poster-image";
 import material from "@/data/equity-toolkit/home-access.json";
 import {goals} from "@/data/equity-toolkit/equity-goals.json";
 import "./proposal.css";
@@ -151,7 +152,7 @@ export function Proposal({questions,initial,role}:{questions:GuideQuestion[];ini
    {!open&&<button className="ha-next" aria-expanded={false} onClick={()=>{reveal({...viewed,[number]:true});requestAnimationFrame(()=>document.getElementById("ha-explanation")?.focus())}}>{last?"Compare your recommendation":"Walk through the reasoning"} →</button>}
    {open&&<section className="ha-explain">
     <h2 id="ha-explanation" tabIndex={-1}>{last?"A second look at the threshold":"How I’d approach it"}</h2>
-    {pictures[number]&&<img src={"/equity-learning/"+pictures[number]+".webp"} alt="" loading="lazy"/>}
+    {pictures[number]&&<img src={"/equity-learning/"+pictures[number]+".webp"} srcSet={resizedSet("/equity-learning/"+pictures[number]+".webp")} sizes="(max-width: 60rem) 92vw, 50vw" alt="" loading="lazy"/>}
     {lesson.body.slice(cut).map((t,i)=><p key={i}>{t}</p>)}
     <div className="ha-exhibit"><h3>{last?"A six-sentence recommendation":"What travels with the proposal"}</h3><p>{lesson.product}</p></div>
    </section>}
