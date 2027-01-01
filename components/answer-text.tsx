@@ -18,7 +18,11 @@ function ownPage(href: string): boolean {
 function inline(text: string, turn: number): ReactNode[] {
   return text.split(/(\[[^\]\n]{1,200}\]\((?:[^()\s]|\([^()\s]*\)){1,500}\)|\*\*[^*]+\*\*|\[\d+(?:\s*[,;]\s*\d+)*\]|(?<![\w*])\*(?![\s*])[^*\n]+?(?<!\s)\*(?![\w*])|(?<![\w_])_(?![\s_])[^_\n]+?(?<!\s)_(?![\w_]))/).map((part, index) => {
     const link = LINK.exec(part);
-    if (link) return ownPage(link[2]) ? <a key={index} href={link[2]}>{inline(link[1], turn)}</a> : <span key={index}>{inline(link[1], turn)}</span>;
+    if (link) {
+      // Trim invisible formatting at the edges, then enforce the same local-link allowlist.
+      const href = link[2].replace(/^[\u200B\uFEFF]+|[\u200B\uFEFF]+$/g, "");
+      return ownPage(href) ? <a key={index} href={href}>{inline(link[1], turn)}</a> : <span key={index}>{inline(link[1], turn)}</span>;
+    }
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) return <strong key={index}>{inline(part.slice(2, -2), turn)}</strong>;
     if (part.length > 2 && ((part.startsWith("*") && part.endsWith("*")) || (part.startsWith("_") && part.endsWith("_")))) return <em key={index}>{inline(part.slice(1, -1), turn)}</em>;
     return part;

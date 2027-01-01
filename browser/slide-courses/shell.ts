@@ -35,13 +35,19 @@ new MutationObserver(follow).observe(document.getElementById("stage")!, {childLi
 /** Keeps the slide on screen for the Ask page, as lib/ask/screen-context.ts does elsewhere: this tab only, never anything typed. */
 const ID = /\b\d{3}-\d{2}-\d{4}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|[\w.+-]+@[\w-]+\.[\w.]+/;
 const clean = (t: string | null | undefined, m: number) => (t || "").replace(/\s+/g, " ").trim().slice(0, m);
+function clearScreen() { try { sessionStorage.removeItem("ask-last-screen"); } catch {} }
+addEventListener("pageshow", clearScreen);
 function keep() {
-  const copy = document.querySelector("#slide .layout")!.cloneNode(true) as HTMLElement;
-  copy.querySelectorAll("input,textarea,select,button,[hidden],[aria-hidden='true']").forEach(n => n.remove());
+  clearScreen();
+  const view = document.querySelector("#slide .layout");
+  if (!view || view.closest("[data-private],[data-ask-private],[hidden],[inert],[aria-hidden='true']")) return;
+  const copy = view.cloneNode(true) as HTMLElement;
+  copy.querySelectorAll("input,textarea,select,button,[hidden],[aria-hidden='true'],[data-private],[data-ask-private],[contenteditable],[inert],iframe,script,style,dialog").forEach(n => n.remove());
+  copy.querySelectorAll("details:not([open])").forEach(n => { n.textContent = n.querySelector("summary")?.textContent ?? ""; });
   copy.querySelectorAll("p,li,h1,h2,h3,div,section,span").forEach(n => n.after(" "));
   const lesson = cur().L?.title;
   const screen = {path: location.pathname, title: clean((lesson ? lesson + " · " : "") + document.title, 300), text: clean(copy.textContent, 24000) || undefined};
-  if (ID.test(screen.title + "\n" + (screen.text || ""))) return;
+  if (!screen.text || ID.test(screen.title + "\n" + screen.text)) return;
   try { sessionStorage.setItem("ask-last-screen", JSON.stringify({at: Date.now(), screen})); } catch {}
 }
 for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href="/ask"]')) a.addEventListener("click", keep);
