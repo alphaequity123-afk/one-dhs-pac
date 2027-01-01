@@ -86,6 +86,14 @@ function pageKey(href: string): string | null {
 
 const INLINE_LINK = /\[([^\]\n]{1,300})\]\((https?:\/\/[^)\s]+)\)/g;
 const HAS_WORDS = /[\p{L}\p{N}]/u;
+/** PDF extraction can return a heading marker or a table tag in place of the page title. */
+function citationTitle(raw: string): string {
+  const title = raw.slice(0, 500)
+    .replace(/&lt;|&#60;/gi, "<").replace(/&gt;|&#62;/gi, ">")
+    .replace(/<\/?[a-z][^<>]*>/gi, " ").replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ").trim().replace(/^#{1,6}\s+/, "");
+  return HAS_WORDS.test(title) && !/[<>]/.test(title) ? title : "";
+}
 /** Markdown links that the search writes inline, such as ([mn.gov](https://...)), become their plain words. */
 const plainText = (text: string) => text.replace(/\(\s*\[([^\]]+)\]\([^)]+\)(?:\s*[,;]\s*\[([^\]]+)\]\([^)]+\))*\s*\)/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
   .replace(/\*\*|__/g, "").replace(/(^|\s)[*•]\s+/g, "$1").replace(/\(\s*\)/g, "").replace(/\s+([.,;:])/g, "$1").replace(/\s+/g, " ").trim();
@@ -125,7 +133,15 @@ function lastSentences(claim: string, max: number): string {
 export function findingsFrom(text: string, cites: Cite[], pages: Page[] = []): WebFinding[] {
   if (!text.trim() || /^\s*NONE\s*$/i.test(text)) return [];
   const titles = new Map<string, { url: string; title: string }>();
-  const know = (href: string, title: string) => { const key = pageKey(href); if (key && !titles.has(key)) titles.set(key, { url: cleanSourceUrl(href), title: title.trim() }); return key; };
+  const know = (href: string, title: string) => {
+    const key = pageKey(href);
+    if (key) {
+      const known = titles.get(key);
+      if (!known) titles.set(key, { url: cleanSourceUrl(href), title: citationTitle(title) });
+      else if (!known.title) known.title = citationTitle(title);
+    }
+    return key;
+  };
   type Mark = { start: number; end: number; key: string };
   const spans: Mark[] = [], markers: Mark[] = [];
   for (const cite of cites) {

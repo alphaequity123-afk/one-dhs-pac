@@ -1,3 +1,4 @@
+import { withStaffDestinations } from "../search/staff-destinations.ts";
 import { compactSearchNotice } from "../search-notice.ts";
 import { hubConnections, seeCase } from "../olmstead/connections.ts";
 import communityFeatures from "../../data/featured-communities.json" with { type: "json" };
@@ -359,7 +360,7 @@ export function render(view: View, options: Options = {}) {
   );
   // Best bets come first (data/search/best-bets.json): "CADI" or "waiver" finds the HCBS pages, "community briefs"
   // finds Minnesota Communities, and Enter on a page's exact name ("Culture Calendar") opens that page.
-  const bets = quickEntries(UNIT).map((b) => b.href === paths.communities ? { ...b, href: navPath("communities") } : b);
+  const bets = withStaffDestinations(quickEntries(UNIT)).map((b) => b.href === paths.communities ? { ...b, href: navPath("communities") } : b);
   const betUrls = new Set(bets.map((b) => b.href));
   const quickRows =
     bets

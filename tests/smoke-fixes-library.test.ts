@@ -35,28 +35,29 @@ describe("Library search with no match", () => {
   });
 });
 
-describe("Library: including program and policy references", () => {
-  it("keeps the selected collection", async () => {
-    const html = await render({ collection: "minnesota-communities" });
-    expect(html).toContain('<a href="/library?collection=minnesota-communities&amp;scope=all">Include program and policy references</a>');
+describe("Library: a single search scope", () => {
+  it("includes references by default and preserves collection and search in old links", async () => {
+    const q = { collection: "minnesota-communities", q: "access" };
+    const current = await render(q);
+    expect(current).toContain('name="collection" value="minnesota-communities"');
+    expect(current).toContain('value="access"');
+    expect(current).toEqual(await render({ ...q, scope: "all" }));
+    expect(mocks.searchLibrary).toHaveBeenCalledWith("access", "minnesota-communities", true);
+    expect(current).not.toContain("Include program and policy references");
   });
-  it("keeps the collection and the search, in both directions", async () => {
-    mocks.searchLibrary.mockResolvedValue([{ passageId: 1, resourceId: "one", slug: "one", title: "Meeting guidance", kind: "guide", content: "Useful guidance", tier: null }]);
-    expect(await render({ collection: "minnesota-communities", q: "access", page: "3" })).toContain('<a href="/library?collection=minnesota-communities&amp;q=access&amp;scope=all">Include program and policy references</a>');
-    expect(await render({ collection: "minnesota-communities", q: "access", scope: "all" })).toContain('<a href="/library?collection=minnesota-communities&amp;q=access">Show staff learning and practice</a>');
-  });
-  it("links to the plain Library address when nothing is selected", async () => {
-    expect(await render({ scope: "all" })).toContain('<a href="/library">Show staff learning and practice</a>');
-    expect(await render({})).toContain('<a href="/library?scope=all">Include program and policy references</a>');
+  it("describes the full catalog without an ineffective switch", async () => {
+    const html = await render({});
+    expect(html).toContain("program information and policy references");
+    expect(html).not.toContain("scope=all");
   });
 });
 
 describe("Library: a collection that does not exist", () => {
   it("says the collection could not be found instead of silently showing the Library home", async () => {
     const html = await render({ collection: "does-not-exist" });
-    expect(html).toContain("That collection could not be found. It may have been renamed, or it may hold only program and policy references, which are not included right now. You can choose a collection on this page or search the Library.");
+    expect(html).toContain("That collection could not be found. It may have been renamed. You can choose a collection on this page or search the Library.");
     expect(html).toContain("Browse collections");
-    expect(html).toContain('<a href="/library?collection=does-not-exist&amp;scope=all">Include program and policy references</a>');
+    expect(html).not.toContain("scope=all");
   });
   it("does not blame the excluded references once they are included", async () => {
     const html = await render({ collection: "does-not-exist", scope: "all" });

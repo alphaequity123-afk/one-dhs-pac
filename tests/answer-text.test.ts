@@ -49,3 +49,9 @@ describe("Ask reading format", () => {
     expect(html).not.toMatch(/\]\(/);
   });
 });
+
+it("keeps local links with zero-width formatting usable and external links inert", () => {
+  const page = render("[Leadership](\u200B/learn/leadership/development) [Outside](\u200B//example.org)");
+  expect(page).toContain('href="/learn/leadership/development"');
+  expect(page).not.toContain('href="//example.org"');
+});

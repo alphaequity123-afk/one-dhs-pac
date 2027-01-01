@@ -7,6 +7,7 @@ import { retrieve } from "@/lib/ask/retrieve";
 import { askCitationHref } from "@/lib/ask/citation-href";
 import { neutralWorkingGroupName } from "@/lib/kb/working-group-wording";
 import { publicScreenPath, publicScreenText } from "./screen-policy";
+import { wageReportingAnswer } from "./wage-reporting";
 
 /**
  * Spoken Ask (owner, 2026-11-30): one live voice conversation per visit, run by Google's live voice model.
@@ -78,6 +79,7 @@ PROGRAM FRAMEWORK & ACCURACY GUARDRAILS
 
 PRIVACY & GROUNDING
 - If a user starts sharing private client data, case numbers, or personally identifiable information (PII), gently pause and remind them to keep examples general and de-identified.
+- For a follow-up that changes a county, group or year, include the full measure, latest county, group and year in the library lookup. Confirm missing information instead of guessing from a different chart. If a chart is unavailable, ask the person to open it and expand the figures.
 - Use the library and leadership lookups whenever a staff member asks for specific guidance, community resources, or tools, and point them to the matching page; the page links appear in the on-screen transcript, so say the page name rather than reading out a web address.
 - For program, DHS or practice questions, check the program's library and, when useful, public sources at the same time; prefer the program's own material when it is relevant, and name any public source you use. For general-knowledge questions, follow ANY QUESTION above.
 ${screen?.path ? `\nTHE PAGE THE STAFF MEMBER IS ON\nWhen they say "this page", "this section" or "this", they mean this page. Interpret it, do not recite it: explain in your own words what the page is for, who it serves, what someone can get from it and how it connects to their work, then suggest a good next step. Say when a question goes beyond it.\n- Address: ${screen.path}\n- Title: ${screen.title ?? ""}\n${screen.focus ? `- Section in view: ${screen.focus}\n` : ""}${screen.text ? `- Page text: ${screen.text}\n` : ""}` : ""}${work ? `\nWORK CONTEXT (chosen voluntarily by the staff member; treat as tentative)\n- ${work}\n` : ""}`;
@@ -139,6 +141,14 @@ export async function runLiveTool(name: string, args: unknown, context: { family
     const query = clean(input.query, 400);
     if (query.length < 2) return { response: { error: "Ask for a search with a few words describing what to look for." }, links: [] };
     const collection = clean(input.collection, 80);
+    const reporting = !collection && wageReportingAnswer(query);
+    if (reporting) {
+      const results = reporting.citations.map(source => ({
+        title: source.title, page: askCitationHref(source),
+        summary: reporting.answer.split("\n\n").filter(p => p.endsWith("[" + source.n + "]")).join(" ").replace(/\s*\[\d+\]|\*\*/g, ""),
+      }));
+      return { response: { results }, links: results.map(r => ({ title: r.title, href: r.page })) };
+    }
     const found = await retrieve(query, { limit: 6, family: context.family, area: context.area, ...(collection ? { collections: [collection] } : {}) })
       .catch(async error => { if (!collection) throw error; return retrieve(query, { limit: 6, family: context.family, area: context.area }); });
     const seen = new Set<string>();
