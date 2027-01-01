@@ -75,6 +75,8 @@ const nextConfig: NextConfig = {
       ...collaborationRedirects(),
       // Collections open in the Library (owner 2026-11-29: no page-not-found).
       { source: "/collections/:id", destination: "/library?collection=:id", permanent: false },
+      // Pages from the earlier application name /icon.svg as their icon; it opened "not found" here (link check, 2027-01-01).
+      { source: "/icon.svg", destination: "/favicon.ico", permanent: false },
       { source: "/learn/leadership/leading-others", destination: "/learn/leadership/courses", permanent: true },
       // Owner decision 2026-11-22: the leadership films are retired; their addresses open the Leadership page.
       { source: "/learn/leadership/courses/feature", destination: "/learn/leadership", permanent: false },

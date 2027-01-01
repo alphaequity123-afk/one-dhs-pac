@@ -57,7 +57,7 @@ export default async function InsideDSD() {
       </div>
     </section>
     <section className="inside-feature" aria-labelledby="inside-feature-title">
-      <Image src="/essentials/conversation.avif" alt="Colleagues in conversation." width={888} height={592} sizes="(min-width: 800px) 45vw, 100vw" />
+      <Image src="/essentials/conversation-3840.avif" alt="Colleagues in conversation." width={3840} height={2560} sizes="(min-width: 800px) 45vw, 100vw" />
       <div className="inside-feature-text">
         <p className="inside-eyebrow">A space for all of us</p>
         <h2 id="inside-feature-title">A place to connect and celebrate</h2>
