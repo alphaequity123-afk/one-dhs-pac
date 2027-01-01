@@ -389,7 +389,7 @@ export function render(view: View, options: Options = {}) {
    </div>
   </div>
   <div class="inside-mosaic">${insidePhotos.map(({ src, width, height, alt }) =>
-    `<img src="${src}" width="${width}" height="${height}" alt="${esc(alt)}">`).join("")}</div>
+    `<img src="${src}" ${portable ? "" : `srcset="${esc(resizedSet(src))}" sizes="(max-width: 61.99rem) 48vw, 28vw"`} width="${width}" height="${height}" alt="${esc(alt)}">`).join("")}</div>
  </div>
 </section>
 <section class="wrap section" id="take-part" tabindex="-1" aria-labelledby="take-part-title">
@@ -433,7 +433,7 @@ export function render(view: View, options: Options = {}) {
  <div class="intro"><div class="eyebrow">${subnav}</div><h1>${esc(hub.title)}</h1>
  <p>${esc(hub.lead)}</p><a class="primary" href="${href(target)}">${cta}</a>${view === "leadership" ? '<p><a href="'+href("/learn/leadership?full=1&watch=styles#leadership-overview")+'">Choosing how to lead</a> · <a href="'+href("/learn/leadership?full=1#styles")+'">Explore all 16 styles</a></p>' : ""}${goalsLine(view, "dhs", href, esc)}</div>
  <div class="picture">${view === "communities"
-    ? `<img src="${COMMUNITY_PHOTO}" ${portable ? "" : `srcset="${esc(resizedSet(COMMUNITY_PHOTO, [640, 1200]))}, ${COMMUNITY_PHOTO} 1672w" sizes="(max-width: 52rem) 92vw, 58vw"`} fetchpriority="high" width="1672" height="941" alt="Two artists look at a blue and orange print in a community studio.">`
+    ? `<img src="${COMMUNITY_PHOTO}" ${portable ? "" : `srcset="${esc(resizedSet(COMMUNITY_PHOTO))}" sizes="(max-width: 52rem) 92vw, 58vw"`} fetchpriority="high" width="1672" height="941" alt="Two artists look at a blue and orange print in a community studio.">`
     : `<img src="/essentials/${hub.image}.avif" srcset="${bannerSet(hub.image)}" sizes="(max-width: 52rem) 92vw, 60vw" fetchpriority="high" width="888" height="592" alt="${hub.image === "team" ? "Nine colleagues gathered around a table." : ""}">`}</div>
  </div></div>`}
  <div class="wrap content">${accessPanel}${programFinder}${view === "learn" ? learnHome : `${view === "home" && !portable ? '<div id="personal-welcome" data-private></div>' : ""}${guidedVideo(view, href(paths.communities), portable)}${news}${view === "communities" ? application(view, false, href, esc) : ""}${catalog}${fiveValues}${programs}${roles}${startDecision(view, esc, (portable ? original : "") + "/work")}${library}${view === "practice" ? application(view, false, href, esc) + practice() : ""}${cards}${view === "home" ? goalsBand("dhs", href, esc) : ""}${tasks}${briefGoals(view, false, href, esc)}${view !== "practice" && view !== "communities" ? application(view, false, href, esc) : ""}`}

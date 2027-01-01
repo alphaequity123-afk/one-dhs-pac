@@ -391,18 +391,21 @@
     display: flex !important;
     align-items: center !important;
     gap: 14px !important;
+    width: auto !important;
+    max-width: none !important;
     font-family: var(--sl-text) !important;
-    font-size: 15px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.1em !important;
+    font-size: clamp(17px, 1.6vw, 22px) !important;
+    line-height: 1.25 !important;
+    font-weight: 850 !important;
+    letter-spacing: 0.045em !important;
     text-transform: uppercase !important;
-    color: var(--sl-ink) !important;
+    color: var(--sl-navy) !important;
   }
   #main :is(.program-title, .inside-copy) h1::before {
     background: var(--sl-green) !important;
-    width: 36px !important;
-    height: 3px !important;
-    border-radius: 2px !important;
+    width: 40px !important;
+    height: 5px !important;
+    border-radius: 3px !important;
   }
   #main :is(.program-title, .inside-copy) .tagline {
     font-family: var(--sl-display) !important;
@@ -747,10 +750,57 @@
     z-index: 1 !important;
   }
 
-  /* ---------- Cover page label: the green bar shows in both layouts of One DSD ---------- */
-  body[data-program="dsd"] #main .program-title h1::before {
+  /* ---------- Cover page label: one treatment on all four applications ----------
+     The green bar sits beside "People, Access and Culture". On One DHS the unit name stays above it without a bar. */
+  #main .program-title h1::before {
     content: "" !important;
     display: block !important;
     flex: none !important;
+  }
+  #main .program-title .program-unit::before {
+    display: none !important;
+  }
+  #main .program-title h1 {
+    margin: 0 0 16px !important;
+  }
+  #main .program-title .program-unit + h1 {
+    margin-top: 8px !important;
+  }
+  @media (max-width: 61.99rem) {
+    #main .program-hero > .program-title {
+      margin-top: 26px !important;
+    }
+    #main .program-title h1 {
+      gap: 10px !important;
+      letter-spacing: 0.02em !important;
+    }
+    #main .program-title h1::before {
+      width: 28px !important;
+    }
+  }
+
+  /* ---------- Room around text inside panels ---------- */
+  #main .pac-band--text-only {
+    padding: 28px 32px 24px !important;
+  }
+  #main .style-page {
+    padding: 28px clamp(18px, 3vw, 40px) 32px !important;
+  }
+  #main .library-results > .list {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #main .intro .primary + p {
+    margin-top: 16px !important;
+  }
+  #main label:has(> select) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 12px !important;
+  }
+  #main label:has(> select) > select {
+    max-width: 100% !important;
   }
 }
