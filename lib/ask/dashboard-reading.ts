@@ -9,7 +9,7 @@ const rate = (n: number, d: number) => (100 * n / d).toFixed(1) + "%";
 const shown = (text: string, n: number) => text.replaceAll(",", "").includes(String(n));
 const points = /\b(here|these|those|this|that|current view|on screen|selected|shown|the (?:chart|figures|percentages|numbers|two years)|by year)\b/i;
 
-// Only use a saved series when its title, years and numbers are visible together.
+// Match the visible summary separately from the expanded counts.
 // Never attach the statewide figures to a local filter, hidden table or live embed.
 export function dashboardReading(question: string, screen: AskScreen): AskResult | undefined {
   if (screen.path !== "/work/equity-data" || !points.test(question) ||
@@ -25,15 +25,19 @@ export function dashboardReading(question: string, screen: AskScreen): AskResult
   const [a,,b] = statewide;
   const first = rate(a.working,a.total), last = rate(b.working,b.total);
   const contrast = number(b.working - a.working);
-  const earnings = /Employment First/i.test(display) && /earn(?:ing|ed)/i.test(display) &&
-    [a,b].every(row => display.includes(String(row.fy)) && shown(display,row.working) && shown(display,row.total) && display.includes(rate(row.working,row.total)));
-  if (earnings && !/\b(?:by county|county of financial responsibility|local filter|selected program|selection for|fictional example)\b/i.test(display) && years.every(y=>Number(y)===a.fy || Number(y)===b.fy)) {
+  const ratesVisible = /Employment First/i.test(display) && /earn(?:ing|ed)/i.test(display) &&
+    [a,b].every(row => display.includes(String(row.fy)) && display.includes(rate(row.working,row.total)));
+  const expanded = [a,b].every(row => shown(display,row.working) && shown(display,row.total));
+  const summary = /saved figures/i.test(display) && display.includes(contrast) && /people (?:served|with earnings) grew faster/i.test(display);
+  const earnings = ratesVisible && (expanded || summary);
+  const brief = "From fiscal year " + a.fy + " to " + b.fy + ", " + contrast + " more people had earnings. The number served grew faster, so the share with earnings fell from " + first + " to " + last + ".";
+  if (earnings && !/\b(?:county of financial responsibility|local filter|selected program|selection for|fictional example|live dashboard|selected county|county selected)\b/i.test(display) && years.every(y=>Number(y)===a.fy || Number(y)===b.fy)) {
     const p = metricEvidence("Employment First data dashboards").find(x=>x.slug==="agency-metric-"+employmentId);
-    const facts = "Minnesotans ages 16–64 with a paid service claim in the programs shown. " + [a,b].map(r =>
+    const facts = !expanded ? brief : "Minnesotans ages 16–64 with a paid service claim in the programs shown. " + [a,b].map(r =>
       "In FY " + r.fy + ", " + number(r.working) + " of " + number(r.total) + " people had earnings (" + rate(r.working,r.total) + ").").join(" ");
     if (/\b(?:competitive(?:ly)?|integrated jobs?|cie|job quality|prove|paid claim)\b/i.test(question) &&
         /\b(?:claim|earnings|jobs?|employment|cie|wages?)\b/i.test(question)) {
-      const basis = citation(p,"A paid service claim puts someone in the group being counted. Only people with reported earnings count toward the percentage. In FY " + b.fy + ", " + number(b.working) + " of " + number(b.total) + " people had earnings (" + last + "). The chart alone cannot establish who had a competitive integrated job.",facts);
+      const basis = citation(p,"A paid service claim puts someone in the group being counted. Only people with reported earnings count toward the percentage. " + (expanded ? "In FY " + b.fy + ", " + number(b.working) + " of " + number(b.total) + " people had earnings (" + last + "). " : "") + "The chart alone cannot establish who had a competitive integrated job.",facts);
       if (/\b(?:competitive|integrated|cie)\b/i.test(question) && basis) return withCriteria(basis);
       return basis;
     }
@@ -42,7 +46,7 @@ export function dashboardReading(question: string, screen: AskScreen): AskResult
     }
     if (!/\b(?:other|compare to|next year|average|per month|per hour|minimum wage|eligibility|caused|race|region|by age)\b/i.test(question) && /\b(?:rose|fell|increase\w*|decrease\w*|percentages?|shares?|went down|grew|changed?|difference|trend|faster)\b/i.test(question) &&
         (years.length===0 || years.includes(String(a.fy)) && years.includes(String(b.fy)))) {
-      const change = "From fiscal year " + a.fy + " to " + b.fy + ", " + contrast + " more people had earnings (" + number(a.working) + " to " + number(b.working) + "). The number of people with a paid service claim grew faster, from " + number(a.total) + " to " + number(b.total) + ", so the share with earnings fell from " + first + " to " + last + ".";
+      const change = !expanded ? brief : "From fiscal year " + a.fy + " to " + b.fy + ", " + contrast + " more people had earnings (" + number(a.working) + " to " + number(b.working) + "). The number of people with a paid service claim grew faster, from " + number(a.total) + " to " + number(b.total) + ", so the share with earnings fell from " + first + " to " + last + ".";
       const step = /\b(?:next|what should|check|follow.up|team)\b/i.test(question) ? "\n\nCompare the same programs and age groups in each year. Then check how many people who asked for employment support got a first paycheck within 90 days, keeping unknown outcomes separate." : "";
       return citation(p,change+step,facts);
     }
