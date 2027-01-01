@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { withoutSourceDates } from "@/lib/source-dates";
 
 export type ReadingVersion = { text: string; words: number };
 export type ReadingVersions = { brief: ReadingVersion; working?: ReadingVersion; words: number };
@@ -15,7 +16,8 @@ export function readingVersions(slug: string, body: string): ReadingVersions | n
   try {
     const stored = JSON.parse(readFileSync(join(process.cwd(), "data", "depth", `${slug}.json`), "utf8"));
     if (stored.sha256 !== createHash("sha256").update(body).digest("hex") || !stored.brief?.text) return null;
-    return { brief: stored.brief, working: stored.working, words: stored.words };
+    const shown = (version?: ReadingVersion) => version && { ...version, text: withoutSourceDates(version.text) };
+    return { brief: shown(stored.brief)!, working: shown(stored.working), words: stored.words };
   } catch {
     return null;
   }

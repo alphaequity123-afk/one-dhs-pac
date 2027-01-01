@@ -35,15 +35,20 @@ The Equity Director Toolkit and its sections/templates are retired. Keep them ou
 Future podcasts may use Kelly/John, Brian/LaToya, Susan/Robert, Takoda/Noor, or other combinations of the eight approved voices. Do not retroactively recast existing podcasts solely to vary the cast. John is C4, the white man in the blue polo; Kelly is C3, the white woman in a white blouse. Their approved pairing may lead equity content generally or material addressing the dominant community. Keep each approved portrait and voice paired.
 
 
-## Owner directive: no source-check dating
+## Owner directive: no source dates
 
-Applications-wide, stated by the owner more than once.
+Applications-wide, stated by the owner more than once and widened on January 1,
+2027: "Never use source dates ever on my pages."
 
-Do not state anywhere in either application when sources were last checked,
-reviewed or verified. No "Sources checked <date>", no "Public resources
-checked <date>", no "Policy content checked" metadata row, no source-review
-line in an exported document or download. This applies to pages, generated
-documents, library records and anything a person can read or export.
+Do not show the date of a source anywhere in either application. That covers
+when it was published, posted, updated, revised, reviewed, checked, verified or
+accessed, and the date or year after its name in a citation or source list. This
+applies to pages, generated documents, library records, search results, Ask's
+answers and anything a person can read or export.
+
+Dates that are the subject stay: events, laws, when a rule takes effect, and the
+year a figure describes. `lib/source-dates.ts` removes source dates from text the
+applications did not write; written content is corrected at its source.
 
 A person's own record of a review they themselves carried out, such as the
 date field in their saved page review, is their note about their own work and

@@ -296,7 +296,7 @@ describe("the added policy summaries", () => {
     expect(policyBody(policy)).toBe([
       "Example rule.", "A summary.", "Programs: Brain Injury Waiver.", "Applies to: lead agencies.",
       "What it requires: Do the first thing. Do the second thing.", "What to check for equity: Check who is missing.",
-      "Effective: 2027-01-01.", "Source: Minnesota Statutes 1.01, 2026. https://www.revisor.mn.gov/statutes/cite/1.01",
+      "Effective: 2027-01-01.", "Source: Minnesota Statutes 1.01. https://www.revisor.mn.gov/statutes/cite/1.01",
     ].join("\n"));
   });
   it("skip a policy a record already carries, and never reuse a slug", () => {

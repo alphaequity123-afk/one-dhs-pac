@@ -1,3 +1,4 @@
+import { withoutSourceDates } from "@/lib/source-dates";
 import { operationsHref } from "@/lib/olmstead/href";
 import { courseSlugs, planPdf } from "@/lib/olmstead/connections";
 import { CommunityContributions, DisabilityConversation } from "@/components/brief-conversation";
@@ -120,7 +121,9 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const community = loaded.slug.startsWith("community-");
   // Owner rule 2026-11-18: retired leader-competency labels never show, even in text loaded before the rule.
   const labeled = { ...loaded, title: withoutRetiredLabels(loaded.title), body: withoutRetiredLabels(loaded.body), summary: withoutRetiredLabels(loaded.summary).replace(/^\s*[-*•]\s+/, "") };
-  const resource = community ? { ...labeled, body: withoutResearchNotes(labeled.body), summary: withoutResearchNotes(labeled.summary) } : labeled;
+  const matched = community ? { ...labeled, body: withoutResearchNotes(labeled.body), summary: withoutResearchNotes(labeled.summary) } : labeled;
+  // Owner rule 2027-01-01: no page shows the date of a source. Lesson blocks are matched to the published text first.
+  const resource = { ...matched, title: withoutSourceDates(matched.title), body: withoutSourceDates(matched.body), summary: withoutSourceDates(matched.summary) };
   const context = await searchParams || {};
   const learningContext = context.path ? await LearningContext({ slug: resource.parent_slug || resource.slug, pathId: context.path, familyId: context.family }) : null;
   const sequenceQuery = context.path ? `?${new URLSearchParams({ path: context.path, ...(context.family ? { family: context.family } : {}) })}` : "";
@@ -163,12 +166,13 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const riseLessons = riseFile && riseParent ? await publishedChildrenWithHash(riseParent).catch(() => []) : [];
   const wholeSummaries = riseLessons.map(lesson => ({ ...lesson, title: withoutRetiredLabels(lesson.title), summary: wholeSentences(withoutRetiredLabels(lesson.summary).replace(/^\s*[-*•]\s+/, "")) }));
   const riseCourse = resource.kind === "course" ? riseCourseData(riseFile, resource, wholeSummaries, sequenceQuery) : null;
-  const riseLesson = resource.kind === "lesson" ? riseLessonData(riseFile, resource, wholeSummaries, sequenceQuery) : null;
+  const riseLesson = resource.kind === "lesson" ? riseLessonData(riseFile, { ...resource, body: matched.body }, wholeSummaries, sequenceQuery) : null;
   const video = resource.kind === "lesson" ? lessonVideo(resource.legacy_href) : null;
   const hero = resourceImage(resource.legacy_href);
   const intro = splitLead(resource.summary);
   // Long readings open in a Brief made of their own sentences, with Working (very long readings) and Full a click away.
-  const versions = readingVersions(resource.slug, resource.body);
+  // They too are matched to the published text first, and shown without source dates.
+  const versions = readingVersions(resource.slug, matched.body);
   // Exported readings with no paragraph breaks show their Brief and Working versions in paragraphs too (owner, 2026-12-01).
   const shaped = (text: string) => readableBody(text, resource.title, resource.summary);
   const part = (text: string) => { const list = shaped(text).split(/\n{2,}/).filter(Boolean); if (resource.summary && list[0]?.trim() === resource.summary.trim()) list.shift(); return list; };

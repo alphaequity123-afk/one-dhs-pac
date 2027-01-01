@@ -22,7 +22,7 @@ export default function PolicyReviewPage() {
       <a className="chip-button" href="/documents/program-evidence/one-dsd-equity-analysis-policy.pdf" download>Download slides (PDF)</a>
     </p>
     <aside className="notice" aria-label="About this presentation">
-      <p>{dsd ? "Adapted for One DSD from" : "Adapted from the DHS training"} <cite>{presentation.sourceTitle}</cite>, dated {presentation.sourceDate}. The original training content, diagrams and speaker notes are kept in the PowerPoint. Contacts and submission steps describe that training’s process; confirm current arrangements with the person or area responsible before acting.</p>
+      <p>{dsd ? "Adapted for One DSD from" : "Adapted from the DHS training"} <cite>{presentation.sourceTitle}</cite>. The original training content, diagrams and speaker notes are kept in the PowerPoint. Contacts and submission steps describe that training’s process; confirm current arrangements with the person or area responsible before acting.</p>
       <p><Link href="/r/department-of-human-services-equity-policy-policy-summary">DHS Equity Policy summary</Link> · <Link href="/support">Find the person or area responsible</Link></p>
     </aside>
     <ResourceDownloads slug="equity-toolkit-policy-review" title="Equity analysis for policy review" noun="page" download="/api/downloads/page?path=%2Flearn%2Fequity-toolkit%2Fpolicy-review" share="/learn/equity-toolkit/policy-review" />
