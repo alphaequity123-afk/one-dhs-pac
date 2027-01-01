@@ -25,7 +25,6 @@ export function AmplifyGuide({ id }: { id: AmplifyGuideId }) {
     <p className="crumbs"><Link href="/one-dsd">One DSD</Link> › <Link href="/one-dsd/amplify">Amplify Equity</Link> › {page.title}</p>
     <header><h1>{page.title}</h1><p>{page.intro}</p></header>
     <nav aria-label="Amplify Equity" className={styles.nav}>{AMPLIFY_NAV.map(link => <Link key={link.href} href={link.href} aria-current={link.href === path ? "page" : undefined}>{link.label}</Link>)}</nav>
-    <ResourceDownloads slug={`amplify-${id}`} title={page.title} noun="page" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />
     <div className={styles.layout}>
       <div className={styles.sections}>
         {page.sections.map((section, index) => <div key={section.title}>
@@ -43,5 +42,6 @@ export function AmplifyGuide({ id }: { id: AmplifyGuideId }) {
         <ul>{AMPLIFY_COMPANIONS.links.map(link => <li key={link.href}><Anchor link={link} /></li>)}</ul>
       </aside>
     </div>
+    <ResourceDownloads slug={`amplify-${id}`} title={page.title} noun="page" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />
   </article>;
 }

@@ -45,6 +45,7 @@ export async function slideCoursePage(course: SlideCourse): Promise<Response> {
   const links = [...course.links, ["Ask", "/ask"], ["Learn", "/learn"]]
     .map(([label, href]) => `<a href="${href}"${label === "Analysis tool" ? " data-analysis" : ""}>${label}</a>`).join("");
   const html = template
+    .replace("</body>", '<script src="/pac-files.js?v=resource-corner"></script></body>')
     .replace(/<title>[^<]*<\/title>/, `<title>${course.title} · ${unit.short} People, Access and Culture</title>\n  <meta name="description" content="${course.description}">`)
     .replace("{{unit}}", unit.short)
     .replace("{{links}}", `<nav class="site-links" aria-label="${unit.short}">${links}</nav>`)

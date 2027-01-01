@@ -86,9 +86,6 @@ export default async function ClasLessonPage({ params }: { params: Promise<{ les
       <a href={BASE}>Curriculum overview</a>
     </nav>
     {practice?.jobAid && <p><a href={`${path}/job-aid`}>Open the one-page job aid for this part</a> (printable, with a text download)</p>}
-    <details className="clas-details"><summary>Download or share this lesson</summary>
-      <ResourceDownloads slug={`clas-curriculum-${lesson.id}`} title={lesson.title} noun="lesson" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />
-    </details>
     <LessonTabs label="Lesson sections" tabs={[
       ...(showRecall || hasKeyPoints ? [{ id: "tab-watch", label: showRecall ? "Recall and key points" : "Key points", content: <>
         {showRecall && <RecallSection questions={recall} previousTitle={previous.title} previousPart={index} />}
@@ -131,5 +128,6 @@ export default async function ClasLessonPage({ params }: { params: Promise<{ les
         <p>Use the current procedures applicable to your role and program when taking action.</p>
       </section> },
     ]} />
+    <ResourceDownloads slug={`clas-curriculum-${lesson.id}`} title={lesson.title} noun="lesson" download={`/api/downloads/page?path=${encodeURIComponent(path)}`} share={path} />
   </div>;
 }

@@ -39,7 +39,6 @@ export default async function OrganizationDirectory({ searchParams }: { searchPa
     <p className={styles.note}>Being listed here does not mean the organization speaks for a whole community, and it is not a ranking. Some connections ended years ago. Confirm current details with the organization before you rely on them.</p>
 
     <p><a href="/documents/community-outreach/organizations-connected-with-the-disability-services-division.pdf" download>Download all organization pages as one PDF</a> (45 pages, 1 MB)</p>
-    <PageDownloads path={BASE} title="Organizations connected with the Disability Services Division" noun="directory" />
 
     <form method="get" action={BASE} className={styles.filters} role="search" aria-label="Filter organizations">
       <label htmlFor="org-q">Search<input id="org-q" name="q" type="search" defaultValue={q} /></label>
@@ -71,5 +70,6 @@ export default async function OrganizationDirectory({ searchParams }: { searchPa
       <summary><h2>Where the records come from</h2></summary>
       <p>Most connections come from the Disability Services Division&apos;s 2023 report to the Legislature, the list of Innovation Grant awards, Department of Human Services news releases, and the Minnesota law that sets up the Waiver Reimagine advisory task force. Where a record names the Department of Human Services but not the Disability Services Division, the organization&apos;s page says so.</p>
     </details>
+    <PageDownloads path={BASE} title="Organizations connected with the Disability Services Division" noun="directory" />
   </div>;
 }

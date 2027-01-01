@@ -29,7 +29,6 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Pr
     <p className={styles.kicker}><Link href="/community-outreach">Community Outreach and Engagement</Link></p>
     <h1 className={styles.title}>Providers and designated agencies</h1>
     <p className={styles.lede}>Organizations that the State of Minnesota designates, contracts, licenses or certifies to serve people with disabilities, and which counties each one serves. Each entry names the public record of its designation.</p>
-    <PageDownloads path="/community-outreach/providers" title="Providers and designated agencies" noun="provider directory" />
     <p className={styles.note}>Designation is a matter of public record; it is not a judgment of quality, and it is not a referral. Confirm current details with the organization.</p>
     <p>{data.tribalNote} <Link href="/learn/tribal-referral">Native American and Tribal-specific guidance</Link>.</p>
 
@@ -81,5 +80,6 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Pr
     </section>
 
     <p><Link href="/community-outreach/how-the-system-connects">How the system connects</Link> · <Link href="/community-outreach/county-agencies">County agencies</Link> · <Link href="/community-outreach/county-map">Minnesota county map</Link></p>
+    <PageDownloads path="/community-outreach/providers" title="Providers and designated agencies" noun="provider directory" />
   </div>;
 }

@@ -22,7 +22,6 @@ export default function ClasPlanningPage() {
     <p className="reading">Connect the National Culturally and Linguistically Appropriate Services Standards with a service question, proposed actions and the reviews needed before a change.</p>
     <p><Link href="/access-and-support#language">Find interpreter, translation and accessibility help</Link></p>
     <TeachingNote subject="clas" />
-    <ResourceDownloads slug="cultural-and-language-access-planning" title="Cultural and language access planning" noun="page" download="/api/downloads/page?path=%2Fpractice%2Fclas" share="/practice/clas" />
     <nav aria-labelledby="on-this-page" className={styles.actions}><span id="on-this-page" className={styles.navLabel}>On this page</span><a href="#standards-reference">Use the standards</a><a href="#clas-notes-title">Prepare working notes</a><a href="#related-planning">Related planning resources</a></nav>
     <div className={styles.tool}>
       <section id="standards-reference" aria-labelledby="standards-heading">
@@ -57,5 +56,6 @@ export default function ClasPlanningPage() {
         </ul></nav>
       </section>
     </div>
+    <ResourceDownloads slug="cultural-and-language-access-planning" title="Cultural and language access planning" noun="page" download="/api/downloads/page?path=%2Fpractice%2Fclas" share="/practice/clas" />
   </article>;
 }

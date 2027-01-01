@@ -18,7 +18,6 @@ export default function RequirementsPage() {
     <p className="crumbs"><Link href="/practice">Practice</Link> › Requirements and review evidence</p>
     <h1>Requirements and review evidence</h1>
     <p className="reading">Keep a requirement, its governing source, the work it affects and the evidence for review together.</p>
-    <ResourceDownloads slug="requirements-and-review-evidence" title="Requirements and review evidence" noun="page" download="/api/downloads/page?path=%2Fpractice%2Frequirements" share="/practice/requirements" />
     <nav aria-labelledby="on-this-page" className={styles.actions}><span id="on-this-page" className={styles.navLabel}>On this page</span><a href="#requirements-start">Before you begin</a><a href="#requirements-working-title">Prepare the crosswalk</a><a href="#requirements-next">Use your crosswalk</a></nav>
     <div className={styles.tool}>
       <section id="requirements-start" aria-labelledby="requirements-start-title">
@@ -38,5 +37,6 @@ export default function RequirementsPage() {
         </ul></nav>
       </section>
     </div>
+    <ResourceDownloads slug="requirements-and-review-evidence" title="Requirements and review evidence" noun="page" download="/api/downloads/page?path=%2Fpractice%2Frequirements" share="/practice/requirements" />
   </article>;
 }

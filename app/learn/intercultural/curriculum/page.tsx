@@ -13,9 +13,6 @@ export default function InterculturalCurriculumPage() {
   const modules = INTERCULTURAL.modules;
   const ids = modules.map(module => module.id);
   return <div className="intercultural-study">
-    <details><summary>Download or share this curriculum</summary>
-      <ResourceDownloads slug="intercultural-curriculum" title={INTERCULTURAL.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share={BASE} />
-    </details>
     <nav aria-label="Intercultural learning"><Link prefetch={false} href="/learn/intercultural">Intercultural learning</Link></nav>
     <header><p className="intercultural-eyebrow">SELF-DIRECTED LEARNING</p><h1>{INTERCULTURAL.title}</h1><p>Bring curiosity, care and practical questions to the work in front of you.</p></header>
     <section><h2>A connected path, at your own pace</h2>
@@ -29,5 +26,6 @@ export default function InterculturalCurriculumPage() {
       <CompletedMark id={module.id} ids={ids} storageKey={PROGRESS_KEY} text="Marked complete on this browser" paragraph />
     </li>)}</ol>
     <Communities items={communitiesFor()} />
+    <ResourceDownloads slug="intercultural-curriculum" title={INTERCULTURAL.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share={BASE} />
   </div>;
 }

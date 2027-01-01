@@ -34,5 +34,5 @@ export function PageCopy() {
     const observer=new MutationObserver(refresh);observer.observe(document.querySelector("main")||document.body,{childList:true,subtree:true});
     return ()=>{observer.disconnect();window.removeEventListener("hashchange",refresh)}
   },[path]);
-  return link?<details key={link} className="shell downloads-menu" data-default=""><summary>Download or share this page</summary><ResourceDownloads slug="page" title="this page" noun="page" share={link} download={"/api/downloads/page?path="+encodeURIComponent(link)}/></details>:null;
+  return link?<div key={link} className="shell" data-default=""><ResourceDownloads slug="page" title="this page" noun="page" share={link} download={"/api/downloads/page?path="+encodeURIComponent(link)}/></div>:null;
 }

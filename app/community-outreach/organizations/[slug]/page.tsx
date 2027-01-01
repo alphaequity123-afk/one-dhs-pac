@@ -38,7 +38,6 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
     <div>{org.relationshipTypes.map(t => <span className={styles.chip} key={t}>{t}</span>)}</div>
     {org.closed ? <p className={styles.note}>This organization has closed, according to its own website. It is listed for the record of its work with the Disability Services Division, not as a place to refer people.</p> : null}
     <p className={styles.lede}>{org.summary}</p>
-    <PageDownloads path={organizationHref(org.slug)} title={org.name} noun="organization page" />
 
     <div className="mt-8 space-y-8" style={{ maxWidth: "46rem" }}>
       <section><h2 className="text-lg font-bold">Who it serves</h2><p>{org.whoItServes || "Not confirmed in the public records."}</p></section>
@@ -81,5 +80,6 @@ export default async function OrganizationPage({ params }: { params: Promise<{ s
       </details>
     </section>
     <p className={styles.noPrint}>{record ? <><Link href={record}>Open this organization in the library</Link> · </> : null}<PrintPageButton /></p>
+    <PageDownloads path={organizationHref(org.slug)} title={org.name} noun="organization page" />
   </article>;
 }

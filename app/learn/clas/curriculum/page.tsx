@@ -15,9 +15,6 @@ export default function ClasCurriculumPage() {
   const ids = CLAS.modules.map(module => module.id);
   const walkthroughs: WalkthroughItem[] = CLAS.modules.flatMap(module => module.walkthrough ? [{ id: module.id, title: module.title, walkthrough: module.walkthrough }] : []);
   return <div className="clas-study">
-    <details className="clas-details"><summary>Download or share this curriculum</summary>
-      <ResourceDownloads slug="clas-curriculum" title={CLAS.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share={BASE} />
-    </details>
     <nav aria-label="CLAS learning">
       <Link prefetch={false} href="/access-and-support#language">DHS language assistance</Link>
       <Link prefetch={false} href="/learn/clas/collection">Shareable curriculum collection</Link>
@@ -56,5 +53,6 @@ export default function ClasCurriculumPage() {
       <p>This curriculum connects the National Culturally and Linguistically Appropriate Services Standards to individual work. It does not replace agency requirements, specialist guidance or approval processes. Identify what you can change and where coordination is needed.</p>
       <a href={STANDARDS_URL} target="_blank" rel="noreferrer">Read the current National Culturally and Linguistically Appropriate Services Standards</a>
     </section>
+    <ResourceDownloads slug="clas-curriculum" title={CLAS.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share={BASE} />
   </div>;
 }

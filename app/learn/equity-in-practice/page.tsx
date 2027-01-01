@@ -75,7 +75,6 @@ export default async function EquityInPracticePage() {
       <p>Follow four situations in Disability Services Division work. See how the six Aging and Disability Services Administration goals, policy, learning, and practical tools can help a team examine a decision and its effects.</p>
       <EquityVideo video={EQUITY_VIDEOS.dsdExample} />
     </section>
-    <ResourceDownloads slug="equity-in-practice" title="People, Access and Culture in Practice" noun="page" download="/api/downloads/page?path=%2Flearn%2Fequity-in-practice" share="/learn/equity-in-practice" />
     <p className="notice">The Outcome Map describes intended outcomes. The six implementation goals belong to the Aging and Disability Services Administration. The Disability Services Division situations are illustrative examples that other teams can adapt to their responsibilities and applicable goals.</p>
 
     <section className="toolkit-section" aria-labelledby="examples-title">
@@ -104,5 +103,6 @@ export default async function EquityInPracticePage() {
       <p className="reading">Directors, managers, supervisors, and staff contribute through their responsibilities, knowledge, and relationships. These resources support preparation and learning; decisions remain with the people or areas responsible.</p>
       <p><Link href="/learn/equity-toolkit/goals">{dsd ? "Explore the six Aging and Disability Services Administration goals" : "Explore ADSA’s six equity goals"}</Link> · <Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link></p>
     </section>
+    <ResourceDownloads slug="equity-in-practice" title="People, Access and Culture in Practice" noun="page" download="/api/downloads/page?path=%2Flearn%2Fequity-in-practice" share="/learn/equity-in-practice" />
   </div>;
 }

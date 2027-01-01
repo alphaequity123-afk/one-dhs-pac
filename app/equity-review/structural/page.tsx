@@ -22,8 +22,8 @@ export default function StructuralReviewPage() {
     <p className="reading">Look closely at a process, identify where barriers arise, and connect evidence with a practical change.</p>
     <TeachingNote subject="how-systems-and-neutral-rules-create-unequal-outcomes" />
     <p className="reading">Use these eight steps for a policy, service or workplace process anywhere in DHS. Work on your own or with colleagues, and ask an equity consultant for guidance when helpful.</p>
-    <ResourceDownloads slug="structural-equity-analysis" title="Structural equity analysis" noun="page" download="/api/downloads/page?path=%2Fequity-review%2Fstructural" share="/equity-review/structural" />
     <p><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> · <Link href="/practice/analysis-toolkit">Analysis toolkit</Link> · <Link href="/support">Support and guidance</Link></p>
     <StructuralReviewWorkspace />
+    <ResourceDownloads slug="structural-equity-analysis" title="Structural equity analysis" noun="page" download="/api/downloads/page?path=%2Fequity-review%2Fstructural" share="/equity-review/structural" />
   </div>;
 }

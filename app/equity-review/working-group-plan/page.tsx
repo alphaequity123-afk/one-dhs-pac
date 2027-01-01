@@ -30,7 +30,6 @@ export default async function WorkingGroupPlanPage({ searchParams }: { searchPar
     <p className={styles.lede}>When the Legislature creates a working group or task force, the law sets its purpose, members, meetings, duties and report date. This page turns that charge into a month-by-month plan, using a legislatively required case management working group as the worked example, and shows how to reuse the plan for another group.</p>
     {dsd ? null : <p className={styles.note}>The worked example comes from the Disability Services Division. The method applies to any working group the Legislature creates.</p>}
     <p className={styles.note}>The charge below is quoted from the law. The workplan, topic method, recommendation record and checkpoints are proposed practice for confirmation by the group and the department, not statutory requirements.</p>
-    <ResourceDownloads slug="working-group-plan" title="Plan a legislatively required working group" noun="plan" download="/api/downloads/page?path=%2Fequity-review%2Fworking-group-plan%3Fview%3Dcomplete" share="/equity-review/working-group-plan" />
     {expanded ? <nav aria-label="On this page" className={styles.links}><a href="#charge">The charge</a><a href="#roadmap">Roadmap</a><a href="#meetings">Meetings</a><a href="#method">Each topic</a><a href="#topics">Topic plans</a><a href="#record">Recommendation record</a><a href="#checkpoints">Checkpoints</a><a href="#kickoff">Kickoff</a><a href="#reuse">Reuse this plan</a><a href="#support">Resources for each duty</a></nav> : null}
 
     <details className="toolkit-supporting" id="charge" open={expanded}>
@@ -151,5 +150,6 @@ export default async function WorkingGroupPlanPage({ searchParams }: { searchPar
     <div className={`${styles.noPrint} mt-6 flex flex-wrap items-center gap-4`}>
       {expanded ? <><PrintButton label="Print or save this page" /><Link href="/equity-review/working-group-plan">Return to the overview</Link></> : <Link href="?view=complete">Open the complete plan for reading or printing</Link>}
     </div>
+    <ResourceDownloads slug="working-group-plan" title="Plan a legislatively required working group" noun="plan" download="/api/downloads/page?path=%2Fequity-review%2Fworking-group-plan%3Fview%3Dcomplete" share="/equity-review/working-group-plan" />
   </article>;
 }

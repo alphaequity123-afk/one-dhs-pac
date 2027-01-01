@@ -105,7 +105,7 @@ export default function Results({rows:catalog,choices,source,program,query,view=
   {browserReview(r.id)&&<small>{browserReview(r.id)?.label} · {browserReview(r.id)?.detail}</small>}
   <details><summary>Related programs ({r.programs.length})</summary><ul>{r.programs.map(id=><li key={id}><a href={"/dsd-operations?program="+id+"#program-work"}>{names.get(id)}</a></li>)}</ul></details>
  </details>
- <details className="downloads-menu"><summary>Download or share</summary><ResourceDownloads key={r.id} slug={r.id} title={r.title} noun="source" share={"/work/equity-data?source="+r.id+"#agency-metric-"+r.id} download={"/api/downloads/page?path="+encodeURIComponent("/work/equity-data?source="+r.id)}/></details>
+ <ResourceDownloads key={r.id} slug={r.id} title={r.title} noun="source" share={"/work/equity-data?source="+r.id+"#agency-metric-"+r.id} download={"/api/downloads/page?path="+encodeURIComponent("/work/equity-data?source="+r.id)}/>
  </article>})}</div>
  <div className={h.more}><details className={h.requests}><summary>Questions for each of the six goals</summary>
  <p>See what the public figures leave out and who might have the missing information. Check with your team before requesting totals.</p>

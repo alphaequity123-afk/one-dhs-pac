@@ -20,9 +20,9 @@ export default function CountyMapPage() {
     <p className={styles.kicker}><Link href="/community-outreach">Community Outreach and Engagement</Link></p>
     <h1 className={styles.title}>Minnesota county map</h1>
     <p className={styles.lede}>Compare each county&apos;s population with the people receiving home and community-based services, by race and ethnicity. A difference is a question to look into, not an explanation.</p>
-    <PageDownloads path="/community-outreach/county-map" title="Minnesota county map" noun="county figures" />
     <StatewideServicesChart />
     <CountyMap initialGroup="black" initialMeasure="comparison" fromAddress />
     <p className={styles.section}><Link href="/community-outreach/county-agencies">Find the county agency that serves people in each county</Link> · <Link href="/minnesota-communities">Minnesota Communities</Link> · <Link href="/community-outreach/plan">Plan an engagement</Link></p>
+    <PageDownloads path="/community-outreach/county-map" title="Minnesota county map" noun="county figures" />
   </div>;
 }

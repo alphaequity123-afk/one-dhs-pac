@@ -54,11 +54,9 @@ function PlanningResources() {
         <li><a href="https://mn.gov/olmstead/assets/2017-03-27-mn-person-centered-informed-choice-transition-protocol_R_tcm1143-509245.pdf">Person-Centered, Informed Choice and Transition Protocol (PDF)</a></li>
       </ul>
     </details>
-    <details>
-      <summary>Download or share a blank plan</summary>
-      <ResourceDownloads slug="community-outreach-plan" title="Plan an engagement" noun="blank plan"
-        download="/api/downloads/page?path=%2Fcommunity-outreach%2Fplan" share="/community-outreach#plan-title" />
-    </details>
+    <p>The file contains a blank plan. Your entries stay private.</p>
+    <ResourceDownloads slug="community-outreach-plan" title="Plan an engagement" noun="blank plan"
+      download="/api/downloads/page?path=%2Fcommunity-outreach%2Fplan" share="/community-outreach#plan-title" />
   </div>;
 }
 
@@ -68,7 +66,6 @@ export function CommunityOutreach({openPlan=false}:{openPlan?:boolean}) {
     <header>
       <h1 className={styles.title}>{HUB_COPY.title}</h1>
       <p className={styles.lede}>{HUB_COPY.lede}</p>
-      <PageDownloads path="/community-outreach" title="Community Outreach and Engagement" noun="page" />
     </header>
 
     <section className={styles.section} aria-labelledby="tasks-title">
@@ -102,5 +99,6 @@ export function CommunityOutreach({openPlan=false}:{openPlan?:boolean}) {
       <p className={styles.note}>{HUB_COPY.numbersNote}</p>
       <p>{HUB_COPY.tribalNote} <Link href="/learn/tribal-referral">Native American and Tribal-specific guidance</Link>.</p>
     </details>
+    <PageDownloads path="/community-outreach" title="Community Outreach and Engagement" noun="page" />
   </div>;
 }
