@@ -46,10 +46,11 @@ export function ResourceDownloads({ slug, title, noun = "course", download, shar
     };
   }, [opened,message]);
 
+  if (noun === "page") return null;
   return <div className="downloads pac-file-actions no-print">
-    <button type="button" ref={control} className="pac-file-trigger" title="Download" aria-label={"Download " + title} popoverTarget={id}>
+    <button type="button" ref={control} className="pac-file-trigger" title="Share" aria-label={"Share " + title} popoverTarget={id}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+        <path d="M21 9l-8-6v4C6 7 3 11 3 19c2.6-4.2 5.5-6 10-6v4z"/>
       </svg>
     </button>
     <div id={id} ref={choices} className="pac-file-menu" role="group" aria-label={"File options for " + title} popover="auto"
