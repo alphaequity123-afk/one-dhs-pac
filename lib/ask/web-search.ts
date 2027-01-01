@@ -1,4 +1,5 @@
 import "server-only";
+import { repairedSourceUrl } from "../kb/external-link-repairs";
 import { vertexGroundedSearch, vertexSelected, VERTEX_MODELS } from "./vertex";
 import { asksForOutsideCheck, reformulatedWebQuestion } from "./search-policy";
 import { failureCode, failureStatus, searched, type Searched, type SearchStatus } from "./search-status";
@@ -163,6 +164,10 @@ export function findingsFrom(text: string, cites: Cite[], pages: Page[] = []): W
 
   const parts: Array<{ key: string; at: number; text: string }> = [];
   const keep = (key: string, at: number, raw: string) => {
+    // Keep retired citations as boundaries so their words cannot slide into the next
+    // source. A replacement link alone cannot establish what that page supports.
+    const url = titles.get(key)!.url;
+    if (repairedSourceUrl(url) !== url) return;
     const claim = plainText(lastSentences(withoutLead(raw), MAX_CLAIM_CHARS));
     if (claim.length >= MIN_CLAIM_CHARS && HAS_WORDS.test(claim)) parts.push({ key, at, text: claim });
   };
