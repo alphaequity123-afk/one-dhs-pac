@@ -405,7 +405,7 @@ export function render(view: View, options: Options = {}) {
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${esc(hub.title)} · One DHS People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${original + (view === "communities" ? "/library?collection=minnesota-communities" : path)}">
- <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script><link rel="stylesheet" href="/resource-action.css?v=dhs-footer"></head>
  <body data-program="dhs" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mast"><div class="wrap top"><a href="${href("/")}" class="brand">
@@ -449,7 +449,7 @@ export function render(view: View, options: Options = {}) {
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div></div></footer>
  ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
- <script defer src="/pac-files.js"></script></body></html>`;
+ <script defer src="/pac-files.js?v=dhs-footer"></script></body></html>`;
 }
 
 const guides: Partial<Record<View | "decision" | "assessment",string>> = {
