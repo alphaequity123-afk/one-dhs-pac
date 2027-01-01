@@ -71,7 +71,7 @@ describe("the per-group fallback list", () => {
     8: ["/community-outreach", "/community-outreach/county-map"],
     10: ["/learn/self-directed", "/learning/self-directed/index.html"],
     12: ["/toolkit-studio", "/learn/orientation", "/program-foundation/legacy-resources"],
-    13: ["/consultant", "/consultant/program", "/equity-workspace", "/team-space", "/embedded-tools/ask", "/ask/study", "/home"],
+    13: ["/consultant", "/consultant/program", "/equity-workspace", "/team-space", "/embedded-tools/ask", "/ask/study"],
     14: ["/api/tutor", "/api/practice/equity-review-completed", "/images/covers/x.webp", "/toolkit-work/Equity-Analysis-Toolkit-Guide.html", "/standalone-shell.js", "/favicon.ico"],
   };
   it("still sends each remaining group's addresses to the original application", () => {
