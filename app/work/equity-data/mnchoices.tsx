@@ -8,14 +8,14 @@ import s from "./mnchoices.module.css";
 function Completions({show}:{show:boolean}){
  const [live,open]=useState(show);
  return <section id="completion" tabIndex={-1} aria-labelledby="timing-title">
-  <h2 id="timing-title">What the MnCHOICES dashboard counts</h2>
-  <p>In the 2024 and 2025 all-agency view, DHS shows <strong>258,482 completed assessments</strong>. Of those, 65,128 were initial assessments, 180,896 were reassessments and 12,458 were other assessments. A person may have more than one assessment.</p>
+  <h2 data-ask-evidence="Saved Minnesota figures" id="timing-title">What the MnCHOICES dashboard counts</h2>
+  <p data-ask-evidence="">In the 2024 and 2025 all-agency view, DHS shows <strong>258,482 completed assessments</strong>. Of those, 65,128 were initial assessments, 180,896 were reassessments and 12,458 were other assessments. A person may have more than one assessment.</p>
   <div className={s.scroll} role="region" tabIndex={0} aria-label="Assessment timing by year">
-   <table><caption>County and Tribal Nation initial assessments in the DHS timing chart</caption>
+   <table data-ask-evidence=""><caption>County and Tribal Nation initial assessments in the DHS timing chart</caption>
    <thead><tr><th scope="col">Year</th><th scope="col">Within 20 working days</th><th scope="col">Later</th><th scope="col">Included</th><th scope="col">Within 20 days</th></tr></thead>
    <tbody>{annualTiming.map(row=><tr key={row.year}><th scope="row">{row.year}</th><td>{row.within.toLocaleString("en-US")}</td><td>{row.later.toLocaleString("en-US")}</td><td>{(row.within+row.later).toLocaleString("en-US")}</td><td>{(100*row.within/(row.within+row.later)).toFixed(1)}%</td></tr>)}</tbody></table>
   </div>
-  <p>The number completed within 20 working days rose, while the share fell by 1.9 percentage points. The two years had different volumes. {serviceLimit}</p>
+  <p data-ask-evidence="">The number completed within 20 working days rose, while the share fell by 1.9 percentage points. The two years had different volumes. {serviceLimit}</p>
   <details><summary>What changes the denominator?</summary>
     <p>The volume includes 200,088 county, 57,624 managed care and 770 Tribal Nation assessments. DHS counts assessments completed and entered into the Medicaid Management Information System (MMIS) with approved status. That status describes the assessment record. A service authorization is a separate event.</p>
     <p>For timing, DHS counts working days between referral and activity dates using state holidays. The dashboard excludes managed care organizations, reassessments, other assessment types and certain invalid dates. Across both years the timing chart contains 56,942 records. The reported average is 44 working days for the initial assessments in scope.</p>
@@ -31,7 +31,7 @@ function Completions({show}:{show:boolean}){
    <a href={completionUrl}>DHS dashboard on Tableau</a><a href="https://mn.gov/dhs/long-term-services-and-supports/status-reports-and-known-gaps/">DHS reporting directory</a>
   </div>
   <div id="assessment-live" hidden={!live}>{live&&<>
-   <p>Choose a lead agency and year. Open Data Notes for scope and exclusions. The figures above preserve the 2024–2025 view. Live filters apply only inside the dashboard.</p>
+   <p data-ask-evidence="">Choose a lead agency and year. Open Data Notes for scope and exclusions. The figures above preserve the 2024–2025 view. Live filters apply only inside the dashboard.</p>
    <p><a href="#interviews">Skip the live dashboard</a></p>
    <div className={s.chart}><div className={s.frame} role="region" aria-label="Scrollable assessment completion dashboard" tabIndex={0}>
     <iframe title="DHS MnCHOICES assessment completion by lead agency and year" src={liveAssessment} referrerPolicy="no-referrer" allowFullScreen/>
@@ -58,16 +58,16 @@ export default function MnChoices({topic,source}:{topic?:string;source:string}){
   <section aria-label="Five steps from a request to a first visit" className={s.story} id="stage" tabIndex={-1}>
    <p className={s.small}>Practice example · Marisol’s story is fictional. Select a step to explore an issue.</p>
    <div className={s.steps} role="group" aria-label="Choose a service step">{serviceSteps.map((st,i)=><button type="button" key={st.id} aria-pressed={i===stage} onClick={()=>show(i)}><span>{i+1}. {st.name}</span></button>)}</div>
-   <h2 aria-live="polite">{step.title}</h2>
-   <p>{step.example}</p>
+   <h2 aria-live="polite" data-ask-evidence={"MnCHOICES · Fictional example · "+step.name}>{step.title}</h2>
+   <p data-ask-evidence="">{step.example}</p>
    <p className={s.voice}><strong>Ask the person</strong> “{step.voice}”</p>
    <h3>What to check</h3><p>{step.inspect}</p>
    <h3>Who can act?</h3><p><strong>{step.lead}.</strong> {step.action}</p>
-   <p><strong>Follow up.</strong> {step.measure}</p>
+   <p data-ask-evidence=""><strong>Follow up.</strong> {step.measure}</p>
    {stage===1&&<p><a href="#completion">Check the timing chart and its exclusions</a></p>}
    {stage===2&&<p>For county and Tribal Nation cases, the DHS manual describes sending the assessment summary within 60 days of assessment and coordinating the HCBS plan with the person. Confirm the applicable program rules. <a href={ltssHref(reviewsId)}>Compare plan completion and timeliness in case reviews.</a></p>}
    {stage===3&&<p><a href={ltssHref("hcbs-capacity-grants-and-community-partners")}>Look at local capacity efforts.</a> A funded project does not confirm an available shift.</p>}
-   {stage===4&&<p>In the voluntary 2025 direct care survey, 30 respondents reported waiting 10–12 months to start. A separate question recorded 28 going without services that long. Do not add those counts. <a href={ltssHref(staffingId)}>Read the workforce evidence and limitations.</a></p>}
+   {stage===4&&<p data-ask-evidence="">In the voluntary 2025 direct care survey, 30 respondents reported waiting 10–12 months to start. A separate question recorded 28 going without services that long. Do not add those counts. <a href={ltssHref(staffingId)}>Read the workforce evidence and limitations.</a></p>}
    <div className={s.links}><a href={stage===4?staffingFile+"#page=14":step.source}>{step.reference}</a>
     <a href={step.tool}>{step.toolName}</a>
     <a href={"/ask?draft="+encodeURIComponent(step.question)}>Bring this step to Ask</a>
@@ -78,8 +78,8 @@ export default function MnChoices({topic,source}:{topic?:string;source:string}){
   <Completions show={topic==="completion"}/>
   <section id="interviews" aria-labelledby="heard-title" tabIndex={-1}>
    <h2 id="heard-title">What people said about getting support</h2>
-   <p>For the DHS-funded HEARD II study, researchers interviewed 38 staff from 13 lead agencies and conducted ten individual interviews with U.S.-born Black, Hmong, Latinx and Somali Minnesotans. <a href={heard+"#page=5"}>Study design, page 5 (PDF)</a></p>
-   <p>{heardText}</p>
+   <p data-ask-evidence="">For the DHS-funded HEARD II study, researchers interviewed 38 staff from 13 lead agencies and conducted ten individual interviews with U.S.-born Black, Hmong, Latinx and Somali Minnesotans. <a href={heard+"#page=5"}>Study design, page 5 (PDF)</a></p>
+   <p data-ask-evidence="">{heardText}</p>
    <details><summary>How might an interview change the work?</summary>
     <p><strong>Before intake.</strong> People who rely on informal networks may miss a notice posted only on a website. Ask a community partner and people who never completed a request to test where to begin. Check whether the next contact reaches an intake worker. <a href={heard+"#page=6"}>Information and paperwork, page 6 (PDF)</a></p>
     <p><strong>During assessment.</strong> Explain how separate financial and disability decisions fit together. Arrange qualified interpretation and the person’s preferred format. Check how often appointments move because support was unavailable. <a href={heard+"#page=28"}>Interview findings on interpretation, page 28 (PDF)</a></p>
