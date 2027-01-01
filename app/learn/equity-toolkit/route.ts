@@ -23,16 +23,19 @@ const NAV_END = '<a id="tool-tab" href="#analysis-1">Analysis tool</a></nav>';
 const ASK_HANDOFF = `<script>(()=>{"use strict";
 const ID=/\\b\\d{3}-\\d{2}-\\d{4}\\b|\\b(?:\\+?1[ .-]?)?\\(?\\d{3}\\)?[ .-]\\d{3}[ .-]\\d{4}\\b|[\\w.+-]+@[\\w-]+\\.[\\w.]+/;
 const clean=(t,m)=>(t||"").replace(/\\s+/g," ").trim().slice(0,m);
-function keep(){if(/^#analysis/.test(location.hash))return;const view=document.getElementById("view");if(!view)return;
-const copy=view.cloneNode(true);copy.querySelectorAll("input,textarea,select,button,script,style,audio,video,[hidden],[aria-hidden='true'],dialog").forEach(n=>n.remove());
+function clearScreen(){try{sessionStorage.removeItem("ask-last-screen")}catch{}}
+addEventListener("pageshow",clearScreen);
+function keep(){clearScreen();if(/^#analysis/.test(location.hash))return;const view=document.getElementById("view");if(!view||view.closest("[data-private],[data-ask-private],[hidden],[inert],[aria-hidden='true']"))return;
+const copy=view.cloneNode(true);copy.querySelectorAll("input,textarea,select,button,script,style,audio,video,[hidden],[aria-hidden='true'],dialog,[data-private],[data-ask-private],[contenteditable],[inert],iframe").forEach(n=>n.remove());
 copy.querySelectorAll("details:not([open]) > :not(summary)").forEach(n=>n.remove());
 copy.querySelectorAll("p,li,h1,h2,h3,h4,h5,h6,div,section,article,figure,figcaption,summary,td,th,br,dt,dd,a").forEach(n=>n.after(" "));
-const heading=clean(view.querySelector("h1,h2")?.textContent,200);
+const heading=clean(copy.querySelector("h1,h2")?.textContent,200);
 const screen={path:location.pathname.slice(0,300),title:clean(heading&&!document.title.includes(heading)?heading+" · "+document.title:document.title,300),text:clean(copy.textContent,24000)||undefined};
-if(ID.test(screen.title+"\\n"+(screen.text||"")))return;
+if(!screen.text||ID.test(screen.title+"\\n"+screen.text))return;
 try{sessionStorage.setItem("ask-last-screen",JSON.stringify({at:Date.now(),screen}))}catch{}}
 const toAsk=t=>{const a=t instanceof Element?t.closest("a[href]"):null;if(!a)return false;try{return /^\\/ask(\\/|$)/.test(new URL(a.getAttribute("href"),location.href).pathname)}catch{return false}};
 addEventListener("pointerdown",e=>{if(toAsk(e.target))keep()},{capture:true,passive:true});
+addEventListener("click",e=>{if(toAsk(e.target))keep()},{capture:true});
 addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&toAsk(e.target))keep()},{capture:true});})();</script>`;
 
 /**

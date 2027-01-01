@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AskForm } from "./ask-form";
+import { clearPreviousScreen } from "@/lib/ask/screen-context";
 
 /** Pages that are Ask itself, or editing screens, have no Ask about the page. */
 // Owner, 2026-12-02: the welcome page carries the slide, Open and the code, and nothing else.
@@ -18,6 +19,7 @@ export function PageAsk() {
   const own = useRef<HTMLElement>(null);
   const [another, setAnother] = useState(false);
   useEffect(() => {
+    clearPreviousScreen();
     const main = own.current?.closest("main");
     const panels = Array.from(main?.querySelectorAll("[data-ask-panel]") ?? []).filter(panel => !own.current?.contains(panel));
     // A "page not found" page has nothing to ask about (app/not-found.tsx marks itself).

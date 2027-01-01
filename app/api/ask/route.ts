@@ -10,7 +10,7 @@ import { buildId } from "@/lib/build-id";
 import { familyFromCookieHeader } from "@/lib/workforce/family";
 import { areaFromCookieHeader } from "@/lib/workforce/areas";
 import { moduleById } from "@/lib/leadership/development/modules";
-import { publicScreenPath } from "@/lib/ask/screen-policy";
+import { publicScreenPath, publicScreenText } from "@/lib/ask/screen-policy";
 import { logFailure } from "@/lib/ask/log-safe";
 import { askAllowed, visitorKey } from "@/lib/ask/visitor-limit";
 
@@ -29,7 +29,7 @@ const Body = z.object({
   history: z.array(z.object({ question: z.string().max(2000), answer: z.string().max(12000) })).max(3).default([]),
   screen: z.object({ path: z.string().regex(/^\/\S{0,299}$/), title: z.string().max(300), focus: z.string().max(1500).optional(), text: z.string().max(24000).optional() }).strict().optional()
     // A screen from a personal page (the journal, settings, Ask itself) is dropped, never answered from.
-    .transform(screen => screen && publicScreenPath(screen.path) ? screen : undefined),
+    .transform(screen => screen && publicScreenPath(screen.path) && publicScreenText(screen.title, screen.focus, screen.text) ? screen : undefined),
   attachment: z.object({ title: z.string().min(1).max(300), text: z.string().trim().min(1).max(MAX_ATTACHMENT_CHARACTERS), note: z.string().max(2000).optional() }).optional(),
 });
 

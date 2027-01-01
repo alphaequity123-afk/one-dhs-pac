@@ -25,7 +25,9 @@ function readable(root: Element): string {
 }
 
 function mainArea(): Element | null {
-  return document.querySelector("main#main") ?? document.querySelector("main");
+  if (!publicScreenPath(window.location.pathname, window.location.search) || !publicScreenText(document.title)) return null;
+  const main = document.querySelector("main#main") ?? document.querySelector("main");
+  return main && !main.closest(BLOCKED) && !main.querySelector("[data-ask-search-results]") ? main : null;
 }
 
 // The dashboard marks the current public result. Read those regions again on each
@@ -91,11 +93,11 @@ function askPanelOpen() {
   return !!panel && !panel.hidden && panel.offsetHeight > 0;
 }
 function remember() {
-  if (askPanelOpen()) return;
+  if (onAskPage(window.location.pathname) || askPanelOpen()) return;
   remembered = undefined;
-  if (!publicScreenPath(window.location.pathname)) return;
   const main = mainArea();
-  if (!main || main.closest(BLOCKED) || main.querySelector("[data-ask-evidence]")) return;
+  if (!main) { forgetScreen(); return; }
+  if (main.querySelector("[data-ask-evidence]")) return;
   const focus = inView(main);
   if (focus) remembered = { path: window.location.pathname, focus };
 }
@@ -105,6 +107,14 @@ function remember() {
 const LAST_SCREEN = "ask-last-screen";
 const LAST_SCREEN_MINUTES = 20;
 const onAskPage = (path: string) => /^\/(ask|embedded-tools\/ask)(\/|$)/.test(path);
+function forgetScreen() {
+  remembered = undefined;
+  try { window.sessionStorage.removeItem(LAST_SCREEN); } catch { /* storage is optional */ }
+}
+/** A previous handoff belongs only to the visit to Ask immediately following it. */
+export function clearPreviousScreen() {
+  if (!onAskPage(window.location.pathname)) forgetScreen();
+}
 export function keepForAskPage() {
   if (onAskPage(window.location.pathname)) return;
   try {
@@ -126,15 +136,18 @@ if (typeof window !== "undefined") {
   window.addEventListener("resize", soon, { passive: true });
   // Pressing Ask (or anything else) records the view before the panel opens or the Ask page loads.
   window.addEventListener("pointerdown", event => { remember(); if (leadsToAsk(event.target)) keepForAskPage(); }, { capture: true, passive: true });
+  // Keyboard and assistive technology can activate a link without a pointer event.
+  window.addEventListener("click", event => { if (leadsToAsk(event.target)) keepForAskPage(); }, { capture: true });
   window.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { remember(); if (leadsToAsk(event.target)) keepForAskPage(); } }, { capture: true });
   window.addEventListener("load", remember);
+  window.addEventListener("pageshow", clearPreviousScreen);
 }
 
 function currentScreen(): ScreenContext | undefined {
   const path = window.location.pathname;
-  if (onAskPage(path) || !publicScreenPath(path)) return undefined;
+  if (onAskPage(path)) return undefined;
   const main = mainArea();
-  if (!main || main.closest(BLOCKED)) return undefined;
+  if (!main) return undefined;
   const selected = selectedEvidence(main);
   const text = selected ?? clean(readable(main), 24000);
   if (!text) return undefined;
@@ -162,7 +175,10 @@ export function captureScreen(): ScreenContext | undefined {
         }
       }
     } catch { /* storage is optional */ }
+    forgetScreen();
     return undefined;
   }
-  return currentScreen();
+  const screen = currentScreen();
+  if (!screen) forgetScreen();
+  return screen;
 }

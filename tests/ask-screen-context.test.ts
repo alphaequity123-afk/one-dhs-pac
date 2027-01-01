@@ -32,6 +32,13 @@ describe("Ask Live: personal pages are never page context", async () => {
   const { liveSetup } = await import("../lib/ask/live-setup");
   const { publicScreenPath } = await import("../lib/ask/screen-policy");
   const spoken = (path: string) => liveSetup({ family: null, area: null }, "test-project", false, { ...screen, path }).setup.systemInstruction.parts[0].text;
+  it("rejects older Library result handoffs in written and voice prompts", () => {
+    for (const field of [{ title: "Search results for “Private term” — Library" }, { text: "Top matching resources for “Private term”" }, { focus: "No Library resources matched “Private term”" }]) {
+      const result = { ...screen, path: "/library", ...field };
+      expect(screenContext(result)).toBe("");
+      expect(liveSetup({ family: null, area: null }, "test-project", false, result).setup.systemInstruction.parts[0].text).not.toContain("Private term");
+    }
+  });
   it("keeps the journal, privacy settings and Ask out, including from old or altered clients", () => {
     expect(spoken(screen.path)).toContain(screen.text);
     for (const path of ["/journal", "/journal/x", "/personal-settings", "/JOURNAL", "/journa%6C", "/ask", "//example.org/", "/learn?draft=private", "/x/../journal", "/manage"]) {

@@ -19,13 +19,13 @@ describe("Library collection navigation", () => {
     expect(html).toContain("Showing 1–24 of 926 resources");
     expect(html).toContain('href="/library?collection=community-organizations&amp;page=2#collection-results"');
     expect(html).not.toContain('rel="prev"');
-    expect(mocks.browse).toHaveBeenCalledWith({ staffFacing: true, includeReferences: false, collection: "community-organizations", limit: 24, offset: 0 });
+    expect(mocks.browse).toHaveBeenCalledWith({ staffFacing: true, includeReferences: true, collection: "community-organizations", limit: 24, offset: 0 });
     expect(mocks.searchLibrary).not.toHaveBeenCalled();
   });
   it("reaches resources past the former 300 item limit", async () => {
     const html = await render({ collection: "community-organizations", page: "14" });
     expect(html).toContain("Showing 313–336 of 926 resources");
-    expect(mocks.browse).toHaveBeenCalledWith({ staffFacing: true, includeReferences: false, collection: "community-organizations", limit: 24, offset: 312 });
+    expect(mocks.browse).toHaveBeenCalledWith({ staffFacing: true, includeReferences: true, collection: "community-organizations", limit: 24, offset: 312 });
     expect(html).toContain("page=13#collection-results");
     expect(html).toContain("page=15#collection-results");
   });
@@ -44,7 +44,7 @@ describe("Library collection navigation", () => {
     expect(html).toContain("Searching within:");
     expect(html).not.toContain('aria-label="Collection pages"');
     expect(mocks.browse).not.toHaveBeenCalled();
-    expect(mocks.searchLibrary).toHaveBeenCalledWith("access & meetings", "community-organizations", false);
+    expect(mocks.searchLibrary).toHaveBeenCalledWith("access & meetings", "community-organizations", true);
   });
   it("lists a course once, with its first matching lessons under it and the rest one step away", async () => {
     const lesson = (n: number) => ({ passageId: 10 + n, resourceId: `lesson-${n}`, parentId: "course", parentTitle: "Plain language basics", slug: `basics--${n}`, title: `Lesson ${n}`, kind: "lesson", content: "Lesson text", tier: null });
