@@ -62,3 +62,25 @@ describe("Staff answers through Ask",()=>{
     }
   });
 });
+describe("Employment First chart before and after disclosure",()=>{
+ const saved="Employment First data dashboards Are more people earning money from work? In the programs shown, 2,524 more people earned money from work in fiscal year 2024 than in 2022. The number of people served grew faster, so the share with earnings slipped from 34.5% to 34.2%. Saved figures";
+ const description=" Employment and earnings for FY 2022–2024 by county, Tribal agency, provider, program and age.";
+ const jobs="Do those figures prove every person with earnings has a competitive integrated job? Explain.";
+ it.each([saved,saved+description])("grounds only the visible summary",async text=>{
+    const answer=await ask(question,[],undefined,{screen:{path,title,focus:text,text}});
+    expect(answer.answer).toContain("2,524");
+    expect(answer.answer).toContain("34.5% to 34.2%");
+    expect(answer.answer+answer.citations[0].excerpt).not.toMatch(/73,833|81,852|25,501|28,025/);
+    const follow=await ask(jobs,[{question,answer:answer.answer}],undefined,{screen:{path,title,focus:text,text}});
+    expect(follow.answer).toContain("Only people with reported earnings");
+    expect(follow.answer).not.toContain("28,025");
+    expect(follow.citations.map(askCitationHref).join(" ")).toContain("dol.gov/");
+ });
+ it("uses the opened table even when other available views are described",()=>{
+    const result=dashboardReading(question,{path,title,focus:saved+" "+focus+description})!;
+    expect(result.answer).toContain("81,852");
+    for(const text of [saved.replace("34.2%","37.8%"),saved+" Live dashboard",saved+" selected county",saved.replace("2,524","1,000")]){
+      expect(dashboardReading(question,{path,title,focus:text})).toBeUndefined();
+    }
+ });
+});
