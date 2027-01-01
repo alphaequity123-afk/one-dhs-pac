@@ -58,7 +58,7 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Pr
             {entry.programCounties && county ? <p className={styles.small}>In {county}: {[entry.programCounties.specialNeedsBasicCare.includes(county) ? "Special Needs BasicCare" : "", entry.programCounties.seniorHealthOptions.includes(county) ? "Minnesota Senior Health Options or Senior Care Plus" : ""].filter(Boolean).join("; ") || "not offered"}</p> : null}
             {slug ? <p className={styles.small}><Link href={organizationHref(slug)}>Its record with the Disability Services Division</Link></p> : null}
             {entry.phone ? <p className={styles.small}>Phone: <a href={`tel:${entry.phone.replace(/[^0-9]/g, "")}`}>{entry.phone}</a></p> : null}
-            <p className={styles.small}>Record: <a href={entry.source.url}>{entry.source.title}</a>{entry.source.date ? `, ${entry.source.date}` : ""}</p>
+            <p className={styles.small}>Record: <a href={entry.source.url}>{entry.source.title}</a></p>
             {record ? <p className={styles.small}><Link href={record}>Open {entry.name} in the library</Link></p> : null}
           </li>;
         })}</ul> : <p>None listed for {county}.</p>}
@@ -69,7 +69,7 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Pr
       <h2 id="licensed-title">Finding licensed providers</h2>
       <p>Providers of home and community-based services are licensed under Minnesota Statutes chapter 245D by the Department of Human Services. There are too many to list here; use the official lookups below to find current licensed providers by county and service.</p>
       {licensed ? <>
-        <p>Active licenses by county, from <a href={licensed.source.url}>{licensed.source.title}</a>{licensed.date ? ` (${licensed.date})` : ""}:</p>
+        <p>Active licenses by county, from <a href={licensed.source.url}>{licensed.source.title}</a>:</p>
         <div role="region" aria-label="Licensed providers by county" tabIndex={0} className={styles.tableWrap}>
           <table className={styles.table}><thead><tr><th scope="col">County</th><th scope="col">Active licenses</th></tr></thead>
             <tbody>{Object.entries(licensed.byCounty).filter(([name]) => !county || name === county).sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => <tr key={name}><th scope="row">{name}</th><td>{count.toLocaleString("en-US")}</td></tr>)}</tbody></table>

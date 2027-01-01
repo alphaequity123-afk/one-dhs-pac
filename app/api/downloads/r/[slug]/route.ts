@@ -1,3 +1,4 @@
+import { withoutSourceDates } from "@/lib/source-dates";
 import { toolkitGuide, toolkitSlug } from "@/lib/equity-toolkit/decision-guide";
 import type { NextRequest } from "next/server";
 import { databaseConfigured } from "@/lib/db";
@@ -55,7 +56,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const loaded = await getPublishedResource(slug);
   if (!loaded) return problem(404, "This page is not available to download.");
   // Community readings download without researchers' notes, as they read on the page (owner decision 2026-11-22).
-  const labeled = { ...loaded, title: withoutRetiredLabels(loaded.title), body: withoutRetiredLabels(loaded.body), summary: withoutRetiredLabels(loaded.summary) };
+  const labeled = { ...loaded, title: withoutSourceDates(withoutRetiredLabels(loaded.title)), body: withoutSourceDates(withoutRetiredLabels(loaded.body)), summary: withoutSourceDates(withoutRetiredLabels(loaded.summary)) };
   const resource = loaded.slug.startsWith("community-") ? { ...labeled, body: withoutResearchNotes(labeled.body) } : labeled;
   // Behind the host's proxy the server sees its own internal address; the forwarded host is the one people use.
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim();
