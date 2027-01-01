@@ -7,6 +7,8 @@ import { operationsEvidence } from "@/lib/olmstead/knowledge";
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
 import { asksForCurrentOrOutside, asksForOutsideCheck, researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
 import { bounded, failureOutcome, recordStage, webWaitMs } from "./stage-bounds";
+import { dashboardReading, practiceDefinitions } from "./dashboard-reading";
+import { practiceLookup } from "./practice-lookup";
 import { conversationQuery, countyReading, localGuidance, unavailableChart, comparisonMath } from "./conversation-context";
 import { wageReportingAnswer } from "./wage-reporting";
 import { responseShape, retrievalQuestion } from "./response-shape";
@@ -147,6 +149,11 @@ export async function ask(question: string, history: Array<{ question: string; a
   const outside = asksForCurrentOrOutside(question) || asksForOutsideCheck(question);
   const county = implicit && !outside && !pointsHere && countyReading(lookup, question);
   if (county) return finish(question, county, started, [], family);
+  if (implicit && !outside) {
+    const reading = (currentPage && options.screen && dashboardReading(question, options.screen)) ||
+      practiceLookup(question, currentPage ? options.screen?.path : undefined) || practiceDefinitions(question);
+    if (reading) return finish(question, reading, started, [], family);
+  }
   const help = implicit ? localGuidance(lookup) : { guidance: "", local: false };
   const arithmetic = currentPage && options.screen?.text && pointsHere ? comparisonMath(options.screen.text) : "";
   const screen = currentPage ? currentPage + arithmetic : noPageNote(question, { ...options, screen: undefined });

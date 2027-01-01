@@ -10,7 +10,7 @@ import { ask } from "@/lib/ask/ask";
 import { wageReportingAnswer } from "@/lib/ask/wage-reporting";
 import { askCitationHref } from "@/lib/ask/citation-href";
 import { runLiveTool } from "@/lib/ask/live-setup";
-import { findingsFrom } from "@/lib/ask/web-search";
+import { findingsFrom, googleFindings, openAiFindings } from "@/lib/ask/web-search";
 
 const policy = "Where can I find Minnesota’s annual reporting policy for subminimum wages under 14(c)? I need the policy itself.";
 const revisor = "https://www.revisor.mn.gov/statutes/cite/256B.4906";
@@ -95,5 +95,36 @@ describe("source labels for web findings", () => {
     expect(finding("&lt;table id='e1'&gt;", [{ title: "## CFSS models", url }]).title).toBe("CFSS models");
     expect(finding("<th>CFSS &amp; PCA</th>").title).toBe("CFSS & PCA");
     expect(finding("Minnesota Statutes, section 256B.4906").title).toBe("Minnesota Statutes, section 256B.4906");
+  });
+});
+
+describe("unavailable web sources", () => {
+  const retired = "https://mn.gov/olmstead/assets/Minnesota%20Olmstead%20Plan%20-%20September%202026_tcm1143-768001.pdf";
+  const target = "https://mn.gov/olmstead/assets/Minnesota%20Olmstead%20Plan%20-%20Plain%20Language%20Version_tcm1143-539438.pdf#page=8";
+  const first = "This sentence is supported only by the retired plan.";
+  const second = "A different publication supports this separate statement.";
+
+  it.each(["", "#page=75", "?utm_source=openai#page=75", "#:~:text=housing"])("excludes retired document citations including %s", suffix => {
+    const reply = googleFindings({
+      text: first, chunks: [{ uri: retired + suffix, title: "Old plan" }],
+      supports: [{ start: 0, end: first.length, text: first, chunks: [0] }],
+    });
+    expect(reply.findings).toEqual([]);
+    expect(reply.status).toBe("filtered");
+  });
+
+  it("keeps each statement with its own source when two links share a line", () => {
+    const url = retired + "#page=75";
+    const text = first + " ([old](" + url + ")) " + second + " ([new](" + target + "))";
+    const reply = openAiFindings({ output: [
+      { type: "web_search_call", action: { sources: [{ url, title: "Old plan" }, { url: target, title: "Other plan" }] } },
+      { type: "message", content: [{ type: "output_text", text }] },
+    ] });
+    expect(reply.findings).toEqual([{ url: target, title: "Other plan", text: second }]);
+  });
+
+  it("does not reassign a quote to a redirected page", () => {
+    const url = "https://mndaily.com/arts-entertainment/aegrocery/02/06/2020/snoadmin/";
+    expect(findingsFrom(first, [{ url, title: "Archived article", start: 0, end: first.length }])).toEqual([]);
   });
 });

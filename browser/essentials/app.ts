@@ -20,16 +20,10 @@
       .replace(/[\u0300-\u036f]/g, "");
   // Every word must match; when nothing matches every word, the entries that match the most words are shown, so a
   // natural search such as "feedback across cultures" still finds something (usability check, 2026-12-21).
-  function filter(list: string, query: string, limit: number, count: string) {
+  function filter(list: string, query: string, limit: number, count: string, exact?: HTMLElement) {
     const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
     const group = list === "entries" ? document.querySelector<HTMLElement>("#primary-briefs") : null;
     const items = group ? all<HTMLElement>("#entries li[data-key]") : [...byId(list).children as HTMLCollectionOf<HTMLElement>];
-    // Prioritize an exact title or alias over broad matches. Community filtering is separate.
-    const exact = list === "results" && query.trim() ? exactPage(query)?.closest("li") : null;
-    if (exact) {
-      items.splice(items.indexOf(exact), 1);
-      items.unshift(exact);
-    }
     const scores = items.map((li) => {
       if (li === exact) return words.length;
       const haystack = normalize(li.textContent + " " + li.dataset.key);
@@ -42,11 +36,6 @@
       const found = words.length === 0 || (needed > 0 && scores[index] >= needed);
       li.hidden = !found || ++matches > limit;
     });
-    if (exact) {
-      previousPosition = exact.nextElementSibling;
-      promoted = exact;
-      byId("results").prepend(exact);
-    }
     if (words.length === 0) matches = items.length;
     if (group) {
       group.hidden = !group.querySelector("li:not([hidden])");
@@ -69,38 +58,44 @@
           (matches === 1 ? " result" : " results");
     byId(count).textContent = summary.charAt(0).toUpperCase() + summary.slice(1);
   }
-  let promoted: HTMLElement | null = null;
-  let previousPosition: Element | null = null;
-  function search() {
-    if (promoted) {
-      byId("results").insertBefore(promoted, previousPosition);
-      promoted = null;
+  // Use explicit aliases first. A second link with the same display text may lead
+  // to an overview or a course instead of the intended tool. Build once, before
+  // filtering ever changes the menu order.
+  const words = (text: string) => normalize(text).replace(/[^a-z0-9]+/g, " ").trim();
+  const menu = byId("results");
+  const initialRows = [...menu.children as HTMLCollectionOf<HTMLElement>];
+  const exactRows = new Map<string, HTMLElement>();
+  for (const li of initialRows) {
+    for (const key of (li.dataset.exact || "").split("|")) {
+      if (key && !exactRows.has(key)) exactRows.set(key, li);
     }
+  }
+  for (const li of initialRows) {
+    const key = words(li.textContent || "");
+    if (key && !exactRows.has(key)) exactRows.set(key, li);
+  }
+  let promoted: HTMLElement | undefined;
+  function search() {
     const term = byId("find").value.trim();
-    filter("results", term, 10, "result-count");
+    const exact = exactRows.get(words(term));
+    if (promoted !== exact) {
+      if (promoted) menu.insertBefore(promoted, initialRows[initialRows.indexOf(promoted) + 1] ?? null);
+      if (exact) menu.prepend(exact);
+      promoted = exact;
+    }
+    filter("results", term, 10, "result-count", exact);
+    // Prevent scroll anchoring from concealing the first suggestion after a change.
+    menu.scrollTop = 0;
     const more = byId("more-search");
     more.href = term
       ? more.dataset.library + "?q=" + encodeURIComponent(term)
       : more.dataset.library!;
-  }
-  // Enter searches the full Library for what was typed, unless what was typed is exactly the name of a page in the
-  // list ("Culture Calendar"): then Enter opens that page (usability re-measure, 2026-12-21).
-  const words = (text: string) => normalize(text).replace(/[^a-z0-9]+/g, " ").trim();
-  function exactPage(term: string) {
-    const typed = words(term);
-    if (!typed) return null;
-    const row = [...byId("results").children as HTMLCollectionOf<HTMLElement>].find(
-      (li) =>
-        words(li.textContent!) === typed ||
-        (li.dataset.exact || "").split("|").includes(typed),
-    );
-    return row && row.querySelector("a");
+    return exact?.querySelector("a");
   }
   listen("find", "keydown", (event) => {
     if (event.key !== "Enter" || event.isComposing || !byId("find").value.trim()) return;
     event.preventDefault();
-    search();
-    const page = exactPage(byId("find").value);
+    const page = search();
     location.assign(page ? page.href : byId("more-search").href);
   });
   listen("find", "input", search);

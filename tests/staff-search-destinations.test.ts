@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { stripTypeScriptTypes } from "node:module";
+import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => ({ databaseConfigured: () => true }));
@@ -96,4 +99,55 @@ describe("Staff Search across the compact header, global Search and Library", ()
       }
     }
   });
+});
+
+// Exercise the actual header callbacks with overlapping titles and previously scrolled results.
+it("uses the same announced first link and Enter destination throughout a search session", () => {
+  const source = readFileSync("browser/essentials/app.ts", "utf8");
+  const script = source.slice(0, source.indexOf('  listen("filter",')) + "\n})();";
+  const rows = [
+    { title: "Waiver Reimagine", href: "/dsd-operations?program=waiver-reimagine#program", exact: [] },
+    { title: "Equity Analysis Toolkit", href: "/learn/equity-toolkit", exact: [] },
+    ...menus[0],
+  ].map(({ title, href, exact }) => ({
+    textContent: title, dataset: { exact: exact.join("|"), key: exact.join(" ") },
+    querySelector: () => ({ href }), hidden: false,
+  }));
+  type Row = typeof rows[number];
+  const children = rows.slice();
+  const events: Record<string, (event: object) => void> = {};
+  let location = "";
+  const menu = {
+    children, scrollTop: 0,
+    insertBefore(row: Row, anchor: Row | null) {
+      children.splice(children.indexOf(row), 1);
+      children.splice(anchor ? children.indexOf(anchor) : children.length, 0, row);
+    },
+    prepend(row: Row) {
+      children.splice(children.indexOf(row), 1);
+      children.unshift(row);
+    },
+  };
+  const find = { value: "", addEventListener(name: string, fn: (event: object) => void) { events[name] = fn; } };
+  const elements: Record<string, unknown> = { results: menu, find, "result-count": {}, "more-search": { dataset: { library: "/library" } } };
+  runInNewContext(stripTypeScriptTypes(script), {
+    document: { getElementById: (id: string) => elements[id] },
+    location: { assign: (href: string) => { location = href; } },
+  });
+  for (const [q] of cases) {
+    find.value = q.slice(0, 4);
+    events.input({});
+    menu.scrollTop = 140;
+    find.value = q;
+    events.input({});
+    const expected = quickWork(q)[0].href;
+    expect(children.find(row => !row.hidden)?.querySelector().href, q).toBe(expected);
+    expect(menu.scrollTop).toBe(0);
+    events.keydown({ key: "Enter", preventDefault() {} });
+    expect(location, q).toBe(expected);
+  }
+  find.value = "xylophonezzq4079";
+  events.keydown({ key: "Enter", preventDefault() {} });
+  expect(location).toBe("/library?q=xylophonezzq4079");
+  expect(children).toEqual(rows);
 });
