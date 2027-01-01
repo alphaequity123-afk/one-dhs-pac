@@ -9,6 +9,8 @@ ENV DHS_DSD_ZONE_ORIGIN=$DHS_DSD_ZONE_ORIGIN
 # Which application this build serves: dhs (default) or dsd. See lib/unit.ts.
 ARG PAC_UNIT=dhs
 ENV PAC_UNIT=$PAC_UNIT
+ARG PAC_LIMITED_SEARCH=0
+ENV PAC_LIMITED_SEARCH=$PAC_LIMITED_SEARCH
 # The One DSD site this copy links to. Without it, links fall back to the Railway site (lib/site-origins.ts).
 ARG DSD_FRONT_DOOR_ORIGIN
 ENV DSD_FRONT_DOOR_ORIGIN=$DSD_FRONT_DOOR_ORIGIN
@@ -25,6 +27,8 @@ ARG DHS_DSD_ZONE_ORIGIN
 ENV DHS_DSD_ZONE_ORIGIN=$DHS_DSD_ZONE_ORIGIN
 ARG PAC_UNIT=dhs
 ENV PAC_UNIT=$PAC_UNIT
+ARG PAC_LIMITED_SEARCH=0
+ENV PAC_LIMITED_SEARCH=$PAC_LIMITED_SEARCH
 COPY --from=build --chown=node:node /app/output/runtime/ ./
 USER node
 CMD ["node", "live-relay.cjs"]

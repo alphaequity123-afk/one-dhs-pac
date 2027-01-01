@@ -20,7 +20,7 @@ export default function EmploymentFirst({source, guide}: {source: string; guide:
   return <div className={"shell "+s.page} id={"agency-metric-"+employmentId}>
     <p className="crumbs"><a href="/work">Your work</a> › <a href="/work/equity-data">Equity data and dashboards</a></p>
     <h1>Employment First dashboards</h1>
-    <p>Compare earnings and employer types for Minnesotans ages 16–64 who used disability waiver services, selected mental health services or Medical Assistance for Employed Persons with Disabilities (MA-EPD). The tables cover FY 2022–2024.</p>
+    <p data-ask-evidence="">Compare earnings and employer types for Minnesotans ages 16–64 who used disability waiver services, selected mental health services or Medical Assistance for Employed Persons with Disabilities (MA-EPD). The tables cover FY 2022–2024.</p>
     <nav aria-label="Employment First data">
       <a href="#statewide">Statewide figures</a>
       <a href="#wages">14(c) wage reports</a>
@@ -38,7 +38,7 @@ export default function EmploymentFirst({source, guide}: {source: string; guide:
         <p>DHS combines paid claims with income records from financial eligibility data. The population includes people ages 16–64 with a paid claim in the fiscal year for disability waiver services, selected mental health services or Medical Assistance for Employed Persons with Disabilities (MA-EPD). This includes ages 16–17 even though a chart footnote uses 18–64 for “working age.”</p>
         <p>Minnesota’s Employment First policy calls for offering people the opportunity to work for competitive wages before offering other supports. An employer category alone cannot show whether someone was offered an informed choice.</p>
         <p>The four waivers are Brain Injury (BI), Community Alternative Care (CAC), Community Access for Disability Inclusion (CADI) and Developmental Disabilities (DD). DHS also lists consumer-directed community supports (CDCS), MA-EPD and mental health services. The mental health group includes targeted case management, adult rehabilitative mental health services and assertive community treatment.</p>
-        <p>County means the county of financial responsibility. Provider identifies the most recent HCBS day or employment service provider. A state fiscal year runs from July 1 through June 30. DHS divides yearly earnings by months worked, which average ten. Some values are withheld for privacy.</p>
+        <p data-ask-evidence="">County means the county of financial responsibility. Provider identifies the most recent HCBS day or employment service provider. A state fiscal year runs from July 1 through June 30. DHS divides yearly earnings by months worked, which average ten. Some values are withheld for privacy.</p>
         <p>DHS classifies the most recent employer by name. Competitive employers include businesses, schools, government, faith organizations, staffing agencies and self-employment. The provider category includes home and community-based services (HCBS) day providers, names that include a day provider and unidentified employers. A person’s service provider and their employer can be different organizations.</p>
         <p><a href={guide}>Employment First dashboards guidebook</a> · <a href="mailto:dsd.employmentfirst@state.mn.us">Email the Employment First team</a></p>
       </details>

@@ -32,7 +32,7 @@ export default function ServiceReview({onStage}:{onStage:(i:number)=>void}){
   const invalid=checked&&bad===g&&results[g].position===n;
   return <input type="text" autoComplete="off" inputMode="numeric" id={"count-"+g+"-"+n} aria-label={names[g]+" · "+label} aria-invalid={invalid} aria-describedby={invalid?"review-error":undefined} value={data[g][n]} onChange={e=>change(g,n,e.currentTarget.value)}/>;
  }
- return <section id="compare" tabIndex={-1} aria-labelledby="compare-title">
+ return <section data-private={sample ? undefined : ""} id="compare" tabIndex={-1} aria-labelledby="compare-title">
   <h2 id="compare-title">Where are people still waiting?</h2>
   <p>Follow one group of initial requests for the same service through a common cutoff date. Use comparable follow-up periods. This example follows one possible route. Some programs handle steps in parallel or use different routes.</p>
   <label className={s.field}>Choose the counts to review

@@ -1,3 +1,4 @@
+import { searchNotice, searchNoticeStyle } from "@/lib/search-notice";
 import { PracticeConnection } from "@/components/practice-connection";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -28,9 +29,11 @@ export function generateMetadata(): Metadata {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const owner = await currentOwner().catch(() => undefined);
   const unit = currentUnit();
+  const notice = searchNotice();
   return <html lang="en">
     <body data-program={unit.id}><BrowserPrivacy unit={unit.id}><PlaceKeeper unit={unit.id} /><VisitCount />
       <SiteHeader owner={owner} short={unit.short} name={unit.name} />
+      {notice && <div role="note" aria-label="Search update" className="no-print" style={searchNoticeStyle}>{notice}</div>}
       <main id="main" tabIndex={-1}><p className="print-only print-brand">{unit.name}</p>{children}<PracticeConnection /><PageCopy /><PageAsk /></main>
       <QualityFeedback />
       <LinkHints />

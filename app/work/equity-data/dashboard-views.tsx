@@ -12,7 +12,7 @@ export default function DashboardView({id,title,url,selected}:{id:string;title:s
   <summary>View the publisher’s dashboard here</summary>
   {open&&<>
    {options.length>1&&<label>Choose a view <select value={active} onChange={e=>setActive(Number(e.target.value))}>{options.map((v,i)=><option key={v.src} value={i}>{v.name}</option>)}</select></label>}
-   <p>This view comes from the publisher. Check the reporting period in the chart. If the chart does not load, <a href={url}>open the original source</a>.</p>
+   <p data-ask-evidence={title+" · "+view.name}>This view comes from the publisher. Check the reporting period in the chart. If the chart does not load, <a href={url}>open the original source</a>.</p>
    <a href={"#below-"+id}>Skip the chart</a>
    <iframe key={view.src} title={title+" · "+view.name} src={view.src} allowFullScreen referrerPolicy="no-referrer"/>
    <p id={"below-"+id} tabIndex={-1}><a href={view.src}>Open chart at full size ↗</a></p>
