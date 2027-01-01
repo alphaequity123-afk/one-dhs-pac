@@ -1,6 +1,8 @@
 import { searchNotice, searchNoticeStyle } from "@/lib/search-notice";
 import { PracticeConnection } from "@/components/practice-connection";
 import type { Metadata } from "next";
+// The Slate look must stay the first stylesheet: see public/slate/slate.css.
+import "../public/slate/slate.css";
 import "./globals.css";
 import "./unified.css";
 import "./recovered-theme.css";

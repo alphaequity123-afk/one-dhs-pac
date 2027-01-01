@@ -1,0 +1,722 @@
+/* Slate look for People, Access and Culture (One DSD and One DHS), in Google Sans Flex.
+   Owner-approved direction, January 1, 2027: white pages, slate panels, navy actions, small green markers,
+   pill buttons and rounded cards. The header, menu and footer keep their existing styles.
+
+   How it is wired: every rule sits in the cascade layer "pacnext" and is marked !important. This file is loaded
+   before every other stylesheet (first CSS import in app/layout.tsx for the full pages, first stylesheet link in
+   lib/essentials/render.ts for the compact pages), which makes "pacnext" the first layer declared, so its rules sit
+   on top of the existing stylesheets without editing them. Keep it first: tests/slate-look.test.ts checks that.
+   To turn the look off, remove those two references. Rules are scoped to #main. */
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("/fonts/google-sans-flex/google-sans-flex-latin-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Google Sans Flex";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("/fonts/google-sans-flex/google-sans-flex-latin-ext-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+:root {
+  --sl-display: "Google Sans Flex", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --sl-text: "Google Sans Flex", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --sl-dw: 500;
+  --sl-dt: -0.03em;
+  --sl-hero: clamp(42px, 5vw, 74px);
+  --sl-h1: clamp(2.3rem, 4vw, 3.5rem);
+  --sl-h2: clamp(1.7rem, 2.4vw, 2.25rem);
+  --sl-h3: 1.25rem;
+  --sl-card: 20px;
+  --sl-goal: 21px;
+}
+@layer pacnext {
+  /* ---------- Tokens ---------- */
+  :root {
+    --sl-ink: #1b2530 !important;
+    --sl-body: #37424e !important;
+    --sl-muted: #5a6775 !important;
+    --sl-line: #d4dbe3 !important;
+    --sl-edge: #7b8794 !important;
+    --sl-panel: #eef1f5 !important;
+    --sl-navy: #003865 !important;
+    --sl-hover: #005ea5 !important;
+    --sl-green: #78be21 !important;
+  }
+  /* The site's own variables are repointed inside the main content only, so the header, menu and footer keep today's values. */
+  #main {
+    --r-navy-deep: var(--sl-ink) !important;
+    --r-blue: var(--sl-navy) !important;
+    --green: var(--sl-navy) !important;
+    --link: var(--sl-navy) !important;
+    --od-link: var(--sl-navy) !important;
+    --ink: var(--sl-ink) !important;
+    --text: var(--sl-body) !important;
+    --line: var(--sl-line) !important;
+    --sky: var(--sl-panel) !important;
+    --blue: var(--sl-navy) !important;
+    --muted: var(--sl-muted) !important;
+    --panel: var(--sl-panel) !important;
+    --u-page: #ffffff !important;
+    --u-line: var(--sl-line) !important;
+    --u-row-line: var(--sl-line) !important;
+    --r-line: var(--sl-line) !important;
+    --landing-line: var(--sl-line) !important;
+    --s3-line: var(--sl-line) !important;
+    --u-radius: 28px !important;
+    --u-radius-md: 22px !important;
+    --u-radius-sm: 14px !important;
+    --u-shadow: none !important;
+    --u-shadow-sm: none !important;
+    --u-shadow-hover: 0 24px 48px -32px rgb(27 37 48 / 0.5) !important;
+    --landing-shadow: none !important;
+    --s3-shadow: none !important;
+    --r-shadow: none !important;
+    --u-navy: var(--sl-navy) !important;
+    --u-muted: var(--sl-muted) !important;
+    --u-tint: var(--sl-panel) !important;
+    --r-softblue: var(--sl-panel) !important;
+    --r-ink: var(--sl-ink) !important;
+    --s3-face: #ffffff !important;
+    --r-action: var(--sl-navy) !important;
+    --blue-mid: var(--sl-navy) !important;
+  }
+  html, body, #main {
+    background: #ffffff !important;
+  }
+
+  /* ---------- Type ---------- */
+  #main, #main * {
+    font-family: var(--sl-text) !important;
+  }
+  #main {
+    color: var(--sl-body) !important;
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+  }
+  #main :is(h1, h2, h3, h4), #main :is(h1, h2, h3, h4) * {
+    font-family: var(--sl-display) !important;
+  }
+  #main :is(h1, h2, h3, h4) {
+    font-weight: var(--sl-dw) !important;
+    letter-spacing: var(--sl-dt) !important;
+    text-wrap: balance !important;
+    text-shadow: none !important;
+  }
+  #main h1 {
+    font-size: var(--sl-h1) !important;
+    line-height: 1.05 !important;
+  }
+  #main h2 {
+    font-size: var(--sl-h2) !important;
+    line-height: 1.12 !important;
+  }
+  #main h3 {
+    font-size: var(--sl-h3) !important;
+    line-height: 1.22 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+  }
+  #main h4 {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+  }
+  /* Colours are forced only on the compact pages, whose markup is known. The full pages take the palette through
+     the variables above, so a button or a dark band keeps the text colour its own rule gives it. */
+  :where(body[data-view]) #main :is(h1, h2, h3, h4) {
+    color: var(--sl-ink) !important;
+  }
+  :where(body[data-view]) #main :is(h1, h2, h3, h4) a {
+    color: var(--sl-ink) !important;
+  }
+  :where(body[data-view]) #main a {
+    color: var(--sl-navy) !important;
+  }
+  :where(body[data-view]) #main a:hover {
+    color: var(--sl-hover) !important;
+  }
+  #main a {
+    text-underline-offset: 0.2em !important;
+    text-decoration-thickness: 1px !important;
+  }
+  #main video {
+    color: #ffffff !important;
+  }
+  #main :is(.note, .meta, .crumbs, .section-note, .tile-who, .goals-line) {
+    color: var(--sl-muted) !important;
+  }
+  #main .reading, #main .lead, #main .lede {
+    font-size: 1.125rem !important;
+    line-height: 1.6 !important;
+    color: var(--sl-body) !important;
+  }
+  #main .eyebrow, #main .tile-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-family: var(--sl-text) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--sl-muted) !important;
+  }
+  #main .eyebrow::before {
+    content: "" !important;
+    flex: none !important;
+    width: 28px !important;
+    height: 2px !important;
+    border-radius: 0 !important;
+    background: var(--sl-green) !important;
+  }
+  #main .tile-section::before {
+    content: "" !important;
+    flex: none !important;
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 2px !important;
+    background: var(--sl-green) !important;
+  }
+
+  /* ---------- Buttons and fields ---------- */
+  #main :is(a, button).primary,
+  #main :is(a, button).button:not(.secondary),
+  #main a.kit-action,
+  #main .pw-primary,
+  #main button[type="submit"]:not(.ask-send):not(.ask-icon):not(.linklike):not(.text-button) {
+    background: var(--sl-navy) !important;
+    border: 1px solid var(--sl-navy) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    min-height: 50px !important;
+    padding: 13px 28px !important;
+    text-decoration: none !important;
+  }
+  #main :is(a, button).primary:hover,
+  #main :is(a, button).button:not(.secondary):hover {
+    background: var(--sl-hover) !important;
+    border-color: var(--sl-hover) !important;
+    color: #ffffff !important;
+  }
+  #main :is(a, button).button.secondary,
+  #main .text-button,
+  #main .chip-button,
+  #main .tiles article.tile > button.pin,
+  #main .pac-file-trigger {
+    background: #ffffff !important;
+    border: 1px solid var(--sl-edge) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    color: var(--sl-navy) !important;
+  }
+  #main .pac-file-trigger svg {
+    color: var(--sl-navy) !important;
+  }
+  #main :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) {
+    background: #ffffff !important;
+    border: 1px solid var(--sl-edge) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    color: var(--sl-ink) !important;
+    font-size: 16px !important;
+    min-height: 50px !important;
+    padding: 10px 16px !important;
+  }
+  #main .ask-composer {
+    background: #ffffff !important;
+    border: 1px solid var(--sl-edge) !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+  }
+  #main .ask-composer textarea {
+    border: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* ---------- Disclosures, cards and panels ---------- */
+  #main details {
+    background: #ffffff !important;
+    border: 1px solid var(--sl-line) !important;
+    border-radius: 18px !important;
+    box-shadow: none !important;
+    padding: 0 18px !important;
+  }
+  #main details > summary {
+    color: var(--sl-ink) !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 15px 0 !important;
+  }
+  #main details[open] {
+    padding-bottom: 16px !important;
+  }
+  #main details details {
+    border-radius: 14px !important;
+  }
+  #main :is(.tile, .card, .practice-groups > section, .practice-try, .culture-situation, .kit-option, .glossary-row, .discovery-row) {
+    background: #ffffff !important;
+    border: 1px solid var(--sl-line) !important;
+    border-radius: 22px !important;
+    box-shadow: none !important;
+  }
+  #main :is(.ask-panel, .page-ask, .pac-band, .start-decision, aside.shell > div) {
+    background: var(--sl-panel) !important;
+    border: 0 !important;
+    border-radius: 28px !important;
+    box-shadow: none !important;
+  }
+  #main .page-ask {
+    padding: 40px !important;
+    margin-block: 56px 72px !important;
+  }
+  #main .ask-panel {
+    padding: 36px 40px !important;
+    margin-top: 56px !important;
+  }
+  #main aside.shell > div {
+    padding: 24px 28px !important;
+  }
+
+  /* ---------- Lists of links ---------- */
+  #main .rows li, #main .goal-rows li {
+    border-top: 0 !important;
+    border-bottom: 1px solid var(--sl-line) !important;
+  }
+  #main .rows li > a {
+    color: var(--sl-ink) !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    padding-block: 18px !important;
+  }
+  #main .rows li > a:only-child {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+  }
+  #main .rows li > a:only-child::after {
+    content: "" !important;
+    flex: none !important;
+    width: 8px !important;
+    height: 8px !important;
+    margin-right: 6px !important;
+    border-top: 2px solid var(--sl-muted) !important;
+    border-right: 2px solid var(--sl-muted) !important;
+    transform: rotate(45deg) !important;
+  }
+  #main .access-routes {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    gap: 18px 36px !important;
+  }
+  #main .access-routes div {
+    border-left: 0 !important;
+    border-top: 1px solid var(--sl-line) !important;
+    padding: 18px 0 0 !important;
+  }
+  #main .access-routes a {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+  }
+  #main .access-routes span {
+    color: var(--sl-muted) !important;
+    font-size: 15px !important;
+  }
+
+  /* ---------- Hub pages: text beside a rounded photo on a slate block ---------- */
+  #main .banner, #main .program-hero, #main .inside-welcome {
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #main .banner::before, #main .banner::after, #main .picture::before, #main .picture::after {
+    display: none !important;
+  }
+  #main .picture, #main .picture img, #main .team-photo {
+    clip-path: none !important;
+    mask: none !important;
+  }
+  #main .picture {
+    background: transparent !important;
+  }
+  #main .picture img, #main .team-photo {
+    border-radius: 32px !important;
+    object-fit: cover !important;
+    box-shadow: -36px 36px 0 0 var(--sl-panel) !important;
+  }
+  #main .intro h1 {
+    font-size: var(--sl-hero) !important;
+    line-height: 1.02 !important;
+    margin-block: 18px 20px !important;
+  }
+  #main .intro > p {
+    max-width: 34rem !important;
+  }
+  #main .intro > p:not(.goals-line) {
+    font-size: 19px !important;
+    line-height: 1.6 !important;
+    color: var(--sl-body) !important;
+  }
+
+  /* ---------- Home page ---------- */
+  #main :is(.program-title, .inside-copy) h1 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-family: var(--sl-text) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: var(--sl-muted) !important;
+  }
+  #main :is(.program-title, .inside-copy) h1::before {
+    background: var(--sl-green) !important;
+    width: 28px !important;
+    height: 2px !important;
+    border-radius: 0 !important;
+  }
+  #main :is(.program-title, .inside-copy) .tagline {
+    font-family: var(--sl-display) !important;
+    font-size: var(--sl-hero) !important;
+    line-height: 1.02 !important;
+    font-weight: var(--sl-dw) !important;
+    letter-spacing: var(--sl-dt) !important;
+    color: var(--sl-ink) !important;
+    max-width: none !important;
+  }
+  #main :is(.program-title, .inside-copy) > p:not(.tagline) {
+    font-size: 19px !important;
+    line-height: 1.6 !important;
+    color: var(--sl-body) !important;
+  }
+  #main .intro-link a {
+    color: var(--sl-navy) !important;
+    font-weight: 600 !important;
+  }
+  #main .pw-invite {
+    background: #ffffff !important;
+    border: 1px solid var(--sl-line) !important;
+    border-radius: 40px !important;
+    padding: 10px 10px 10px 28px !important;
+  }
+  #main .pw-invite-text {
+    color: var(--sl-body) !important;
+    font-size: 16px !important;
+  }
+  #main .pw-primary {
+    background: #ffffff !important;
+    color: var(--sl-navy) !important;
+    min-height: 46px !important;
+    padding: 10px 24px !important;
+  }
+  #main .goal-rows a, #main .goals-more a {
+    color: var(--sl-ink) !important;
+  }
+  #main .goal-rows a {
+    font-family: var(--sl-display) !important;
+    font-size: var(--sl-goal) !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+  }
+  #main .goal-rows p {
+    color: var(--sl-body) !important;
+    font-size: 15.5px !important;
+  }
+  #main .tile h3 {
+    font-size: var(--sl-card) !important;
+    line-height: 1.2 !important;
+  }
+  #main .tile h3 a {
+    text-decoration: none !important;
+  }
+  #main .tile .tile-body > p:not([class]) {
+    color: var(--sl-body) !important;
+    font-size: 15.5px !important;
+    line-height: 1.5 !important;
+  }
+  #main .tile .tile-who {
+    border-top: 0 !important;
+    font-size: 14px !important;
+    padding-top: 0 !important;
+  }
+
+  @media (min-width: 62rem) {
+    #main .hero {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 64px !important;
+      align-items: center !important;
+      min-height: 0 !important;
+      padding-block: 64px 72px !important;
+    }
+    #main .picture {
+      position: relative !important;
+      inset: auto !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 0 36px 36px !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    #main .picture img {
+      position: relative !important;
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      aspect-ratio: 5 / 4 !important;
+    }
+    #main .program-hero {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 64px !important;
+      align-items: center !important;
+      width: min(100% - 8%, 84rem) !important;
+      max-width: 84rem !important;
+      margin-inline: auto !important;
+      padding: 72px 0 84px !important;
+    }
+    #main .program-title {
+      grid-area: 1 / 1 !important;
+      padding: 0 !important;
+    }
+    #main .team-photo {
+      grid-column: 2 !important;
+      grid-row: 1 !important;
+      width: calc(100% - 36px) !important;
+      height: auto !important;
+      max-height: none !important;
+      aspect-ratio: 5 / 4 !important;
+      margin: 0 0 0 36px !important;
+    }
+    #main .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 20px 28px !important;
+    }
+    #main .tile {
+      display: grid !important;
+      grid-template-columns: 184px minmax(0, 1fr) !important;
+      gap: 0 20px !important;
+      align-items: start !important;
+      padding: 14px !important;
+      border-radius: 26px !important;
+      overflow: visible !important;
+    }
+    #main .tile > img {
+      grid-row: 1 / span 2 !important;
+      width: 184px !important;
+      height: 138px !important;
+      aspect-ratio: auto !important;
+      border-radius: 16px !important;
+      object-fit: cover !important;
+    }
+    #main .tile .tile-body {
+      grid-column: 2 !important;
+      padding: 6px 8px 4px 0 !important;
+    }
+    #main .tile .pac-file-actions {
+      grid-column: 2 !important;
+      justify-self: end !important;
+      align-self: end !important;
+    }
+    body[data-view="home"] #main .wrap.content {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    body[data-view="home"] #main .wrap.content > * {
+      grid-column: 1 / -1 !important;
+    }
+    body[data-view="home"] #main .wrap.content::before {
+      content: "" !important;
+      grid-column: 1 / -1 !important;
+      grid-row: 2 !important;
+      margin-top: 44px !important;
+      border-radius: 32px !important;
+      background: var(--sl-panel) !important;
+    }
+    body[data-view="home"] #main .wrap.content > #tasks {
+      background: transparent !important;
+      grid-column: 1 / span 2 !important;
+      grid-row: 2 !important;
+      margin: 44px 0 0 !important;
+      padding: 52px 44px 44px 52px !important;
+    }
+    body[data-view="home"] #main #tasks .rows {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0 40px !important;
+    }
+    body[data-view="home"] #main #tasks details {
+      background: transparent !important;
+      border: 0 !important;
+      padding: 0 !important;
+    }
+    body[data-view="home"] #main .wrap.content > .ask-panel {
+      grid-column: 3 !important;
+      grid-row: 2 !important;
+      align-self: start !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 16px !important;
+      margin: 96px 52px 52px 0 !important;
+      padding: 30px !important;
+      border-radius: 24px !important;
+      background: #ffffff !important;
+      box-shadow: 0 24px 48px -32px rgb(27 37 48 / 0.5) !important;
+    }
+    body[data-view="home"] #main .ask-panel h2 {
+      font-size: 27px !important;
+    }
+    body[data-view="home"] #main .ask-panel .primary {
+      justify-content: center !important;
+      text-align: center !important;
+    }
+    body[data-view="home"] #main .goals-band {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 0 52px !important;
+      margin-top: 72px !important;
+      padding-top: 60px !important;
+      border-top: 1px solid var(--sl-line) !important;
+    }
+    body[data-view="home"] #main .goals-band > h2 {
+      grid-column: 1 !important;
+      grid-row: 1 !important;
+    }
+    body[data-view="home"] #main .goals-band > .section-note {
+      grid-column: 1 !important;
+      grid-row: 2 !important;
+      font-size: 16px !important;
+    }
+    body[data-view="home"] #main .goals-band > .goals-more {
+      grid-column: 1 !important;
+      grid-row: 3 !important;
+      align-self: start !important;
+    }
+    body[data-view="home"] #main .goals-band > .goal-rows {
+      grid-column: 2 / span 2 !important;
+      grid-row: 1 / span 4 !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0 44px !important;
+      align-content: start !important;
+    }
+    body[data-view="home"] #main .goal-rows li {
+      padding: 0 0 22px !important;
+      margin-bottom: 22px !important;
+    }
+  }
+  #main :focus-visible {
+    outline: 3px solid var(--sl-hover) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* ---------- Inner pages: headings that sit inside a card or panel ---------- */
+  #main .practice-groups > section > h2 {
+    background: var(--sl-panel) !important;
+    border-bottom: 0 !important;
+    border-radius: 22px 22px 0 0 !important;
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+  #main :is(.practice-try, .page-ask, .ask-panel, li, article, aside, .card, .rewrite-card, .planner-step, .ea-pick) > h2 {
+    font-size: 1.6rem !important;
+    line-height: 1.2 !important;
+  }
+  #main .practice-try {
+    padding: 28px 32px !important;
+  }
+
+  /* ---------- Inside DSD: the same opening as the home page ---------- */
+  #main .inside-welcome {
+    color: var(--sl-body) !important;
+    padding-block: 64px 56px !important;
+  }
+  #main .inside-copy h1::before {
+    content: "" !important;
+    flex: none !important;
+  }
+  #main .inside-welcome a:not(.primary) {
+    color: var(--sl-navy) !important;
+    font-weight: 600 !important;
+  }
+  #main .inside-mosaic img {
+    border-radius: 22px !important;
+    box-shadow: none !important;
+  }
+  #main .inside-paths li {
+    border-top: 1px solid var(--sl-line) !important;
+    border-top-color: var(--sl-line) !important;
+    padding-top: 18px !important;
+  }
+  #main .inside-paths a {
+    color: var(--sl-ink) !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+  }
+
+  /* ---------- Narrow screens ---------- */
+  @media (max-width: 61.99rem) {
+    #main .picture img, #main .team-photo {
+      box-shadow: none !important;
+      border-radius: 24px !important;
+    }
+    #main .team-photo {
+      width: calc(100% - 28px) !important;
+      margin: 14px 14px 0 !important;
+    }
+    #main .inside-paths li {
+      border-left-width: 0 !important;
+      padding-left: 0 !important;
+    }
+    #main .page-ask, #main .ask-panel {
+      padding: 28px 22px !important;
+    }
+  }
+
+  /* ---------- Films and guided examples ---------- */
+  #main :is(.pac-film, .guided-example) {
+    background: var(--sl-panel) !important;
+    border: 0 !important;
+    border-radius: 24px !important;
+    box-shadow: none !important;
+    padding: 22px !important;
+  }
+  #main .pac-guidance {
+    color: var(--sl-body) !important;
+  }
+  #main video {
+    border-radius: 16px !important;
+  }
+
+  /* ---------- Home page opening: text and actions stay in one column in both layouts ---------- */
+  #main .program-hero > .program-title {
+    display: block !important;
+  }
+  #main .program-title .welcome-actions {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px 22px !important;
+    grid-area: auto !important;
+    margin: 26px 0 0 !important;
+  }
+  #main .program-title .program-unit {
+    color: var(--sl-muted) !important;
+  }
+}
