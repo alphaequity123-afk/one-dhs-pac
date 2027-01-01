@@ -1,7 +1,7 @@
 /**
  * Spoken Ask in the single conversation window (owner, 2026-11-30): the person talks, pauses, and the answer is
  * written and then read aloud. Turn-taking: the microphone pauses while the answer is spoken.
- * The voice follows the area being read (lib/voice-areas.ts): John for Ask, Kelly for every other read-aloud.
+ * The voice follows the area being read (lib/voice-areas.ts): Kelly reads Ask and the other live readings.
  */
 import { VOICE_BY_AREA, type LiveVoiceArea } from "@/lib/voice-areas";
 
@@ -29,9 +29,7 @@ export function readySentences(text: string): { ready: string; rest: string } {
 }
 
 /**
- * Whether a voice's own service can be reached (GET /api/ask/speak), asked once every two minutes at most. When the
- * route cannot say, the reading is tried as before. Usability re-measure, 2026-12-21: every Ask answer on One DSD
- * began with a reading request that failed while John's service was unreachable.
+ * Whether a voice's own service can be reached (GET /api/ask/speak), asked once every two minutes at most. A failed check leaves the written answer in place.
  */
 const reachability = new Map<string, { at: number; answer: Promise<boolean> }>();
 export function voiceReachable(voice: "john" | "kelly", ask: typeof fetch = (...args) => fetch(...args)): Promise<boolean> {
@@ -111,15 +109,9 @@ export class KellySpeaker {
     };
     try {
       const request = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: clean, voice: this.voice }), signal: control.signal };
-      // The voice is always named, and both routes refuse a voice they cannot produce, so a reading is never
-      // answered in another voice.
-      // The voice's own service is asked for the reading only when it can be reached, so a reading never starts with
-      // a request that fails. When it cannot, Kelly's reading stops here and the written answer stays.
-      let reply = await voiceReachable(this.voice) ? await fetch("/api/ask/speak", request) : new Response(null, { status: 503 });
+      // Keep the answer in writing if the chosen voice is unavailable.
+      const reply = await voiceReachable(this.voice) ? await fetch("/api/ask/speak", request) : new Response(null, { status: 503 });
       if (epoch !== this.epoch) return;
-      // John can also be reached through the division program's voice route, which knows him by name. Kelly has no
-      // second route: that program's unnamed voice is not confirmed to be hers.
-      if (this.voice === "john" && !reply.ok && epoch === this.epoch && !control.signal.aborted) reply = await fetch("/api/ask/read-aloud", request);
       if (!reply.ok || !reply.body) throw new Error(`voice ${reply.status}`);
       const reader = reply.body.getReader(), decoder = new TextDecoder();
       let buffer = "";
@@ -129,7 +121,7 @@ export class KellySpeaker {
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
         let at: number;
-        // One packet per line: "data: {...}" from this app's voice route, plain "{...}" from the division program's.
+        // Each event contains a complete audio packet or a final status.
         while ((at = buffer.indexOf("\n")) >= 0) {
           const line = buffer.slice(0, at).replace(/^data:\s*/, "").trim(); buffer = buffer.slice(at + 1);
           if (!line.startsWith("{")) continue;
