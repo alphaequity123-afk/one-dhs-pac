@@ -14,7 +14,7 @@ export const metadata = { title: "Equity analysis for policy review" };
 export default function PolicyReviewPage() {
   const dsd = currentUnit().id === "dsd";
   return <div className="shell">
-    <p className="crumbs"><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> › Policy review</p>
+    <p className="crumbs"><Link href="/learn/equity-toolkit/resources">Equity Analysis Toolkit</Link> › Policy review</p>
     <h1>Equity analysis for policy review</h1>
     <p className="reading">Explore how equity analysis informs policy development, the questions a drafting group considers, and the relationship between analysis and leadership review.</p>
     <p className="downloads">

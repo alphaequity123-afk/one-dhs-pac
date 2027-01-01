@@ -1,3 +1,4 @@
+import { areaMeanings } from "@/lib/learning/leadership-meanings";
 import Link from "next/link";
 import { areaIdFromSlug, areaSlug } from "@/lib/leadership/areas";
 import { notFound } from "next/navigation";
@@ -18,7 +19,8 @@ export default async function Simulation({ params }: Props) {
   if (!item) notFound();
   return <article className="leadership-section article-layout">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/learn/leadership">{`${currentUnit().short} Leadership`}</Link> › <Link href={practiceHome}>Simulations</Link> › {item.competency}</nav>
-    <h1>{item.title}</h1><p className="learning-lede">{item.scenario}</p>
+    <h1>{item.title}</h1><p className="learning-lede">{areaMeanings[item.id]}</p>
+    <p>{item.scenario}</p>
     <PracticeWorkspace key={item.id} scenario={item} />
     <h2 id="related-reading">Go further</h2><ul className="leadership-links">{item.articleIds.map(number => {
       const page = leadershipPages.find(other => other.type === "article" && other.number === number);

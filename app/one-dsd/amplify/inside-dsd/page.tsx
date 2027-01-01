@@ -2,22 +2,32 @@ import Image from "next/image";
 import { insidePhotos } from "@/lib/essentials/inside-photos";
 import "./inside-dsd.css";
 import { InsideDsdIdeaForm } from "@/components/inside-dsd-idea-form";
-import { databaseConfigured, sql } from "@/lib/db";
-import { insideDsdSections, type InsideUpdate } from "@/lib/inside-dsd";
+import { readInsideUpdates } from "@/lib/inside-updates";
+import { insideDsdSections } from "@/lib/inside-dsd";
 
 export const metadata = { title: "Inside DSD", description: "Stories, ideas and connections from across the Disability Services Division." };
 
 const waysIn = [
-  ["One DSD Team", "Meet the division’s equity team and explore its work and resources.", "/one-dsd/team"],
-  ["Amplify Equity", "Join a gathering, find a mentor or connect with colleagues.", "/one-dsd/amplify"],
-  ["Team discussions", "Try a 20-minute activity at your next meeting.", "/learn/leadership/team-kits"],
+  [
+    "Write an invitation or update",
+    "Draft a few lines to share with colleagues across the division.",
+    "/one-dsd/amplify/inside-item"
+  ],
+  [
+    "Amplify Equity",
+    "Start a book club, host a conversation or learn with a colleague.",
+    "/one-dsd/amplify"
+  ],
+  [
+    "One DSD Team",
+    "Bring an idea to your section and find out how to hear back.",
+    "/one-dsd/team"
+  ]
 ] as const;
 
 export const dynamic = "force-dynamic";
 export default async function InsideDSD() {
-  let updates: InsideUpdate[] = [];
-  if (databaseConfigured()) { try { updates=await sql()<typeof updates>`select id,title,summary from inside_dsd_updates order by published_at desc limit 20`; } catch { /* Keep the newsletter available if the update store is unavailable. */ } }
-  // Only sections with real content are shown; they return when content is added (lib/inside-dsd.ts).
+  const { updates, available } = await readInsideUpdates();
   const { happening, showHappening, showHeard } = insideDsdSections(updates);
   return <div className="inside-dsd">
     <div className="inside-opening">
@@ -27,7 +37,7 @@ export default async function InsideDSD() {
           <p className="inside-tagline">Find your place in One DSD.</p>
           <p className="inside-lead">Stories, ideas and connections from across our division. Share a win or suggest a change to help your team.</p>
           <div className="inside-actions">
-            <a className="inside-share" href="#inside-idea">Share an idea</a>
+            <a className="inside-share" href="#inside-idea">{available ? "Share an idea" : "Draft an idea"}</a>
             <a href="#take-part">Explore Inside DSD</a>
           </div>
         </div>
@@ -60,8 +70,7 @@ export default async function InsideDSD() {
       </div>
     </section>
     {showHappening ? <section aria-labelledby="inside-news"><div className="inside-section-heading"><div><p className="inside-eyebrow">Around the division</p><h2 id="inside-news">What’s happening in DSD</h2></div><p>News and moments worth sharing, together in one place.</p></div><div className="inside-grid">{happening.map(card => <article className="inside-card" key={card.id}><span className="inside-label">{card.label}</span><h3>{card.title}</h3>{card.items.map(item => <div className="inside-update" key={item.title}><h4>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h4><p>{item.text}</p></div>)}</article>)}</div></section> : null}
-    <section className={showHeard ? "inside-ideas" : "inside-ideas inside-ideas-single"} aria-labelledby="inside-ideas-title"><div><p className="inside-eyebrow">Your voice matters</p><h2 id="inside-ideas-title">There’s room for your ideas</h2><p>Share an idea, celebrate something meaningful, or tell us what could make our work together even better. Participation is always your choice.</p><InsideDsdIdeaForm available={databaseConfigured()} /></div>{showHeard ? <div className="inside-heard"><h3>You said, we heard</h3><p>Themes from your ideas and what happened next.</p>{updates.map(update=><article className="inside-update" key={update.id}><h4>{update.title}</h4><p>{update.summary}</p></article>)}</div> : null}</section>
-    <section aria-labelledby="inside-links"><div className="inside-section-heading"><div><p className="inside-eyebrow">Keep exploring</p><h2 id="inside-links">A few useful places</h2></div></div><div className="inside-grid"><article className="inside-card"><h3><a href="/one-dsd/amplify">Amplify Equity</a></h3><p>Connect with colleagues and explore ways to participate.</p></article><article className="inside-card"><h3><a href="/one-dsd/workplace">Your workplace</a></h3><p>Find ideas and resources for everyday work.</p></article><article className="inside-card"><h3><a href="/one-dsd/workplace/practice">Practice a workplace situation</a></h3><p>Ten situations with a decision in them: meetings, hiring, feedback, workload, an accommodation request, who gets the visible work. Nothing is scored or kept.</p></article><article className="inside-card"><h3><a href="/library">The Library</a></h3><p>Explore learning, audio and resources at your own pace.</p></article></div></section>
+    <section className={showHeard ? "inside-ideas" : "inside-ideas inside-ideas-single"} aria-labelledby="inside-ideas-title"><div><p className="inside-eyebrow">Your voice matters</p><h2 id="inside-ideas-title">There’s room for your ideas</h2><p>Share an idea, celebrate something meaningful, or tell us what could make our work together even better. Participation is always your choice.</p><InsideDsdIdeaForm available={available} /></div>{showHeard ? <div className="inside-heard"><h3>You said, we heard</h3><p>Themes from your ideas and what happened next.</p>{updates.map(update=><article className="inside-update" key={update.id}><h4>{update.title}</h4><p>{update.summary}</p></article>)}</div> : null}</section>
     </div>
   </div>;
 }

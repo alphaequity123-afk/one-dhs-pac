@@ -1,0 +1,43 @@
+.ha-guide.shell{max-width:52rem;margin:auto;padding:1.2rem clamp(1rem,4vw,2.7rem) 4rem;font-size:1.1rem;color:#193649;line-height:1.68;overflow-wrap:anywhere}
+.ha-guide :is(h1,h2,h3){color:#003865;line-height:1.22;text-wrap:balance;margin:1.55rem 0 .85rem}
+.ha-guide h1{font-size:clamp(1.8rem,4.3vw,2.65rem);margin:.45rem 0;scroll-margin-top:9rem}
+.ha-guide h2{font-size:clamp(1.35rem,3.1vw,1.65rem);scroll-margin-top:6rem}
+.ha-guide h3{font-size:1.2rem}
+.ha-guide p{margin:.75rem 0 1rem;max-width:70ch}
+.ha-guide .ha-breadcrumb,.ha-guide .ha-meta,.ha-guide .ha-small{font-size:1rem;color:#405963}
+.ha-guide .ha-kicker{font-weight:700;font-size:.98rem;color:#075e58;margin:1.7rem 0 0}
+.ha-guide .ha-meta{margin:.2rem 0 1.35rem}
+.ha-guide .ha-intro{font-size:1.16rem}
+.ha-guide .ha-pair{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:1.1rem 0}
+.ha-guide label{display:block;min-width:0;color:#153f58;font-size:1rem;font-weight:650}
+.ha-guide :is(select,textarea){display:block;font:inherit;font-weight:400;width:100%;min-width:0;max-width:100%;margin:.35rem 0 0;padding:.6rem;border:1px solid #678491;border-radius:5px;background:white;color:#153f58;box-sizing:border-box}
+.ha-guide textarea{resize:vertical}
+.ha-guide .ha-entry{margin:.75rem 0}
+.ha-guide .ha-exhibit,.ha-guide .ha-reply{padding:1.15rem 1.4rem;background:#eaf5f3;border-left:4px solid #19746c;border-radius:0 9px 9px 0;margin:1.4rem 0}
+.ha-guide .ha-job,.ha-guide .ha-lab{background:#f1f5f8;border-radius:9px;padding:1rem 1.2rem;margin:1rem 0}
+.ha-guide :is(.ha-exhibit,.ha-lab,.ha-job)>:first-child{margin-top:0}
+.ha-guide :is(.ha-exhibit,.ha-lab,.ha-job)>:last-child{margin-bottom:0}
+.ha-guide .ha-task{margin:2rem 0 1.6rem}
+.ha-guide .ha-links{padding-left:1.15rem}
+.ha-guide .ha-links li{margin:.8rem 0}
+.ha-guide .ha-options{display:grid;gap:.65rem}
+.ha-guide button{font:inherit;cursor:pointer}
+.ha-guide .ha-options button{border:1px solid #718f9e;color:#143c57;background:#fff;text-align:left;border-radius:7px;padding:.75rem 1rem;font-weight:500;line-height:1.5}
+.ha-guide .ha-options button:hover{background:#eff6fb}
+.ha-guide .ha-options [aria-pressed=true]{border:2px solid #00645e;background:#eaf5f3;padding:calc(.75rem - 1px) calc(1rem - 1px);box-shadow:inset 5px 0 #00645e}
+.ha-guide button.ha-link,.ha-guide a,.ha-guide summary{color:#005c83;font-weight:650;text-underline-offset:3px;cursor:pointer}
+.ha-guide button.ha-link{background:none;border:0;padding:.45rem 0;text-decoration:underline}
+.ha-guide .ha-next{background:#003865;color:#fff;border:1px solid #003865;border-radius:6px;font-weight:650;padding:.75rem 1rem;text-decoration:none;line-height:1.4;margin:0 0 1.3rem}
+.ha-guide .ha-next:hover{background:#005580}
+.ha-guide :focus-visible{outline:3px solid #995610;outline-offset:4px}
+.ha-guide .ha-fold{border-top:1px solid #bdd0d8;padding:.85rem 0}
+.ha-guide .ha-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:2px solid #b1c6cc;margin:1rem 0;padding-top:1.3rem;flex-wrap:wrap}
+.ha-guide .ha-footer .ha-next{margin:0}
+.ha-guide .ha-small{padding-top:1rem}
+.ha-guide img{display:block;max-width:100%;width:100%;height:auto;border-radius:10px;margin:1rem 0 1.5rem}
+.ha-guide table{width:100%;border-collapse:collapse;font-size:1rem;font-variant-numeric:tabular-nums}
+.ha-guide :is(th,td){text-align:right;padding:.5rem .25rem;border-bottom:1px solid #b0c6cd}
+.ha-guide :is(caption,th:first-child){text-align:left;font-weight:650}
+.ha-guide .ha-sr{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+@media(max-width:620px){.ha-guide .ha-pair{grid-template-columns:minmax(0,1fr)}.ha-guide .ha-lab{padding:.8rem}.ha-guide table{font-size:.91rem}.ha-guide h1{scroll-margin-top:4rem}}
+

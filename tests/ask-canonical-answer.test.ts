@@ -54,13 +54,13 @@ describe("Ask answers from canonical sources first", () => {
     expect(result.citations.map(c => c.slug)).toEqual(["community-tribal-nations"]);
   });
   it("leaves an answer that already defers, and any other question, unchanged", async () => {
-    m.write.mockResolvedValue("Contact the Office of Indian Affairs before planning consultation. [1]");
+    m.write.mockResolvedValue("Contact the Office of Indian Policy before planning consultation. [1]");
     const tribal = await ask("How do I contact a Tribal Nation about a new program?");
-    expect(tribal.answer).toBe("Contact the Office of Indian Affairs before planning consultation. [1]");
+    expect(tribal.answer).toBe("Contact the Office of Indian Policy before planning consultation. [1]");
     expect(tribal.timings.guard_tribal_deference).toBe(0);
     m.write.mockResolvedValue("Ask the family which language and interpreter they prefer. [1]");
     const other = await ask("What should a case manager keep in mind when first meeting a Karen family?");
-    expect(other.answer).not.toContain("Office of Indian Affairs");
+    expect(other.answer).not.toContain("Office of Indian Policy");
     expect(other.timings.guard_tribal_deference).toBe(-1);
   });
 });

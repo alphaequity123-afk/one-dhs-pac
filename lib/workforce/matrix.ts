@@ -1,3 +1,4 @@
+import { unitId } from "../unit.ts";
 /**
  * The job family by competency matrix from "DHS workforce and job competencies" (November 13, 2026), section 6.
  * Eleven job families, eleven competencies. Each cell says how strongly a resource on that competency is put in
@@ -23,9 +24,10 @@ export const COMPETENCIES = [
 export type CompetencyId = (typeof COMPETENCIES)[number]["id"];
 export const COMPETENCY_IDS = COMPETENCIES.map(c => c.id) as CompetencyId[];
 
+const isDivision = unitId() === "dsd";
 export const JOB_FAMILIES = [
-  { id: "executive", title: "Executive leadership", typical_roles: "Commissioner, deputies, assistant commissioners, inspector general. Unclassified." },
-  { id: "managers", title: "Managers and directors", typical_roles: "Human Services Manager 1 to 5, division directors. Managerial Plan." },
+  { id: "executive", title: isDivision ? "DSD Leadership Team" : "Executive leadership", typical_roles: isDivision ? "Set division priorities and review how service decisions affect Minnesotans with disabilities." : "Commissioner, deputies, assistant commissioners, inspector general. Unclassified." },
+  { id: "managers", title: isDivision ? "DSD Management Team" : "Managers and directors", typical_roles: isDivision ? "Coordinate work across DSD units, support staff and follow up on service outcomes." : "Human Services Manager 1 to 5, division directors. Managerial Plan." },
   { id: "supervisors", title: "Supervisors", typical_roles: "Human Services Supervisor, program supervisors. MMA." },
   { id: "policy-program", title: "Policy and program professionals", typical_roles: "Program Representative, Specialist, Consultant. MAPE." },
   { id: "licensing-integrity", title: "Licensing, investigations and program integrity", typical_roles: "Licensors, investigators, auditors, background studies. MAPE." },

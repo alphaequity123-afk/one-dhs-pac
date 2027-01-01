@@ -162,7 +162,7 @@ describe("pages that carried the name render without it", () => {
     vi.stubEnv("PAC_UNIT", "dsd");
     const { default: Introduction } = await import("@/app/program-introduction/page");
     const { default: Walkthrough } = await import("@/app/walkthrough/page");
-    expect(clean(renderToStaticMarkup(Introduction()))).toContain("An introduction to the program");
+    expect(clean(renderToStaticMarkup(Introduction()))).toContain("Welcome to One DSD");
     expect(clean(renderToStaticMarkup(Walkthrough()))).toContain("A tour of One DSD");
     vi.unstubAllEnvs();
   });

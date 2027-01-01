@@ -23,7 +23,7 @@ function adapter(parts:TemplateStringsArray,...values:any[]):any {
 }
 beforeEach(async()=>{
  db=new PGlite();context.tag=adapter;
- await db.exec(`create table resources(id text primary key,slug text,title text,summary text default '',body text default '',kind text default 'job_aid',collection_id text,parent_id text,tier text,outcome_area_id text,audience text[] default '{}',source_url text,source_name text,status text,updated_at timestamptz default now(),legacy_id text,legacy_href text,origin_unit text,position int);
+ await db.exec(`create table resources(id text primary key,slug text,title text,summary text default '',body text default '',kind text default 'job_aid',collection_id text,parent_id text,tier text,topic_id text,outcome_area_id text,audience text[] default '{}',source_url text,source_name text,status text,updated_at timestamptz default now(),legacy_id text,legacy_href text,origin_unit text,position int);
  create table collections(id text,title text);create table outcome_areas(id text,title text);
  create table resource_links(from_id text,to_id text,kind text);`);
 });

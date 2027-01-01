@@ -1,3 +1,5 @@
+import { TeachingNote } from "./teaching-note";
+import { resourceTeaching, type Teaching } from "@/lib/learning/teaching";
 import { InPractice } from "@/components/in-practice";
 import { resourceReferences, type ResourceReference } from "@/lib/kb/resource-references";
 import { ResourceSources } from "@/components/resource-sources";
@@ -21,18 +23,20 @@ export function playerParts(course: AddedCourse, manifest: MediaManifest | undef
 /**
  * Teach from the original sections. Keep discussion transcripts available without a video player.
  */
-export function AddedCourseView({ course, part, title, summary, header, after, references = resourceReferences({}, course.sources), manifest = mediaFor(course.slug) }: {
-  course: AddedCourse; part: AddedPart | null; title?: string; summary?: string; header?: ReactNode; after?: ReactNode; manifest?: MediaManifest; references?: ResourceReference[];
+export function AddedCourseView({ course, part, title, summary, header, after, guide, references = resourceReferences({}, course.sources), manifest = mediaFor(course.slug) }: {
+  course: AddedCourse; part: AddedPart | null; guide?: Teaching; title?: string; summary?: string; header?: ReactNode; after?: ReactNode; manifest?: MediaManifest; references?: ResourceReference[];
 }) {
   const media = playerParts(course, manifest, part);
   const parts = part ? [part] : course.parts;
+  const lesson=guide ?? resourceTeaching({slug:part?.slug ?? course.slug,parent_slug:course.slug,kind:part?"lesson":"course"});
+  const practice=<InPractice key={part?.slug ?? course.slug} subject={title || part?.title || course.title} context={course.title} objective={part?.key_points[0] || course.summary} lesson={lesson}/>;
   // Title and summary come from the database when given, so an owner's edit shows; the file is the fallback.
   return <div className="shell">
     <p className="crumbs"><Link href="/learn">Courses</Link>{part ? <> › <Link href={`/r/${course.slug}`}>{course.title}</Link></> : null}</p>
     <h1>{title || (part ? `Part ${part.number}. ${part.title}` : course.title)}</h1>
     <p className="reading lede-text">{summary || (part ? part.summary : course.summary)}</p>
+    {lesson ? <TeachingNote guide={lesson} compact={!!part}>{practice}</TeachingNote> : practice}
     {header}
-    <InPractice key={part?.slug ?? course.slug} subject={title || part?.title || course.title} context={course.title} objective={part?.key_points[0] || course.summary} />
     <ResourceSources id="sources" references={references} />
     {parts.map(p => <section key={p.slug} id={`part-${p.number}`} className="course-part" aria-labelledby={`part-${p.number}-title`}>
       {part
@@ -48,9 +52,9 @@ export function AddedCourseView({ course, part, title, summary, header, after, r
           <h3>{s.heading}</h3>
           {s.paragraphs.map((text, i) => <p key={i}>{text}</p>)}
           {s.teaching ? <>
+            {s.teaching.practice ? <><h4>Practice situation</h4><p>{s.teaching.practice.situation}</p><p>{s.teaching.practice.question}</p><p>{s.teaching.practice.feedback}</p></> : null}
             <h4>Questions to ask</h4><ul>{s.teaching.ask.map(text => <li key={text}>{text}</li>)}</ul>
             <h4>Actions to take</h4><ul>{s.teaching.actions.map(text => <li key={text}>{text}</li>)}</ul>
-            {s.teaching.practice ? <><h4>Practice situation</h4><p>{s.teaching.practice.situation}</p><p>{s.teaching.practice.question}</p><p>{s.teaching.practice.feedback}</p></> : null}
           </> : null}
         </div>)}</div>
       </details>

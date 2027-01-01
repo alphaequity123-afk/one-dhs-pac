@@ -165,7 +165,7 @@ export const CONTRACTS_AND_GRANTS: WaysInPage = {
           links: [
             { kind: "Tool", title: "Equity in contracts, grants, and procurement: where the questions belong", href: r("equity-in-contracts-grants-and-procurement-where-the-questions-belong"), note: "The questions to ask at each stage, and the partners who own the rules." },
             { kind: "Tool", title: "Equity impact questions for policy, budget, technology, and procurement", href: r("equity-impact-questions-for-policy-budget-technology-and-procurement"), note: "Who benefits, who carries the burden, what can change, and what stays with the responsible official." },
-            { kind: "Tool", title: "Operational equity review canvas: eight steps for any decision", href: r("operational-equity-review-canvas-eight-steps-for-any-decision"), note: "One pattern that works for contracts, budgets, forms and services alike." },
+            { kind: "Tool", title: "Compare options for a decision", href: "/learn/equity-toolkit/resources#situations", note: "Try a situation from your work and see what to check afterward." },
             { kind: "Tool", title: "Planning with partners: who to involve", href: r("planning-with-partners-who-to-involve"), note: "Who to involve before the design is settled, whether they are paid, and when they hear back." },
           ],
         },
@@ -205,7 +205,7 @@ export const CONTRACTS_AND_GRANTS: WaysInPage = {
             { kind: "Training", title: "Psychological Safety", href: "/trainings/psychological-safety?version=finance-contracts", note: "What happens after someone asks a question, admits a mistake or disagrees." },
             { kind: "Training", title: "Assertive Communication", href: "/trainings/assertive-communication?version=finance-contracts", note: "Saying what you need clearly, hearing what others mean, and respecting both." },
             { kind: "Training", title: "Cultural Humility", href: "/trainings/cultural-humility?version=finance-contracts", note: "Learning what something means to the person, and minding the influence your role carries." },
-            { kind: "Toolkit", title: "Equity Analysis Toolkit", href: "/learn/equity-toolkit", note: "The DHS toolkit for examining who a decision affects and how." },
+            { kind: "Toolkit", title: "Equity Analysis Toolkit", href: "/learn/equity-toolkit/resources", note: "The DHS toolkit for examining who a decision affects and how." },
           ],
         },
       ],

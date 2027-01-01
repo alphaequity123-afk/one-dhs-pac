@@ -1,0 +1,28 @@
+.leadership-focus .lc-comparison {max-width:70rem; margin:2.6rem auto}
+.lc-comparison :is(.equity-chip, .equity-chip a, .equity-zone, #equity-title, #styles), .lc-comparison {scroll-margin-top:6rem}
+.lc-comparison .equity-zones {list-style:none; padding:0}
+.lc-comparison .equity-bar[data-palette] .equity-chip a {min-height:44px; width:100%; box-sizing:border-box; overflow-wrap:anywhere}
+.lc-comparison .equity-chip a::after {margin-left:auto}
+.lc-comparison .equity-chip a:focus-visible,.lc-comparison .equity-chip:target a {outline:3px solid #005a85; outline-offset:2px}
+.lc-comparison .equity-zone ul {display:grid; grid-template-columns:minmax(0,1fr)}
+.lc-comparison .equity-zone h3 {line-height:1.25}
+.lc-comparison .equity-zone li {margin:0}
+.lc-comparison .equity-zone {align-self:start}
+@media (min-width:1101px) {
+  .lc-comparison .equity-zones {grid-template-columns:1fr 1fr 1.7fr 1fr}
+  .lc-comparison .equity-zone h3 {min-height:2.5em}
+  .lc-comparison .equity-zone > p {min-height:3em; margin:.35rem 0 .8rem}
+}
+@media (min-width:800px) {
+  .lc-comparison .equity-zone-foundation ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lc-comparison .equity-zone-foundation li:nth-child(-n+2) {grid-column:1/-1}
+}
+@media (min-width:800px) and (max-width:1100px) {
+  .lc-comparison .equity-zone-mixed ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px) {
+  .lc-comparison .equity-bar {padding:1rem}
+  .lc-comparison .equity-scale {margin-bottom:3.6rem}
+}
+.leadership-focus .lc-continue,.lc-reflection nav{display:flex;flex-wrap:wrap;gap:.85rem 1.2rem;align-items:center}
+.lc-reflection nav{justify-content:space-between}

@@ -10,6 +10,7 @@ export default function AccessibilityPage() {
     <p className="crumbs"><Link href="/">{unit.short}</Link></p>
     <h1>Accessibility and help using {unit.short}</h1>
     <p>{byUnit({ dhs: <>{unit.name} is an internal staff application for learning, guidance and practical work. You should be able to use its resources in ways that meet your access needs.</>, dsd: <>You should be able to take part in the learning and use the resources in {unit.name}. This page explains the available navigation and learning options, and how to describe a barrier if something prevents you from continuing.</> }, unit.id)}</p>
+    <p><Link href="/access-and-support#digital">MNIT Office of Accessibility</Link> · <Link href="/access-and-support#equal">Request a workplace accommodation</Link></p>
     <h2>Choose how to navigate and learn</h2>
     <ul>
       <li>Use Tab and Shift+Tab to move between links and controls. A visible outline shows your position. The first link, Skip to main content, moves past the banner and navigation.</li>

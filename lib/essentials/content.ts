@@ -49,7 +49,7 @@ export const reference = [
   ["Read the One DSD tour", "/walkthrough"],
   ["Understanding into Action", "/understanding-into-action"],
   ["Equity-centered practice", "/equity-centered-practice"],
-  ["Equity Analysis Toolkit", "/learn/equity-toolkit"],
+  ["Equity Analysis Toolkit", "/learn/equity-toolkit/resources"],
   ["Program introduction", "/program-introduction"],
   ["Program charter", "/program-foundation"],
   ["Culture Navigator", "/culture-navigator"],
@@ -72,6 +72,7 @@ type Hub = {
   image: string;
   action: [label: string, href: string];
   group: string;
+  featured?: Card[];
   cards: Card[];
   /** Program areas with their own front door, listed by name under the cards. */
   programs?: [title: string, href: string][];
@@ -83,7 +84,7 @@ const hiringWay: [string, string] = ["Hiring, welcome and belonging", "/learn/hi
 const contractsWay: [string, string] = ["Contracts and grants", "/work/contracts-and-grants"];
 const amplify: Card = [
   "Amplify Equity",
-  "Explore employee engagement through gatherings, mentoring and Inside DSD.",
+  "Meet colleagues through a book club, a conversation or shared interests.",
   paths.amplify,
   "learn",
 ];
@@ -114,7 +115,7 @@ const inside: Card = [
 const toolkit: Card = [
   "Equity Analysis Toolkit",
   "Examine who a decision affects and how.",
-  "/learn/equity-toolkit",
+  "/learn/equity-toolkit/resources",
   "plan",
 ];
 const role: Card = [
@@ -150,7 +151,7 @@ export const hubs: Record<View, Hub> = {
     lead: "Stories, ideas and connections from across our division. Share a win or suggest a change to help your team.",
     action: ["Share an idea", "#idea"],
     group: "Explore Inside DSD",
-    cards: [amplify, workplace, practice, library],
+    cards: [],
   },
   home: {
     title: "People, Access and Culture",
@@ -224,8 +225,8 @@ export const hubs: Record<View, Hub> = {
     title: "Your work",
     section: "One DSD",
     image: "plan",
-    lead: "Choose a role or a decision. Find a practical step you can take and a way to check whether it helped.",
-    action: ["Choose a role", "#roles"],
+    lead: "Decide who will follow up. Check with the person whether support arrived and made a difference in daily life.",
+    action: ["Find a decision", "#decisions"],
     group: "Tools for everyday decisions",
     cards: [
       [
@@ -234,7 +235,6 @@ export const hubs: Record<View, Hub> = {
         "/onboarding",
         "team",
       ],
-      toolkit,
       [
         "Plain language",
         "Practice writing a notice people can use.",
@@ -251,13 +251,25 @@ export const hubs: Record<View, Hub> = {
     title: "Learn",
     section: "Learning pathways",
     image: "learn",
-    lead: "Learning for the work you do. Choose a task, a role or a course to practice a decision you face at work.",
+    lead: "Explore how disability, race, gender and culture intersect in access to services.",
     action: ["Browse all courses", "/learn?browse=all"],
-    group: "Find your next course",
+    group: "Where would you like to start?",
+    featured: [
+      ["Six equity goals", "Follow a service decision from approval to the support a person receives.", "/learn/equity-in-practice/course", "plan"],
+      ["DHS Equity Analysis Toolkit", "Compare options before changing a policy, form or service.", "/learn/equity-toolkit/resources", "team"],
+      ["Minnesota Communities", "Explore community perspectives and prepare for a conversation.", paths.communities + "#directory", "community"],
+      ["Leadership development", "Consider how 16 leadership styles affect staff and the people we serve.", paths.leadership, "lead"],
+      ["Disability in practice", "Make two decisions, see their effects and prepare a follow-up in any of 32 courses.", "/disability-courses/index.html", "team"],
+    ],
     cards: [
+      [
+        "Disability and access",
+        "Explore disability rights, inclusion and communication.",
+        "/learn/collections/disability-access",
+        "lead",
+      ],
       // The owner's narrated slide courses (2026-12-22; lib/courses/slides.ts).
       ["Cultural Humility", "Ask what an experience means to someone, and check your assumptions.", "/learn/cultural-humility", "listen"],
-      ["DHS Equity Analysis Toolkit", "Follow one DHS team through the six steps, then use them yourself.", "/learn/equity-toolkit/course", "team"],
       ["National CLAS Standards", "Follow one ordinary notice, and help it work for the people it is for.", "/learn/clas/course", "meeting"],
       ["Ethnocultural Empathy", "Understand experiences that are not your own, and respond well when a colleague shares one.", "/learn/ethnocultural-empathy", "meeting"],
       role,
@@ -268,14 +280,8 @@ export const hubs: Record<View, Hub> = {
         "plan",
       ],
       [
-        "Disability and access",
-        "Explore disability rights, inclusion and communication.",
-        "/learn/collections/disability-access",
-        "lead",
-      ],
-      [
         "Racism and anti-racism",
-        "Examine patterns and practice a response.",
+        "Consider how racism can affect access to disability services.",
         "/learn/racism-and-antiracism",
         "conversation",
       ],
@@ -285,10 +291,10 @@ export const hubs: Record<View, Hub> = {
     title: "Leadership",
     section: "One DSD",
     image: "lead",
-    lead: "See how different ways of leading affect your team. Choose a situation to practice or a discussion to lead.",
+    lead: "See how a leadership decision shapes what staff feel able to say and what changes for the people we serve.",
     action: [
-      "Explore leadership styles",
-      "/learn/leadership?full=1#find-a-style",
+      "Watch the leadership introduction",
+      "/learn/leadership?full=1#leadership-overview",
     ],
     group: "Support your team",
     cards: [
@@ -325,8 +331,8 @@ export const hubs: Record<View, Hub> = {
       amplify,
       inside,
       [
-        "Team learning",
-        "Use a shared activity to explore how your team works.",
+        "One DSD Team",
+        "Bring an idea to your section or help a colleague lead a discussion.",
         "/one-dsd/team",
         "board",
       ],
@@ -343,29 +349,21 @@ export const hubs: Record<View, Hub> = {
     title: "Amplify Equity",
     section: "One DSD Workplace",
     image: "meeting",
-    lead: "Amplify Equity is One DSD’s employee engagement space. Share an idea in Inside DSD, join a gathering or find a mentor.",
+    lead: "What helps everyone have a say at work? Bring a book or a question to colleagues in other sections. You’re welcome to lead a conversation or just listen.",
     action: ["Visit Inside DSD", paths.inside],
     group: "Ways to take part",
     cards: [
-      [
-        "Gatherings",
-        "Find ways to join the conversation.",
-        "/one-dsd/amplify/gatherings",
-        "learn",
-      ],
-      [
-        "Mentoring",
-        "Explore a mentoring relationship.",
-        "/one-dsd/amplify/mentoring",
-        "conversation",
-      ],
-      [
-        "Materials",
-        "Use resources for a group discussion.",
-        "/one-dsd/amplify/materials",
-        "research",
-      ],
-      practice,
+      ["Start a book club", "Choose a book and a 30-minute discussion guide, or bring your own reading.", "/one-dsd/amplify/book-club", "research"],
+      ["Host a conversation", "Bring one question to colleagues in other sections for 20 minutes.", "/one-dsd/amplify/discussion", "conversation"],
+      ["Learn with a colleague", "Ask a peer about a skill you’d like to try.", "/one-dsd/amplify/mentoring", "learn"],
+      ["More ways to gather", "Invite a co-host, share an interest or take a break together.", "/one-dsd/amplify/gatherings", "group"],
+    ],
+    waysIn: [
+      ["Resources for a conversation", "/one-dsd/amplify/materials"],
+      ["For co-leads", "/one-dsd/amplify/co-leads"],
+      ["Ideas into practice", "/one-dsd/amplify/ideas"],
+      ["Room to recharge", "/one-dsd/amplify/well-being"],
+      ["Meet the One DSD Team", "/one-dsd/team"],
     ],
   },
   library: {
@@ -449,7 +447,7 @@ export const hubs: Record<View, Hub> = {
     title: "Everyday practice",
     section: "One DSD Workplace",
     image: "plan",
-    lead: "Try a decision about services, partnerships or your workplace. See how each choice affects the people involved.",
+    lead: "Compare ways to respond when a support plan misses what someone needs. See who gets a say and what each choice makes possible.",
     action: ["Choose a situation", "#apply-title"],
     group: "Practice a decision",
     cards: [],
@@ -479,7 +477,7 @@ export const questions: Record<View, string> = {
   topics:
     "What is the difference between language access and plain language? Can you give an example?",
   amplify:
-    "How could a mentoring pair choose a practical goal for their first meeting?",
+    "What’s a good question for a book club with colleagues from different sections?",
   practice:
     "What questions could help our team find out whether a change to meetings helped people participate?",
 };

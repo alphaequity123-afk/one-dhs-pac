@@ -17,6 +17,18 @@ function connect(url: string, extra: postgres.Options<Record<string, never>> = {
 export function sql(): postgres.Sql {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set.");
+  // A local PGlite socket represents a single database session. Serialize queries
+  // even across development reloads so separate requests cannot exchange results.
+  if (process.env.PAC_LOCAL_PGLITE === "1" && new URL(url).hostname === "127.0.0.1") {
+    const shared = globalThis as typeof globalThis & { pacPreviewSql?: Map<string, postgres.Sql> };
+    const pool = shared.pacPreviewSql ??= new Map<string, postgres.Sql>();
+    let preview = pool.get(url);
+    if (!preview) {
+      preview = connect(url, { max: 1 });
+      pool.set(url, preview);
+    }
+    return preview;
+  }
   // Work a person is waiting on (lib/db-interactive.ts) uses a few connections that the database limits per
   // statement. The limit is a setting of those connections only, so nothing else in the application changes.
   if (inInteractiveDb() && interactiveDbTimeoutMs() > 0) {

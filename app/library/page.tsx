@@ -1,3 +1,4 @@
+import {quickWork} from "@/lib/search/connected";
 import { PageBand } from "@/components/page-band";
 import { descriptionBeyondTitle, resourceCount } from "@/lib/kb/list-labels";
 import { byUnit } from "@/lib/unit";
@@ -68,6 +69,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
     {page < pages ? <Link href={collectionPageHref(selected.id, page + 1, includeReferences)} rel="next">Next</Link> : <span />}
   </nav> : null;
 
+  const direct = query && !selected ? quickWork(query).slice(0,5) : [];
   const landing = !query && !selected;
   // Changing what is included keeps the person where they are: the same collection and the same search. The page
   // number is left out because the number of pages differs between the two views. A collection that was asked for
@@ -93,6 +95,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Prom
       <div className="ask-box"><input id="library-q" type="search" name="q" defaultValue={query ?? ""} placeholder={landing ? byUnit<string | undefined>({ dhs: undefined, dsd: "Try Connect 700, employment, access or person-centered practice" }) : undefined} aria-describedby={landing ? "library-search-help" : undefined} /><button className="button" type="submit">Search</button></div>
     </form>
     {selected ? <p className="library-scope">Searching within: <strong>{selected.title}</strong>. <Link href={query ? `/library?q=${encodeURIComponent(query)}` : "/library"} prefetch={false}>Search all resources</Link></p> : null}
+    {direct.length ? <section className="library-best-bets" aria-labelledby="related-work"><h2 id="related-work">Related work and tools</h2><ul className="list">{direct.map(x=><li key={x.href}><a href={x.href}><strong>{x.title}</strong></a><p>{x.excerpt}</p></li>)}</ul></section> : null}
     {query && !selected ? <SiteBestBets query={query} /> : null}
     {query && (!selected || selected.id === "leadership-learning") ? <LeadershipSearchResults query={query} /> : null}
     {query ? <>

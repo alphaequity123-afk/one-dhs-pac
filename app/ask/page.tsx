@@ -1,3 +1,4 @@
+import { chosenWork, workUrl } from "@/lib/program/agency";
 import { byUnit } from "@/lib/unit";
 import { lessonForTopic, lessonHref } from "@/lib/racism/lessons";
 import { moduleById, moduleHref } from "@/lib/leadership/development/modules";
@@ -19,6 +20,7 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
     Object.entries(raw).map(([key, value]) => [key, typeof value === 'string' ? value : undefined]),
   ) as Record<string, string | undefined>;
   const draft = rawDraft?.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 4000);
+  const picked=draft?chosenWork(draft):undefined;
   const racismLesson = lessonForTopic(rawTopic);
   const learningTopic = racismLesson ? rawTopic : rawTopic === "tone-policing" || rawTopic === "intercultural-communication" || rawTopic === "community-intersectionality" || rawTopic === "organizational-culture-dsd" ? rawTopic : undefined;
   const leadership = moduleById(leadershipModule);
@@ -51,6 +53,8 @@ export default async function AskPage({ searchParams }: { searchParams: Promise<
   return <div className="shell ask-page">
     <h1>Ask</h1>
     <p><Link href="/understanding-into-action">Understanding into Action</Link> offers principles for listening, adapting, and following through in everyday work.</p>
+    <p><Link href="/program/model#decision-use">Work through a decision</Link> · <Link href="/dsd-operations">Explore DHS programs and responsibilities</Link> · <Link href="/olmstead">Minnesota’s Olmstead Plan</Link></p>
+    {picked&&<p><a href={workUrl(picked.q.p.id,picked.q.i,picked.role?.id)}>Return to {picked.q.p.name} · {picked.q.method.name}</a></p>}
     <AskForm automaticVoice={byUnit({ dsd: true, dhs: false })} key={draft ? `draft:${draft}` : "ask"} reviewBeforeSend={Boolean(draft)} initialQuestion={draft || q || suggested || ""} returnTarget={returnTarget} leadershipModule={leadership?.id} learningTopic={learningTopic} />
     {leadership ? <p>Learning context: {leadership.title}. <Link href={moduleHref(leadership.id)}>Return to the module</Link></p> : null}
     {practice ? <p><Link href={`${practiceReturn}${practiceContext ? `?${practiceContext}` : ""}`}>Return to practice</Link></p> : null}

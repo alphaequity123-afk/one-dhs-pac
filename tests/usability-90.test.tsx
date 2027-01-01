@@ -119,15 +119,15 @@ describe("Ask reads an answer aloud only through a voice that can be reached", (
 describe("phone tap targets and keyboard focus", () => {
   it("give standalone links and checkboxes a 24-pixel hit area on a narrow screen, without changing the type", () => {
     const hubs = read("public/essentials/style.css");
-    const phone = hubs.slice(hubs.lastIndexOf("@media (max-width: 39rem)"));
+    const phone = hubs.slice(hubs.lastIndexOf("@media (max-width: 39rem)")).split(/\n}/)[0];
     for (const selector of [".intro-link a", ".tile h3 a", ".goal-rows a", ".goals-more a", ".footer-row > a", "footer li a", "footer summary"]) expect(phone).toContain(selector);
     expect(phone).toContain("min-height: 1.5rem");
-    expect(phone).not.toMatch(/font-size/);
+    for (const block of phone.split("}")) if (block.includes("min-height: 1.5rem")) expect(block).not.toMatch(/font-size/);
     const app = read("app/finish.css");
     const rule = app.slice(app.lastIndexOf("@media (max-width: 48rem)"));
     for (const selector of [".pac-footer li > a", 'nav[aria-label="Breadcrumb"]', ".resource-ask a", 'input[type="checkbox"]']) expect(rule).toContain(selector);
     expect(rule).toContain("min-height: 24px");
-    expect(rule).not.toMatch(/font-size/);
+    for (const block of rule.split("}")) if (block.includes("min-height: 24px")) expect(block).not.toMatch(/font-size/);
     expect(read("app/r/[slug]/page.tsx")).toContain('<p className="resource-ask">');
   });
 

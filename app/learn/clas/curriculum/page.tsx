@@ -1,3 +1,4 @@
+import { unitId } from "@/lib/unit";
 import Link from "next/link";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import { WalkthroughPlaylist, type WalkthroughItem } from "@/components/clas-curriculum/walkthrough-playlist";
@@ -18,6 +19,7 @@ export default function ClasCurriculumPage() {
       <ResourceDownloads slug="clas-curriculum" title={CLAS.title} noun="curriculum" download={`/api/downloads/page?path=${encodeURIComponent(BASE)}`} share={BASE} />
     </details>
     <nav aria-label="CLAS learning">
+      <Link prefetch={false} href="/access-and-support#language">DHS language assistance</Link>
       <Link prefetch={false} href="/learn/clas/collection">Shareable curriculum collection</Link>
       <Link prefetch={false} href="/learn/clas">National Culturally and Linguistically Appropriate Services Standards collection</Link>
     </nav>
@@ -26,7 +28,7 @@ export default function ClasCurriculumPage() {
       <h1>{CLAS.title}</h1>
       <p className="clas-study-lede">Follow one work example from understanding a barrier to planning and reviewing an improvement.</p>
     </header>
-    {walkthroughs.length > 0 && <div className="clas-media-panel clas-media-panel--audio" role="group" aria-label="Podcast">
+    {unitId() !== "dsd" && walkthroughs.length > 0 && <div className="clas-media-panel clas-media-panel--audio" role="group" aria-label="Podcast">
       <section aria-labelledby="listen"><h2 id="listen">Listen to the full walkthrough</h2>
         <p>Two voices discuss the whole curriculum, one chapter per part. Listen here from start to finish, or open any part to hear its chapter with a synced transcript. The lessons stand on their own; this is a second, deeper pass.</p>
         <WalkthroughPlaylist items={walkthroughs} />

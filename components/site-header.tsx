@@ -17,6 +17,7 @@ function staffLinks(division: boolean) {
     ...(division ? [insideDsd] : []),
     ["Learn", "/learn"],
     ["Practice", "/one-dsd/workplace/practice"],
+    ["Data and dashboards", "/work/equity-data"],
     ["Act", "/work"],
     ["Across DHS", division ? "/across-dhs" : "/areas"],
     ["Leadership", "/learn/leadership"],
@@ -34,7 +35,7 @@ function staffLinks(division: boolean) {
     ["How to use this site", "/user-guide"],
   ];
   if (division) more.unshift(["One DSD Team", "/one-dsd/team"], ["Amplify Equity", "/one-dsd/amplify"]);
-  return { main, more };
+  return { main, more: division ? more.filter(([,url]) => !["/library","/audio-library"].includes(url)).map(([label,url]): StaffLink => [label === "Navigator" ? "Culture Navigator" : label,url]) : more };
 }
 
 export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, Access and Culture" }: { owner?: string; short?: string; name?: string }) {
@@ -43,7 +44,7 @@ export function SiteHeader({ owner, short = "One DHS", name = "One DHS People, A
   const pathname = usePathname();
   const page = (href: string): "page" | undefined => pathname === href.split("#")[0] ? "page" : undefined;
   const item = ([label, href]: StaffLink, inRow = false) => (
-    <li key={href} className={inRow && href !== insideDsd[1] ? "in-quick-row" : undefined}>
+    <li key={href} className={inRow && (division || href !== insideDsd[1]) ? "in-quick-row" : undefined}>
       <a href={href} aria-current={page(href)}>{label}</a>
     </li>
   );

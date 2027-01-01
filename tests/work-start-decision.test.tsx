@@ -66,9 +66,9 @@ describe("Start from a decision on Your work", () => {
 });
 
 describe("the Toolkit player's starting-point link and track", () => {
-  it("adds Find your starting point beside Ask", async () => {
+  it("places the toolkit examples beside Ask", async () => {
     const html = await (await GET(new Request("https://example.test/learn/equity-toolkit"))).text();
-    expect(html).toContain('<a href="/ask">Ask</a><a href="/work#start-decision">Find your starting point</a></nav>');
+    expect(html).toContain('<a href="/ask">Ask</a><a href="/learn/equity-toolkit/resources">Toolkit examples</a></nav>');
     expect(html).not.toContain('s.mode=');
   });
 

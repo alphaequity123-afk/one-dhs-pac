@@ -1,7 +1,6 @@
 import Link from "next/link";
 import example from "@/data/equity-toolkit/worked-example.json";
 import { EQUITY_VIDEOS } from "@/lib/equity-toolkit/media";
-import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
 import type { LibraryLink } from "@/lib/equity-toolkit/library-links";
 import { EquityVideo } from "./equity-video";
 import styles from "./worked-example.module.css";
@@ -34,6 +33,6 @@ export function WorkedExample({ library = [] }: { library?: LibraryLink[] }) {
       <p>Consider a service team that wants to replace mailed appointment reminders with texts. What might become easier, and who might need another way to respond? Use the CFSS review as a guide rather than copying its answers.</p>
       <a href="#try-a-practice-decision">Try the appointment-reminder example</a>
     </div>
-    <p className={styles.resources}>Return to the <Link href={DHS_EQUITY_TOOLKIT}>DHS Equity Analysis Toolkit</Link> and the <Link href="/learn/equity-toolkit/policy-review">equity analysis training</Link> for the broader framework and the review your work requires.{plain || language ? <> For communication choices, use {plain ? <Link href={plain.href}>{plain.title}</Link> : null}{plain && language ? " and " : null}{language ? <Link href={language.href}>{language.title}</Link> : null}.</> : null}</p>
+    <p className={styles.resources}>Return to the <a href="/learn/equity-toolkit#analysis-1">working analysis</a> and the <Link href="/learn/equity-toolkit/policy-review">equity analysis training</Link> for the broader framework and the review your work requires.{plain || language ? <> For communication choices, use {plain ? <Link href={plain.href}>{plain.title}</Link> : null}{plain && language ? " and " : null}{language ? <Link href={language.href}>{language.title}</Link> : null}.</> : null}</p>
   </section>;
 }

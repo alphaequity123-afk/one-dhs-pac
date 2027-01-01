@@ -27,7 +27,7 @@ describe("community stories", () => {
 
   it("open from a brief's address on One DSD", () => {
     const page = readFileSync("app/minnesota-communities/[id]/page.tsx", "utf8");
-    expect(page).toContain('redirect("/learn/community-stories#brief/" + id)');
-    expect(Object.keys(cases)).toHaveLength(42);
+    expect(page).toContain('return ResourcePage({ params: Promise.resolve({ slug: communityResourceSlug(id) }) })');
+    expect(Object.keys(cases)).toHaveLength(32);
   });
 });

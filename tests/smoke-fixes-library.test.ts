@@ -67,3 +67,5 @@ describe("Library: a collection that does not exist", () => {
     expect(await render({})).not.toContain("could not be found");
   });
 });
+
+vi.mock("server-only",()=>({}));

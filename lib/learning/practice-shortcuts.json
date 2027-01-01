@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "dc-s62-accessible-word-documents",
+    "label": "Word",
+    "help": "Navigate a notice by heading",
+    "aliases": [
+      "docx",
+      "Word document"
+    ]
+  },
+  {
+    "slug": "dc-s63-accessible-powerpoint-presentations",
+    "label": "PowerPoint",
+    "help": "Follow the decision in reading order",
+    "aliases": [
+      "slides",
+      "pptx",
+      "PowerPoint slides"
+    ]
+  },
+  {
+    "slug": "dc-s64-accessible-excel-workbooks",
+    "label": "Excel",
+    "help": "Tell missing data from zero",
+    "aliases": [
+      "spreadsheet",
+      "xlsx",
+      "accessible spreadsheets"
+    ]
+  },
+  {
+    "slug": "dc-s65-accessible-pdfs",
+    "label": "PDF",
+    "help": "Keep instructions with the right field",
+    "aliases": [
+      "PDF forms",
+      "PDF accessibility"
+    ]
+  },
+  {
+    "slug": "dc-s69-accessible-video-and-audio",
+    "label": "Video and audio",
+    "help": "Follow an instruction by sound or sight",
+    "aliases": [
+      "captions",
+      "transcript",
+      "multimedia",
+      "audio description"
+    ]
+  },
+  {
+    "slug": "dc-t59-accessibility-in-microsoft-teams",
+    "label": "Microsoft Teams",
+    "help": "Use captions and shared files",
+    "aliases": [
+      "Teams accessibility",
+      "Teams captions"
+    ]
+  },
+  {
+    "slug": "di-inclusive-meetings-events-learning",
+    "label": "Events and training",
+    "help": "Plan for a change in access",
+    "aliases": [
+      "accessible events"
+    ]
+  },
+  {
+    "slug": "gc-remote-hybrid-equity",
+    "label": "Remote and hybrid work",
+    "help": "Check who gets opportunities",
+    "aliases": [
+      "proximity bias",
+      "telework"
+    ]
+  },
+  {
+    "slug": "dc-t6-team-values-that-guide-real-decisions",
+    "label": "Team values",
+    "help": "Weigh competing priorities",
+    "aliases": [
+      "team values"
+    ]
+  },
+  {
+    "slug": "cq-cluster-frameworks-foundations",
+    "label": "Regional culture frameworks",
+    "help": "Use regional patterns with care",
+    "aliases": []
+  }
+]

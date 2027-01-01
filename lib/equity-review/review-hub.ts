@@ -23,7 +23,7 @@ export const REVIEWS = [
  * and its address says so (app/equity-review/analyze/page.tsx).
  */
 export const REVIEW_TOOLS = [
-  { id: "toolkit", title: "DHS Equity Analysis Toolkit", summary: "Work through a decision with your evidence and the people it affects.", href: "/learn/equity-toolkit" },
+  { id: "toolkit", title: "DHS Equity Analysis Toolkit", summary: "Work through a decision with your evidence and the people it affects.", href: "/learn/equity-toolkit#analysis-1" },
   { id: "analyze-document", title: "Ask about a document", summary: "Attach a policy, plan or notice in Ask and ask what it means for the people affected.", href: "/ask" },
   { id: "working-group-plan", title: "Plan a legislatively required working group", summary: "Turn a statutory charge into a work plan.", href: "/equity-review/working-group-plan" },
 ] as const;
@@ -43,8 +43,8 @@ export const DEPTH_LADDER = {
     {
       level: "Standard analysis", time: "An hour or more", href: "/practice/gp-7", label: "Work through an equity analysis",
       who: "Best for decisions that change how people reach services, information, or opportunities.",
-      next: "Draft and save your analysis in the toolkit workspace. If the barrier turns out to be built into a process or a system, an in-depth review is the right next step.",
-      extra: { href: "/learn/equity-toolkit/practice", label: "Open the drafting workspace" },
+      next: "Use a planning sheet before your team reviews a decision. If the barrier turns out to be built into a process or a system, an in-depth review is the right next step.",
+      extra: { href: "/learn/equity-toolkit/resources", label: "Explore examples and planning sheets" },
     },
     {
       level: "In-depth review", time: "Several sessions", href: "/equity-review", label: "Choose an in-depth review",

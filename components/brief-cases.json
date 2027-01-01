@@ -7,14 +7,6 @@
     "alternative": "Ask her aunt to coordinate the whole project.",
     "reason": "An introduction and permission to arrange transportation are two different decisions."
   },
-  "alaska-native": {
-    "name": "Morgan",
-    "face": 12,
-    "words": "Who is responsible for reviewing this request for consultation?",
-    "action": "Identify the responsible Tribal relations office and confirm the referral process.",
-    "alternative": "Treat a community listening session as consultation.",
-    "reason": "A listening session cannot establish that formal consultation took place."
-  },
   "american": {
     "name": "Sam",
     "face": 1,
@@ -22,30 +14,6 @@
     "action": "Explain the agenda and how people can contribute before the meeting.",
     "alternative": "Send the agenda titles without explaining the process.",
     "reason": "A familiar format for staff may be new to a participant."
-  },
-  "amharic": {
-    "name": "Marta",
-    "face": 22,
-    "words": "I can talk through the form in English. I want the decision explained in Amharic.",
-    "action": "Confirm the language and arrange appropriate language assistance for the decision.",
-    "alternative": "Use the language of the first conversation for everything.",
-    "reason": "A preference can change with the task."
-  },
-  "arabic-speaking": {
-    "name": "Rana",
-    "face": 4,
-    "words": "I want to read the notice before I decide whether to appeal.",
-    "action": "Confirm the language and format and explain the timeline while arranging access.",
-    "alternative": "Send the same notice again with the deadline highlighted.",
-    "reason": "Emphasizing the deadline alone leaves the access issue unresolved."
-  },
-  "bosnian": {
-    "name": "Amir",
-    "face": 19,
-    "words": "I want help with housing. I don’t want to discuss why we moved.",
-    "action": "Explain what housing information is needed and why.",
-    "alternative": "Begin with a detailed migration history.",
-    "reason": "The person has already told you the goal and a boundary."
   },
   "burmese": {
     "name": "Lin",
@@ -87,14 +55,6 @@
     "alternative": "Send all updates to the person providing the ride.",
     "reason": "Transportation help gives no permission to share results."
   },
-  "deaf-deafblind-hard-of-hearing": {
-    "name": "Jo",
-    "face": 28,
-    "words": "The captions helped during the presentation. I missed the discussion.",
-    "action": "Ask Jo what would make the discussion accessible and test it together.",
-    "alternative": "Email the presentation slides after the meeting.",
-    "reason": "Slides leave out what people said and the chance to respond."
-  },
   "ecuadorian": {
     "name": "Elena",
     "face": 10,
@@ -111,14 +71,6 @@
     "alternative": "Pick the program closest to home immediately.",
     "reason": "Distance may matter, but the person has asked to compare first."
   },
-  "european-american": {
-    "name": "Helen",
-    "face": 20,
-    "words": "People keep saying we all grew up with the same traditions.",
-    "action": "Invite Helen to describe what matters to her in this decision.",
-    "alternative": "Treat the most familiar practice as the shared one.",
-    "reason": "A broad category tells you little about an individual family."
-  },
   "filipino": {
     "name": "Brian",
     "face": 37,
@@ -126,14 +78,6 @@
     "action": "Build the schedule around the times Brian identifies as important.",
     "alternative": "Use a standard weekday schedule without asking.",
     "reason": "A schedule works only if it fits the commitments it is meant to support."
-  },
-  "french": {
-    "name": "Camille",
-    "face": 6,
-    "words": "I can read the form in French. I’d rather discuss it in English.",
-    "action": "Confirm the two preferences separately.",
-    "alternative": "Make every communication French because the form is in French.",
-    "reason": "Reading and conversation can require different things."
   },
   "guatemalan": {
     "name": "Luis",
@@ -239,14 +183,6 @@
     "alternative": "Give directions from the nearest bus stop.",
     "reason": "Directions from an unreachable stop do not solve the trip."
   },
-  "native-american": {
-    "name": "Jamie",
-    "face": 16,
-    "words": "A staff member asked me to speak for a whole community.",
-    "action": "Clarify the request and refer formal questions to the appropriate Tribal relations office.",
-    "alternative": "Treat Jamie’s individual perspective as an official position.",
-    "reason": "An individual’s experience does not establish a Nation’s position."
-  },
   "nigerian": {
     "name": "Ada",
     "face": 2,
@@ -279,14 +215,6 @@
     "alternative": "Send the same video link again.",
     "reason": "The problem is the connection, not finding the link."
   },
-  "russian-speaking": {
-    "name": "Vera",
-    "face": 30,
-    "words": "I’d like a different interpreter for a private appointment.",
-    "action": "Ask privately what arrangement would work and check availability.",
-    "alternative": "Ask for an explanation in front of the current interpreter.",
-    "reason": "A private request deserves a private response."
-  },
   "salvadoran": {
     "name": "Leo",
     "face": 9,
@@ -310,14 +238,6 @@
     "action": "Separate one-time and recurring costs and confirm which figures are estimates.",
     "alternative": "Recommend the lowest initial price.",
     "reason": "The initial price may leave out the costs that affect the choice."
-  },
-  "tribal-nations": {
-    "name": "Casey",
-    "face": 3,
-    "words": "Our planning group wants to know who may speak for a Nation.",
-    "action": "Contact the responsible Tribal relations office about the proper government-to-government process.",
-    "alternative": "Ask an individual participant to approve the plan for a Nation.",
-    "reason": "A staff meeting cannot confer authority to speak for a sovereign Nation."
   },
   "ukrainian": {
     "name": "Sasha",

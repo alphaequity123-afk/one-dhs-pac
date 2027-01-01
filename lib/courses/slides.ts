@@ -21,7 +21,7 @@ export const SLIDE_COURSES = {
     title: "DHS Equity Analysis Toolkit",
     path: "/learn/equity-toolkit/course",
     description: "Bring equity into your everyday work, with the same six steps on work of your own.",
-    links: [["Analysis tool", "/learn/equity-toolkit#analysis-1"], ["Cultural briefs", "/learn/equity-toolkit#briefs"]],
+    links: [["Analysis tool", "/learn/equity-toolkit#analysis-1"], ["Legislative walkthrough", "/learn/equity-toolkit/walkthrough?case=home-access"], ["Practice examples", "/learn/equity-toolkit/resources#situations"], ["Cultural briefs", "/learn/equity-toolkit#briefs"]],
   },
   clas: {
     folder: "national-clas-standards",

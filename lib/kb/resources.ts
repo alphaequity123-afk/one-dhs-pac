@@ -12,13 +12,13 @@ import { reindexResource, refreshPassageText } from "./reindex";
 export type ResourceStatus = "draft" | "published" | "unpublished" | "archived";
 export type ResourceRow = {
   id: string; slug: string; kind: string; title: string; summary: string; body: string; collection_id: string | null; collection_title: string | null;
-  parent_id: string | null; parent_slug: string | null; parent_title: string | null; tier: string | null; outcome_area_id: string | null; outcome_title: string | null;
+  parent_id: string | null; parent_slug: string | null; parent_title: string | null; tier: string | null; topic_id?: string | null; outcome_area_id: string | null; outcome_title: string | null;
   audience: string[]; source_url: string | null; source_name: string | null; status: ResourceStatus; updated_at: Date; legacy_id: string | null; legacy_href: string | null; origin_unit: string | null;
 };
 
 const SELECT = (db: ReturnType<typeof sql>) => db`
   select r.id, r.slug, r.kind, r.title, r.summary, r.body, r.collection_id, c.title as collection_title, r.parent_id, parent.slug as parent_slug, parent.title as parent_title,
-         r.tier, r.outcome_area_id, o.title as outcome_title, r.audience, r.source_url, r.source_name, r.status, r.updated_at, r.legacy_id, r.legacy_href, r.origin_unit
+         coalesce(r.topic_id, parent.topic_id) as topic_id, r.tier, r.outcome_area_id, o.title as outcome_title, r.audience, r.source_url, r.source_name, r.status, r.updated_at, r.legacy_id, r.legacy_href, r.origin_unit
   from resources r
   left join collections c on c.id = r.collection_id
   left join outcome_areas o on o.id = r.outcome_area_id
@@ -49,22 +49,27 @@ export async function getResourceById(id: string): Promise<ResourceRow | undefin
   return row;
 }
 
+// These guides come from the application and have no catalog children.
+function isLocalGuide(id: string) {
+  return /^00000000-d5d[013]-4000-8000-/.test(id);
+}
+
 export async function publishedChildren(parentId: string) {
-  if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
+  if (isLocalGuide(parentId)) return [];
   return sql()<Array<{ slug: string; title: string; summary: string; legacy_href: string | null; kind: string }>>`
     select slug, title, summary, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
 /** A course's lessons with the SHA-256 of each lesson's text, so a page can tell which still read as imported without loading them. */
 export async function publishedChildrenWithHash(parentId: string) {
-  if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
+  if (isLocalGuide(parentId)) return [];
   return sql()<Array<{ slug: string; title: string; summary: string; legacy_href: string | null; kind: string; body_sha256: string }>>`
     select slug, title, summary, legacy_href, kind, encode(sha256(convert_to(body, 'UTF8')), 'hex') as body_sha256 from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }
 
 /** A brief's parts with their full text, for a downloaded copy that prints each part in full. */
 export async function publishedChildrenWithText(parentId: string) {
-  if(parentId.startsWith("00000000-d5d3-4000-8000-") || parentId.startsWith("00000000-d5d0-4000-8000-")) return [];
+  if (isLocalGuide(parentId)) return [];
   return sql()<Array<{ slug: string; title: string; summary: string; body: string; legacy_href: string | null; kind: string }>>`
     select slug, title, summary, body, legacy_href, kind from resources where parent_id = ${parentId} and status = 'published' order by position, title`.then(rows => rows.map(revisedSummary));
 }

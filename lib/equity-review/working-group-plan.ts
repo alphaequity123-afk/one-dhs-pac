@@ -158,7 +158,7 @@ export const PROGRAM_SUPPORT = [
   { duties: "Duties 1 and 3", resource: "Minnesota county map: share of people receiving home and community-based services by race and county, earned income, and county population; county agency directory for all 87 counties and the five shared agencies.", href: "/community-outreach/county-map" },
   { duties: "Duty 2", resource: "How the system connects: lead agency types, division roles including lead agency reviews, and referral paths.", href: "/community-outreach/how-the-system-connects" },
   { duties: "Duty 4", resource: "Minnesota community pages with dated figures and organizations on record, and the engagement planner's language and access questions.", href: "/minnesota-communities" },
-  { duties: "Duty 5", resource: "Equity Analysis Toolkit and the practice collections.", href: "/learn/equity-toolkit" },
+  { duties: "Duty 5", resource: "Equity Analysis Toolkit and the practice collections.", href: "/learn/equity-toolkit/resources" },
   { duties: "Duty 6", resource: "Providers and designated agencies by county, and Disability Hub MN.", href: "/community-outreach/providers" },
   { duties: "Duty 7", resource: "Equity review tools and the structural equity analysis for drafting recommendations with responsible roles and review dates.", href: "/equity-review" },
 ];

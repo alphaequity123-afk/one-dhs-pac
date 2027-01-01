@@ -7,7 +7,7 @@ export function LearningPathways({ family }: { family?: string | null }) {
       dhs: <><h2 id="tasks-title">Find learning for a task</h2>
         <p>Start with a responsibility or decision—for example, interpreting data, developing policy, designing a service, or supporting a team. Each pathway brings together relevant courses in a suggested sequence and includes an opportunity to apply the learning.</p></>,
       dsd: <><h2 id="tasks-title">Follow a question into learning</h2>
-        <p>A finding may leave you wondering whose experience is missing. A policy draft may raise questions about choice or access. Choose a starting point below to explore the issue, consider a realistic situation and prepare a thoughtful next step.</p></>,
+        <p>Choose a question to explore through a case, then try a response.</p></>,
     })}
     <ul className="cards learning-cards">{pathsForFamily(family).map(path => <li className="card" key={path.id}>
       <h3><Link href={learningHref({ family, task: path.id })}>{path.title}</Link></h3>

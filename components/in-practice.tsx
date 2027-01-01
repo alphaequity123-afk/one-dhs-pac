@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, useRef, type CSSProperties } from "react";
+import { useId, useState, useRef, useSyncExternalStore, type CSSProperties } from "react";
+import type { Teaching } from "@/lib/learning/teaching";
 import { courseSituation, type Situation } from "./practice-cases";
 import styles from "./in-practice.module.css";
 
@@ -8,6 +9,7 @@ type Props = {
   subject: string; objective?: string; context?: string;
   person?: Situation; portrait?: CSSProperties;
   transfer?: string;
+  lesson?: Teaching;
   /** The page already prints the objective just above; keep it in the field guide without repeating it here. */
   objectiveShown?: boolean;
 };
@@ -20,7 +22,36 @@ export function faceStyle(face: number): CSSProperties {
     backgroundPosition: (face % 6) * 20 + "% " + Math.floor(face / 6) * 20 + "%" };
 }
 
-export function InPractice({ subject, objective, context, person, portrait, transfer, objectiveShown }: Props) {
+const fields = ["What will you do?", "Who will take the lead?", "When will you check back, and what will tell you it helped?"];
+
+const subscribe = () => () => {};
+
+function ActionPlan({subject, objective, lesson, transfer}: Props & {lesson: Teaching}) {
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  const [note, write] = useState("");
+  const [plan, setPlan] = useState(["", "", ""]);
+  const guide = [
+    subject, objective, lesson.meaning, "Example", lesson.example,
+    "In your work", lesson.apply, "What to look for", lesson.check, transfer,
+    ...fields.map((label, i) => label + "\n" + plan[i]),
+  ].filter(Boolean).join("\n\n");
+  return <details className={styles.plan}>
+    <summary>Reflect and make a plan</summary>
+    <label>What would you ask before deciding, and whose perspective might change your approach?
+      <textarea disabled={!ready} autoComplete="off" value={note} onChange={event => write(event.target.value)} rows={3} />
+    </label>
+    <p>Leave out personal details. The reflection stays out of the download. The plan below is included.</p>
+    {note && <button type="button" onClick={()=>write("")}>Clear reflection</button>}
+    {fields.map((label,i) => <label key={label}>{label}<input disabled={!ready} autoComplete="off" value={plan[i]} onChange={e=>setPlan(plan.map((v,j)=>i===j?e.target.value:v))}/></label>)}
+    {ready && <a download="field-guide.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(guide)}>Download field guide with your plan</a>}
+  </details>;
+}
+
+export function InPractice(props: Props) {
+  return props.lesson ? <ActionPlan {...props} lesson={props.lesson}/> : <PracticeCase {...props}/>;
+}
+
+function PracticeCase({ subject, objective, context, person, portrait, transfer, objectiveShown }: Props) {
   const brief = !!person;
   const story = person ?? courseSituation(subject + " " + (context ?? ""));
   const steps = brief ? briefSteps : courseSteps;
@@ -45,7 +76,6 @@ export function InPractice({ subject, objective, context, person, portrait, tran
     "Who would you like involved?", "What would make the next step easier?",
     "When and how should we check back?",
   ];
-  const fields = ["What will you do?", "Who will take the lead?", "When will you check back, and what will tell you it helped?"];
   const guide = [subject, objective, story.name + " • Fictional example", story.words, story.action, story.reason,
     transfer, ...(brief ? prompts : []), ...fields.map((label, i) => label + "\n" + plan[i])].filter(Boolean).join("\n\n");
   function go(i: number) {

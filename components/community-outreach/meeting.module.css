@@ -1,0 +1,179 @@
+/* Keep the closed planner in the outreach list. The worksheet opens in place. */
+.planner {
+  --navy:var(--r-navy,#003865);
+  --line:var(--r-line,#c9d6df);
+  --muted:#41596c;
+  min-width:0;
+  font-family:var(--r-font,"Google Sans Flex",Aptos,"Segoe UI",sans-serif);
+  color:var(--r-ink,#183247);
+  scroll-margin-block-start:1rem;
+  overflow-wrap:anywhere;
+}
+html body main details.planner {
+  margin:0;
+  padding:0;
+  max-width:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+}
+html body main .planner > summary {
+  display:grid!important;
+  list-style:none;
+  grid-template-columns:1fr auto;
+  gap:.2rem .55rem;
+  cursor:pointer;
+  padding:.9rem .25rem;
+  font-size:1.0625rem;
+  font-weight:400;
+  line-height:1.5;
+  scroll-margin-top:1rem;
+}
+.planner summary::-webkit-details-marker{display:none}
+.planner > summary::after {
+  content:"";
+  display:block;
+  width:.6rem;
+  height:.6rem;
+  grid-area:1/2/3;
+  align-self:center;
+  margin:0 1rem .3rem;
+  border:solid var(--navy);
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.planner[open]>summary::after{transform:rotate(225deg); margin-top:.6rem}
+.planner > summary strong {color:var(--r-blue,#005a8b);text-decoration:underline;text-underline-offset:.18em}
+.planner > summary span {grid-column:1;color:#353532}
+html body main .planner[open] > summary {
+  background:white;
+  padding:1.15rem 1.5rem .55rem;
+  border-radius:12px 12px 0 0;
+  border-block-start:4px solid var(--r-green,#78be20);
+}
+.planner[open]>summary .title{font-size:1.48rem;line-height:1.25;color:var(--navy);text-decoration:none}
+.planner[open]>summary span {display:none}
+.planner .body {
+  background:#fff;
+  border-radius:0 0 12px 12px;
+  padding:.35rem 1.5rem 1.2rem;
+  min-width:0;
+}
+.planner .privacy,.planner .returnDate,.files p,.status {
+  font-size:.94rem!important;
+  line-height:1.45!important;
+  margin:0!important;
+  color:var(--muted);
+}
+.planner .status:not(:empty){margin:.5rem 0}
+.switcher {
+  margin:1rem 0 .95rem;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:3px;
+  padding:4px;
+  border-radius:10px;
+  background:var(--r-soft,#f2f6f8);
+}
+.planner .body button,.planner .body input,.planner .body textarea {
+  font:inherit;
+  line-height:1.45;
+  min-width:0;
+  max-width:100%;
+}
+.planner .body button{
+  padding:.5rem .95rem;
+  min-height:44px;
+  border:1px solid #829bb0;
+  border-radius:24px;
+  color:var(--navy);
+  font-weight:600;
+  font-size:1rem;
+  cursor:pointer;
+  background:white;
+}
+.planner .switcher button{background:transparent;border-color:transparent;border-radius:7px;padding:.42rem}
+.planner .body button:hover:not(:disabled){background:#e4f0f8}
+.planner .body .next,.planner .switcher button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:white}
+.planner .body .next:hover:not(:disabled),.planner .switcher button[aria-pressed="true"]:hover:not(:disabled){background:#005a8b}
+.planner .body button:disabled{color:var(--muted);opacity:.65;cursor:default}
+.planner .body fieldset{margin:0;padding:0;border:0;min-width:0}
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem}
+.field{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.planner .body .field label{margin:0}
+.planner .body .field .helperText{display:block;color:var(--muted);margin:0 0 .35rem}
+.planner .body .next span{color:inherit}
+.planner > summary:focus-visible {outline-offset:-4px}
+.planner .body .field textarea{margin-top:auto!important}
+.planner .body .switcher button:focus-visible{outline-offset:-4px}
+.planner .body .switcher button[aria-pressed=true]:focus-visible{outline-color:white}
+.planner .body .switcher button{box-shadow:none!important;border-radius:7px!important;transform:none!important}
+.planner .body .files input{width:auto;max-width:100%}
+.planner .body .schedule li{border-bottom:0}
+.planner .body .schedule span{color:inherit}
+.planner .body .schedule strong{color:var(--navy);text-decoration:none}
+.planner .body details summary{display:flex!important;list-style:none}
+.planner .body details details{margin-left:.55rem}
+.planner .body details summary:hover, .planner>summary:hover strong{text-decoration:underline;text-underline-offset:3px}
+.planner .body details{box-shadow:none!important;border-radius:0!important;border:0!important;background:transparent!important;padding-inline:0!important}
+.planner .body details:not(.files){border-top:1px solid var(--line)!important}
+.planner .body .bottom details{margin:0!important}
+.planner .body .bottom .next{box-shadow:none!important}
+.planner .body :is(input,textarea){border-radius:7px!important}
+.planner .body .files summary:before{margin-left:2px}
+.planner .body .extras{margin-bottom:0!important}
+.planner .body .bottom>.files[open]{flex-basis:100%}
+.field:last-child:nth-child(odd){grid-column:1/-1}
+.planner .field label{font-size:1rem;font-weight:600;line-height:1.42}
+.planner .body textarea,.planner .body input[type=date]{border:1px solid #70879b;padding:.5rem .65rem;background:white;color:#183247;border-radius:7px}
+.planner .body textarea{width:100%;margin:.2rem 0 0;resize:vertical;flex:0 0 auto;min-height:4.35rem}
+.planner .body .bottom {display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:flex-start;margin:.95rem 0 .7rem}
+.planner .body .next{margin-left:auto;justify-self:end}
+.planner .next span{margin-left:.3rem}
+.planner .body details {background:transparent;box-shadow:none;border:0;margin:0;border-radius:0;padding:0}
+.planner .body details:not(.files){border-top:1px solid var(--line)}
+.planner .body summary{display:flex;align-items:center;gap:.6rem;line-height:1.4;min-height:44px;cursor:pointer;font-weight:600;color:var(--navy);font-size:1rem;padding:.45rem .2rem;list-style:none}
+.planner .body summary::before{content:"";border:solid currentColor;border-width:0 2px 2px 0;width:.44rem;height:.44rem;flex:none;transform:rotate(-45deg)}
+.planner .body details[open]>summary::before{transform:rotate(45deg)}
+.planner .body details[open]>summary{margin:0 0 .5rem}
+.planner .body details[open]{padding-bottom:.65rem}
+.planner .body .helper:last-of-type,.planner .returnDate{margin-bottom:.9rem}
+.planner .body .files[open]{width:100%}
+.planner .body .files p{margin-top:.5rem}
+.planner .body ul{list-style:disc;padding-inline-start:1.3rem}
+.planner .body ul li{border:0;margin-bottom:.35rem}
+.planner .body details a {display:inline;min-height:0;text-decoration:underline;color:var(--r-blue,#005a8b);padding:0}
+.planner .body details h3 {font-size:1.1rem;line-height:1.4;margin:.85rem 0 .25rem}
+.planner .body details p {margin:.4rem 0}
+.planner .body .controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.3rem 0 .9rem}
+.planner .body ol.schedule {margin:0 0 .85rem;padding:0;list-style:none;font-size:1rem}
+.planner .schedule li{display:grid;grid-template-columns:10rem 1fr;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.planner .schedule time{color:var(--navy);font-weight:500}
+.planner .paper {display:none}
+.planner :focus-visible{outline:3px solid #005a8b;outline-offset:3px}
+@media(max-width:680px){
+  .fields{grid-template-columns:1fr}
+  .planner .body{padding:.35rem 1rem .8rem}
+  html body main .planner[open] > summary{padding-inline:1rem}
+  .planner >summary::after{margin-inline:.4rem}
+  .planner .schedule li{display:block}
+  .planner .schedule time{display:block}
+}
+@media(max-width:535px){
+  .switcher{grid-template-columns:1fr 1fr}
+  .planner .body .next{padding-inline:.8rem}
+}
+@media(forced-colors:active){.switcher button[aria-pressed=true]{outline:3px double Highlight;outline-offset:-4px}}
+@media print {
+  body:has(.planner[open]) :is(header,footer,nav,main *:not(:has(.planner),.planner,.planner *)),
+  .planner[open] > summary,.planner[open] .body{display:none!important}
+  .planner[open] .paper {display:block!important}
+  main li:has(.planner[open]){display:block!important;list-style:none!important}
+  main .planner:not([open]) .paper{display:none!important}
+  .paper p {white-space:pre-wrap;min-height:2.5em;overflow-wrap:anywhere}
+  .paper h3{break-after:avoid}
+  .paper>div>div{break-inside:avoid}
+  .paper p:empty{border-bottom:1pt solid #789}
+}

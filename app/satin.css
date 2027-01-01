@@ -226,3 +226,7 @@
     }
   }
 }
+
+@media (max-width:48rem) {
+  .staff-header[data-unit="dsd"] .staff-menu li.in-quick-row:is(:nth-child(-n+5),:has(a[href$="#directory"])) { display:none; }
+}

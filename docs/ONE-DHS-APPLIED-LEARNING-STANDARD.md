@@ -2,6 +2,23 @@
 
 This design standard supports the owner-provided One DHS Program Requirements Document. Its purpose is to help staff apply cultural understanding to decisions, services, communication, workplace relationships and organizational practices. It is a design direction, not proof of an employee's or the agency's Intercultural Development Inventory orientation or a claim that the application has achieved culture change.
 
+## The shared teaching structure for One DHS and One DSD
+
+Use this structure for new or revised courses, readings, scenario guides, topic pages and tools in both applications.
+
+1. **Explain the idea.** Define it in familiar language and connect it to a consequence for someone. Preserve the precise wording of official requirements.
+2. **Show an example.** Describe an actual type of decision. Identify invented cases and numbers as illustrations. Distinguish an observed difference from a possible cause. Consider how disability, race, language, geography and other circumstances can interact. A community description cannot establish an individual preference.
+3. **Apply it.** Offer a concrete action within the reader’s role. Explain what can still change. Use a consultative tone, space for reflection and an opportunity to try again. Leave out quizzes and scores.
+4. **Check the outcome.** Separate the work product from the experience. A record can show that a request was approved. Ask whether the person received the support when it mattered.
+
+Keep the first explanation short. A full course can carry the example through a decision. A quick reference can offer the same support in one optional disclosure. Preserve direct access to tools, services, downloads, contacts and sources. Place teaching beside recordings, transcripts, community briefs and policy documents and preserve the originals. A definition or an example already in the resource can do this job once.
+
+Use the same structure for both audiences. A One DSD example might follow a person’s preferred support schedule. One DHS might follow a document through renewal. Keep audience-specific welcome media separate. Check the example against the particular subject and the role, especially on deep links and consolidated lessons.
+
+### Editorial checks
+
+Keep one shared example per concept in `data/discovery/applied-examples.json` and give narrower concepts a specific key when a broader example would mislead. A slug assignment in `subject-overrides.json` takes precedence over the parent course. After changing classifications, regenerate the subject index with `node scripts/learning/build-subject-index.mjs` and verify with `--check`. Run the teaching tests for both audiences. Check the actual first screen, disclosure, keyboard flow, download and outcome question. A successful mapping proves coverage only. Review the substance of each new example separately.
+
 ## A useful learning cycle
 
 When a task benefits from learning support, make it possible to:

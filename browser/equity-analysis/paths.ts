@@ -135,7 +135,7 @@ measure:'Report what changed and why. Reopen the decision if those most affected
 gain:'You can listen across differences, explain limits honestly and build a relationship that lasts beyond one meeting.'
 },
 {
-id:'management',name:'Supervision and management',area:'Workforce',policy:'Management decisions, training and workshops',pic:3,
+id:'management',name:document.body.dataset.site === 'dsd' ? 'DSD Management Team' : 'Supervision and management',area:'Workforce',policy:'Management decisions, training and workshops',pic:3,
 terms:'supervis|team meeting|management|training|workshop|shift|performance review|workload|staffing|coaching|development session',
 title:'Who gets time to learn?',
 decision:'How can every shift take part in required training?',
@@ -154,7 +154,7 @@ measure:'Check participation and ability to use the skill by shift. Adjust cover
 gain:'You can coach more fairly and tell whether uneven performance reflects unequal learning opportunities.'
 },
 {
-id:'leadership',name:'Executive and division leadership',area:'Budget or contract',policy:'Strategic planning, budgets and leadership decisions',pic:13,
+id:'leadership',name:document.body.dataset.site === 'dsd' ? 'DSD Leadership Team' : 'Executive and division leadership',area:'Budget or contract',policy:'Strategic planning, budgets and leadership decisions',pic:13,
 terms:'executive|leadership|strategy|strategic|commissioner|priority|priorities|approv|savings|reduction|cuts|consolidat',
 title:'Where did the savings go?',
 decision:'Should several service locations be consolidated?',

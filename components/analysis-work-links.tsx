@@ -32,11 +32,11 @@ const contexts = {
     ],
   },
 } as const;
-export function AnalysisWorkLinks({ context }: { context: keyof typeof contexts }) {
+export function AnalysisWorkLinks({ context, showAll = true }: { showAll?: boolean; context: keyof typeof contexts }) {
   const item = contexts[context];
   return <section aria-label={item.title} className="analysis-work-links">
     <h2>{item.title}</h2><p>{item.intro}</p>
     <ul>{item.links.map(([tool, label]) => <li key={tool}><Link href={`/practice/analysis-toolkit?tool=${tool}`}>{label}</Link></li>)}</ul>
-    <p><Link href="/practice/analysis-toolkit">Browse all 21 analysis tools</Link></p>
+    {showAll && <p><Link href="/practice/analysis-toolkit">Browse all 21 analysis tools</Link></p>}
   </section>;
 }

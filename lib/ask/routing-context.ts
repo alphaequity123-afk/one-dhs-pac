@@ -1,3 +1,4 @@
+import { suggestExample, guideHref } from "@/lib/equity-toolkit/decision-guide";
 import { matchPrograms, PROGRAMS } from "@/lib/workforce/programs";
 import { DECISION_LABELS, TRACK_TEXT, resolveStart } from "@/lib/equity-toolkit/routing";
 import { TRIBAL_DEFERENCE_SENTENCE, tribalDeferenceApplies } from "./tribal-deference";
@@ -47,7 +48,7 @@ export type RoutingInput = { question: string; screenPath?: string; family?: str
 
 /** Whether a question is about a program or a decision at all. Unrelated questions get no routing signal. */
 export function routingSignalApplies({ question }: Pick<RoutingInput, "question">): boolean {
-  return Boolean(matchDecisionKind(question) || matchPrograms(question).length);
+  return Boolean(matchDecisionKind(question) || matchPrograms(question).length || suggestExample(question));
 }
 
 /** A short, tentative block for Ask, or "" when nothing matches. */
@@ -55,7 +56,9 @@ export function routingContext({ question, screenPath, family }: RoutingInput): 
   if (!routingSignalApplies({ question })) return "";
   const programs = matchPrograms(question, programsOnScreen(screenPath));
   const program = programs[0];
-  const kind = matchDecisionKind(question) ?? program?.decisionKinds[0] ?? null;
+  const detected = matchDecisionKind(question);
+  const example = tribalDeferenceApplies(question) ? undefined : suggestExample(question, detected);
+  const kind = detected ?? example?.route ?? program?.decisionKinds[0] ?? null;
   if (!kind) return "";
   const start = resolveStart({ decisionKind: kind, family, program: program?.id });
   const what = (DECISION_LABELS[kind] ?? start.decisionKind.title).toLowerCase();
@@ -64,6 +67,7 @@ export function routingContext({ question, screenPath, family }: RoutingInput): 
     ? `a ten-minute equity pause (${TRACK_TEXT.pause.title.toLowerCase()}: Who will this affect? What do I know about them? What do I not know? Who can I ask? What could go wrong?)${start.step ? `, and, if the same barrier keeps showing up for many people, Toolkit Step ${start.step.n}, ${start.step.processMapTitle} (${start.start}), with the people responsible for the policy` : ""}`
     : `Toolkit Step ${start.step?.n}, ${start.step?.processMapTitle} (${start.start}), with ${start.track === "full" ? "the full equity analysis" : "an equity scan, unless the change is a new policy, a major budget decision or a program not looked at in three or more years, where many teams take the full analysis"}`;
   const lines = [
+    example ? `Optional fictional practice only, separate from evidence or policy. ${example.setting} · ${example.question} (${guideHref(example.id)}). Compare possible effects and identify what to check after the decision.` : "",
     `A starting point many teams use (tentative, from the application's routing map; a suggestion, not a requirement): for ${what}${where}, a common start is ${begin}.`,
     tribalDeferenceApplies(question) ? `${TRIBAL_DEFERENCE_SENTENCE} This starting point does not describe a consultation or treat one as done.` : "",
     program ? `Decisions people in this program often face: ${program.decisions.slice(0, 3).join("; ")}.` : "",

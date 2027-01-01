@@ -1,3 +1,4 @@
+import { TeachingNote } from "@/components/teaching-note";
 import type { Metadata } from "next";
 import { PageLink as Link } from "@/components/community-outreach/page-link";
 import { CatList, CatPager, CatResultStatus, CatRow } from "@/components/community-outreach/cat-list";
@@ -60,6 +61,7 @@ export default async function PoliciesPage({ searchParams }: { searchParams: Pro
     <p className={styles.kicker}><Link href="/community-outreach">Community Outreach and Engagement</Link></p>
     <h1 className={styles.title}>Policies that shape disability services</h1>
     <p className={styles.lede}>The statutes, rules, manual pages, waiver plans, department policies, bulletins, federal rules and reports that decide who gets home and community-based services in Minnesota, what they get, and who is responsible.</p>
+    <TeachingNote subject="policy" compact />
     <p className={styles.note}>These are summaries written in plain language. The policy itself is the source document: each entry links to it. Check the date on the source before relying on it, because policies change.</p>
     <PageDownloads path={BASE} title="Policies that shape disability services" noun="policy catalog" />
     <details className={styles.more}>

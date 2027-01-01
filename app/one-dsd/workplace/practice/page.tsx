@@ -9,6 +9,7 @@ export default function EverydayWorkplace() {
     <h1>Bring an equity-centered mindset to the work in front of you</h1>
     <p className="reading">Start with a situation you are facing. You do not need to wait for a course or a consultant to examine an assumption, ask a useful question or propose a more usable approach. Keep the responsibilities and decisions that belong to others clear.</p>
     <p className="reading">A shared purpose does not mean everyone experiences a practice in the same way. Notice the difference, seek its meaning with the people affected, adapt where appropriate, and learn from what happens. These are work supports, not a test of a person's cultural orientation.</p>
+    <p className="reading"><Link href="/practice/disability/leadership#council-practice">Explore disability access in hiring, supervision and retention</Link></p>
     <nav aria-label="Choose a work situation"><ul>{EVERYDAY_PRACTICE.map(s => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}{WORKPLACE_PRACTICES.filter(m => !EVERYDAY_PRACTICE.some(s => s.id === m.id)).map(m => <li key={m.id}><a href={`#${m.id}`}>{m.subject}</a></li>)}</ul></nav>
     {EVERYDAY_PRACTICE.map(s => <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} style={{ marginBlock: "2rem", maxWidth: "75ch" }}>
       <h2 id={`${s.id}-title`}>{s.title}</h2><p>{s.moment}</p><p><strong>An assumption to examine:</strong> {s.assumption}</p>

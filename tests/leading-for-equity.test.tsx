@@ -77,8 +77,10 @@ describe("Leading for equity page", () => {
   });
 
   it("points situations at the In the moment section, which each linked style has", () => {
-    expect(readFileSync("components/in-the-moment.tsx", "utf8")).toContain('id="moment"');
-    expect(readFileSync("app/learn/leadership/styles/[slug]/page.tsx", "utf8")).toContain("<InTheMoment");
+    const player=readFileSync("components/style-course.tsx", "utf8");
+    expect(player).toContain('id="moment"');
+    expect(player).toContain('window.location.hash==="#moment"');
+    expect(readFileSync("app/learn/leadership/styles/[slug]/page.tsx", "utf8")).toContain("moment={moment}");
     const moments = hrefs.filter(h => h.includes("#moment"));
     expect(moments.length).toBeGreaterThanOrEqual(5);
     for (const href of moments) expect(IN_THE_MOMENT[href.match(/styles\/([^#]+)#/)![1]], href).toBeDefined();
@@ -100,15 +102,16 @@ describe("Leading for equity page", () => {
 describe("reaching Leading for equity", () => {
   it("is the Leadership hub's first card, and leadership styles stay reachable", () => {
     expect(hubs.leadership.cards[0][2]).toBe(LEADING_FOR_EQUITY_HREF);
-    expect(hubs.leadership.action[1]).toBe("/learn/leadership?full=1#find-a-style");
+    expect(hubs.leadership.action[1]).toBe("/learn/leadership?full=1#leadership-overview");
   });
 
-  it("is invited near the top of the Leadership page", () => {
-    const page = renderToStaticMarkup(createElement(LeadershipHome));
+  it("is invited near the top of the Leadership page", async () => {
+    const page = renderToStaticMarkup(await LeadershipHome({searchParams:Promise.resolve({})}));
     const invite = page.indexOf(`href="${LEADING_FOR_EQUITY_HREF}"`);
     expect(invite).toBeGreaterThan(-1);
     expect(invite).toBeLessThan(page.indexOf("Understanding into Action"));
     expect(page).toContain('id="find-a-style"');
+    expect(page).toContain('id="style-courses"');
   });
 
   it("is listed in both site maps", () => {

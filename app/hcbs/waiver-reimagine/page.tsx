@@ -1,3 +1,4 @@
+import { TeachingNote } from "@/components/teaching-note";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageBand } from "@/components/page-band";
@@ -13,6 +14,7 @@ export default function WaiverReimagine() {
   return <div className={`shell ${styles.page}`}>
     <p className="crumbs"><Link href="/">Home</Link> › <Link href="/hcbs">Home and community-based services</Link> › Waiver Reimagine</p>
     <PageBand title={PAGE.title} lead={W.lead} />
+    <TeachingNote subject="hcbs" compact context="How a waiver can affect everyday life" />
     <p className={styles.lede}>{W.intro}</p>
     <section aria-labelledby="wr-change" className={styles.section}>
       <h2 id="wr-change">What is meant to change</h2>

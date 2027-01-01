@@ -172,7 +172,7 @@ function Planner({ storage }: { storage: WorkspaceStorage }) {
         <h2 id="planner-current-heading">{active.title.trim() || "Untitled plan"}</h2>
         <p>Use this plan to prepare a discussion or practical next step. It does not replace the official Equity Analysis Toolkit or establish an approved decision.</p>
         {active.analysis ? <div className={styles.field}>
-          <p>This plan includes the complete analysis you saved in the earlier toolkit workspace. Read, print or download it here; continue the analysis in the <Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link>.</p>
+          <p>This plan includes the complete analysis you saved in the earlier toolkit workspace. Read, print or download it here; continue the analysis in the <a href="/learn/equity-toolkit#analysis-1">Equity Analysis Toolkit</a>.</p>
           <details><summary>Read the complete saved analysis</summary>{practicePlanSections(active).map(section => <section key={section.heading}>
             <h3>{section.heading}</h3><dl className={styles.saved}>{section.entries.map((entry, index) => <div key={index}><dt>{entry.label}</dt><dd>{entry.text}</dd></div>)}</dl>
           </section>)}</details>
@@ -183,7 +183,7 @@ function Planner({ storage }: { storage: WorkspaceStorage }) {
             {field.key === "reviewDate" ? <input type="date" id={`practice-plan-${field.key}`} aria-describedby={`practice-help-${field.key}`} value={active.fields[field.key]} onChange={event => edit({ fields: { ...active.fields, [field.key]: event.target.value } })} />
               : <textarea rows={3} id={`practice-plan-${field.key}`} aria-describedby={`practice-help-${field.key}`} value={active.fields[field.key]} onChange={event => edit({ fields: { ...active.fields, [field.key]: event.target.value } })} />}
           </div>)}
-          <p><Link href="/learn/equity-toolkit">Continue this plan in the Equity Analysis Toolkit</Link></p>
+          <p><a href="/learn/equity-toolkit#analysis-1">Continue this plan in the Equity Analysis Toolkit</a></p>
         </>}
         <div className={styles.actions}>
           <button type="button" className="button secondary" onClick={() => void downloadWord()}>Download Word</button>

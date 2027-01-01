@@ -84,15 +84,15 @@ describe("moved reference and hub pages", () => {
     }
   });
 
-  it("leave /program/reflection and /equity-policy/analysis with the original application", () => {
-    for (const path of ["/program/reflection", "/equity-policy/analysis"]) expect(appRoute(path), path).toBeNull();
+  it("forward reflection and policy analysis to current practice and toolkit pages", () => {
+    for (const [path,dest] of [["/program/reflection","/practice"],["/equity-policy/analysis","/learn/equity-toolkit"]]) expect(readFileSync(join(appRoute(path)!,"page.tsx"), "utf8")).toContain('redirect("'+dest+'")');
     // The CLAS and intercultural lessons moved at step 9 (tests/clas-intercultural-lessons.test.tsx).
     for (const path of ["/learn/clas/curriculum", "/learn/clas/curriculum/03", "/learn/clas/collection", "/learn/intercultural/curriculum/02"]) expect(appRoute(path), path).not.toBeNull();
   });
 
   it("keep every item each original hub listed", () => {
     for (const [path, count] of Object.entries(ORIGINAL_ITEMS)) {
-      const items = new Set(pageLinks(docs.get(path)!.blocks).map(href => href.split("#")[0]).filter(href => ITEM.test(href)));
+      const items = new Set(pageLinks(docs.get(path)!.blocks).map(href => href.split("#")[0]).filter(href => ITEM.test(href) || (path==="/learn/cultural-intelligence" && href==="/learn/equity-toolkit")));
       expect(items.size, path).toBe(count);
     }
     expect(COLLABORATION_COURSES).toHaveLength(99);

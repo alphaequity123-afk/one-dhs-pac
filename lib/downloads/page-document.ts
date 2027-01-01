@@ -229,7 +229,8 @@ function withoutRepeats(blocks: DocumentBlock[]): DocumentBlock[] {
 
 export function pageDocument(html: string, pageUrl: string, unitName: string): ResourceDocument | null {
   const tree = parseHtml(html);
-  const main = find(tree, node => node.tag === "main") ?? find(tree, node => node.tag === "body") ?? tree;
+  // A shared page can mark the section requested by a narrower download link.
+  const main = find(tree, node => "data-download-section" in node.attrs) ?? find(tree, node => node.tag === "main") ?? find(tree, node => node.tag === "body") ?? tree;
   const collector = new Collector(pageUrl);
   collector.block(main);
   collector.flush();

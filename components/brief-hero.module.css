@@ -1,0 +1,79 @@
+/* All 42 photos keep their native aspect ratio. The wide porch shot has
+   room for type, while group photographs need a separate title area. */
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cover > img, .cover > h1, .cover::after { grid-area: 1 / 1; }
+.cover > img {
+  display: block;
+  width: 64.65%;
+  height: auto;
+  justify-self: end;
+  border-radius: 0;
+}
+.cover::after {
+  content: "";
+  align-self: stretch;
+  background: linear-gradient(90deg, #f3fafb 35.35%, transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+.cover > h1 {
+  position: relative;
+  box-sizing: border-box;
+  z-index: 2;
+  width: 36%;
+  overflow-wrap: anywhere;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.cover[data-brief-cover="african-american"] > img { width: 100%; }
+.cover[data-brief-cover="african-american"]::after {
+  background: linear-gradient(90deg, #f3fafbfa, #f3fafbf0 32%, #f3fafbce 42%, transparent 55%);
+}
+.cover[data-brief-cover="african-american"] h1 { width: 47%; }
+
+/* Isolate these headers from site-wide rules for plain page headings. */
+@layer photoTitle {
+  .cover {
+    background: #f3fafb !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 1rem !important;
+  }
+  .cover h1 {
+    color: #003865 !important;
+    margin: 0 !important;
+    padding: 1rem 1rem 1rem clamp(1rem, 2.55vw, 2.4rem) !important;
+    font-size: clamp(1.4rem, 3vw, 2.7rem) !important;
+    line-height: 1.12 !important;
+  }
+  .cover[data-brief-cover="african-american"] h1 {
+    padding-left: clamp(1rem, 4vw, 3.1rem) !important;
+    font-size: clamp(1.55rem, 3.45vw, 3rem) !important;
+  }
+  @media (max-width: 44rem) {
+    .cover h1, .cover[data-brief-cover="african-american"] h1 {
+      font-size: clamp(1.35rem, 5.45vw, 1.75rem) !important;
+      line-height: 1.17 !important;
+      padding: .85rem 1rem 1rem !important;
+    }
+    .cover h1::before { display: none !important; }
+  }
+  @media (forced-colors: active) {
+    .cover h1 { background: Canvas !important; color: CanvasText !important; }
+  }
+}
+@media (max-width: 44rem) {
+  .cover img { width: 100%; }
+  .cover::after { content: none; }
+  .cover h1, .cover[data-brief-cover="african-american"] h1 {
+    grid-area: 2 / 1;
+    width: 100%;
+  }
+}

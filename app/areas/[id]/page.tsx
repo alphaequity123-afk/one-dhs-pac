@@ -1,3 +1,4 @@
+import { ProgramLinks } from "@/components/program-pathways";
 import Link from "next/link";
 import { resourceCount } from "@/lib/kb/list-labels";
 import { currentUnit } from "@/lib/unit";
@@ -47,6 +48,7 @@ export default async function AreaPage({ params, searchParams }: {
     <p className="reading"><a href={`/work#decision-${area.id}`}>Apply a community brief to a decision in {area.title}</a></p>
     {area.id === "dsd" ? <section><h2>HBCS Work Group</h2><p>A shared space for the Home and Community-Based Services (HCBS) Services and Standards unit, with each part of the unit&apos;s work leading straight to the tools, rules and learning that help.</p><p><Link href="/areas/dsd/hbcs-work-group">Open the HBCS Work Group</Link></p></section> : null}
     {area.id === "dsd" ? <section><h2>One DSD Workplace</h2><p>Explore the division’s workplace learning, employee experience, reflection and practical tools within One DHS.</p><p><Link href="/one-dsd/workplace">Explore One DSD Workplace</Link></p></section> : null}
+    <ProgramLinks area={area.id}/>
     {children.length ? <p className="meta">Includes {children.map((c, i) => <span key={c.id}>{i ? ", " : ""}<Link href={`/areas/${c.id}`}>{c.title}</Link></span>)}</p> : null}
     {ordered.length ? <><h2>Collections</h2>
       <ul className="cards">{ordered.map(c => <li className="card" key={c.id}>

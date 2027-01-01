@@ -1,3 +1,4 @@
+import { TeachingNote } from "@/components/teaching-note";
 import Link from "next/link";
 import { PlainLanguageRewrite } from "@/components/plain-language-rewrite";
 import { rewriteItems } from "@/lib/practice/plain-language";
@@ -18,6 +19,7 @@ export default function PlainLanguagePage() {
       <h1>Rewrite it in plain language</h1>
       <p className="planner-lede">A notice only works if people can understand it and act on it. Rewrite each sentence from a fictional notice, watch the checks as you type, then compare your version with a stronger one.</p>
     </header>
+    <TeachingNote subject="plain-language" />
     <PlainLanguageRewrite items={rewriteItems(unit.id)} />
   </div>;
 }

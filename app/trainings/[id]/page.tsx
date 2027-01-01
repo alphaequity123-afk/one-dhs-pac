@@ -8,6 +8,7 @@ import { CoursePlayer } from "@/components/course-player";
 import { mediaFor, readyParts } from "@/lib/media/manifest";
 import { introductionFor } from "@/lib/media/training-introductions";
 import { TrainingCheck } from "@/components/training-check";
+import { teachingFor, trainingSubjects } from "@/lib/learning/teaching";
 import { trainingById, versionFor } from "@/lib/trainings/catalog";
 import { JOB_FAMILIES } from "@/lib/workforce/matrix";
 import { FAMILY_COOKIE, parseFamily } from "@/lib/workforce/family";
@@ -30,13 +31,14 @@ export default async function TrainingPage({ params, searchParams }: { params: P
   const t = trainingById(id);
   if (!t) notFound();
   const sim = versionFor(t, parseFamily(jar.get(FAMILY_COOKIE)?.value), asked);
+  const concept=teachingFor(trainingSubjects[t.id]);
   const media = readyParts(mediaFor(t.id));
   const introduction = introductionFor(t.id, sim.version, sim.intro, sim.intro_by);
 
   return <div className="shell training article-layout">
     <p className="crumbs"><Link href="/learn">Learn</Link></p>
     <h1>{t.title}</h1>
-    <p className="lede-text">{t.subtitle}</p>
+    <p className="lede-text">{concept?.meaning ?? t.subtitle}</p>
     {t.id === "cultural-humility" ? <p><Link className="button" href="/learn/cultural-humility">Take the narrated course</Link></p> : null}
     {/* Media sits right under the title. Before the video is ready, the topic's hero image stands in its place. */}
     {media.length ? <CoursePlayer parts={media.map(p => ({ ...p, title: p.title ?? p.chapters[0]?.title ?? t.title }))} />
@@ -51,6 +53,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
 
     <section className="reading">
       <h2>What you will practice</h2>
+      {concept && <p>{t.subtitle}</p>}
       <ul>{t.objectives.map(o => <li key={o}>{o}</li>)}</ul>
       <p className="meta">
         <Link href={`/trainings/${t.id}/transcript?version=${sim.version}`}>Transcript</Link> · <Link href={`/trainings/${t.id}/facilitator`}>Facilitator guide</Link>
@@ -93,7 +96,7 @@ export default async function TrainingPage({ params, searchParams }: { params: P
 
     <section className="reading">
       <h2>Sources</h2>
-      <ul>{t.sources.map(s => <li key={s.slug}><Link href={`/r/${s.slug}`}>{s.title}</Link></li>)}</ul>
+      <ul>{t.sources.map(s => <li key={s.slug}><Link href={s.slug==="the-water-we-swim-in-the-water-we-swim-in-2"?"/r/workplace-water-reflection":`/r/${s.slug}`}>{s.slug==="the-water-we-swim-in-the-water-we-swim-in-2"?"Workplace reflection on assumptions":s.title}</Link></li>)}</ul>
     </section>
   </div>;
 }

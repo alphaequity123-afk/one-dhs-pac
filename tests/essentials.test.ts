@@ -59,7 +59,8 @@ describe("One DSD Essentials", () => {
     const workplace = render("workplace", { portable: true }).split("</main>")[0];
     expect(workplace).toContain('href="/amplify.html">Amplify Equity');
     const engagement = render("amplify", { portable: true }).split("</main>")[0];
-    expect(engagement).toContain("employee engagement space");
+    expect(engagement).toContain("Start a book club");
+    expect(engagement).toContain("/one-dsd/amplify/discussion");
     expect(engagement).toContain('class="primary" href="/inside.html"');
     const inside = render("inside", { portable: true });
     expect(inside).toContain('href="/amplify.html">Amplify Equity');
@@ -75,11 +76,12 @@ describe("One DSD Essentials", () => {
     for (const value of ["Dignity", "Fairness", "Access", "Belonging", "Accountability"])
       expect(start).toContain("<summary>" + value);
   });
-  it("keeps the directory complete, including Tribal Nations, and the practice choices intact", () => {
+  it("keeps the directory complete, including the Tribal referral, and the practice choices intact", () => {
     const places = render("communities", { communities });
     for (const c of communities)
       expect(places).toContain("/minnesota-communities/" + c.id);
-    expect(places).toContain("Office of Indian Affairs");
+    expect(places).toContain("Office of Indian Policy or the ADSA Tribal Collective");
+    expect(places).not.toContain("/minnesota-communities/tribal-nations");
     const subjects = render("topics");
     for (const topic of topics)
       expect(subjects).toContain("/topics/" + topic.id);
@@ -100,7 +102,7 @@ describe("One DSD Essentials", () => {
       expect(practice).toContain('id="pac-try-' + situation.id + '"');
       expect(practice).toContain('name="response-' + situation.id + '"');
     }
-    expect(practice.match(/class="choice"/g)).toHaveLength(
+    expect(practice.match(/class="choice" name="(?:choice|response)-/g)).toHaveLength(
       WORKPLACE_PRACTICES.flatMap((p) => p.choices).length +
         situations(true).flatMap((s) => s.choices).length,
     );
@@ -317,7 +319,7 @@ it("leads directly to the directory from every hub, the menu and the home card",
   expect(home).toContain(destination);
   expect(render("communities", { communities })).toContain('id="directory" tabindex="-1"');
   const choices = render("inside").split('id="take-part"')[1].split("</section>")[0];
-  for (const url of ["/one-dsd/team", paths.amplify, "/learn/leadership/team-kits"]) {
+  for (const url of ["/one-dsd/team", paths.amplify, "/one-dsd/amplify/inside-item"]) {
     expect(choices).toContain('href="' + url + '"');
   }
 });

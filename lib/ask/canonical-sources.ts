@@ -1,3 +1,4 @@
+import { operationsHref } from "../olmstead/href.ts";
 import briefs from "../../data/blocks/ref-community-briefs.json";
 import foundation from "../../data/blocks/ref-program-foundation.json";
 import project from "../workplace/project-practice.json";
@@ -104,7 +105,7 @@ const communityBriefs: CanonicalSource[] = briefs.items.map(item => {
   return {
     id: item.id, title: item.title, kind: item.id === TRIBAL_NATIONS_SLUG ? "tribal-guidance" : "community-brief", slugs: [item.id], address: `/r/${item.id}`,
     aliases: [...new Set([item.title.toLowerCase(), ...called.flatMap(name => [`${name} brief`, `${name} community brief`, `brief on ${name}`]), ...called])],
-    basis: "data/blocks/ref-community-briefs.json (the 42 briefs); docs/COURSE-BRIEF-HANDOFF.md names them the 42 canonical brief IDs",
+    basis: "data/blocks/ref-community-briefs.json",
     evidence: "by-slug",
   } satisfies CanonicalSource;
 });
@@ -161,6 +162,8 @@ export function canonicalSourceForSlug(slug: string): CanonicalSource | undefine
 export const isCanonicalParentSlug = (slug: string) => bySlug.has(slug);
 /** Where a result for this slug opens: a site page for a source that is a page, otherwise its resource page. */
 export function canonicalHref(slug: string): string {
+  const ops = operationsHref(slug);
+  if (ops) return ops;
   const application = applicationHref(slug) ?? sitePageHref(slug);
   if (application) return application;
   const source = bySlug.get(slug);
@@ -199,7 +202,7 @@ const OTHER_SOURCES: Array<{ id: string; pattern: RegExp }> = [
  * Native American or Alaska Native communities with engagement, leads with the Tribal Nations guidance.
  */
 export function matchCanonicalSources(question: string, max = 3): CanonicalMatch[] {
-  let text = normalizeQuestion(question).replace(NOT_A_COMMUNITY, match => " ".repeat(match.length));
+  let text = normalizeQuestion(question).replace(/\bindian (?:elder desk|policy|education|child welfare|health service)\b/g, match => ' '.repeat(match.length)).replace(NOT_A_COMMUNITY, match => " ".repeat(match.length));
   const briefNamed = BRIEF_NOUN.test(text);
   const found = new Map<string, CanonicalMatch>();
   const add = (id: string, at: number, strength: "named" | "topic") => {
@@ -238,13 +241,7 @@ export function matchCanonicalSources(question: string, max = 3): CanonicalMatch
     const hit = pattern.exec(text);
     if (hit) add(id, hit.index, "named");
   }
-  // A Tribal matter always gets the full reading of the guidance, whether or not the question calls it a brief.
-  const tribalFound = found.get(TRIBAL_NATIONS_SLUG);
-  if (tribalFound) tribalFound.strength = "named";
-  const tribal = found.get(TRIBAL_NATIONS_SLUG);
-  const native = found.get("community-native-american") ?? found.get("community-alaska-native");
-  if (!tribal && native && ENGAGEMENT.test(text)) add(TRIBAL_NATIONS_SLUG, -1, "named");
-  return [...found.values()].sort((a, b) => Number(b.source.id === TRIBAL_NATIONS_SLUG) - Number(a.source.id === TRIBAL_NATIONS_SLUG) || a.at - b.at).slice(0, max);
+  return [...found.values()].sort((a,b) => a.at - b.at).slice(0, max);
 }
 
 /** Specific names before general ones. */
@@ -259,5 +256,6 @@ export function namesBriefDocument(question: string): boolean {
 
 /** A question about Tribal Nations, or about engaging Native American or Alaska Native communities. */
 export function concernsTribalMatters(question: string): boolean {
-  return matchCanonicalSources(question, 6).some(match => match.source.id === TRIBAL_NATIONS_SLUG);
+  const text = normalizeQuestion(question).replace(NOT_A_COMMUNITY, " ");
+  return /\b(?:tribal|tribes?|ojibwe|dakota|icwa|government to government|indian affairs|indian policy|indian child welfare|alaskan? natives?|native americans?|american indians?|indigenous)\b/.test(text);
 }

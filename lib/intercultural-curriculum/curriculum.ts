@@ -19,7 +19,7 @@ export type ResourceLink = { title: string; href: string; note?: string };
 
 export const BASE = "/learn/intercultural/curriculum";
 export const PROGRESS_KEY = "one-dsd-intercultural-curriculum-progress-v1";
-export const DEFERENCE = "We defer to the Office of Indian Affairs and the DHS offices that handle Tribal relations and consultation.";
+export const DEFERENCE = "For guidance about Tribal Nations, contact the Office of Indian Policy or the ADSA Tribal Collective.";
 
 /** A lesson's media is shown only when its addresses and chapters have the released shape (the original's check). */
 export function validLessonMedia(id: string, media: LessonMedia | undefined): media is LessonMedia {

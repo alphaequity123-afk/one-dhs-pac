@@ -1,3 +1,5 @@
+import { clasMeanings } from "@/lib/learning/lesson-meanings";
+import { unitId } from "@/lib/unit";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResourceDownloads } from "@/components/resource-downloads";
@@ -38,7 +40,7 @@ export default async function ClasLessonPage({ params }: { params: Promise<{ les
   const practice = practiceFor(lesson.id);
   const recall = recallFor(lesson.id);
   const cues = cuesFor(lesson.id);
-  const walkthrough = lesson.walkthrough;
+  const walkthrough = unitId()==="dsd" ? undefined : lesson.walkthrough;
   const total = CLAS.modules.length;
   const previous = CLAS.modules[index - 1], next = CLAS.modules[index + 1];
   const question = lessonQuestion(lesson);
@@ -52,6 +54,7 @@ export default async function ClasLessonPage({ params }: { params: Promise<{ les
     <header>
       <p className="clas-study-eyebrow">SELF-DIRECTED LEARNING</p>
       <h1>{lesson.title}</h1>
+      <p>{clasMeanings[lesson.id]}</p>
       {practice?.outcome && <p className="clas-study-outcome">{practice.outcome}</p>}
       <p className="clas-study-lede">{lesson.deliverable}</p>
     </header>

@@ -1,3 +1,4 @@
+import { TeachingNote } from "@/components/teaching-note";
 import type { Metadata } from "next";
 import { PageLink as Link } from "@/components/community-outreach/page-link";
 import { PageDownloads } from "@/components/community-outreach/page-downloads";
@@ -26,6 +27,7 @@ export default function HowTheSystemConnectsPage() {
     <p className={styles.kicker}><Link href="/community-outreach">Community Outreach and Engagement</Link></p>
     <h1 className={styles.title}>How the system connects</h1>
     <p className={styles.lede}>Minnesota disability services are state-supervised and county-administered. The Department of Human Services sets policy and pays for services; the Disability Services Division leads the disability programs; lead agencies assess people and manage their services; and licensed providers deliver them. This page shows how those parts connect, with a source for each point.</p>
+    <TeachingNote subject="partnership-with-counties-providers-and-other-agencies" compact />
     <PageDownloads path="/community-outreach/how-the-system-connects" title="How the system connects" noun="page" />
     <nav aria-label="On this page" className={styles.onThisPage}><a href="#structure">Inside the department</a><a href="#lead-agencies">Lead agencies</a><a href="#division-roles">The division and lead agencies</a><a href="#department-roles">The department and lead agencies</a><a href="#referrals">How people are referred</a><a href="#tribal">Tribal Nations</a><a href="#glossary">Plain-language glossary</a></nav>
 

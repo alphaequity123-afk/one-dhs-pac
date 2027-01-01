@@ -1,7 +1,7 @@
 import { currentOwner } from "@/lib/auth";
-import { databaseConfigured, sql } from "@/lib/db";
+import { databaseConfigured } from "@/lib/db";
 import { publishedCommunities } from "@/lib/communities/briefs";
-import type { InsideUpdate } from "@/lib/inside-dsd";
+import { readInsideUpdates } from "@/lib/inside-updates";
 import { LEARNING_PATHS } from "@/lib/learning/paths";
 import { unitId } from "@/lib/unit";
 import { views } from "@/lib/essentials/content";
@@ -17,25 +17,16 @@ export async function GET(
   const view = views.find((key) => key === slug);
   if (process.env.PAC_ESSENTIALS === "off" || !view || unitId() !== "dsd")
     return new Response("Not found", { status: 404 });
-  let updates: InsideUpdate[] = [];
-  if (view === "inside" && databaseConfigured()) {
-    try {
-      updates = await sql()<
-        InsideUpdate[]
-      >`select id,title,summary from inside_dsd_updates order by published_at desc limit 20`;
-    } catch {
-      /* Preserve access to the rest of Inside DSD during a database outage. */
-    }
-  }
-  const [owner, communities] = await Promise.all([
+  const [inside, owner, communities] = await Promise.all([
+    view === "inside" ? readInsideUpdates() : undefined,
     currentOwner().catch(() => undefined),
     publishedCommunities(),
   ]);
   return new Response(
     render(view, {
-      available: databaseConfigured(),
+      available: inside?.available ?? databaseConfigured(),
       owner: Boolean(owner),
-      updates,
+      updates: inside?.updates,
       communities,
       pathways: LEARNING_PATHS,
     }),

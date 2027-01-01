@@ -17,9 +17,24 @@ async function openAiBatch(input: string[]): Promise<Batch> {
     });
     if (response.ok) return await response.json() as Batch;
     const status = response.status;
-    await response.body?.cancel();
+    // Distinguish a temporary request limit from an account block. Keep provider text and inputs out of logs.
+    let wait = 0;
+    if (status === 429) {
+      const body = await response.json().catch(() => null) as { error?: { code?: string; type?: string } } | null;
+      const markers = [body?.error?.code, body?.error?.type];
+      if (markers.includes("insufficient_quota") || markers.includes("billing_hard_limit_reached")) {
+        throw new Error("Passage embedding blocked by provider account quota (429).");
+      }
+      const retryMs = Number(response.headers.get("retry-after-ms")) || 1000 * Number(response.headers.get("retry-after"));
+      wait = Number.isFinite(retryMs) && retryMs > 0 ? Math.ceil(retryMs) + 500 : 15_000 * (attempt + 1);
+      if (wait > 180_000 || attempt === 4) throw new Error("Passage embedding still rate limited (429).");
+      console.log("Indexing paused after a request limit. Retrying in " + Math.ceil(wait / 1000) + " seconds.");
+    } else {
+      await response.body?.cancel();
+    }
     if (attempt === 4 || !retryable(status)) throw new Error(`Passage embedding failed (${status}).`);
-    await pause(attempt);
+    if (wait) await new Promise(resolve => setTimeout(resolve, wait));
+    else await pause(attempt);
   }
   throw new Error("Passage embedding failed.");
 }
@@ -50,7 +65,7 @@ try {
   let cursor = 0;
   for (;;) {
     const rows = await db<Array<{ id: number; heading: string; content: string; content_hash: string }>>`
-      select id, heading, content, content_hash from passages where embedding is null and id > ${cursor} order by id limit 64`;
+      select id, heading, content, content_hash from passages where embedding is null and id > ${cursor} order by id limit 16`;
     if (!rows.length) break;
     if (checkOnly) throw new Error("Passages need indexing. Deployment check made no paid API calls; authorize indexing separately.");
     const input = rows.map(row => `${row.heading}\n${row.content}`);

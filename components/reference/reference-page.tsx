@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { TeachingNote } from "@/components/teaching-note";
+import { pageSubjects } from "@/lib/learning/page-subjects";
 import { ResourceDownloads } from "@/components/resource-downloads";
 import type { Block, Inline, ReferenceDoc } from "@/lib/reference-pages/types";
 import { isExternal, referenceHref } from "@/lib/reference-pages/links";
@@ -49,7 +51,10 @@ function Blocks({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
 
 function BlockView({ block, ctx }: { block: Block; ctx: Ctx }): ReactNode {
   switch (block.t) {
-    case "h": return <Heading level={block.l} id={block.id}><Runs runs={block.c} /></Heading>;
+    case "h": return <>
+      <Heading level={block.l} id={block.id}><Runs runs={block.c} /></Heading>
+      {block.l === 1 && pageSubjects[ctx.path] && <TeachingNote subject={pageSubjects[ctx.path]} compact={ctx.path==="/equity-policy" || ctx.path==="/learn/tribal-referral"}/> }
+    </>;
     case "p": return <p id={block.id}><Runs runs={block.c} /></p>;
     case "ul": case "ol": {
       const Tag = block.t;

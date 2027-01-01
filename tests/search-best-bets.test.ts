@@ -86,7 +86,7 @@ describe("best bets for common searches", () => {
   it.each([
     ["get an interpreter", "/support/right-person"],
     ["20 minute team discussion", "/learn/leadership/team-kits"],
-    ["equity analysis", "/learn/equity-toolkit"],
+    ["equity analysis", "/learn/equity-toolkit/resources"],
     ["plain language notice", "/practice/plain-language"],
     ["Somali organizations Hennepin County", "/community-outreach/organizations?community=somali"],
     ["Tribal Nation contact", "/support/directory/tribal-relations"],
