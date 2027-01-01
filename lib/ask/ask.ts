@@ -8,6 +8,7 @@ import { REASONING_GUIDANCE } from "./reasoning-guidance";
 import { asksForCurrentOrOutside, asksForOutsideCheck, researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
 import { bounded, failureOutcome, recordStage, webWaitMs } from "./stage-bounds";
 import { dashboardReading, practiceDefinitions } from "./dashboard-reading";
+import { staffDirections } from "./staff-directions";
 import { practiceLookup } from "./practice-lookup";
 import { conversationQuery, countyReading, localGuidance, unavailableChart, comparisonMath } from "./conversation-context";
 import { wageReportingAnswer } from "./wage-reporting";
@@ -151,7 +152,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   if (county) return finish(question, county, started, [], family);
   if (implicit && !outside) {
     const reading = (currentPage && options.screen && dashboardReading(question, options.screen)) ||
-      practiceLookup(question, currentPage ? options.screen?.path : undefined) || practiceDefinitions(question);
+      practiceLookup(question, currentPage ? options.screen?.path : undefined) || practiceDefinitions(question) || staffDirections(question);
     if (reading) return finish(question, reading, started, [], family);
   }
   const help = implicit ? localGuidance(lookup) : { guidance: "", local: false };
