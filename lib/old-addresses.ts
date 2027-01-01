@@ -39,6 +39,8 @@ export function oneDsdConsolidation(unit: UnitId): Redirect[] {
   const home = hubs(unit);
   const styles = ORIGINAL_STYLES.filter(slug => leadershipStyles.some(style => style.slug === slug));
   return [
+    // The former One DSD front page. Both sites still handed it out, One DHS under the wrong name.
+    { source: "/home", destination: "/", permanent: false },
     ...withChildren("/leading", "/learn/leadership"),
     // Each style the original described opens its page in the styles guide; the module's other pages open the guide.
     { source: `/learn/leadership-styles/:style(${styles.join("|")})`, destination: "/learn/leadership/styles/:style", permanent: false },

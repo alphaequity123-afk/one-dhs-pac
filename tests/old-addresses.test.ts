@@ -64,6 +64,7 @@ function opensA2027Page(destination: string) {
 
 // Step 5: every address under these prefixes that the original answered on One DHS on 2026-12-21.
 const STEP_5: Record<string, { dsd: string; dhs: string }> = {
+  "/home": { dsd: "/", dhs: "/" },
   "/leading": { dsd: "/learn/leadership", dhs: "/learn/leadership" },
   "/leading/community-coverage": { dsd: "/learn/leadership", dhs: "/learn/leadership" },
   "/leading/how-this-works": { dsd: "/learn/leadership", dhs: "/learn/leadership" },
