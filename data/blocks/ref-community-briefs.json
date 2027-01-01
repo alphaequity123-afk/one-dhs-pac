@@ -34,27 +34,6 @@
    ]
   },
   {
-   "id": "community-alaska-native",
-   "kind": "reference",
-   "title": "Alaska Native people in Minnesota",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 2,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    }
-   ]
-  },
-  {
    "id": "community-american",
    "kind": "reference",
    "title": "American culture",
@@ -77,69 +56,6 @@
      "to": "cultural-intelligence-american",
      "kind": "supports",
      "note": "Community context for the related learning resource: American culture. Individual experiences and preferences remain distinct."
-    }
-   ]
-  },
-  {
-   "id": "community-amharic",
-   "kind": "reference",
-   "title": "Amharic-speaking Minnesota",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 4,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    }
-   ]
-  },
-  {
-   "id": "community-arabic-speaking",
-   "kind": "reference",
-   "title": "Arabic-speaking Minnesotans",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 5,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    }
-   ]
-  },
-  {
-   "id": "community-bosnian",
-   "kind": "reference",
-   "title": "Bosnian Minnesota",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 6,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
     }
    ]
   },
@@ -254,32 +170,6 @@
    ]
   },
   {
-   "id": "community-deaf-deafblind-hard-of-hearing",
-   "kind": "reference",
-   "title": "Deaf, DeafBlind, and hard of hearing Minnesotans",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 12,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    },
-    {
-     "to": "dc-s18-deaf-deafblind-and-hard-of-hearing-communities",
-     "kind": "supports",
-     "note": "Community context for the related learning resource: Deaf, DeafBlind, and hard of hearing communities. Individual experiences and preferences remain distinct."
-    }
-   ]
-  },
-  {
    "id": "community-ecuadorian",
    "kind": "reference",
    "title": "Ecuadorian Minnesota",
@@ -327,32 +217,6 @@
    ]
   },
   {
-   "id": "community-european-american",
-   "kind": "reference",
-   "title": "European American Minnesota",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 15,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    },
-    {
-     "to": "dc-i68-whiteness-and-european-american-cultures",
-     "kind": "supports",
-     "note": "Community context for the related learning resource: European American cultures and the mainstream default. Individual experiences and preferences remain distinct."
-    }
-   ]
-  },
-  {
    "id": "community-filipino",
    "kind": "reference",
    "title": "Filipino Minnesota",
@@ -363,27 +227,6 @@
    "priority": "reference",
    "alignment": "reference",
    "sequence": 16,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    }
-   ]
-  },
-  {
-   "id": "community-french",
-   "kind": "reference",
-   "title": "French-speaking Minnesota",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 17,
    "all_job_families": true,
    "job_families": [],
    "links": [
@@ -688,27 +531,6 @@
    ]
   },
   {
-   "id": "community-native-american",
-   "kind": "reference",
-   "title": "Native American Minnesotans",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 31,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    }
-   ]
-  },
-  {
    "id": "community-nigerian",
    "kind": "reference",
    "title": "Nigerian Minnesota",
@@ -803,32 +625,6 @@
    ]
   },
   {
-   "id": "community-russian-speaking",
-   "kind": "reference",
-   "title": "Russian-speaking Minnesotans",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 36,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    },
-    {
-     "to": "dc-s39-working-respectfully-with-vietnamese-russian-and",
-     "kind": "supports",
-     "note": "Community context for the related learning resource: Working respectfully with Vietnamese, Russian, and Ukrainian-speaking communities. Individual experiences and preferences remain distinct."
-    }
-   ]
-  },
-  {
    "id": "community-salvadoran",
    "kind": "reference",
    "title": "Salvadoran Minnesota",
@@ -886,27 +682,6 @@
    "priority": "reference",
    "alignment": "reference",
    "sequence": 39,
-   "all_job_families": true,
-   "job_families": [],
-   "links": [
-    {
-     "to": "gc-using-community-briefs",
-     "kind": "related",
-     "note": "Guidance for using community briefs as a starting point for learning and inquiry, with individual preferences and appropriate Tribal processes kept distinct."
-    }
-   ]
-  },
-  {
-   "id": "community-tribal-nations",
-   "kind": "reference",
-   "title": "Tribal Nations of Minnesota",
-   "level": "reference",
-   "topic": "minnesota-communities",
-   "competency": "leading-outside",
-   "skill": "engagement; inclusion",
-   "priority": "reference",
-   "alignment": "reference",
-   "sequence": 40,
    "all_job_families": true,
    "job_families": [],
    "links": [

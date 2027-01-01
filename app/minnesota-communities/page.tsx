@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentUnit } from "@/lib/unit";
-import { FEATURED_COMMUNITY_IDS, NATIVE_DEFERENCE_COMMUNITY_IDS, publishedCommunities, type CommunityEntry } from "@/lib/communities/briefs";
+import { FEATURED_COMMUNITY_IDS, publishedCommunities, type CommunityEntry } from "@/lib/communities/briefs";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Minnesota Communities" };
@@ -20,11 +20,12 @@ export default async function CommunitiesPage({ searchParams }: { searchParams: 
   const more = matching.filter(entry => !FEATURED_COMMUNITY_IDS.includes(entry.id));
   const list = (items: CommunityEntry[]) => <ul className="list">{items.map(entry => <li key={entry.id}>
     <Link href={`/minnesota-communities/${entry.id}`}>{entry.title}</Link>
-    {NATIVE_DEFERENCE_COMMUNITY_IDS.includes(entry.id) ? <span className="meta"> (we defer to the Office of Indian Affairs and the Department of Human Services offices that handle Tribal relations and consultation)</span> : null}
   </li>)}</ul>;
   return <div className="shell">
     <p className="eyebrow">People, place, and perspective</p>
     <h1>Minnesota Communities</h1>
+    <p><Link href="/access-and-support#language">Find language assistance</Link> · <Link href="/access-and-support#equal">Equal Opportunity and Access</Link></p>
+    <p className="note">For guidance about Tribal Nations, contact the Office of Indian Policy or the ADSA Tribal Collective.</p>
     <p className="reading">Minnesota’s communities carry long histories, real contributions and everyday experiences that shape how people meet public services. These briefs offer that context so you can ask better questions and plan for access, never to describe any one person.</p>
     <p className="notice"><strong>Privacy:</strong> These briefs can help you prepare for work with Minnesota communities, but they do not describe any one person. Please leave case details and personal identifiers out of your notes.</p>
     <form method="get" role="search" className="learning-search">

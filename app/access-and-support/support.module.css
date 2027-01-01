@@ -1,0 +1,18 @@
+.support{max-width:56rem;margin-inline:auto;padding-bottom:3rem;color:#183849;overflow-wrap:anywhere}
+.support h1{max-width:24ch;line-height:1.12;font-size:clamp(2rem,4vw,3rem)}
+.support h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;margin:0 0 .75rem}
+.support h3{font-size:1.19rem;line-height:1.32;margin:1.45rem 0 .45rem}
+.support p,.support li{line-height:1.6;max-width:74ch;margin:.6rem 0}
+.support section{margin-block:1.75rem 2.25rem;border-top:1px solid #b9cfd8;padding-top:1.55rem;scroll-margin-top:7rem}
+.support .lead{font-size:1.16rem;line-height:1.5}
+.support .note{font-size:.96rem;color:#425e6a}
+.support .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem 1.2rem;margin:1.1rem 0;padding:.6rem 1rem;background:#edf6fa;border-radius:.8rem}
+.support .links a{display:block;padding:.62rem .2rem;line-height:1.4;font-weight:650}
+.support .contact{background:#f2f7f5;border-left:4px solid #257576;padding:.85rem 1.2rem;margin:1rem 0;border-radius:0 .45rem .45rem 0}
+.support .contact h3{margin-top:0}
+.support a{color:#03578c;text-underline-offset:.2em;text-decoration:underline}
+.support a:focus-visible,.support summary:focus-visible{outline:3px solid #934700;outline-offset:3px}
+.support details{border-block:1px solid #cae0ea;margin:1.25rem 0;padding:.3rem .15rem}
+.support summary{font-weight:650;cursor:pointer;padding:.65rem 0;color:#104567}
+.support footer{background:transparent;color:inherit;padding:.25rem 0}
+@media(max-width:39rem){.support .links{grid-template-columns:1fr}.support .links a{padding:.72rem 0}.support .contact{padding:.85rem}}

@@ -12,6 +12,7 @@
  * file records the SHA-256 of that reading; the page compares it with the published text, so a lesson an
  * owner has edited, or one whose reviewed wording differs from its pack, keeps the reading view.
  */
+import { currentPlanText } from "./plan-references.ts";
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
@@ -66,18 +67,21 @@ export function fidelityProblem(lesson: { summary: string; blocks: RiseBlock[] }
   return null;
 }
 
+const publishedPlanSource = {"title":"Minnesota Olmstead Plan · Approved December 2026","href":"https://mn.gov/olmstead/assets/Minnesota-Olmstead-Plan_tcm1143-778063.pdf","note":"The lesson refers to the September draft. This link opens the plan the Subcabinet approved on December 11, 2026."};
 export function buildRiseCourse(course: SnapshotCourse, rows: Map<string, ImportedRow>, format: CourseFormat): RiseCourseFile {
   const parent = rows.get(course.href);
-  const sources = course.sources.map(source => ({ title: ownerWording(source.title), href: source.href, note: ownerWording(source.note) }));
+  const hasPlan=course.sources.some(s=>s.href.includes("768001"));
+  const revise=(text:string)=>hasPlan?currentPlanText(ownerWording(text)):ownerWording(text);
+  const sources = course.sources.map(source => ({ title: revise(source.title), href: revise(source.href), note: revise(source.note) }));
   return {
-    schemaVersion: 1, courseId: course.courseId, slug: parent?.status === "published" ? parent.slug : null, title: parent?.title ?? course.title, format, sources,
+    schemaVersion: 1, courseId: course.courseId, slug: parent?.status === "published" ? parent.slug : null, title: parent?.title ?? course.title, format, sources: sources.map(s => s.href.split("#")[0] === "https://mn.gov/olmstead/assets/Minnesota%20Olmstead%20Plan%20-%20September%202026_tcm1143-768001.pdf" ? publishedPlanSource : s),
     lessons: course.lessons.map(lesson => {
       const row = rows.get(lesson.href);
-      const worded = lesson.blocks.map(block => mapBlockStrings(block, ownerWording));
+      const worded = lesson.blocks.map(block => mapBlockStrings(block, revise));
       const blocks = format === "reading" ? withoutGates(worded) : worded;
       const base = { id: lesson.id, slug: row?.slug ?? null, title: row?.title ?? lesson.title, summary: row?.summary ?? "", minutes: lesson.minutes };
       if (!row || row.status !== "published") return { ...base, slug: null, bodySha256: null, reason: "not published in this catalog", blocks: [] };
-      const problem = fidelityProblem({ summary: ownerWording(lesson.summary), blocks: worded }, sources, row.body, lesson.legacyId);
+      const problem = fidelityProblem({ summary: revise(lesson.summary), blocks: worded }, sources, row.body, lesson.legacyId);
       return problem ? { ...base, bodySha256: null, reason: problem, blocks: [] } : { ...base, bodySha256: sha(row.body), blocks };
     }),
   };

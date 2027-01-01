@@ -20,6 +20,17 @@ export const recordings = [
     type: "video/mp4",
     size: 36480670,
   },
+  {"id": "local-55c9117f6f3be9","path": "/learning/african-american/media/0cfa4883eb0e6b51ee7d.mp3","type": "audio/mpeg","size": 50054289},
+  {"id": "local-2ccf2e04c6a084","path": "/learning/african-american/media/community-full-20c2dc1d15.mp3","type": "audio/mpeg","size": 34971529},
+  {"id": "local-6434f7377fff57","path": "/learning/minnesota/media/1a2347a4c48c5ee56446.mp3","type": "audio/mpeg","size": 48816110},
+  {"id": "local-0f819418941888","path": "/learning/minnesota/media/38b30518a57198ce0884.mp3","type": "audio/mpeg","size": 58579322},
+  {"id": "local-2c76acb7b917c1","path": "/learning/minnesota/media/79ba5518f5f20d9b6117.mp3","type": "audio/mpeg","size": 40782085},
+  {"id": "local-9b385bfac4b403","path": "/learning/practice-minnesota/index.html","type": "text/html; charset=utf-8","size": 99407425},
+  {"id": "local-d67ff1b6ee5646","path": "/learning/racism-and-anti-racism/Audio/Explore.mp3","type": "audio/mpeg","size": 33836013},
+  {"id": "local-92040c31547937","path": "/learning/racism-and-anti-racism/Audio/Racism-and-Anti-Racism.mp3","type": "audio/mpeg","size": 32327469},
+  {"id": "local-4cf8eb25f0b001","path": "/learning/racism-and-anti-racism-outcomes/Audio/Explore.mp3","type": "audio/mpeg","size": 33836013},
+  {"id": "local-bf81f61beff7b0","path": "/learning/somali/media/1d93c914b2b5f352a4a8.mp3","type": "audio/mpeg","size": 35033709},
+  {"id": "local-87925e5ee8a3f1","path": "/learning/somali/media/d866df7cce8aa2ec8fc6.mp3","type": "audio/mpeg","size": 35033709},
 ] as const;
 export const chunkSize = 8 * 1024 * 1024;
 

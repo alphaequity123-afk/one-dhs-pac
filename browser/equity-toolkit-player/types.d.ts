@@ -60,7 +60,7 @@ interface Topic {
 /** The longer African American brief ("Explore the brief"). */
 interface Pilot { topics: Topic[]; sources: [string, string, string][]; guide: [string, string, string][]; example: string }
 
-interface Introduction { seconds: number; transcript: string[] }
+interface Introduction { title: string; seconds: number; transcript: string[]; audio: string }
 
 interface Window {
   COURSE: Course;

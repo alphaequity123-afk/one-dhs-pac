@@ -44,11 +44,11 @@ export const IN_THE_MOMENT: Record<string, InTheMoment> = {
     tryThisWeek: "This week, I'll name one decision I usually make alone, and ask the team how they would approach it.",
   },
   "transactional": {
-    situation: "Your unit is measured on how many assessments are completed each month. One colleague's numbers are lower, and you learn why: she spends extra time arranging interpreters and accessible formats so people can take part fully.",
+    situation: "Your unit is measured on how many assessments are completed each month. One colleague's numbers are lower, and you learn why: they spend extra time arranging interpreters and accessible formats so people can take part fully.",
     question: "What do you do?",
     responses: [
-      { id: "speed-up", text: "Remind her of the target, and ask her to speed up.", fit: "risky", feedback: "The number improves, but the care that makes assessments fair is lost. The team learns that access work doesn't count.", staff: "The care in the job goes unseen and unrewarded.", service: "People who need interpreters or accessible formats are rushed or left out." },
-      { id: "excuse", text: "Quietly excuse her from the target this month.", fit: "partial", feedback: "It's kind, but it treats access work as an exception rather than part of the job, and the measure that hid it stays the same.", staff: "She's protected, while everyone else still feels the pressure.", service: "Her cases benefit; nothing changes for anyone else." },
+      { id: "speed-up", text: "Remind them of the target, and ask them to speed up.", fit: "risky", feedback: "The number improves, but the care that makes assessments fair is lost. The team learns that access work doesn't count.", staff: "The care in the job goes unseen and unrewarded.", service: "People who need interpreters or accessible formats are rushed or left out." },
+      { id: "excuse", text: "Quietly excuse them from the target this month.", fit: "partial", feedback: "It's kind, but it treats access work as an exception rather than part of the job, and the measure that hid it stays the same.", staff: "They’re protected, while everyone else still feels the pressure.", service: "Their cases benefit; nothing changes for anyone else." },
       { id: "measure", text: "Recognize the access work openly, and propose adding it to how the unit measures quality, alongside the count.", fit: "strong", feedback: "Clear expectations stay, but now they reward the work that makes assessments fair.", staff: "Care becomes visible and valued across the team.", service: "Access becomes the standard, not one person's extra effort." },
     ],
     reflection: "What important work on your team doesn't show up in any measure?",
@@ -143,23 +143,23 @@ export const IN_THE_MOMENT: Record<string, InTheMoment> = {
     tryThisWeek: "This week, I'll hand one real decision to someone I don't usually delegate to, with clear support.",
   },
   "shared": {
-    situation: "Several colleagues have stepped up to lead parts of an accessibility project, on top of their regular work. One tells you she's stretched thin, and her leadership work isn't in anyone's job description.",
+    situation: "Several colleagues have stepped up to lead parts of an accessibility project, on top of their regular work. One tells you they’re stretched thin, and their leadership work isn't in anyone's job description.",
     question: "What do you do?",
     responses: [
-      { id: "thank", text: "Thank her warmly, and encourage her to keep going.", fit: "risky", feedback: "Appreciation without relief turns shared leadership into hidden extra work, often for the same people.", staff: "Burnout builds among the most willing.", service: "The project stalls when people run out of energy." },
+      { id: "thank", text: "Thank them warmly, and encourage them to keep going.", fit: "risky", feedback: "Appreciation without relief turns shared leadership into hidden extra work, often for the same people.", staff: "Burnout builds among the most willing.", service: "The project stalls when people run out of energy." },
       { id: "visible", text: "Make the leadership work visible: recognize it, adjust workloads, and write it into roles and reviews.", fit: "strong", feedback: "Shared leadership lasts when the work is seen and resourced.", staff: "People feel valued, and the load becomes sustainable.", service: "The project keeps moving." },
-      { id: "reassign", text: "Reassign her project tasks to someone else.", fit: "partial", feedback: "It relieves her, but it takes away her leadership instead of supporting it.", staff: "She loses an opportunity she valued.", service: "Continuity is lost partway through." },
+      { id: "reassign", text: "Reassign their project tasks to someone else.", fit: "partial", feedback: "It relieves them, but it takes away their leadership instead of supporting it.", staff: "They lose an opportunity they valued.", service: "Continuity is lost partway through." },
     ],
     reflection: "What leadership work happens on your team that no one officially owns?",
     tryThisWeek: "This week, I'll name one person's unofficial leadership, and talk with them about how to recognize it.",
   },
   "servant": {
-    situation: "A colleague tells you the new case-notes system is hard to use with a screen reader. You've already helped her find workarounds several times.",
+    situation: "A colleague tells you the new case-notes system is hard to use with a screen reader. You've already helped them find workarounds several times.",
     question: "What do you do?",
     responses: [
-      { id: "workaround", text: "Keep helping her with workarounds, as you always have.", fit: "partial", feedback: "It's caring, but the barrier stays, for her and for anyone else who uses assistive technology.", staff: "She feels supported, but the problem isn't solved.", service: "The barrier remains for everyone who meets it." },
-      { id: "ask-others", text: "Suggest she ask colleagues for help when she's stuck.", fit: "risky", feedback: "It shifts the burden to her and her colleagues, and leaves the system as it is.", staff: "She carries the extra effort.", service: "Nothing changes." },
-      { id: "fix", text: "With her agreement, raise it as an accessibility issue and push for a fix, while supporting her in the meantime.", fit: "strong", feedback: "Removing barriers means fixing systems, not only helping individuals.", staff: "She's supported now, and the problem gets solved.", service: "The system becomes usable for everyone." },
+      { id: "workaround", text: "Keep helping them with workarounds, as you always have.", fit: "partial", feedback: "It's caring, but the barrier stays, for them and for anyone else who uses assistive technology.", staff: "They feel supported, but the problem isn't solved.", service: "The barrier remains for everyone who meets it." },
+      { id: "ask-others", text: "Suggest they ask colleagues for help when they’re stuck.", fit: "risky", feedback: "It shifts the burden to them and their colleagues, and leaves the system as it is.", staff: "They carry the extra effort.", service: "Nothing changes." },
+      { id: "fix", text: "With their agreement, raise it as an accessibility issue and push for a fix, while supporting them in the meantime.", fit: "strong", feedback: "Removing barriers means fixing systems, not only helping individuals.", staff: "They’re supported now, and the problem gets solved.", service: "The system becomes usable for everyone." },
     ],
     reflection: "Which barriers are you helping people work around that you could help remove?",
     tryThisWeek: "This week, I'll take one recurring workaround, and raise it as a problem to fix.",
@@ -168,9 +168,9 @@ export const IN_THE_MOMENT: Record<string, InTheMoment> = {
     situation: "Your rule is that everyone presents a case summary at the weekly meeting. A colleague who is Deaf has said the fast pace of spoken discussion makes it hard to take part, even with an interpreter.",
     question: "What do you do?",
     responses: [
-      { id: "same", text: "Keep the rule the same for everyone, because that's what fairness means.", fit: "risky", feedback: "Treating everyone the same can mean treating people unfairly. An equal rule can carry an unequal cost.", staff: "Your colleague is excluded from full participation.", service: "The team loses her insight on cases." },
-      { id: "excuse", text: "Excuse her from presenting.", fit: "partial", feedback: "It removes the barrier by removing her voice.", staff: "She's sidelined from an important part of the work.", service: "Her insight is lost." },
-      { id: "format", text: "Keep the same expectation, and change the format: written summaries shared beforehand, a slower pace, and turn-taking agreed with her and the interpreter.", fit: "strong", feedback: "The same values, applied fairly: everyone contributes, and the format makes that possible.", staff: "Everyone takes part fully.", service: "Decisions draw on the whole team's knowledge." },
+      { id: "same", text: "Keep the rule the same for everyone, because that's what fairness means.", fit: "risky", feedback: "Treating everyone the same can mean treating people unfairly. An equal rule can carry an unequal cost.", staff: "Your colleague is excluded from full participation.", service: "The team loses their insight on cases." },
+      { id: "excuse", text: "Excuse them from presenting.", fit: "partial", feedback: "It removes the barrier by removing their voice.", staff: "They’re sidelined from an important part of the work.", service: "Their insight is lost." },
+      { id: "format", text: "Keep the same expectation, and change the format: written summaries shared beforehand, a slower pace, and turn-taking agreed with them and the interpreter.", fit: "strong", feedback: "The same values, applied fairly: everyone contributes, and the format makes that possible.", staff: "Everyone takes part fully.", service: "Decisions draw on the whole team's knowledge." },
     ],
     reflection: "Where does applying the same rule to everyone create unequal results?",
     tryThisWeek: "This week, I'll look at one team routine, and ask who it is hardest for.",
@@ -239,7 +239,7 @@ const DHS_CHANGES: Record<string, MomentChange> = {
     situation: "In a team meeting, a newer colleague questions your plan to change how eligibility reviews are scheduled. They point out it could slow responses for people who rely on interpreters. The room goes quiet, and your own manager is listening.",
   },
   transactional: {
-    situation: "Your unit is measured on how many applications are processed each month. One colleague's numbers are lower, and you learn why: she spends extra time arranging interpreters and accessible formats so people can complete the process fully.",
+    situation: "Your unit is measured on how many applications are processed each month. One colleague's numbers are lower, and you learn why: they spend extra time arranging interpreters and accessible formats so people can complete the process fully.",
   },
   transformational: {
     situation: "Your team has taken up a new trauma-informed approach to working with the public with real enthusiasm. Now another big change is coming, and two of your most committed people seem exhausted.",

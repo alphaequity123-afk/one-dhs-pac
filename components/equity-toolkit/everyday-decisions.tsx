@@ -1,4 +1,5 @@
 'use client';
+import { equityMeanings } from "@/lib/learning/lesson-meanings";
 import { useWorkspaceStorage, type WorkspaceStorage } from "@/components/use-workspace-storage";
 import Link from "next/link";
 
@@ -71,13 +72,14 @@ function CurriculumPage({ lessonId, downloads, storage }: { lessonId?: string; d
 
   return <div className="equity-decisions-study">
     <nav aria-label="Equity learning">
-      <Link prefetch={false} href="/learn/equity-toolkit">Equity Analysis Toolkit</Link>
+      <Link prefetch={false} href="/learn/equity-toolkit/resources">Equity Analysis Toolkit</Link>
       {lesson && <a href={base}>Learning overview</a>}
     </nav>
     <header>
       <p className="equity-decisions-eyebrow">SELF-DIRECTED LEARNING</p>
       <h1>{lesson ? lesson.title : curriculum.title}</h1>
-      <p className="equity-decisions-lede">{lesson ? lesson.deliverable : 'Follow one decision from the first question through a practical next step and a plan to learn what happened.'}</p>
+      {lesson && <p className="equity-decisions-lede">{equityMeanings[lesson.id]}</p>}
+      <p>{lesson ? lesson.deliverable : 'Follow one decision from the first question through a practical next step and a plan to learn what happened.'}</p>
     </header>
     {!lesson ? <>
       <section aria-labelledby="start">

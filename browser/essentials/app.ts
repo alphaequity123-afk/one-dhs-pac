@@ -350,9 +350,12 @@
       location.replace(location.pathname + "?full=1" + location.hash);
       return;
     }
-    if (section?.matches(".practice-list > details")) {
-      (section as HTMLDetailsElement).open = true;
-      section.scrollIntoView();
+    const situation = section?.closest<HTMLDetailsElement>(".practice-list > details, details#roles");
+    if (situation && section) {
+      const group = situation.closest<HTMLDetailsElement>("details#other-work-areas");
+      if (group) group.open = true;
+      situation.open = true;
+      situation.scrollIntoView();
     }
   }
   window.addEventListener("hashchange", reveal);

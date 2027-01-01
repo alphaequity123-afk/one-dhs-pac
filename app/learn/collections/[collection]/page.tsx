@@ -1,3 +1,4 @@
+import { focusedCollection, reviewedCollection } from "@/lib/reference-pages/focused";
 import { notFound } from "next/navigation";
 import { ReferencePage } from "@/components/reference/reference-page";
 import { referenceMetadata, type ReferenceDoc } from "@/lib/reference-pages/types";
@@ -36,5 +37,5 @@ export default async function Page({ params }: { params: Promise<{ collection: s
   const id = (await params).collection;
   const doc = Object.hasOwn(PAGES, id) ? PAGES[id] : undefined;
   if (!doc) notFound();
-  return <ReferencePage doc={doc} path={`/learn/collections/${id}`} />;
+  return <ReferencePage doc={reviewedCollection(focusedCollection(doc,id))} path={`/learn/collections/${id}`} />;
 }

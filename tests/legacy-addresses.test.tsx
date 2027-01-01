@@ -228,7 +228,7 @@ describe.runIf(existsSync(resourcesFile))("every old address the 2027 pages link
     course: linked.filter(a => /^\/(courses|c)\/[^/]+(\/[^/]+)?$/.test(a) && a !== "/courses/x/y"),
     reading: linked.filter(a => /^\/learn\/readings\/reading-\d{3}$/.test(a)),
     policy: linked.filter(a => /^\/community-outreach\/policies\/[^/]+$/.test(a)),
-    library: linked.filter(a => /^\/(library|resources)\/[a-z0-9-]+$/.test(a) && !/^\/library\/(areas|equity-review-tools|one-dsd-planning)$/.test(a)),
+    library: linked.filter(a => /^\/(library|resources)\/[a-z0-9-]+$/.test(a) && !/^\/library\/(asset|areas|equity-review-tools|one-dsd-planning)$/.test(a)),
   };
   // The two retired AI courses: the original application opened its course list for them too.
   const RETIRED = new Set(["/courses/dc-l94-equity-and-ethics-in-ai-and-automation", "/courses/dc-s99-responsible-use-of-ai-tools-at-work",

@@ -1,3 +1,4 @@
+import { toolkitGuide, toolkitSlug } from "@/lib/equity-toolkit/decision-guide";
 import type { NextRequest } from "next/server";
 import { databaseConfigured } from "@/lib/db";
 import { getPublishedResource, publishedChildren, publishedChildrenWithText } from "@/lib/kb/resources";
@@ -65,7 +66,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const children = resource.kind.startsWith("community") ? await publishedChildrenWithText(resource.id) : await publishedChildren(resource.id);
   const fromProgram = resource.kind === "community_brief" ? await communityBriefFromProgram(resource.legacy_href, pageUrl) : null;
   // The brief as the community page lays it out, then this page's own parts (businesses, places, sources) in full.
-  const document = fromProgram ? { ...fromProgram, sections: [...fromProgram.sections, ...childSections(children)] } : resourceDocument(resource, children, findAddedCourse(resource.slug), pageUrl);
+  const document = resource.slug === toolkitSlug ? toolkitGuide(origin, request.nextUrl.searchParams.get("example")) : fromProgram ? { ...fromProgram, sections: [...fromProgram.sections, ...childSections(children)] } : resourceDocument(resource, children, findAddedCourse(resource.slug), pageUrl);
 
   const { renderHtml, renderText } = await import("@/lib/downloads/exporters/text");
   if (!isDownloadFormat(format)) return attachment(format === "txt" ? renderText(document) : renderHtml(document), format, document.title);

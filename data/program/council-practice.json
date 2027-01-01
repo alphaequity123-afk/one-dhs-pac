@@ -1,0 +1,513 @@
+[
+ {
+  "id": "mcd-21",
+  "task": "housing",
+  "href": "/program/model?decision=choice#decision-use",
+  "tool": "Choice and community living",
+  "title": "An address is only the beginning",
+  "programs": [
+   "housing-access-services",
+   "informed-choice",
+   "hcbs-settings"
+  ],
+  "track": "Housing and mobility",
+  "guides": [
+   "community-living"
+  ]
+ },
+ {
+  "id": "mcd-224",
+  "task": "housing",
+  "href": "/access-and-support",
+  "tool": "Access and support",
+  "title": "What needs to change at home?",
+  "programs": [
+   "housing-access-services",
+   "civil-rights-ada"
+  ],
+  "track": "Housing and mobility",
+  "guides": [
+   "rights"
+  ]
+ },
+ {
+  "id": "mcd-225",
+  "task": "housing",
+  "href": "/work/equity-data?source=mnchoices-assessment-tracking-and-review#stage",
+  "tool": "From request to delivery",
+  "title": "From a housing list to a move",
+  "programs": [
+   "relocation-service-coordination",
+   "housing-access-services"
+  ],
+  "track": "Housing and mobility",
+  "guides": [
+   "community-living"
+  ]
+ },
+ {
+  "id": "mcd-226",
+  "task": "start",
+  "href": "/work/equity-data?source=mnchoices-assessment-tracking-and-review#stage",
+  "tool": "From request to delivery",
+  "title": "When the elevator stops",
+  "programs": [
+   "housing-support",
+   "home-care",
+   "hcbs-settings"
+  ],
+  "track": "Housing and mobility",
+  "guides": [
+   "community-living"
+  ]
+ },
+ {
+  "id": "mcd-253",
+  "task": "choice",
+  "href": "/work/equity-data?source=employment-first-data-dashboards#explore",
+  "tool": "Employment First",
+  "title": "The return trip matters",
+  "programs": [
+   "employment-services",
+   "disability-hub-mn"
+  ],
+  "track": "Housing and mobility",
+  "guides": [
+   "employment-first"
+  ]
+ },
+ {
+  "id": "mcd-28",
+  "task": "communication",
+  "href": "/access-and-support",
+  "tool": "Access and support",
+  "title": "A clear doorway and a blocked curb",
+  "programs": [
+   "county-tribal-relations",
+   "civil-rights-ada"
+  ],
+  "track": "Housing and mobility",
+  "guides": [
+   "service-design"
+  ]
+ },
+ {
+  "id": "mcd-23",
+  "task": "communication",
+  "href": "/access-and-support",
+  "tool": "Access and support",
+  "title": "Arrival is part of the appointment",
+  "programs": [
+   "medical-assistance",
+   "public-communications",
+   "civil-rights-ada"
+  ],
+  "track": "Housing and mobility",
+  "guides": [
+   "rights"
+  ]
+ },
+ {
+  "id": "mcd-20",
+  "task": "contract",
+  "href": "/learn/equity-toolkit",
+  "tool": "Equity Analysis Toolkit",
+  "title": "An accessible venue before the contract",
+  "programs": [
+   "contracts-grants-procurement",
+   "civil-rights-ada"
+  ],
+  "track": "Housing and mobility",
+  "guides": [
+   "outreach",
+   "funding"
+  ]
+ },
+ {
+  "id": "mcd-274",
+  "task": "retain",
+  "href": "/learn/leadership?full=1#find-a-style",
+  "tool": "Leadership development",
+  "title": "When the interview changes course",
+  "programs": [
+   "recruitment-retention",
+   "civil-rights-ada"
+  ],
+  "track": "Employment and workplace",
+  "guides": [
+   "connect-700",
+   "accessible-hiring"
+  ]
+ },
+ {
+  "id": "mcd-249",
+  "task": "retain",
+  "href": "/access-and-support",
+  "tool": "Access and support",
+  "title": "The first accommodation conversation",
+  "programs": [
+   "civil-rights-ada",
+   "recruitment-retention"
+  ],
+  "track": "Employment and workplace",
+  "guides": [
+   "accessible-hiring",
+   "leadership"
+  ]
+ },
+ {
+  "id": "mcd-250",
+  "task": "funding",
+  "href": "/work/equity-data?source=employment-first-data-dashboards#explore",
+  "tool": "Employment First",
+  "title": "Who can pay for a workplace change?",
+  "programs": [
+   "employment-services",
+   "workforce-development"
+  ],
+  "track": "Employment and workplace",
+  "guides": [
+   "funding"
+  ]
+ },
+ {
+  "id": "mcd-251",
+  "task": "retain",
+  "href": "/learn/leadership?full=1#find-a-style",
+  "tool": "Leadership development",
+  "title": "Testing a job assumption",
+  "programs": [
+   "recruitment-retention",
+   "workforce-development"
+  ],
+  "track": "Employment and workplace",
+  "guides": [
+   "connect-700",
+   "leadership"
+  ]
+ },
+ {
+  "id": "mcd-homecare",
+  "task": "start",
+  "href": "/work/equity-data?source=mnchoices-assessment-tracking-and-review#stage",
+  "tool": "From request to delivery",
+  "title": "Approved hours, uncovered shifts",
+  "programs": [
+   "direct-care-workforce",
+   "home-care",
+   "cfss"
+  ],
+  "track": "Employment and workplace",
+  "guides": [
+   "employment-first",
+   "data"
+  ]
+ },
+ {
+  "id": "mcd-ma-epd",
+  "task": "choice",
+  "href": "/work/equity-data?source=employment-first-data-dashboards#explore",
+  "tool": "Employment First",
+  "title": "A raise and a benefits question",
+  "programs": [
+   "ma-epd",
+   "db101",
+   "employment-services"
+  ],
+  "track": "Employment and workplace",
+  "guides": [
+   "employment-first"
+  ]
+ },
+ {
+  "id": "mcd-retention",
+  "task": "retain",
+  "href": "/learn/leadership?full=1#find-a-style",
+  "tool": "Leadership development",
+  "title": "What happens after hire?",
+  "programs": [
+   "recruitment-retention",
+   "workforce-development",
+   "strategy-performance"
+  ],
+  "track": "Employment and workplace",
+  "guides": [
+   "leadership",
+   "data"
+  ]
+ },
+ {
+  "id": "mcd-247",
+  "task": "choice",
+  "href": "/work/equity-data?source=employment-first-data-dashboards#explore",
+  "tool": "Employment First",
+  "title": "A job goal belongs in the support plan",
+  "programs": [
+   "employment-services",
+   "day-services",
+   "informed-choice"
+  ],
+  "track": "Employment and workplace",
+  "guides": [
+   "employment-first"
+  ]
+ },
+ {
+  "id": "mcd-270",
+  "task": "communication",
+  "href": "/learn/clas",
+  "tool": "CLAS standards",
+  "title": "When a meeting looks accessible",
+  "programs": [
+   "deaf-hard-of-hearing-services",
+   "clas",
+   "public-communications"
+  ],
+  "track": "Communication and community",
+  "guides": [
+   "orientation",
+   "communication"
+  ]
+ },
+ {
+  "id": "mcd-278",
+  "task": "choice",
+  "href": "/program/model?decision=choice#decision-use",
+  "tool": "Choice and community living",
+  "title": "DeafBlind community and belonging",
+  "programs": [
+   "deaf-hard-of-hearing-services",
+   "person-centered-practices",
+   "informed-choice"
+  ],
+  "track": "Communication and community",
+  "guides": [
+   "person-centered",
+   "intercultural"
+  ]
+ },
+ {
+  "id": "mcd-286",
+  "task": "engage",
+  "href": "/learn/clas",
+  "tool": "CLAS standards",
+  "title": "Before offering help",
+  "programs": [
+   "community-relations-ceclc",
+   "deaf-hard-of-hearing-services"
+  ],
+  "track": "Communication and community",
+  "guides": [
+   "intercultural",
+   "communication"
+  ]
+ },
+ {
+  "id": "mcd-289",
+  "task": "choice",
+  "href": "/program/model?decision=choice#decision-use",
+  "tool": "Choice and community living",
+  "title": "Whose expertise shapes the plan?",
+  "programs": [
+   "person-centered-practices",
+   "informed-choice",
+   "waiver-case-management"
+  ],
+  "track": "Communication and community",
+  "guides": [
+   "person-centered"
+  ]
+ },
+ {
+  "id": "mcd-293",
+  "task": "engage",
+  "href": "/learn/equity-toolkit",
+  "tool": "Equity Analysis Toolkit",
+  "title": "Whose experience did the committee miss?",
+  "programs": [
+   "community-relations-ceclc",
+   "equity-policy-toolkit"
+  ],
+  "track": "Communication and community",
+  "guides": [
+   "intercultural",
+   "outreach",
+   "data"
+  ]
+ },
+ {
+  "id": "mcd-27",
+  "task": "communication",
+  "href": "/access-and-support",
+  "tool": "Access and support",
+  "title": "A service animal at a public meeting",
+  "programs": [
+   "civil-rights-ada",
+   "public-communications"
+  ],
+  "track": "Communication and community",
+  "guides": [
+   "rights"
+  ]
+ },
+ {
+  "id": "mcd-31",
+  "task": "choice",
+  "href": "/program/model?decision=choice#decision-use",
+  "tool": "Choice and community living",
+  "title": "Participation without pressure",
+  "programs": [
+   "informed-choice",
+   "hcbs-settings",
+   "person-centered-practices"
+  ],
+  "track": "Communication and community",
+  "guides": [
+   "community-living"
+  ]
+ },
+ {
+  "id": "mcd-234",
+  "task": "crisis",
+  "href": "/learn/clas",
+  "tool": "CLAS standards",
+  "title": "An alert people can receive",
+  "programs": [
+   "deaf-hard-of-hearing-services",
+   "public-communications",
+   "home-care"
+  ],
+  "track": "Continuity and safety",
+  "guides": [
+   "communication"
+  ]
+ },
+ {
+  "id": "mcd-229",
+  "task": "crisis",
+  "href": "/work/equity-data?source=mnchoices-assessment-tracking-and-review#stage",
+  "tool": "From request to delivery",
+  "title": "When a provider cannot open",
+  "programs": [
+   "licensing",
+   "direct-care-workforce",
+   "waiver-case-management"
+  ],
+  "track": "Continuity and safety",
+  "guides": [
+   "service-design"
+  ]
+ },
+ {
+  "id": "mcd-231",
+  "task": "crisis",
+  "href": "/program/model?decision=choice#decision-use",
+  "tool": "Choice and community living",
+  "title": "A backup plan the person chooses",
+  "programs": [
+   "cfss",
+   "cdcs",
+   "home-care"
+  ],
+  "track": "Continuity and safety",
+  "guides": [
+   "person-centered"
+  ]
+ },
+ {
+  "id": "mcd-306",
+  "task": "oversight",
+  "href": "/work/equity-data?source=mnchoices-assessment-tracking-and-review#stage",
+  "tool": "From request to delivery",
+  "title": "Program integrity and continuity of care",
+  "programs": [
+   "program-integrity",
+   "waiver-case-management",
+   "licensing"
+  ],
+  "track": "Continuity and safety",
+  "guides": [
+   "service-design"
+  ]
+ },
+ {
+  "id": "mcd-32",
+  "task": "engage",
+  "href": "/learn/equity-toolkit",
+  "tool": "Equity Analysis Toolkit",
+  "title": "What changed after the listening session?",
+  "programs": [
+   "community-relations-ceclc",
+   "public-communications",
+   "equity-policy-toolkit"
+  ],
+  "track": "Policy and public accountability",
+  "guides": [
+   "outreach"
+  ]
+ },
+ {
+  "id": "mcd-391",
+  "task": "funding",
+  "href": "/learn/equity-toolkit",
+  "tool": "Equity Analysis Toolkit",
+  "title": "A budget line in everyday life",
+  "programs": [
+   "budget",
+   "legislative-relations",
+   "direct-care-workforce"
+  ],
+  "track": "Policy and public accountability",
+  "guides": [
+   "funding"
+  ]
+ },
+ {
+  "id": "mcd-305",
+  "task": "learning",
+  "href": "/learn/leadership?full=1#find-a-style",
+  "tool": "Leadership development",
+  "title": "Training that changes a hiring decision",
+  "programs": [
+   "recruitment-retention",
+   "civil-rights-ada",
+   "workforce-development"
+  ],
+  "track": "Policy and public accountability",
+  "guides": [
+   "accessible-hiring",
+   "orientation"
+  ]
+ },
+ {
+  "id": "mcd-222",
+  "task": "oversight",
+  "href": "/access-and-support",
+  "tool": "Access and support",
+  "title": "Technical assistance that goes somewhere",
+  "programs": [
+   "civil-rights-ada",
+   "disability-hub-mn",
+   "county-tribal-relations"
+  ],
+  "track": "Policy and public accountability",
+  "guides": [
+   "service-design"
+  ]
+ },
+ {
+  "id": "mcd-252",
+  "task": "communication",
+  "href": "/access-and-support",
+  "tool": "Access and support",
+  "title": "Routing a disability access concern",
+  "programs": [
+   "civil-rights-ada",
+   "public-communications"
+  ],
+  "track": "Policy and public accountability",
+  "guides": [
+   "rights"
+  ]
+ }
+]

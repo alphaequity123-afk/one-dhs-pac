@@ -108,7 +108,7 @@ const foundation: Module = {
         "Rule three: start while choices are still on the table. Filling out an equity form after the decision has been signed off isn’t an analysis.",
         "Use the full analysis for major policy updates, new programs and systems, payment formulas and division-wide standards. Use the equity scan for routine desk procedures, everyday forms and short operational memos.",
       ],
-      links: [{ label: "One DSD Equity Analysis Toolkit", href: "/learn/equity-toolkit" }],
+      links: [{ label: "DHS Equity Analysis Toolkit", href: "/learn/equity-toolkit/resources" }],
     },
     {
       kind: "tabs",
@@ -173,7 +173,7 @@ const foundation: Module = {
           heading: "Core policy and tools",
           links: [
             { label: "DHS Equity Policy (PDF)", href: POLICY, note: "The policy and what it requires." },
-            { label: "One DSD Equity Analysis Toolkit", href: "/learn/equity-toolkit", note: "The six core steps and the equity scan." },
+            { label: "DHS Equity Analysis Toolkit", href: "/learn/equity-toolkit/resources", note: "The six core steps and the equity scan." },
             { label: "The six ADSA goals", href: "/learn/equity-toolkit/goals", note: "Goal descriptions and examples." },
             { label: "Apply the Toolkit", href: "/learn/equity-toolkit/apply", note: "Work through a decision of your own." },
           ],
@@ -257,7 +257,7 @@ const goalModule = (s: GoalSpec): Module => {
       points: g.questions,
     },
     { kind: "text", title: "The situation at your desk", paragraphs: [s.scenario, "As you read the next topic, think about what a quick reaction would miss and what a fuller equity approach would add."] },
-    { kind: "text", title: "Toolkit steps for this situation", paragraphs: s.steps, links: [{ label: "Open the Equity Analysis Toolkit", href: "/learn/equity-toolkit" }] },
+    { kind: "text", title: "Toolkit steps for this situation", paragraphs: s.steps, links: [{ label: "Open the Equity Analysis Toolkit", href: "/learn/equity-toolkit/resources" }] },
     {
       kind: "truefalse",
       title: "Check your understanding",
@@ -296,7 +296,7 @@ export const EQUITY_IN_PRACTICE_COURSE: Course = {
   modules: [foundation, ...GOAL_SPECS.map(goalModule)],
   sources: [
     { label: "DHS Equity Policy (PDF)", href: POLICY },
-    { label: "One DSD Equity Analysis Toolkit", href: "/learn/equity-toolkit" },
+    { label: "DHS Equity Analysis Toolkit", href: "/learn/equity-toolkit/resources" },
     { label: "The six ADSA goals", href: "/learn/equity-toolkit/goals" },
   ],
   note: "Your answers and lesson progress stay in this browser. Keep any personal reflection notes in your own document.",

@@ -21,7 +21,8 @@ export default async function ToolkitGoalsPage() {
   const dsd = unit.id === "dsd";
   const resourceLinks = await publishedLibraryLinks(goalModel.goals.flatMap(goal => goal.resources.map(resource => resource.id)));
   return <div className="shell">
-    <p className="crumbs"><Link href="/learn/equity-toolkit">Equity Analysis Toolkit</Link> › {dsd ? "Six goals and work plan" : "ADSA’s six equity goals"}</p>
+    <p className="crumbs"><Link href="/learn/equity-toolkit/resources">Equity Analysis Toolkit</Link> › {dsd ? "Six goals and work plan" : "ADSA’s six equity goals"}</p>
+    {dsd && <p><Link href="/program-introduction#goals">See the six goals in everyday DSD decisions</Link></p>}
     <h1>{dsd ? "Aging and Disability Services Administration six goals and work plan" : "ADSA’s six equity goals"}</h1>
     {dsd
       ? <p className="reading">Explore the Aging and Disability Services Administration’s six equity goals, find related resources, and prepare a three-goal work plan where this implementation plan applies.</p>

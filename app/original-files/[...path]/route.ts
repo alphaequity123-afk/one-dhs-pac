@@ -54,7 +54,8 @@ async function serve(request: Request, { params }: Context): Promise<Response> {
       }
     }
     if (!upstream) {
-      const origin = recordingOrigin();
+      const previewReview = process.env.NODE_ENV === "development" && process.env.PAC_LOCAL_PGLITE === "1" && !config && ["/library/equity-review-tools/DSD_HCBS_Equity_Policy_Analysis_Tool.html", "/library/equity-review-tools/DSD_Equity_Policy_Analysis_Tool.html", "/standalone-shell.js", "/standalone-shell.css"].includes(address);
+      const origin = recordingOrigin() || (previewReview ? "https://one-dhs-pac-rust-7c6egz2m3q-uc.a.run.app" : undefined);
       if (!origin) return new Response(config ? "Not found" : "Media storage is not configured.", { status: config ? 404 : 503 });
       upstream = await fromOriginal(origin, key, method, forwarded, request.signal);
     }

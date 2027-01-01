@@ -1,0 +1,37 @@
+.page {
+  max-width: 51rem;
+  padding-block: 1.3rem 4rem;
+  line-height: 1.55;
+  color: #143b54;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 7rem;
+}
+.page h1 { font-size: clamp(1.8rem, 4.6vw, 2.45rem); line-height: 1.12; margin: .55em 0 .35em }
+.page h2 { font-size: 1.45rem; margin: 1.35em 0 .4em; line-height: 1.2 }
+.page p { margin: .55rem 0 }
+.page a, .page summary { color: #075c83; text-decoration: underline; text-underline-offset: .2em }
+.page nav { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin: 1rem 0; font-weight: 600 }
+.page :focus-visible { outline: 3px solid #a44106; outline-offset: 3px }
+.page section { scroll-margin-top: 7rem }
+.page details { border-block: 1px solid #c5d8df; margin-block: 1rem; padding-block: .7rem }
+.page summary { font-weight: 600; cursor: pointer }
+.page ul { padding-left: 1.3rem }
+.page li { margin: .4rem 0 }
+.view { width: 100%; max-width: 720px; margin-inline: auto; container-type: inline-size }
+.chart, .table { max-width: 100%; overflow: auto; background: #fff }
+.chart iframe { width: 720px; height: 1450px; max-width: none; display: block; border: 0 }
+/* The publisher uses a fixed canvas. Fit it to narrow panes without clipping the map. */
+@supports (zoom: calc(100cqi / 720px)) {
+  @container (width < 720px) { .chart iframe { zoom: calc(100cqi / 720px) } }
+}
+.table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.table caption { font-weight: 600; text-align: left; padding: .6rem }
+.table th, .table td { padding: .55rem .6rem; border-bottom: 1px solid #d5e0e5; text-align: right; white-space: nowrap }
+.table th:first-child { text-align: left; white-space: normal; min-width: 8rem }
+.table thead { background: #e8f2f5 }
+.table tbody th { font-weight: 500 }
+@media (max-width: 540px) {
+  .page nav { gap: .6rem 1rem; font-size: .95rem }
+  .table th, .table td { padding: .45rem .25rem; font-size: .9rem }
+}
+@media print { .view, .page nav { display: none } .table { overflow: visible } }

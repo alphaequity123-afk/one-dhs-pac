@@ -30,6 +30,7 @@ const hrefsOf = (html: string) => [...html.matchAll(/href="([^"]*)"/g)].map(m =>
  * title on each host), plus the goals page anchors. A new link must be checked the same way before it is added here.
  */
 const CHECKED = new Set([
+  "/learn/equity-toolkit/resources#situations", "/learn/equity-toolkit/resources",
   "/", "/learn", "/work", "/onboarding", "/practice/disability/accessible-hiring", "/practice/disability/orientation", "/practice/disability/funding",
   "/trainings/psychological-safety", "/one-dsd/amplify/mentoring", "/one-dsd/amplify/gatherings", "/learn/leadership/team-kits", "/learn/leadership/leading-for-equity",
   "/work?decision=workforce#start-decision", "/work?decision=contracts-grants#start-decision", "/work?decision=provider-rates#start-decision", "/work?family=finance-contracts",

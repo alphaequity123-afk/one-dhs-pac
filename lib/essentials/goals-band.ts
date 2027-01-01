@@ -14,7 +14,7 @@ export const GOALS_PAGE = "/learn/equity-toolkit/goals";
 export const GOALS_BAND = {
   dsd: {
     title: "What we’re working toward together",
-    lead: "The Aging and Disability Services Administration set six equity goals, and our division has made them its plan. Much of what you’ll find here connects to one of them, from a team conversation to a contract review. You don’t need to memorize them. Pick the one closest to your work and see what’s here for it.",
+    lead: "These six goals guide our work, and our division has made them its plan. Changing a meeting time can give more people a say in their services. A contract can spell out how people get information they can use. Start with a decision in your work and consider whose experience will tell you whether it helped.",
   },
   dhs: {
     title: "Six goals from one administration, and how they fit yours",

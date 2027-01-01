@@ -1,4 +1,6 @@
 import "server-only";
+import { leadershipStyles, styleHref } from "./leadership/styles";
+import { styleCourseHref } from "./leadership/styles/equity";
 import { databaseConfigured, sql } from "@/lib/db";
 import { legacyDestination, legacyPlan, movedHref, type LegacyPlan, type LegacyRecord } from "./legacy-addresses";
 
@@ -15,6 +17,8 @@ export async function legacyRedirect(request: Request): Promise<Response> {
   const url = new URL(request.url);
   let pathname = url.pathname;
   try { pathname = decodeURIComponent(pathname); } catch { /* A malformed escape stays as sent; it matches no record. */ }
+  const style = leadershipStyles.find(item => styleCourseHref(item.slug) === pathname.replace(/\/$/, ""));
+  if (style) return redirectTo(styleHref(style.slug));
   const plan = legacyPlan(pathname, url.searchParams) ?? { kind: "fixed", href: movedHref(/^\/(courses|c|ci|share\/courses)(\/|$)/.test(pathname) ? "course" : "resource") } satisfies LegacyPlan;
   return redirectTo(plan.kind === "fixed" ? plan.href : legacyDestination(plan, await publishedRecords(plan.candidates)));
 }

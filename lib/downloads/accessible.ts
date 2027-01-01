@@ -1,3 +1,4 @@
+import {publicationText} from "./publication-text";
 import type { DocumentBlock, DocumentSection, ResourceDocument } from "./model";
 
 /**
@@ -7,6 +8,7 @@ import type { DocumentBlock, DocumentSection, ResourceDocument } from "./model";
  * - every document carries a title and a subject.
  */
 export function accessibleDocument(document: ResourceDocument): ResourceDocument {
+  document=publicationText(document);
   const sections: DocumentSection[] = [];
   for (const entry of document.sections) {
     // A section with no heading of its own whose text has Heading 2 breaks is split there, so those become sections.

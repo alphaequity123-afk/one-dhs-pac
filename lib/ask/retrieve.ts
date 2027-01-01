@@ -1,3 +1,11 @@
+import {localMatches} from "@/lib/search/local-matches";
+import {practiceMatches} from "./guidance";
+import {metricEvidence} from "@/lib/program/evidence";
+import { agencyEvidence, questionEvidence } from "@/lib/program/agency";
+import { roleActions } from "@/lib/program/action";
+import { decisionEvidence, workRequest } from "@/lib/program/action";
+import { selectedActivity, localKnowledge, readStaffNames, staffNames } from "./staff-index";
+import { operationsEvidence } from "@/lib/olmstead/knowledge";
 import { namedPracticeEvidence } from "../workplace/named-practice-evidence";
 import { namedReflectionEvidence } from '../workplace/reflection-retrieval';
 import { repairSourceLinks, repairedSourceUrl } from "../kb/external-link-repairs";
@@ -35,7 +43,7 @@ export type RetrievedPassage = {
   pinned?: boolean;
 };
 
-export type RetrieveOptions = { semantic?: boolean; keywordMode?: "all" | "any"; limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
+export type RetrieveOptions = { localOnly?: boolean; semantic?: boolean; keywordMode?: "all" | "any"; limit?: number; tiers?: string[]; collections?: string[]; family?: string | null; area?: string | null };
 
 export function vectorLiteral(values: number[] | null): string | null {
   return values ? `[${values.join(",")}]` : null;
@@ -46,6 +54,21 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   const db = sql();
   if (!options.collections?.length && !options.tiers?.length) {
     const namedStarted = performance.now();
+    const request=workRequest(question,options.family);
+    if(request?.primary.length){
+      // The program's own published readings are better evidence than a keyword search for the stock prompt.
+      const references=await readStaffNames(db,request.program.resources).catch(()=>[]);
+      const work=operationsEvidence(request.program.work.title).filter(p=>p.slug==="mn-work-"+request.program.work.id);
+      return {passages:[...request.primary,...work,...references],usedEmbedding:false,canonical:[],timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};
+    }
+    const acronymOnly=/^[a-z]+$/i.test(question.trim()) && acronymRecords(question).length>0;
+    const course=acronymOnly?[]:selectedActivity(question);
+    if(course.length)return {passages:course,usedEmbedding:false,canonical:[],timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};
+    const namedSource=matchCanonicalSources(question).length>0;
+    const matched=namedSource||acronymOnly?[]:practiceMatches(question);
+    if(matched.length===1)return {passages:matched,usedEmbedding:false,canonical:[],timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};
+    const metrics=namedSource || acronymOnly ? [] : metricEvidence(question);
+    if(metrics.length)return {passages:metrics,usedEmbedding:false,canonical:[],timings:{embedding_ms:0,retrieval_db_ms:Math.round(performance.now()-namedStarted)}};
     const named = await namedPracticeEvidence(db, question);
     if (named !== null) return { passages: named, usedEmbedding: false, canonical: named.map(passage => passage.slug), timings: { embedding_ms: 0, retrieval_db_ms: Math.round(performance.now() - namedStarted) } };
   }
@@ -55,11 +78,20 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   if (options.semantic !== false && aiConfigured()) {
     try { [vector] = await embed([question], "query"); } catch (error) { logFailure("ask_embedding_failed", error, question); }
   }
+  const localIds=!vector&&(options.semantic!==false||options.localOnly)?localMatches(question):[];
   const embeddingMs = Math.round(performance.now() - embeddingStarted);
   const databaseStarted = performance.now();
   // Canonical sources come first (owner, 2026-12-20). A source the question names is read directly by its slug,
   // at the same time as the search, so finding it never depends on how similar its wording is to the question.
   const unfiltered = !options.collections?.length && !options.tiers?.length;
+  const action = unfiltered ? decisionEvidence(question,options.family) : [];
+  const specific = unfiltered ? staffNames(question) : [];
+  const selected = specific.length ? await readStaffNames(db,specific).catch(()=>[]) : [];
+  const additional = unfiltered ? localKnowledge(question) : [];
+  const org = unfiltered ? [...questionEvidence(question, options.family&&Object.hasOwn(roleActions,options.family)?roleActions[options.family]:""), ...agencyEvidence(question)] : [];
+  const protectPolicy=/\b(eligib\w*|qualif\w*|statut\w*|policy requirements?|rules?|legal advice|fees? owed|appeal period|can i get|allowed)\b/i.test(question);
+  const asksOffice=!protectPolicy&&/\b(who|fund accountant|administer\w*|department|leadership|division|responsib\w*|oversees|history|start year|established|how long|launched|position|started|grant manager|reporting line)\b/i.test(question);
+  const operational = unfiltered ? operationsEvidence(question) : [];
   const matches = unfiltered ? matchCanonicalSources(question) : [];
   const canonicalRows = fetchCanonicalRows(db, slugsToFetch(matches), canonicalTerms(question, matches)).catch(error => { logFailure("ask_canonical_read_failed", error, question); return []; });
   // A program acronym ("CADI", "CDCS", "PCA") brings that program's own policy summary forward, read by its slug
@@ -80,8 +112,17 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
     left join resources parent on parent.id = r.parent_id
     left join resource_catalog_classification classification on classification.resource_id=coalesce(r.parent_id,r.id)
     where r.status = 'published' and (r.parent_id is null or parent.status = 'published')
+      and r.title !~* 'podcast transcript'
       and ${db.unsafe(`not (${WATER_COURSE_SQL})`)}
     order by s.score desc`;
+  // Rank only results that have already passed publication, role, collection and area checks.
+  if(localIds.length){
+   for(const row of rows){
+    const pos=localIds.indexOf(Number(row.passage_id));
+    if(pos>=0){row.semantic_rank=String(pos+1);row.score=Number(row.score)+0.45/(61+pos)}
+   }
+   rows.sort((a,b)=>b.score-a.score);
+  }
   const found: RetrievedPassage[] = rows.map(row => ({
     passageId: Number(row.passage_id), resourceId: row.resource_id, slug: row.slug, title: row.title, kind: row.kind, tier: row.tier,
     collection: row.collection_id, parentTitle: row.parent_title, sourceUrl: repairedSourceUrl(row.source_url), heading: [row.heading, row.primary_home ? `Primary home: ${row.primary_home}` : "", row.topic_tags?.length ? `Topics: ${row.topic_tags.join(", ")}` : "", row.provenance_type ? `Source type: ${row.provenance_type}` : ""].filter(Boolean).join(" · "), content: repairSourceLinks(row.content),
@@ -96,13 +137,20 @@ export async function retrieve(question: string, options: RetrieveOptions = {}):
   const local: RetrievedPassage[] = unfiltered ? [...workplaceEvidence(question), ...practiceEvidence(question)] : [];
   // A question about American Indian people is not answered from readings about Indian American people, or the reverse.
   const rightCommunity = lookalikeCommunityFilter(question);
+  const related = rightCommunity ? additional.filter(rightCommunity) : additional;
+  const direct = related.filter(p=>p.pinned);
+  const supporting = related.filter(p=>!p.pinned);
+  const focus = /\b(?:course|chapter|disabilit(?:y|ies)|narrat\w*|contributions|community connections|introduction|interpreter|language assistance|one dsd team)\b/i.test(question);
+  const targeted = direct.filter(p=>p.kind==="application_reading"&&focus&&["Community course","Disability conversation","Brief introduction","Community connections","Application page"].includes(p.collection||"")&&
+    (p.collection!=="Application page"||/Language assistance|One DSD Team/i.test(p.title)));
+  const programs = direct.filter(p=>p.slug.startsWith("pathway-"));
   const ranked = applySalience(rightCommunity ? found.filter(rightCommunity) : found, question, canonical.length > 0);
   return {
-    usedEmbedding: Boolean(vector),
+    usedEmbedding: Boolean(vector)||localIds.length>0,
     canonical: [...new Set(canonical.map(passage => passage.canonicalSource!))],
     timings: { embedding_ms: embeddingMs, retrieval_db_ms: Math.round(performance.now() - databaseStarted) },
     // The same passage can arrive from the direct read and from search; the first, canonical, copy is kept.
-    passages: [...canonical, ...hcbs, ...preferred, ...local, ...ranked].filter((hit, index, all) => all.findIndex(other => other.slug === hit.slug && (other.content === hit.content || (other.passageId > 0 && other.passageId === hit.passageId))) === index).slice(0, options.limit ?? 40),
+    passages: [...(/^[a-z]+$/i.test(question.trim()) && preferredSlugs.length ? [...hcbs,...preferred] : []), ...selected, ...org.filter(x=>x.pinned&&(asksOffice||x.slug.startsWith("program-work-")||x.slug.startsWith("agency-moved-")||x.title.toLowerCase()===question.trim().toLowerCase())), ...action, ...programs.filter(p=>p.slug==="pathway-indian-elder-desk"), ...targeted, ...canonical, ...hcbs, ...preferred, ...operational.slice(0,1).filter(p=>!p.slug.startsWith('mn-index-')), ...org.filter(x=>x.pinned), ...programs, ...operational.slice(0,1).filter(p=>p.slug.startsWith('mn-index-')), ...local, ...direct, ...operational.slice(1), ...ranked.slice(0,4), ...supporting, ...org, ...ranked.slice(4)].filter((hit, index, all) => all.findIndex(other => other.slug === hit.slug && (other.content === hit.content || (other.passageId > 0 && other.passageId === hit.passageId))) === index).slice(0, options.limit ?? 40),
   };
 }
 

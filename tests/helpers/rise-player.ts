@@ -22,6 +22,7 @@ export function loadRisePlayer(course: RiseCourse, extra: Record<string, unknown
   const shared = [/^const site=/, /^const esc=/, /^const fmt=/, /^const lengthOf=/, /^const para=/, /^const routes/, /^const external=/, /^function player\(/, /^function band\(/].map(take);
   const context = vm.createContext({
     window: { RISE_COURSE: course },
+    caseNode: null,
     state: { lesson: 1, clip: {}, positions: {}, completed: {}, answers: {}, mode: "full", brief: {}, speed: 1 },
     console,
     ...extra,

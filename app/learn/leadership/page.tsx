@@ -1,7 +1,12 @@
-import { PageBand } from "@/components/page-band";
+import goals from "@/data/equity-toolkit/equity-goals.json";
+import { lengthLabel } from "@/lib/leadership/leadership-collection";
+import { QuarterlyEquityNote } from "@/components/quarterly-equity-note";
+import "@/components/leadership-collection.css";
+import { LeadershipFilm } from "@/components/leadership-film";
+import films from "@/data/leadership-films.json";
 import Link from "next/link";
-import { getStyle, styleGroups, styleHref, stylesInGroup } from "@/lib/leadership/styles";
-import { EQUITY_ZONES, styleCourseHref } from "@/lib/leadership/styles/equity";
+import { styleHref } from "@/lib/leadership/styles";
+import { LeadershipChart, labelFor } from "@/components/leadership-chart";
 import { currentUnit } from "@/lib/unit";
 import { StyleFinder } from "@/components/style-finder";
 import { leadershipStyles as allStyles } from "@/lib/leadership/styles";
@@ -21,12 +26,42 @@ const MORE = [
   { title: "About this section", href: "/learn/leadership/about" },
 ];
 
-/** The leadership styles lead this page; everything else is one click away. */
-export default function LeadershipHome() {
-  const section = `${currentUnit().short} Leadership`;
+/** The program walkthrough and style introduction share one playback area. */
+export default async function LeadershipHome({searchParams}:{searchParams:Promise<{watch?:string}>}) {
+  const choosing=(await searchParams)?.watch==="styles";
+  const selected=choosing?films.styleIntro:films.overview;
+  const start="/learn/leadership?full=1";
+  const intro=start+"&watch=styles#leadership-overview";
+  const unit = currentUnit();
   return <div className="leadership-focus">
-    <PageBand title={section} lead="See how leadership shapes the people you lead, and what to try next." image="/images/home/featured-leadership-v2.4k.webp"><p>The ways leaders use authority, share decisions and develop people, and how each one shapes the people you lead. Start with one you recognize in yourself, or <a href="#find-a-style">find a style to explore</a>.</p></PageBand>
+    <section className="lead-intro" id="leadership-overview" aria-labelledby="why-lead">
+      <nav className="lc-path" aria-label="Leadership recordings">
+        <Link aria-current={!choosing?"page":undefined} href={start+"#leadership-overview"}>Program overview · {lengthLabel(films.overview.duration)}</Link>
+        <Link aria-current={choosing?"page":undefined} href={intro}>Choosing how to lead · {lengthLabel(films.styleIntro.duration)}</Link>
+        <a href="#style-courses">Compare all 16 styles ↓</a>
+      </nav>
+      <h1 id="why-lead">{selected.title}</h1>
+      {choosing ? <p>When a service becomes hard to reach, what calls for a clear decision today? What could staff and community members shape together?</p> : <p>Bring a decision from your work {unit.id==="dsd" ? "in the Disability Services Division" : "at DHS"}. How could it help staff speak up, grow and improve services for Minnesotans?</p>}
+      <LeadershipFilm key={selected.id} film={selected} />
+      <div className="lc-continue">
+        {choosing ? <><Link href={styleHref("transformative")} className="lc-call">Begin with Equity-Centered Leadership →</Link><a href="#style-courses">Compare all 16 styles</a></> : <Link href={intro} className="lc-call">Next · Choosing how to lead →</Link>}
+      </div>
+      <details className="lead-extras"><summary>Tools for a decision you’re facing</summary>
+        <p><a href="https://mn.gov/dhs/assets/equity-policy_tcm1053-646921.pdf">DHS Equity Policy (PDF)</a> · Connect an everyday decision to the department’s commitment to equity.</p>
+        <p><Link href="/learn/equity-toolkit">DHS Equity Analysis Toolkit</Link> · Compare options before approving a policy or program change.</p>
+        <p><Link href="/practice/clas">National CLAS Standards</Link> · Plan for language and access needs together.</p>
+        <p><Link href="/minnesota-communities/prepare">Minnesota Communities</Link> · Prepare for a conversation with people affected by the decision.</p>
+        <p><Link href="/learn/hiring-and-belonging">Hiring and retention</Link> · Follow opportunity from recruitment through advancement.</p>
+        <p><Link href="/learn/leadership/team-kits">Team discussion kits</Link> · Give colleagues time to practice together.</p>
+      </details>
+    </section>
+    <QuarterlyEquityNote division={unit.id==="dsd"} goals={goals.goals.map(goal=>goal.title)} />
+    <LeadershipChart />
+    <details className="lead-extras"><summary>Reflect on your own approach</summary>
+    <StyleFinder styles={allStyles.map(st => ({ slug: st.slug, name: labelFor(st.slug), summary: st.summary, href: styleHref(st.slug) }))} />
 
+    </details>
+    <details className="lead-extras"><summary>Leadership development, tools and team discussions</summary>
     <section className="leadership-card lfe-invite" aria-labelledby="leading-for-equity-title">
       <h2 id="leading-for-equity-title">Leading for equity</h2>
       <p>For the harder parts of leading: when people push back, when the data is uncomfortable, your own blind spots, repairing trust and leading other leaders. Open to anyone who leads, with or without the title.</p>
@@ -39,37 +74,10 @@ export default function LeadershipHome() {
       <p>Build from foundations to advanced organizational change through six stages and twenty-four applied modules. Connect leadership approaches with intercultural understanding, rehearse decisions, use editable work tools and return to what happened.</p>
       <p><Link href="/learn/leadership/development">Explore the full development sequence</Link> · <Link href="/learn/leadership/development/framework">See the intercultural crosswalk</Link></p>
     </section>
-    <section className="equity-bar" data-palette="2" aria-labelledby="equity-title">
-      <h2 id="equity-title">How the styles relate to advancing equity</h2>
-      <p className="equity-sub">Where each style tends to sit, from approaches that undermine equity to those that most directly advance it.</p>
-      <div className="equity-scale" aria-hidden="true"><span>Works against equity</span><span>Most directly advances equity</span></div>
-      <ol className="equity-zones">{EQUITY_ZONES.map(zone => <li key={zone.id} className={`equity-zone equity-zone-${zone.id}`}>
-        <span className="equity-node" aria-hidden="true" />
-        <h3>{zone.label}</h3>
-        <p>{zone.note}</p>
-        <ul>{zone.styles.map(slug => { const style = getStyle(slug)!; return <li key={slug} className={`equity-chip style-group-${style.group}`}><Link href={styleHref(slug)}>{style.name.replace(/ leadership$/, "")}</Link></li>; })}</ul>
-      </li>)}</ol>
-      <h3 id="style-courses">Courses along the scale</h3>
-      <p>Each style has a short video course on how it affects equity. They are listed in the order of the scale, and you can start with any one.</p>
-      <ol className="equity-courses">{EQUITY_ZONES.flatMap(zone => zone.styles).map(slug => <li key={slug}><a href={styleCourseHref(slug)!}>{getStyle(slug)!.name}</a></li>)}</ol>
-      <p className="equity-note">Placement follows the program&apos;s leadership styles guide. Any style can be used well or poorly, and strong leaders move between styles on purpose. In a representative survey of Norway&apos;s workforce, passive, hands-off leadership was the most common harmful leadership behavior, more common than harsh, controlling leadership (<a href="https://doi.org/10.1111/j.1467-8551.2009.00672.x">Aasland and colleagues, British Journal of Management, 2010</a>).</p>
-    </section>
-
-    <div id="styles" className="leadership-styles">
-      {styleGroups.map(group => <section key={group.id} id={group.id} aria-labelledby={`${group.id}-title`} className={`style-group-block style-group-${group.id}`}>
-        <h2 id={`${group.id}-title`} className="style-group-name">{group.title}</h2>
-        <ul className="style-cards">{stylesInGroup(group.id).map(style => <li key={style.slug} className="style-tile">
-          <h3><Link href={styleHref(style.slug)} className="style-tile-link">{style.name.replace(/ leadership$/, "")}</Link></h3>
-          <p>{style.summary}</p>
-        </li>)}</ul>
-      </section>)}
-    </div>
-
-    <StyleFinder styles={allStyles.map(st => ({ slug: st.slug, name: st.name.replace(/ leadership$/, ""), summary: st.summary, href: styleHref(st.slug) }))} />
-
     <nav className="leadership-more-row" aria-label="More for leaders">
       <h2>More for leaders</h2>
       <ul>{MORE.map(item => <li key={item.href}><Link href={item.href}>{item.title}</Link></li>)}</ul>
     </nav>
+    </details>
   </div>;
 }

@@ -51,11 +51,11 @@ describe("site addresses that would fall through to the One DSD program", () => 
     expect(dsd.some(r => r.source === "/trainings" && r.destination === "/learn")).toBe(true);
   });
   it("points the fairness task and toolkit links at each unit's toolkit", () => {
-    expect(equityToolkitHref("dhs")).toBe("/learn/equity-toolkit");
-    expect(equityToolkitHref("dsd")).toBe("/learn/equity-toolkit");
+    expect(equityToolkitHref("dhs")).toBe("/learn/equity-toolkit/resources");
+    expect(equityToolkitHref("dsd")).toBe("/learn/equity-toolkit/resources");
     const pick = (id: "dhs" | "dsd") => finderTasks(currentUnit(id)).find(t => t.id === "decision")!.picks[0].href;
-    expect(pick("dhs")).toBe("/learn/equity-toolkit");
-    expect(pick("dsd")).toBe("/learn/equity-toolkit");
+    expect(pick("dhs")).toBe("/learn/equity-toolkit/resources");
+    expect(pick("dsd")).toBe("/equity-review");
   });
   it("links both calendars to the full calendar, which is now a page of this application", () => {
     const page = readFileSync("app/calendar/page.tsx", "utf8");
@@ -111,7 +111,8 @@ describe("Across DHS resource counts", () => {
     expect(areas["procurement-and-grant-equity-worksheet-template"]).toEqual([]);
     expect(areas["tribal-consultation-screening-checklist-template"]).toEqual([]);
     expect(areas["equity-in-contracts-grants-and-procurement-where-the-questions-belong"]).toContain("finance");
-    expect(areas["community-tribal-nations"]).toContain("indian-policy");
+    expect(areas["community-tribal-nations"]).toBeUndefined();
+    expect(existsSync("app/learn/tribal-referral/page.tsx")).toBe(true);
   });
 });
 

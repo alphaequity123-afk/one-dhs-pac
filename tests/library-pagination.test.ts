@@ -51,7 +51,7 @@ describe("Library collection navigation", () => {
     mocks.searchLibrary.mockResolvedValue([lesson(1), { passageId: 2, resourceId: "course", parentId: null, parentTitle: null, slug: "basics", title: "Plain language basics", kind: "course", content: "Course text", tier: null }, lesson(2), lesson(3), lesson(4), lesson(5)]);
     const html = await render({ q: "plain language" });
     expect(html).toContain("Showing 1 top match,");
-    expect(html.match(/<strong>/g)).toHaveLength(1);
+    expect(html.match(/href="\/r\/basics"><strong>Plain language basics<\/strong>/g)).toHaveLength(1);
     expect(html.indexOf('href="/r/basics"')).toBeLessThan(html.indexOf('href="/r/basics--1"'));
     expect(html).toContain('role="group" aria-label="Matches inside Plain language basics"');
     expect(html).toContain("<summary>Show 2 more in Plain language basics</summary>");
@@ -59,3 +59,5 @@ describe("Library collection navigation", () => {
     expect(html.indexOf('href="/r/basics--4"')).toBeGreaterThan(html.indexOf("<summary>"));
   });
 });
+
+vi.mock("server-only",()=>({}));

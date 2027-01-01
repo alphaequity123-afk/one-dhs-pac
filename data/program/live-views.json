@@ -1,0 +1,156 @@
+{
+  "job-accessibility-by-transit": [
+    {
+      "name": "Chart",
+      "src": "https://app.powerbigov.us/view?r=eyJrIjoiMTA0NWQwZTctODJhZi00ZDFmLWI4MWMtYzFlODE3YjAwMWY0IiwidCI6ImViMTRiMDQ2LTI0YzQtNDUxOS04ZjI2LWI4OWMyMTU5ODI4YyJ9"
+    }
+  ],
+  "job-accessibility-by-car": [
+    {
+      "name": "Chart",
+      "src": "https://app.powerbigov.us/view?r=eyJrIjoiNmM0ZmM5MzEtZjdlMS00MTFlLWIyMGQtNzQ5NGFiZDFkZjk1IiwidCI6ImViMTRiMDQ2LTI0YzQtNDUxOS04ZjI2LWI4OWMyMTU5ODI4YyJ9"
+    }
+  ],
+  "mndot-business-contracting-outcomes": [
+    {
+      "name": "Chart",
+      "src": "https://app.powerbigov.us/view?r=eyJrIjoiOTJhYTdlZGUtZjlhMi00MmJiLTlhYWYtOTRmZTk3YTM2YjJiIiwidCI6ImViMTRiMDQ2LTI0YzQtNDUxOS04ZjI2LWI4OWMyMTU5ODI4YyJ9"
+    }
+  ],
+  "housing-disparities-dashboard": [
+    {
+      "name": "Chart",
+      "src": "https://app.powerbigov.us/view?r=eyJrIjoiZmVkYTU0MjEtMTAwYi00MDAwLTg3YTktYTA4NzM5ODRjZjJlIiwidCI6ImViMTRiMDQ2LTI0YzQtNDUxOS04ZjI2LWI4OWMyMTU5ODI4YyJ9"
+    }
+  ],
+  "homelessness-disparities-dashboard": [
+    {
+      "name": "Chart",
+      "src": "https://app.powerbigov.us/view?r=eyJrIjoiZDdiMDAwZDItOWE5Yy00YWIzLWFkOTItYWI5NzU3NWM2ZTk2IiwidCI6ImViMTRiMDQ2LTI0YzQtNDUxOS04ZjI2LWI4OWMyMTU5ODI4YyJ9"
+    }
+  ],
+  "nonfatal-overdose-dashboard": [
+    {
+      "name": "Nonfatal Drug Overdose Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/NonfatalDrugOverdoseDashboard/NonfatalDrugOverdoseDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    }
+  ],
+  "refugee-health-arrivals-and-screening": [
+    {
+      "name": "Updated Arrivals Region Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/UpdatedArrivalsRegionDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "County Map Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/CountyMapDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Country Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/CountryDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Health Screening Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/HealthScreeningDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Blood Lead Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/BloodLeadDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "HIV dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/HIVDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Hep B dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/HepBDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Hep B demographics Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/HepBDemographicsDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Hep C dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/HepCDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "TB dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/TBDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "TB demographics Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/TBDemographicsDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "STD dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/STDDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Malaria Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/MalariaDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Parasite Screening Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/ParasiteScreeningDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Parasite Demographics Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/ParasiteDemographicsDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Hemoglobin Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/HemoglobinDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Secondary Notifications Dashboard",
+      "src": "https://stats.web.health.state.mn.us/views/RefugeeHealtheSHARETableauLiveDashboards/SecondaryNotificationsDashboard?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    }
+  ],
+  "school-immunization-data": [
+    {
+      "name": "Kindergarten · fully vaccinated",
+      "src": "https://stats.web.health.state.mn.us/views/Kand7SchoolDataCharts/Kfullyvaxed?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Kindergarten · in progress",
+      "src": "https://stats.web.health.state.mn.us/views/Kand7SchoolDataCharts/Kinprogress?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Kindergarten · exemptions",
+      "src": "https://stats.web.health.state.mn.us/views/Kand7SchoolDataCharts/KexemptionOT?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Grade 7 · fully vaccinated",
+      "src": "https://stats.web.health.state.mn.us/views/Kand7SchoolDataCharts/7fullyvaxed?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Grade 7 · missing doses",
+      "src": "https://stats.web.health.state.mn.us/views/Kand7SchoolDataCharts/7missingdoses?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    },
+    {
+      "name": "Grade 7 · exemptions",
+      "src": "https://stats.web.health.state.mn.us/views/Kand7SchoolDataCharts/7exemptionsOT?:embed=y&:showVizHome=no&:tabs=no&:toolbar=yes"
+    }
+  ],
+  "drug-overdose-dashboards": [
+    {
+      "name": "Chart",
+      "src": "https://e.infogram.com/25196dab-8a09-4d55-8d08-8ed90afb7d05?src=embed&embed_type=responsive_iframe"
+    }
+  ],
+  "child-welfare-data-dashboard": [
+    {
+      "name": "State measures",
+      "src": "https://public.tableau.com/views/StatePerformanceMeasures/StatewideOverview?:embed=y&:showVizHome=no&:tabs=yes&:toolbar=yes"
+    },
+    {
+      "name": "Federal measures",
+      "src": "https://public.tableau.com/views/FederalPerformanceMeasures/StatewideOverview?:embed=y&:showVizHome=no&:tabs=yes&:toolbar=yes"
+    }
+  ],
+  "early-hearing-benchmarks": [
+    {
+      "name": "Hearing screening and intervention",
+      "src": "https://stats.web.health.state.mn.us/views/HEARINGPUBLISH/EHDIPUBLISH?:embed=y&:showVizHome=no&:toolbar=yes"
+    }
+  ]
+}

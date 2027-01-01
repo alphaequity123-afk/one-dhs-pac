@@ -1026,7 +1026,7 @@ describe("the toolkit page on each front door", () => {
     expect(id).toBeGreaterThan(-1);
     expect(nav).toBeGreaterThan(id);
     expect(back).toBeGreaterThan(nav);
-    expect(header.slice(nav)).toMatch(/<a href="\/ask">Ask<\/a><a href="\/work#start-decision">Find your starting point<\/a><\/nav>/);
+    expect(header.slice(nav)).toMatch(/<a href="\/ask">Ask<\/a><a href="\/learn\/equity-toolkit\/resources">Toolkit examples<\/a><\/nav>/);
     // Up to 760px wide the player's style.css draws its tabs last (order: 3), after "One DSD · Learn" though Tab reaches
     // them first, and stretches every tab, the last most of all (flex-grow: 99), so "Find your starting point" took
     // the spare room and "Cultural briefs" and "Analysis tool" broke over two lines. rise.css, loaded after it, keeps

@@ -30,3 +30,9 @@
 .introduction-chain summary { cursor: pointer; font-weight: 700; padding-block: .4rem; }
 .introduction-chain .equity-chain { display: grid; gap: .5rem; padding-left: 1.5rem; }
 .introduction-goals-line{margin:1rem 0 1.5rem}
+
+.dsd-orientation > :is(section,p,details,h2) {max-width:46rem;overflow-wrap:anywhere}
+.dsd-orientation summary {cursor:pointer;font-weight:600;padding-block:.7rem;line-height:1.55}
+.dsd-orientation .goal-row,.dsd-orientation #introduction-help details {border-bottom:1px solid #adbdcc}
+.dsd-orientation :is(details,section,h2) {scroll-margin-top:7rem}
+.dsd-orientation p {line-height:1.65}

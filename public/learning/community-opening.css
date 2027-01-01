@@ -1,0 +1,408 @@
+/* Community brief course openings. Leave the parent brief, later slides and player intact. */
+@media screen {
+  :root {
+    --chapter-navy:#003865;
+    --cover-ink:#003865;
+    --cover-paper:#f5fafb;
+    --cover-accent:#78be21;
+  }
+  .steps, #parts, .steps #mnchoose {
+    background:#fff;
+    color:var(--chapter-navy);
+  }
+  .steps #steps a, .steps #steps .mnpart, #parts a, .steps #courses button,
+  .steps #steps a i, #parts a b, .steps #courses button i {
+    color:var(--chapter-navy);
+  }
+  .steps #steps a i, #parts a b, .steps #courses button i {
+    display:grid;
+    place-items:center;
+    flex:none;
+    font-style:normal;
+    border:1.5px solid currentColor;
+    background:white;
+  }
+  .steps #steps a[aria-current] i, #parts a[aria-current] b, .steps #courses button[aria-pressed=true] i {
+    background:#e4eff7;
+    box-shadow:inset 0 0 0 1px var(--chapter-navy);
+  }
+  .steps #steps a:is(:hover,[aria-current]) span, #parts a:is(:hover,[aria-current]) span,
+  .steps #courses button:is(:hover,[aria-pressed=true]) span {
+    text-decoration:underline;
+    text-underline-offset:3px;
+    text-decoration-thickness:2px;
+  }
+  .steps #steps a, #parts a, .steps #courses button {
+    background:transparent;
+    white-space:normal;
+    line-height:1.2;
+    gap:6px;
+    padding:4px 0;
+    text-align:left;
+  }
+  .steps #steps a span, #parts span, .steps #courses button span:not(.short) {
+    position:static;
+    display:block;
+    width:auto;
+    max-width:none;
+    height:auto;
+    clip-path:none;
+    overflow:visible;
+    overflow-wrap:anywhere;
+  }
+  .steps #now, .steps #courses button .short {display:none}
+  .steps:not(:has(#mnchoose)), #parts {display:block;padding-inline:0}
+  .steps #steps:not(:has(.mnpart)), #parts, .steps #courses {
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    width:94%;
+    max-width:1400px;
+    gap:0 10px;
+    margin-inline:auto;
+    padding-block:2px;
+  }
+  .steps #courses {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .steps #courses button {width:100%;justify-content:flex-start;border:0}
+  .steps #courses button i {width:23px;height:23px;border-radius:50%}
+  .steps #steps li, #parts a, .steps #courses li {min-width:0}
+  .steps #steps li:nth-child(n+8) {border-color:#c6d8e3}
+  .steps #steps a:focus-visible, #parts a:focus-visible, .steps #courses button:focus-visible,
+  .steps #mnchoose:focus-visible {outline:3px solid #ae4a00;outline-offset:-2px}
+  /* The Minnesota course has two named parts. Keep its native selector on small screens. */
+  @media(max-width:1030px) {
+    .steps #steps:not(:has(.mnpart)), #parts {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .steps #steps a, #parts a, .steps #courses button {min-height:38px;font-size:13px;justify-content:flex-start}
+    #parts b {width:22px;height:22px}
+  }
+  @media(max-width:750px){.steps #courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:550px){
+    .steps #steps:not(:has(.mnpart)), #parts {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px}
+    .steps #steps a, #parts a, .steps #courses button {gap:4px}
+  }
+  @media(max-height:450px){
+    .steps #steps a, #parts a, .steps #courses button {min-height:30px}
+  }
+  /* Practice drafts use a scrolling document. Only the opening runs edge to edge. */
+  header:has(#parts) #parts {width:100%;max-width:none;padding-inline:max(3%, (100% - 1400px)/2)}
+  header:has(#parts) > .wrap, main.wrap:has(>.hero) {width:100%;max-width:none;padding:0}
+  header:has(#parts) .bar {width:min(94%,1240px);margin:auto}
+  .in-brief header:has(#parts) .bar {justify-content:flex-end;padding-block:2px}
+  .in-brief header:has(#parts) .bar :is(.unit,.logo){display:none}
+  .in-brief header:has(#parts) .bar > a:not(.logo) {font-size:14px;padding:6px 12px;border:1px solid #7ea2be;border-radius:2em}
+  #main .hero {min-height:clamp(360px,65vh,680px);border-radius:0}
+  #main .hero .portrait {position:static;display:contents}
+  /* Each player supplies its own original photo. A narrow fade leaves the people in view. */
+  body:not(.cinema) :is(#scene .cover, #main .hero, #main #screen.welcomeScene) {
+    position:relative;
+    display:flex;
+    isolation:isolate;
+    justify-content:flex-start;
+    align-items:center;
+    padding:0;
+    width:100%;
+    max-width:none;
+    background:var(--cover-paper);
+    color:#29465d;
+    overflow:hidden;
+  }
+  body:not(.cinema) #scene .cover::after {display:none}
+  body:not(.cinema) :is(#scene .cover, #main .hero, #main #screen.welcomeScene) img {
+    display:block;
+    position:absolute;
+    inset:0 0 auto auto;
+    width:64%;
+    height:100%;
+    max-width:none;
+    object-fit:cover;
+    object-position:50% 41%;
+    mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0 / .09) 9%,#000 23%);
+    transform:none;
+    z-index:0;
+  }
+  body:not(.cinema) :is(#scene .cover, #main .hero, #main #screen.welcomeScene)
+  :is(.inside,.intro,.welcomeText) {
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    width:41%;
+    max-width:none;
+    min-height:0;
+    height:auto;
+    padding:16px 0 16px 3.8vw;
+    margin:0;
+    gap:clamp(10px,2.4vh,22px);
+    text-align:left;
+    color:#29465d;
+  }
+  body:not(.cinema) :is(#scene .cover, #main .hero, #main #screen.welcomeScene) {
+    & h1 {
+      display:block;
+      font-size:clamp(24px,min(3.85vw,6.9vh),68px);
+      font-weight:720;
+      letter-spacing:-.033em;
+      line-height:1.09;
+      max-width:22ch;
+      min-height:0;
+      text-wrap:balance;
+      margin:0;
+      padding:0;
+      border:0;
+      color:var(--cover-ink);
+      overflow-wrap:anywhere;
+    }
+    & h1::before {
+      content:"";
+      display:block;
+      width:clamp(42px,5.5vw,72px);
+      height:clamp(4px,.54vw,7px);
+      border-radius:9px;
+      margin-bottom:clamp(9px,1.8vh,20px);
+      background:var(--cover-accent);
+    }
+    & :is(p,.welcomeLine,.intro p) {
+      max-width:42ch;
+      color:#29465d;
+      margin:0;
+      font-size:clamp(16px,min(1.62vw,3.1vh),23px);
+      line-height:1.39;
+    }
+    & :is(.eyebrow,.tag) {
+      color:#416e12;
+      font-size:clamp(12px,1.1vw,16px);
+      font-weight:700;
+      letter-spacing:.1em;
+      line-height:1.3;
+      text-transform:uppercase;
+    }
+    & :is(.meta,.timeNote){color:#476276;font-size:14px}
+    & :is(.actions,.row,.rowbtn) {
+      display:flex;
+      flex-flow:column nowrap;
+      align-items:stretch;
+      justify-content:flex-start;
+      width:min(100%,clamp(240px,22vw,340px));
+      margin:0;
+      gap:8px;
+    }
+    & :is(.actions button,.row a:not(.guide-tools),.row .guide-start,.rowbtn button) {
+      width:100%;
+      padding:8px 12px;
+      min-height:42px;
+      border-radius:3em;
+      background:white;
+      border:1.5px solid #5a829f;
+      color:var(--cover-ink);
+      font-size:clamp(15px,min(1.5vw,2.7vh),21px);
+      line-height:1.2;
+      font-weight:650;
+      text-align:center;
+      justify-content:center;
+    }
+    & :is(.actions button,.row a:not(.guide-tools),.row .guide-start,.rowbtn button):first-child{background:#a6dd58;border-color:#a6dd58;color:#052943}
+    & :is(.actions button,.row a:not(.guide-tools),.row .guide-start,.rowbtn button):hover{background:#edf5fa;border-color:var(--cover-ink)}
+    & :is(.actions button,.row a:not(.guide-tools),.row .guide-start,.rowbtn button):first-child:hover{background:#b7e977;border-color:#6c9d26}
+    & :is(a,button):focus-visible{outline:3px solid #ae4a00;outline-offset:2px}
+  }
+
+  #main .hero .row .guide-start {display:inline-flex;align-items:center;cursor:pointer;font-family:inherit}
+  #main .hero .row a.guide-tools {
+    align-self:center;color:var(--cover-ink);text-decoration:underline;
+    text-underline-offset:.2em;padding:.45rem .65rem;font-weight:600;
+  }
+  #main .hero .row a.guide-tools:hover{color:#004f86;text-decoration-thickness:2px}
+  .pacag-resume[hidden]{display:none}
+  #main aside .pacag-resume:not([hidden]){display:block;width:100%;margin-bottom:.6rem}
+  #guide:has(.pacag-resume:not([hidden])){display:flex;flex-wrap:wrap;gap:.5rem}
+
+  /* The anti-racism course opens on Maya's first decision. Keep the four section links. */
+  body:not(.cinema) #main #screen.welcomeScene {
+    min-height:100%;
+    flex-direction:row;
+    align-items:center;
+    height:auto;
+    overflow:visible;
+    &::before {
+      content:"";
+      position:absolute;
+      inset:0 0 0 41%;
+      background: url("racism-and-anti-racism-outcomes/media/scene-1.webp") 54% 39% / cover;
+      mask-image:linear-gradient(90deg,transparent 0%,rgb(0 0 0 / .1) 10%,#000 23%);
+    }
+    & .welcomeText{gap:10px;width:47%;padding-block:18px}
+    & h1{font-size:clamp(26px,3.45vw,55px)}
+    & .link{color:#005783}
+    & .links{display:flex;flex-wrap:wrap;gap:4px 15px;margin:0}
+    & .rowbtn{flex-flow:row wrap;width:100%}
+    & .rowbtn button{width:auto;min-height:36px;font-size:15px}
+  }
+  @media(max-height:685px), (max-width:815px){
+    body:not(.cinema) #scene .cover {
+      & :is(.long,.names,.meta){display:none}
+      & .inside{gap:10px}
+      & .actions button{min-height:36px;padding:6px 8px;font-size:15px}
+    }
+  }
+  @media(max-height:570px) {
+    body:not(.cinema) #scene .cover {
+      & .eyebrow{display:none}
+      & h1{font-size:clamp(21px,min(3.5vw,6.1vh),43px)}
+      & p{font-size:15px}
+    }
+  }
+  @media(max-height:470px) {
+    body:not(.cinema) #scene .cover {
+      & .inside{gap:7px}
+      & h1::before,& .inside>p{display:none}
+      & .actions button{min-height:30px;padding:4px 6px;font-size:14px}
+    }
+  }
+  /* Stacked on narrow screens, with chapter names and all primary actions in reach. */
+  @media(max-width:650px) {
+    body:not(.cinema) :is(#scene .cover, #main .hero, #main #screen.welcomeScene) {
+      flex-direction:column;
+      justify-content:flex-start;
+      overflow-y:auto;
+      & img {
+        flex:1 1 auto;
+        position:static;
+        width:100%;
+        height:44%;
+        min-height:90px;
+        object-position:50% 37%;
+        mask-image:linear-gradient(black 76%,transparent);
+      }
+      & :is(.inside,.intro,.welcomeText){
+        width:100%;flex:none;padding:8px 4vw 14px;align-items:center;text-align:center;gap:9px;
+      }
+      & h1{font-size:clamp(21px,5.9vw,32px);max-width:30ch}
+      & .eyebrow,& .tag,& .long,& .names,& .meta{display:none}
+      & h1::before{display:none}
+      & :is(p,.intro p,.welcomeLine) {font-size:clamp(15px,3.6vw,17px);line-height:1.3}
+      & :is(.actions,.row,.rowbtn) {width:100%;flex-flow:row wrap;justify-content:center;gap:6px}
+      & :is(.actions button,.row a:not(.guide-tools),.row .guide-start,.rowbtn button){width:auto;font-size:clamp(13px,3.4vw,16px);padding:7px 9px;min-height:36px}
+    }
+    #main .hero .portrait img {height:clamp(170px,54vw,345px);flex:none}
+    #main .hero {min-height:0}
+    body:not(.cinema) #main #screen.welcomeScene {
+      flex-direction:column;
+      &::before{position:static;width:100%;height:clamp(95px,18vh,42vw);background-position:50% 15%;mask-image:linear-gradient(black 79%,transparent)}
+      & .welcomeText{width:100%;padding-top:5px;gap:7px}
+      & .rowbtn button{font-size:14px;min-height:34px;padding:5px 8px}
+      & .welcomeLine{font-size:15px;line-height:1.28}
+      & .links{justify-content:center}
+    }
+  }
+  /* Preserve the entire Minnesota group portrait and the leftmost reader in the album scene. */
+  body:has(#mnchoose) #scene[data-slide="start"] .cover img {
+    mask-image:linear-gradient(90deg,transparent 3%,rgb(0 0 0 / .12) 10%,black 21%) !important;
+  }
+  @media(min-width:651px) {
+    body:not(.cinema) #main #scene .cover[data-slide="start"] img {
+      width:59%;object-position:left 40%;
+      mask-image:linear-gradient(90deg,transparent,black 10%);
+    }
+    body:not(.cinema) #main #scene .cover[data-slide="start"] .actions {width:min(100%,275px)}
+    body:not(.cinema) #main #scene .cover[data-slide="start"] .actions button {font-size:15px}
+  }
+  @media(max-width:650px) {
+    body:has(#mnchoose) #scene[data-slide="start"] .cover img {
+      mask-image:linear-gradient(black 78%,transparent) !important;
+      flex:0 1 auto;height:auto;max-height:55%;
+    }
+    body:not(.cinema) #main #scene .cover[data-slide="start"] img {object-position:20% 26%}
+  }
+  /* This player keeps its chapter list and media toolbar in separate grid rows. */
+  body:has(> nav.steps) {grid-template-columns:minmax(0,1fr)}
+  #main #scene .cover .meta {color:#405e72 !important}
+  @media(min-width:1061px) and (max-width:1210px) {
+    body:has(> nav.steps) #player {
+      & .tools{padding-inline:1.5vw;gap:1vw}
+      & #media, & #turns {gap:6px}
+      & #media button, & #turns button {padding-inline:7px;font-size:14px}
+      & .seek {min-width:65px}
+    }
+  }
+  @media(forced-colors:active) {
+    .steps [aria-current],#parts [aria-current],.steps #courses button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+    body:not(.cinema) :is(#scene .cover, #main .hero, #main #screen.welcomeScene) img {mask-image:none}
+  }
+
+}
+
+/* Match the practice photo to the decision in the guide and the written chapter. */
+@media screen {
+  dialog.pacag-dialog {width:min(68rem,96vw);border-radius:.9rem}
+  .pacag-dialog .pacag-panel {min-height:0;height:min(52rem,93dvh)}
+  .pacag-dialog .pacag-controls {padding-block:.45rem}
+  .pacag-dialog .pacag-controls .pacag-intro {margin:0}
+  .pacag-dialog .pacag-transcript {min-height:9rem;flex:auto}
+  .pacag-dialog .pacag-section {
+    display:flow-root;
+    padding:1.1rem clamp(.8rem,2.45vw,1.65rem);
+    line-height:1.55;
+  }
+  .pacag-dialog .pacag-section.pacag-current {background:#f5fafc;border-left-color:#005a85}
+  .pacag-dialog .pacag-section h4 {margin-bottom:.55rem}
+  .pacag-dialog .pacag-section p {white-space:pre-line}
+  .pacag-dialog .decision-scene {
+    float:right;
+    width:40%;
+    margin:.25rem 0 1rem clamp(1rem,2.35vw,2rem);
+  }
+  .decision-photo,.decision-scene img {
+    display:block;
+    width:100%;
+    aspect-ratio:3 / 2;
+    object-fit:cover;
+    border-radius:.7rem;
+    background:#e3edf3;
+  }
+  .pacag-dialog .decision-scene figcaption {
+    color:#053959;
+    font-weight:600;
+    line-height:1.35;
+    margin:.72rem 0 .55rem;
+  }
+  .pacag-dialog .decision-scene .pacag-action {
+    background:#fff;color:#003865;border:1px solid #33648d;
+    border-radius:2rem;min-height:2.6rem;padding:.45rem 1.1rem;
+  }
+  .pacag-dialog .decision-scene .pacag-action:hover {background:#e4f0f8}
+  .pacag-dialog .pacag-section:not(:has(figure)) p {max-width:73ch}
+  .pacag-dialog .pacag-section .pacag-action:focus-visible {outline:3px solid #ae4a00;outline-offset:3px}
+  .decision-photo {max-width:35rem}
+  #main .flow .decision-photo {margin-bottom:1.25rem}
+  #main .flow .decision-photo+h2 {margin-top:0}
+  #main .flow .decision-review {margin-top:1.2rem;border-top:1px solid #b4cbd6}
+  #main .flow .decision-review summary {font-weight:600;color:#003865}
+  #main .flow .decision-review[open] summary {margin-bottom:1rem}
+  @media(max-width:750px) {
+    #main .flow .decision-photo {max-width:100%;max-height:clamp(135px,32dvh,255px)}
+    .pacag-dialog .decision-scene {float:none;width:auto;margin:.15rem 0 .85rem}
+    .pacag-dialog .decision-scene img {max-height:clamp(120px,30dvh,245px);aspect-ratio:1.75/1;object-position:50% 34%}
+    .pacag-dialog .decision-scene figcaption {margin:.5rem 0}
+  }
+  @media(max-height:700px),(max-width:750px) {
+    .pacag-dialog .pacag-head {padding:.45rem .8rem}
+    .pacag-dialog .pacag-head h2{font-size:1rem}
+    .pacag-dialog .pacag-controls {padding:.22rem .8rem}
+    .pacag-dialog .pacag-status,.pacag-dialog .pacag-intro {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .pacag-dialog .pacag-nav {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.35rem}
+    .pacag-dialog .pacag-nav .pacag-select {grid-column:2;grid-row:1}
+    .pacag-dialog .pacag-nav :is(button,select) {padding:.25rem .4rem;font-size:.93rem;min-height:2.4rem}
+    .pacag-dialog .pacag-bar {padding:.2rem .8rem}
+    .pacag-dialog audio.pacag-audio {height:43px;margin:0 0 .25rem}
+    .pacag-dialog .pacag-section {padding-top:.45rem}
+  }
+  @media(max-height:410px),(max-width:295px) {
+    .pacag-dialog .pacag-panel {height:auto}
+    .pacag-dialog .pacag-transcript{max-height:85dvh}
+  }
+  @media(forced-colors:active) {
+    .pacag-dialog .pacag-section.pacag-current {border-left-color:Highlight}
+  }
+}
+

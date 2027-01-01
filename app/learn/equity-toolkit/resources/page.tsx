@@ -1,92 +1,139 @@
-import Link from "next/link";
+import { Film } from "@/components/equity-toolkit/overview";
+import { GoalLinks } from "@/components/equity-toolkit/goal-walk";
+import { WorkChooser } from "@/components/equity-toolkit/start";
+import { Orientation } from "@/components/equity-toolkit/orientation";
+import { cases } from "@/components/equity-toolkit/cases";
+import { CommunityStory, GoalConnection } from "@/components/equity-toolkit/story-connections";
 import { currentUnit } from "@/lib/unit";
-import { DHS_EQUITY_TOOLKIT } from "@/lib/unit-redirects";
+import { RelatedLearning } from "@/components/catalog-choices";
 import { ResourceDownloads } from "@/components/resource-downloads";
+import { areas, findExample, guideHref, policy, prompts, steps, toolkitHome, toolkitSlug, worksheet } from "@/lib/equity-toolkit/decision-guide";
 import "@/components/equity-toolkit/equity-toolkit.css";
+import "./resources.css";
 
-export const metadata = { title: "Equity Analysis Toolkit resources" };
-
-type Start = { href: string; title: string; text: string };
-type Resource = { href: string; title: string; text: string };
-
-/**
- * Moved from the original One DSD app on 2026-12-07. The DHS Equity Analysis Toolkit is agency-wide, so the page
- * serves both sites. One DSD keeps its links to division tools still served by the original app; One DHS links to
- * pages of this application only.
- */
-export default function EquityToolkitResources() {
-  const unit = currentUnit();
-  const dsd = unit.id === "dsd";
-  const starts: Start[] = [
-    dsd
-      ? { href: "/equity-review/toolkit", title: "Analyze a decision with the toolkit", text: "Bring your own evidence or explore a service-scheduling example." }
-      : { href: "/practice/analysis-toolkit", title: "Choose an analysis tool", text: "Policy, program and data analysis tools arranged by the stage of your work." },
-    { href: "/learn/equity-toolkit/practice#worked-example", title: "Explore the worked example", text: "Follow a practice CFSS notice revision, see the completed notes, and try a different decision." },
-    { href: DHS_EQUITY_TOOLKIT, title: "Follow a team through six steps", text: "Follow one DHS team through preparation and all six steps of the toolkit." },
-    { href: "/learn/equity-toolkit/practice#try-a-practice-decision", title: "Try a practice decision", text: "Choose an approach at each step and see what it brings into view." },
-  ];
-  const resources: Resource[] = [
-    ...(dsd ? [{ href: "/practice/requirements", title: "Connect an analysis with applicable requirements", text: "Use the requirements crosswalk to distinguish published policy, service standards and local priorities. Record what applies, what needs confirmation and who can authorize a decision." }] : []),
-    { href: "/learn/equity-in-practice", title: "See the toolkit in everyday work", text: dsd ? "Follow DSD examples connecting the Equity Outcome Map and ADSA goals with a service notice, support planning, contracting, and workforce learning." : "Watch the Equity Outcome Map, then follow examples from the Disability Services Division that connect goals with everyday decisions." },
-    { href: "/equity-review/structural", title: "Examine barriers in a process", text: "Use the structural analysis workspace to map decision points, examine requirements and responsibilities, and turn evidence into an action with an owner and a review date." },
-    ...(dsd ? [{ href: "/practice/clas", title: "Plan cultural and language access", text: "Use the National Culturally and Linguistically Appropriate Services Standards to prepare service-specific actions and identify the people responsible." }] : []),
-    { href: "/learn/equity-toolkit/policy-review", title: "Equity analysis for policy review", text: "Read the policy review presentation here or download a copy for a team discussion." },
-  ];
-  return <div className="shell">
-    <p className="crumbs"><Link href="/learn">Learn</Link> › <a href="/learn/equity-toolkit">Equity Analysis Toolkit</a> › Resources</p>
-    <p className="eyebrow">{dsd ? "Learning and resources" : "Department of Human Services Equity Policy"}</p>
-    <h1>Toolkit resources</h1>
-    <p className="reading">Use a worked example, a guide or a download alongside your review. <a href="/learn/equity-toolkit#overview">Return to the interactive toolkit</a></p>
-    {dsd ? null : <p className="reading">The DHS Equity Policy asks every staff member to apply the Equity Analysis Toolkit to their work. These pages help you learn and practice it; equity professionals can help you work through a real decision.</p>}
-    <nav className="toolkit-starts" aria-label="Start with the toolkit">
-      {starts.map(start => <div key={start.href}><Link href={start.href}>{start.title}</Link><p>{start.text}</p></div>)}
-    </nav>
-    <p>Follow one decision through eight connected lessons. <Link href="/learn/equity-toolkit/curriculum">Explore equity in everyday decisions</Link></p>
-    {dsd ? <p>Have a policy, notice or plan in hand? <Link href="/equity-review/analyze">Analyze a document</Link></p> : null}
-
-    <section id="analysis-in-practice" className="toolkit-section" aria-labelledby="analysis-in-practice-title">
-      <p className="eyebrow">A practice example</p>
-      <h2 id="analysis-in-practice-title">A completed task is only part of the story</h2>
-      <p className="reading">A team revising a service notice needs to know whether people can understand it and act on it. The toolkit helps connect that question to evidence, possible barriers and a better-supported choice.</p>
-      <div className="toolkit-contrast">
-        <div><h3>What the record shows</h3><p>“The notice was sent.” This records an activity. It does not establish understanding or accessibility.</p></div>
-        <div><h3>What the analysis still needs</h3><p>Whose next step is unclear? Which language or format barriers need attention? What do the people receiving the notice say would help?</p></div>
+export const metadata = { title: "State of Minnesota Equity Analysis Tool" };
+type Query = {area?:string; example?:string; decision?:string};
+export default async function EquityToolkitResources({searchParams}:{searchParams?:Promise<Query>}) {
+  const query=await searchParams;
+  const dsd=currentUnit().id==="dsd";
+  const selected=findExample(query?.example ?? query?.decision);
+  const area=areas.find(a=>a.id===(selected?.area ?? query?.area)) ?? areas.find(a=>a.id==="procedures")!;
+  const e=selected ?? findExample(area.examples[0].id)!;
+  const guide=prompts(e);
+  return <div className="shell toolkit-home">
+    <nav className="crumbs" aria-label="Breadcrumb"><a href="/learn">Learn</a> › Equity analysis</nav>
+    <Film/>
+    <section className="ea-pick" aria-labelledby="home-access-title">
+      <h2 id="home-access-title">Can Jo get home by June 12?</h2>
+      <p>A proposed pilot would help people get into their homes after rehabilitation. One sentence could leave Jo waiting outside. Follow the draft from a staff meeting to a legislative hearing, test the numbers and write a recommendation.</p>
+      <a className="kit-action" href="/learn/equity-toolkit/walkthrough?case=home-access">Work through the proposal</a>
+    </section>
+    <Orientation dsd={dsd}/>
+    <WorkChooser/>
+    <GoalLinks/>
+    <section className="ea-pick" aria-labelledby="where-dhs">
+      <h2 id="where-dhs">Where does the policy apply?</h2>
+      <p>Page two of the <a href={policy+"#page=2"}>DHS Equity Policy</a> describes decisions across the department. Choose a situation to see what information matters and how it could change a recommendation.</p>
+      <nav aria-label="Selected guided examples"><a href="/learn/equity-toolkit/walkthrough?case=grants">Review a grant</a><a href="/learn/equity-toolkit/walkthrough?case=ltss">Examine service funding</a><a href="/learn/equity-toolkit/walkthrough?case=legislation">Assess a bill</a></nav>
+    </section>
+    <details className="kit-more kit-examples" open={Boolean(selected || query?.area)}>
+      <summary>Browse all policy areas and examples</summary>
+    <section id="situations" aria-labelledby="kit-question">
+      <h2 id="kit-question">Which decision are you considering?</h2>
+      <form method="get" action={toolkitHome+"#situations"} className="kit-form">
+        <label htmlFor="kit-area">Policy area</label>
+        <select name="area" id="kit-area" defaultValue={area.id}>{areas.map(a=><option key={a.id} value={a.id}>{a.id==="procurement"?"RFPs, contracts and procurement":a.label}</option>)}</select>
+        <button type="submit">See examples</button>
+      </form>
+      <p className="kit-area-name">{area.label}</p>
+      <p>For a guided example in this area, choose a decision below.</p>
+      <ul>{cases.filter(c=>c.area===area.id).map(c=><li key={c.id}><a href={"/learn/equity-toolkit/walkthrough?case="+c.id}>{c.name}</a></li>)}</ul>
+      <h3>Try a shorter example</h3>
+      <nav aria-label="Three practice examples" className="kit-options">
+        {area.examples.map(ex=><a key={ex.id} href={guideHref(ex.id)+"#situations"} aria-current={ex.id===e.id?"true":undefined}>{ex.question}</a>)}
+      </nav>
+      <article id="analysis-in-practice" aria-label={e.question}>
+        <p className="kit-tag">Fictional practice example</p>
+        <h3>{e.question}</h3>
+        <p>{e.evidence}</p>
+        <p className="kit-label">What might happen if you tried each approach?</p>
+        {e.paths.map(([option,effect])=><details className="kit-option" key={option}><summary>{option}</summary>
+          <p>{effect}</p></details>)}
+        <h4>What would you check?</h4>
+        <p>{e.review}</p>
+        <GoalConnection example={e.id}/>
+        <a className="kit-action" href={worksheet(e.id)}>Try this example in the worksheet</a>
+        <p className="kit-note">The worksheet keeps practice notes in this browser. Leave out names and personal information.</p>
+      </article>
+    </section>
+    <details className="kit-more">
+      <summary>Try the six steps with this example</summary>
+      <p>Before you begin, consider who has a say in the decision and whose experience is missing.</p>
+      <ol>{steps.map((step,i)=><li key={step.n}>
+        <a href={worksheet(e.id,step.n)}>{step.title}</a><p>{guide[i]}</p>
+      </li>)}</ol>
+    </details>
+    <details className="kit-more">
+      <summary>Explore this topic further</summary>
+      <div id="supporting-tools">
+        <h3><a href={"/r/"+e.course.slug}>{e.course.title}</a></h3>
+        <p>{e.course.reason}</p>
+        <p><a href={"/r/"+e.aid.slug}>{e.aid.title}</a></p>
       </div>
-      <details className="toolkit-supporting"><summary>Why the choice matters</summary>
-        <p className="reading">A shorter notice can reduce reading effort, but removing an explanation may create confusion. Compare options against required content and people’s experience, state what the evidence does and does not establish, and identify what would show improvement after an authorized change.</p>
-      </details>
-      <p><Link href="/learn/equity-toolkit/practice#worked-example">See the reasoning in the worked example</Link></p>
-    </section>
+    </details>
+    <details className="kit-more">
+      <summary>Save or share this example</summary>
+      <div id="toolkit-downloads">
+        <p>Save the situation, both options and the six questions, or share a link to this example.</p>
+        <ResourceDownloads slug={toolkitSlug} title={e.question} noun="example" share={guideHref(e.id)} download={"/api/downloads/r/"+toolkitSlug+"?example="+e.id}/>
 
-    <section id="supporting-tools" className="toolkit-section" aria-labelledby="supporting-tools-title">
-      <h2 id="supporting-tools-title">Choose the support your work needs</h2>
-      <p className="reading">Use these resources alongside an analysis. Begin with the question you are working on; you can return to the others as needed.</p>
-      <ul className="toolkit-resources">{resources.map(resource => <li key={resource.href}><h3><Link href={resource.href}>{resource.title}</Link></h3><p>{resource.text}</p></li>)}</ul>
-    </section>
+      </div>
+    </details>
+    </details>
+    <details className="kit-more">
+      <summary>Make a few notes of your own</summary>
+      <p>Think of a decision you can still shape. What would you like to learn from someone it affects?</p>
+      <p><a href="/learn/equity-toolkit#analysis-1">Try the practice worksheet</a> · <a href="/slide-courses/equity-analysis-toolkit/files/Equity-Analysis-Planning-Sheet.docx" download>Word planning sheet</a> · <a href="/slide-courses/equity-analysis-toolkit/files/Equity-Analysis-Planning-Sheet.pdf" download>PDF planning sheet</a></p>
+      <p className="kit-note">Practice notes stay in this browser. Leave out personal details. Use the state portal for official work.</p>
+    </details>
+    <CommunityStory dsd={dsd}/>
+    <details className="kit-more">
+      <summary>Listen to the lessons or read the guides</summary>
+      <p><a href="/learn/equity-toolkit/course">Listen to the earlier course on service access</a></p>
+      <p>Open the lesson that fits your question. You can pause and come back to the examples.</p>
+      <ul>{steps.map((step,i)=><li key={step.n}><a href={"/learn/equity-toolkit/course#lesson-"+[4,5,6,7,9,12][i]}>{step.title}</a></li>)}</ul>
+      <p><a href="https://mn.gov/mmb-stat/equal-opportunity/office-of-inclusion/equity-analysis-toolkit.pdf#page=4">Minnesota’s guide (PDF)</a> · <a href={policy+"#page=3"}>DHS Equity Policy and procedures</a></p>
+    </details>
+    <details className="kit-more">
+      <summary>More examples and guidance</summary>
+      <div id="toolkit-context">
+        <p>Try a fictional example from any of the areas in the <a href={policy+"#page=2"}>DHS Equity Policy</a>. You can work at your own pace.</p>
+        <h3>Learn with an example</h3>
+        <ul>
+          <li><a href="/learn/equity-toolkit/practice#worked-example">Watch a team revise a service notice</a></li>
+          <li><a href="/learn/equity-toolkit/practice#try-a-practice-decision">Try a guided exercise</a></li>
+          <li><a href="/learn/equity-toolkit/curriculum">Follow a decision through eight short lessons</a></li>
+          <li><a href="/learn/equity-toolkit/policy-review">Review a proposed policy with your team</a></li>
+          {!dsd && <li id="toolkit-podcast"><a href="/audio-library#podcast-equity-toolkit">Listen to a conversation about the policy</a></li>}
+        </ul>
+        <RelatedLearning slug={toolkitSlug}/>
+        <h3>For a closer look</h3>
+        <ul>
+          <li><a href="/r/department-of-human-services-equity-policy-policy-summary">Department of Human Services Equity Policy summary</a></li>
+          <li><a href="/practice/analysis-toolkit">21 methods for policy and program analysis</a></li>
+          <li><a href="/equity-review/structural">Look for barriers in a process</a></li>
+          <li><a href="/learn/equity-in-practice">Equity in practice</a></li>
+          <li><a href="/learn/equity-toolkit/goals">Aging and Disability Services Administration goals and work plan</a></li>
+        </ul>
+        {dsd && <><h3>For Disability Services teams</h3>
+        <ul><li><a href="/equity-review">Review a policy, process or service change</a></li>
+          <li><a href="/practice/requirements">Check which requirements apply</a></li>
+          <li><a href="/practice/clas">Consider culture and language access</a></li>
+        </ul></>}
+      </div>
+    </details>
 
-    <section id="toolkit-podcast" className="toolkit-section" aria-labelledby="toolkit-podcast-title">
-      <h2 id="toolkit-podcast-title">Listen to the companion</h2>
-      <p className="reading">A conversation about the DHS Equity Policy and the toolkit, with a full transcript. It plays in the audio library.</p>
-      <p><Link href="/audio-library#podcast-equity-toolkit">Listen to the companion podcast</Link></p>
-    </section>
-
-    <section id="toolkit-context" className="toolkit-section" aria-labelledby="toolkit-context-title">
-      <h2 id="toolkit-context-title">Connect the analysis with your wider work</h2>
-      {dsd
-        ? <p className="reading">The ADSA goals and work plan provide context for applying an analysis. They are available whenever useful; you can start the example or your own work directly.</p>
-        : <p className="reading">The Aging and Disability Services Administration set six equity goals for its own work. They are one administration’s goals, not department-wide DHS goals, and can be a useful example for other areas.</p>}
-      <p><Link href="/learn/equity-toolkit/goals">{dsd ? "Aging and Disability Services Administration six goals and work plan" : "ADSA’s six equity goals"}</Link></p>
-      <p><Link href="/r/department-of-human-services-equity-policy-policy-summary">Read a summary of the DHS Equity Policy</Link></p>
-      <details className="toolkit-supporting"><summary>About this companion</summary>
-        <p className="reading">These pages are companion learning, not the official toolkit sequence. Optional practice does not replace the toolkit, required review, or engagement with affected people.</p>
-      </details>
-    </section>
-
-    <section id="toolkit-downloads" className="toolkit-section" aria-labelledby="toolkit-downloads-title">
-      <h2 id="toolkit-downloads-title">Download or share the toolkit</h2>
-      <p className="reading">Word, Excel, PowerPoint and PDF copies of the DHS Equity Analysis Toolkit course, and a link you can send to a colleague.</p>
-      <ResourceDownloads slug="dhs-equity-analysis-toolkit" title="DHS Equity Analysis Toolkit" noun="toolkit" share="/learn/equity-toolkit" />
-    </section>
-    <p><Link href="/learn/equity-toolkit/practice">Continue to practice and resources</Link></p>
   </div>;
 }
+
+

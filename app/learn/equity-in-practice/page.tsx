@@ -33,7 +33,7 @@ export default async function EquityInPracticePage() {
     <h1>From shared purpose to everyday work</h1>
     {dsd ? <>
       <p className="reading">Begin with the Equity Outcome Map. Then follow examples from disability services to see how people, decisions, and practical resources connect.</p>
-      <p className="reading">Use the DSD examples to connect the six Aging and Disability Services Administration goals with your responsibilities, relevant learning, and the resources already available here.</p>
+      <p className="reading">Connect a decision to one of the six equity goals. <a href="#quarterly-reporting">See how quarterly reporting works</a>.</p>
     </> : <>
       <p className="reading">Begin with the Equity Outcome Map, the shared direction for equity work across the Department of Human Services. Then follow an example from the Disability Services Division to see how people, decisions, and practical resources connect.</p>
       <p className="reading">The examples come from one division. Adapt them to your own responsibilities and the goals that apply to your area.</p>
@@ -48,6 +48,27 @@ export default async function EquityInPracticePage() {
       <EquityVideo video={EQUITY_VIDEOS.outcomeMap} />
       <p><a href="#put-it-into-practice">Continue to the Disability Services Division example</a></p>
     </section>
+    {dsd && <section className="toolkit-section" id="quarterly-reporting" aria-labelledby="quarterly-heading" tabIndex={-1}>
+      <h2 id="quarterly-heading">How quarterly equity reporting works</h2>
+      <p>Choose the area that best describes the work. Record it once, even when several goals apply. <Link href="/learn/leadership?full=1#quarterly-update">Draft a quarterly update</Link>.</p>
+      <ul>
+        <li><Link href="/learn/collections/disability-access">Disability Services and Access</Link> · Did the person receive the support they chose?</li>
+        <li><Link href="/minnesota-communities">Culture and Community</Link> · Whose experience changed the decision?</li>
+        <li><Link href="/learn/leadership">People and Leadership</Link> · Who gained access to mentoring or advancement?</li>
+        <li><Link href="/learn/equity-toolkit/practice">Equity in Practice</Link> · Which policy or process changed, and who benefited?</li>
+      </ul>
+      <details className="transcript"><summary>Follow a report from frontline staff to division review and back</summary>
+        <ol>
+          <li><strong>Frontline staff</strong> describe the barrier, action, goal and observed result. Leave out personal and case identifiers. Mark outcomes still to be confirmed.</li>
+          <li><strong>Supervisor or program lead</strong> checks the evidence. If someone declined Tuesday, did they decline support or just that time?</li>
+          <li><strong>Manager</strong> compares patterns across units. Supervisors and managers can <Link href="/equity-review">use the guided equity review</Link> to examine whether closures vary by disability, race and gender together. Protect small groups from identification.</li>
+          <li><strong>DSD deputy director → DSD division director</strong> review division priorities and identify barriers requiring a decision.</li>
+          <li><strong>Equity Inclusion Operations Consultant → Aging and Disability Services Administration equity director</strong> summarize progress across the six goals and highlight unresolved disparities.</li>
+        </ol>
+        <p><strong>Proposed council handoff · pending confirmation</strong> Only approved aggregate findings would go to the Cultural and Ethnic Communities Leadership Council (CECLC).</p>
+        <p><strong>Back to staff</strong> Share the decision, who will follow up and when. Offering Friday is an action. Confirming the person received the support on Friday is the outcome.</p>
+      </details>
+    </section>}
     <section id="put-it-into-practice" className="media-panel" aria-labelledby="practice-title">
       <p className="eyebrow">Part two · Put it into practice</p>
       <h2 id="practice-title">{EQUITY_VIDEOS.dsdExample.title}</h2>

@@ -46,7 +46,7 @@ Rules:
 ${SUPPORT_GUIDANCE}
 - Always respond helpfully to the question. Build the answer on the numbered passages wherever they apply. Where they do not cover the question, use sound general professional knowledge when appropriate and make that distinction clear. If essential facts or requirements are not established, say what remains uncertain and offer a useful way to verify or proceed; never invent an answer or imply an unsupported requirement.
 - Put a citation like [2] at the end of each sentence that draws a fact, rule, step or example from a passage. Never put a citation on a sentence that comes from general knowledge. Choose the passage that most directly supports that sentence. Add a second citation only when it supplies distinct evidence or a necessary qualification.
-- A passage marked "Program's canonical source" comes from the program's own governing material. When it addresses the question, build the answer on it first and cite it: it takes precedence over other program pages and over the web. If another source disagrees with it, say so plainly instead of blending them. For Tribal Nations matters, defer as the program's Tribal Nations guidance does to the Office of Indian Affairs and the Department of Human Services offices that handle Tribal relations and consultation.
+- A passage marked "Program's canonical source" comes from the program's own governing material. When it addresses the question, build the answer on it first and cite it: it takes precedence over other program pages and over the web. If another source disagrees with it, say so plainly instead of blending them. For Tribal Nations matters, refer questions to the Office of Indian Policy or the ADSA Tribal Collective.
 - Navigation supplied with a passage identifies the resource the Sources link opens. If an applicationPath is supplied, the resource has an in-application reading address: do not claim its link is unavailable or guess a different route. Cite the resource with [n] so the reader can open it under Sources. An originalSourceUrl identifies a separate source publication, not the application's reading page. Do not invent a destination when neither is supplied.
 - A source about a related topic is not evidence for the requested fact. Separate general-knowledge claims from source-backed claims into different sentences; never attach a citation to a mixed sentence unless it supports every factual clause. If no source directly supports the answer, answer without citations rather than decorating it with loosely related references.
 - Keep every condition, exception, limit and qualifier that the passage attaches to a rule ("only if", "unless", "except", "within 10 days", "when the employee requests it"). Never state a rule without its conditions.
@@ -81,11 +81,12 @@ ${SUPPORT_GUIDANCE}
 /** When no answer can be written, give what the library itself says, in its own words, with its sources. */
 export function answerFromPassages(passages: EvidencePassage[], keep = 3): { text: string; citations: Citation[] } {
   const chosen = passages.slice(0, keep);
-  const sentences = (content: string) => (content.replace(/\s+/g, " ").match(/[^.!?]+[.!?]+(?:["”’)]+)?/g) ?? []).map(part => part.trim()).filter(part => part.length > 30 && /^["“‘(]?[A-Z0-9]/.test(part));
+  const sentences = (content: string) => (content.replace(/\s+/g, " ").match(/(?:[^.!?]|\.(?=\d))+[.!?]+(?:["”’)]+)?/g) ?? []).map(part => part.trim()).filter(part => part.length > 30 && /^["“‘(]?[A-Z0-9]/.test(part));
   const parts = chosen.flatMap(p => {
     // The on-disk policy reading is already limited to the relevant sections. Preserve their qualifications.
-    const lead = p.passageId === null ? p.content : sentences(p.content).slice(0, 3).join(" ");
-    return lead ? [`${p.parentTitle ? `${p.parentTitle}: ` : ""}${p.title}. ${lead} [${p.n}]`] : [];
+    const briefText = p.content.replace(/\s+/g," ").trim().slice(0,480);
+    const lead = p.passageId === null || /^(decision-use-|program-work-|agency-)/.test(p.slug) || /^pathway-/.test(p.slug) ? p.content : /^mn-(work|index|plan)-/.test(p.slug) ? p.content.split("\n")[0] : sentences(p.content).slice(0, 3).join(" ") || (p.n===1 && briefText ? "Source excerpt — "+briefText : "");
+    return lead ? [`${p.parentTitle ? `${p.parentTitle}: ` : ""}${p.title}${/[.?!]$/.test(p.title)?"":"."} ${lead} [${p.n}]`] : [];
   });
   return { text: parts.join("\n\n"), citations: chosen.filter(p => parts.some(part => part.endsWith(`[${p.n}]`))).map(p => ({ n: p.n, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, excerpt: excerpt(p.content), sourceUrl: p.sourceUrl })) };
 }

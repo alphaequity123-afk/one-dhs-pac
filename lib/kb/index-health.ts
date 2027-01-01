@@ -41,11 +41,16 @@ export async function indexHealth(run: Run): Promise<IndexHealth> {
       (select count(*)::int from resource_links l join resources a on a.id = l.from_id join resources b on b.id = l.to_id
         where a.status = 'published' and b.status = 'published') as edges,
       (select count(*)::int from resources r where r.status = 'published' and r.parent_id is null
-        and not exists (select 1 from resource_links l join resources o on o.id = case when l.from_id = r.id then l.to_id else l.from_id end
-          where (l.from_id = r.id or l.to_id = r.id) and o.id <> r.id and o.status = 'published')
+        and r.id not in (
+          select l.from_id from resource_links l join resources o on o.id=l.to_id where l.from_id<>l.to_id and o.status='published'
+          union all
+          select l.to_id from resource_links l join resources o on o.id=l.from_id where l.from_id<>l.to_id and o.status='published'
+        )
         and not exists (select 1 from resources c where c.parent_id = r.id and c.status = 'published')) as without_edges`);
   // The migrations table is created by the first deployment; a database without it reports none applied.
-  const migrations = await run<{ applied: number; newest: string | null }>(`select count(*)::int as applied, max(name) as newest from app_migrations`).catch(() => [{ applied: 0, newest: null }]);
+  // A query on a missing table aborts a read-only PostgreSQL transaction even if JavaScript catches the error.
+  const [table] = await run<{present:boolean}>("select to_regclass('app_migrations') is not null as present").catch(()=>[]);
+  const migrations = !table?.present ? [{applied:0,newest:null}] : await run<{ applied: number; newest: string | null }>(`select count(*)::int as applied, max(name) as newest from app_migrations`).catch(() => [{ applied: 0, newest: null }]);
   const newest = resources.newest;
   return {
     published_resources: resources.published,

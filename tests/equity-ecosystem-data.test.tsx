@@ -78,8 +78,9 @@ describe("Where this program sits, on the program introduction", () => {
     vi.stubEnv("PAC_UNIT", "dsd");
     const { default: Page } = await import("@/app/program-introduction/page");
     const html = renderToStaticMarkup(<Page />);
-    const chain = html.indexOf("Where this program sits");
-    expect(chain).toBeGreaterThan(html.indexOf("short-version-title"));
+    const chain = html.indexOf("How policy, tools and goals fit together");
+    expect(html).toContain("Welcome to One DSD");
+    expect(chain).toBeGreaterThan(html.indexOf("Welcome to One DSD"));
     expect(chain).toBeLessThan(html.indexOf("introduction-segment") === -1 ? Infinity : html.indexOf("introduction-segment"));
     expect(html).toContain("DHS Equity Policy");
     const data = readFileSync("data/program-introduction.json", "utf8");

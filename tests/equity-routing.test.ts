@@ -91,7 +91,7 @@ describe("routing a decision to a starting point in the Toolkit", () => {
     expect(one.start).toBe("/learn/equity-toolkit?track=full#analysis-1");
     expect(one.lesson).toBe("/learn/equity-toolkit#lesson-4");
     expect(one.resources[0].slug).toBe(PROGRAMS.find(p => p.id === "waiver-reimagine")!.resources[0]);
-    expect(one.resources.map(r => r.slug).slice(0, 4)).toEqual([...PROGRAMS.find(p => p.id === "waiver-reimagine")!.resources.slice(0, 3), "operational-equity-review-canvas-eight-steps-for-any-decision"]);
+    expect(one.resources.map(r => r.slug).slice(0, 4)).toEqual([...PROGRAMS.find(p => p.id === "waiver-reimagine")!.resources.slice(0, 3), "equity-impact-questions-for-policy-budget-technology-and-procurement"]);
     expect(one.adsaGoals.map(g => g.title)).toEqual(["Eliminate Disparities", "Community Engagement"]);
     expect(one.ecosystemGoals.map(g => g.title)).toEqual(["Centering Equity for Minnesotans", "Centering Community in Planning and Solutions"]);
 

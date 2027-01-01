@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese Minnesota · Short audio practice</title>
+<link rel="stylesheet" href="../reader.css">
+<script src="course.js" defer></script>
+<script src="../reader.js" defer></script>
+</head>
+<body>
+<header><strong>Minnesota Communities</strong><div class="links"><a href="../../practice-japanese/index.html#toolkit" target="_blank" rel="noopener">Toolkit</a><a href="../../practice-japanese/index.html#resources" target="_blank" rel="noopener">Resources</a><button type="button" id="practice" aria-pressed="false">Pause for choices</button></div></header>
+<main>
+<nav id="steps" aria-label="Chapters"></nav>
+<section id="cover">
+<img id="photo" src="opening.jpg" alt="John rests his chin on one hand and looks out the window, a small spiral calendar in his lap.">
+<div><h1>Japanese Minnesota</h1><p id="intro"></p>
+<div class="actions"><button id="begin"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 1v18l15-9z"/></svg>Play short practice</button><a target="_blank" rel="noopener" class="toolkit" href="../../practice-japanese/index.html#toolkit">Open the toolkit</a></div>
+<button id="resume" hidden></button></div>
+</section>
+<section id="listen" aria-label="Narrated story" hidden>
+<div id="panel">
+<div id="still"><img id="scene" alt="" hidden><div id="paper" hidden><div id="paperLabel"></div><div id="paperTitle"></div><div id="artifact"></div></div></div>
+<div id="aside"><div class="eyebrow" id="topic"></div><h2 id="title"></h2><p id="caption"></p><div class="row"><button id="choice">Try this decision</button><button id="home">Course opening</button></div></div>
+</div>
+<div id="transport"><audio controls preload="none" src="story.mp3" aria-label="Short audio practice"></audio><button id="cc" aria-label="Show captions" aria-pressed="true">CC</button></div>
+<div id="error" role="alert" hidden>Playback paused. <button id="retry">Try again here</button></div>
+<p id="live" role="status" class="sr"></p>
+</section>
+<section id="finish" hidden><h2>One thing to take with you</h2><p id="next"></p><div class="actions"><a class="toolkit" href="../../practice-japanese/index.html#toolkit">Open the toolkit</a><button id="again">Play again</button></div></section>
+<details id="text"><summary>Read along</summary><div id="prose"></div></details>
+<footer><a href="transcript.txt" download>Download transcript</a><a href="../../practice-japanese/index.html#learn-0" target="_blank" rel="noopener">Reading and practice</a><a href="../../practice-japanese/index.html#resources" target="_blank" rel="noopener">Sources and further reading</a></footer>
+</main>
+<dialog aria-labelledby="question"><form method="dialog"><button id="close" aria-label="Close and return to the course">Close</button></form><div class="eyebrow" id="count"></div><p id="case"></p><h2 id="question"></h2><div id="answers"></div><div id="feedback" role="status"></div><button id="back">Continue listening</button></dialog>
+</body>
+</html>

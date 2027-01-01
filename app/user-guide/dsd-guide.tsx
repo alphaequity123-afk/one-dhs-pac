@@ -30,7 +30,7 @@ const MAP = [
   { title: "Workplace", href: "/one-dsd/workplace", what: "Speaking up, team learning, everyday practice and Amplify Equity." },
   { title: "Communities", href: "/minnesota-communities", what: "42 community briefs with stories and photographs, a short film on using a brief at work, and Prepare for a conversation." },
   { title: "Topics A–Z", href: "/topics", what: "Find any topic by name, with its readings, tools and courses." },
-  { title: "Watch and listen, Ask and Search", href: "/audio-library", what: "At the top of every page. Recordings and podcasts, answers with their sources, and a search of everything at once." },
+  { title: "Watch and listen, Ask and Search", href: "/audio-library", what: "At the top of every page. Recordings and leadership podcasts, answers with their sources, and a search of everything at once." },
   { title: "At the bottom of every page", href: "/site-map", what: "The site map, the Audio library, the Culture Calendar, Support and more." },
 ];
 
@@ -121,7 +121,7 @@ export function DsdGuide() {
       <ul className="guide-help">
         <li><Link href="/support"><strong>Support</strong><span>Find the person or area that can help with your question.</span></Link></li>
         <li><Link href="/site-map"><strong>Site map</strong><span>Every part of {unit.short} on one page.</span></Link></li>
-        <li><Link href="/audio-library"><strong>Audio library</strong><span>Podcasts and course conversations, with the full text alongside.</span></Link></li>
+        <li><Link href="/audio-library"><strong>Audio library</strong><span>Leadership podcasts and course recordings, with the full text alongside.</span></Link></li>
       </ul>
       <p className="guide-note">Every page works with a keyboard and a screen reader, recordings come with their full text, and downloads are offered in several formats so you can use what works best for you.</p>
     </section>

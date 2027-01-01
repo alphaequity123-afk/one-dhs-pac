@@ -1,3 +1,4 @@
+import {localMatches} from "@/lib/search/local-matches";
 import "server-only";
 import { revisedSearchHit } from "../dsd-practice/resource-revisions";
 import { sql } from "@/lib/db";
@@ -22,6 +23,7 @@ export async function searchLibrary(question: string, collection?: string, inclu
     try { [vector] = await embed([question], "query"); } catch (error) { console.error("library search: meaning-based search unavailable, using keyword search", error instanceof Error ? error.message : error); }
   }
   const embedding = vector ? `[${vector.join(",")}]` : null;
+  const localIds=semantic&&!vector?localMatches(question):[];
   const terms = libraryKeywordQuery(question);
   const pinnedSlugs = acronymRecords(question);
   const pinned = pinnedSlugs.length ? db<Hit[]>`
@@ -50,9 +52,12 @@ export async function searchLibrary(question: string, collection?: string, inclu
         -- reorders real matches; when no passage contains any of the words, the search reports no results.
         and exists (select 1 from keywords)
       order by rank limit 80
+    ), combined as (
+      select * from semantics union all
+      select k.id, array_position(${localIds}::bigint[],k.id)::bigint as rank from keywords k where k.id=any(${localIds}::bigint[])
     ), scored as (
       select coalesce(k.id, s.id) as id, coalesce(1.0 / (60 + k.rank), 0) + coalesce(1.0 / (60 + s.rank), 0) as score
-      from keywords k full outer join semantics s on s.id = k.id
+      from keywords k full outer join combined s on s.id = k.id
     )
     select "passageId", "resourceId", "parentId", slug, title, kind, tier, "parentTitle", content from (
       select distinct on (r.id) p.id as "passageId", r.id as "resourceId", r.parent_id as "parentId", r.slug, r.title, r.kind, r.tier,

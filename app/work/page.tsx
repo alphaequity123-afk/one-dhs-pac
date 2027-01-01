@@ -1,3 +1,4 @@
+import {WorkFinder} from "./programs/list";
 import { rolePrompts } from "@/lib/workforce/brief-goals";
 import { resourceCount } from "@/lib/kb/list-labels";
 import { PageBand } from "@/components/page-band";
@@ -29,8 +30,18 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   const equityFocus = currentUnit().id === "dsd";
   // "Start from a decision" reads static routing data, so it is offered even when the database is not (docs/MAPPING.md).
   const startingPoint = <StartingPoint decision={one(query.decision)} family={family} program={one(query.program)} full={one(query.full) === "1"} firstAreas={equityFocus ? ["dsd", "adsa"] : area ? [area] : []} />;
-  if (!databaseConfigured()) return <><Unavailable what="Your work" /><div className="shell work-page">{startingPoint}</div></>;
   const info = JOB_FAMILIES.find(f => f.id === family);
+  if (!databaseConfigured()) {
+    const team = equityFocus && info && (info.id === "executive" || info.id === "managers") ? info : null;
+    return <><div className="shell work-page">
+      {team && <section className="work-context">
+        <h1>{team.title}</h1>
+        <p className="reading">{rolePrompts[team.id].question}</p>
+        {team.id === "executive" ? <Link href="/equity-review">Review a proposed service change</Link> : <a href="/work#pac-act-access">Follow up on a support request</a>}
+      </section>}
+      <section className="work-context" id="program-finder"><h2><a href="/work/programs">Program areas and work situations</a></h2><p>Search 87 program areas and 12 work situations. Find the relevant office, choose a decision and see how to follow up.</p><p><a href="/work/equity-data">Find equity data and dashboards</a></p><WorkFinder compact/></section>{startingPoint}
+    </div><Unavailable what="Role resource catalog" /></>;
+  }
   const areaInfo = AREAS.find(a => a.id === area);
   const [resources, across] = family ? await Promise.all([familyResources(family), crossFamilyResources(family)]) : [[], []];
   const byCompetency = COMPETENCIES.map(c => ({ ...c, items: resources.filter(r => r.competency_id === c.id) })).filter(c => c.items.length)
@@ -42,9 +53,11 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
 
   return <div className="shell work-page">
     <PageBand title={"Your work"} lead="Find learning connected to the role you hold." image="/images/leadership-development/leadership-working-session.png"><p className="reading">{byUnit({ dhs: "Find learning pathways and resources connected to your responsibilities. Choose a job family to see relevant material first, or explore another role when it offers a useful perspective.", dsd: "People experience DSD through many decisions: the guidance a partner receives, the form someone completes, the services a contract supports and the way a colleague is welcomed. Find learning that helps you see those connections and contribute from the role you hold." })}</p></PageBand>
+    <section className="work-context" id="program-finder"><h2><a href="/work/programs">Program areas and work situations</a></h2><p>Search 87 program areas and 12 work situations. Find the relevant office, choose a decision and see how to follow up.</p><WorkFinder compact/></section>
     <p><Link href="/onboarding">New employee onboarding and orientation</Link> — Start with equity and orient to this application (for new staff, supervisors, and teams).</p>
     <p><Link href="/understanding-into-action">Understanding into Action</Link> — Apply cultural understanding to decisions and interactions in your work.</p>
     <p><Link href="/culture-navigator">Culture Navigator and Simulator</Link> — Prepare for a situation, practice an approach, and find a next step.</p>
+    <p><Link href="/program/model#decision-use">Follow a decision from the first sign of a barrier to what changed for the person</Link></p>
     <section className="work-selection" aria-labelledby="work-selection-title">
       <h2 id="work-selection-title">Explore from your role</h2>
       <p className="meta">These choices are remembered in this browser. They do not define your duties or authority.</p>
@@ -67,7 +80,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
       </ul>
     </section> : <>
       <section className="work-context" aria-labelledby="work-context-title">
-        <h2 id="work-context-title">Resources for {info.title.toLowerCase()}</h2>
+        <h2 id="work-context-title">Resources for {info.title}</h2>
         <p className="meta">{info.typical_roles}</p>
         <p className="reading">{rolePrompts[info.id].question} <a href="#start-decision">Try a decision for your role</a> · <a href="/work#brief-goals">Explore all work areas</a></p>
         {["policy-program", "licensing-integrity", "data-research", "finance-contracts", "managers", "supervisors"].includes(info.id) ? <p>For waiver, rate and program changes, start with the <Link href="/one-dsd/workplace/project-practice/policy-tools">HCBS policy and program tools</Link> or the <Link href="/practice/analysis-toolkit">analysis toolkit</Link>.</p> : null}

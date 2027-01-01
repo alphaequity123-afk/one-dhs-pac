@@ -149,7 +149,7 @@ function Lesson({ storageKey, topics, note, finish, storage }: LessonProps & { s
       <button type="button" className="pi-btn" disabled={at === all.length - 1} onClick={() => go(at + 1)}>Next</button>
     </nav>
     {storage.shared || note ? <p className="pi-note" role="note">{storage.shared
-      ? "You can revisit your answers while this lesson is open. Your answers and progress won’t be kept when you leave."
+      ? !topics.some(t=>t.kind==="choice" || t.kind==="truefalse") ? "Progress stays here only while this lesson is open." : "You can revisit your answers while this lesson is open. Your answers and progress won’t be kept when you leave."
       : note}</p> : null}
     <label className="pi-complete"><input type="checkbox" checked={done} onChange={e => mark(e.target.checked)} /> Mark this lesson complete</label>
     <button type="button" className="pi-btn" onClick={reset}>Reset this lesson</button>

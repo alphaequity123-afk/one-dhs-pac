@@ -1,3 +1,8 @@
+import {metricEvidence} from "@/lib/program/evidence";
+import { agencyEvidence, questionEvidence } from "@/lib/program/agency";
+import { decisionEvidence, decisionGuidance, workRequest } from "@/lib/program/action";
+import { localKnowledge } from "./staff-index";
+import { operationsEvidence } from "@/lib/olmstead/knowledge";
 import { REASONING_GUIDANCE } from "./reasoning-guidance";
 import { asksForCurrentOrOutside, asksForOutsideCheck, researchQuery, shouldSearchResearch, shouldSearchWeb } from "./search-policy";
 import { bounded, failureOutcome, recordStage, webWaitMs } from "./stage-bounds";
@@ -187,6 +192,7 @@ export async function ask(question: string, history: Array<{ question: string; a
   const routing = () => routingSignalApplies({ question: searchQuestion }) ? routingContext({ question: searchQuestion, screenPath: options.screen?.path, family, area }) : "";
   const curriculum = developmentContext(searchQuestion, options.leadershipModule, options.learningTopic);
   const leadershipGuidance = [
+    !tribal && !options.attachment ? decisionGuidance : '',
     policyPracticeGuidance(policyContext),
     requester ? ownershipGuidance(requester) : "",
     policy ? scopeGuidance(scope) : "",
@@ -208,7 +214,8 @@ export async function ask(question: string, history: Array<{ question: string; a
   }, error => {
     // The database stops a library search that runs past its limit (lib/db-interactive.ts); either way it is recorded.
     recordStage(timings, "search", failureOutcome(error), Date.now() - t, error);
-    return [];
+    const guided=workRequest(searchQuestion,family);
+      return guided?.primary.length?guided.primary:[...metricEvidence(searchQuestion),...questionEvidence(searchQuestion,""),...decisionEvidence(searchQuestion,family), ...operationsEvidence(searchQuestion), ...agencyEvidence(searchQuestion), ...localKnowledge(searchQuestion)];
   });
   // The application's own facts come first for a question about the application (lib/ask/application-evidence.ts).
   const passages: RetrievedPassage[] = [...(aboutApplication ? [applicationPassage(currentUnit())] : []), ...sitePages, ...searched];
@@ -251,8 +258,21 @@ export async function ask(question: string, history: Array<{ question: string; a
   }
   const fromLibrary = (found: RetrievedPassage[]) => answerFromPassages(found.slice(0, 3).map((p, i) => ({ n: i + 1, passageId: p.passageId, slug: p.slug, title: p.title, parentTitle: p.parentTitle, heading: p.heading, content: p.content, sourceUrl: p.sourceUrl })));
   const fromPolicyOrLibrary = (found: RetrievedPassage[]) => {
+    const chosenProgram=workRequest(searchQuestion, family)?.program;
+    const programHit=chosenProgram && found.find(p=>p.slug===chosenProgram.slug);
+    if(policy && programHit){
+      const parts=policy.content.split("\n\n").map((content,i)=>{
+        const page=/^Page (\d+)\./.exec(content)?.[1];
+        return {...policy,n:i+1,content,sourceUrl:page?DHS_EQUITY_POLICY_URL+"#page="+page:policy.sourceUrl};
+      });
+      const guide={...programHit,n:parts.length+1};
+      const reply=checkCitations(parts.map(p=>p.content+" ["+p.n+"]").join("\n\n")+"\n\n**A suggested way to follow up**\n\n"+guide.content+" ["+guide.n+"]",[...parts,guide]);
+      return {text:reply.text,citations:reply.citations};
+    }
     if (!policy) {
-      const library = fromLibrary(found);
+      const directDecision = found.find(p=>/^(decision-use-|program-work-)/.test(p.slug)) ?? (found[0]?.slug.startsWith("agency-")&&found[0].pinned?found[0]:undefined);
+      const supporting=directDecision?.slug.startsWith("agency-")?found.filter(p=>p.slug.startsWith("mn-work-")&&p.pinned).slice(0,1):[];
+      const library = fromLibrary(directDecision ? [directDecision,...supporting] : programHit ? [programHit] : found);
       return { ...library, text: applyCaseFacts(library.text) };
     }
     if (topics.includes("roles")) {
@@ -267,9 +287,11 @@ export async function ask(question: string, history: Array<{ question: string; a
       const checked = checkCitations(reading + "\n\n**Applying the policy**\n\n" + advice + question + choice, sections);
       return { text: checked.text, citations: checked.citations };
     }
+    const workedExample = /\b(?:example|practice|scenario|apply|application)\b/i.test(question) ? found.find(p=>p.collection==="Equity practice"&&p.pinned) : undefined;
+    const exampleText = workedExample ? "\n\n**Fictional practice example**\n\n"+workedExample.title+". "+workedExample.content+" [2]" : "";
     return {
-      text: applyCaseFacts(policy.content.split("\n\n").map(section => section + " [1]").join("\n\n") + "\n\n**Applying the policy**\n\n" + policyApplications(policyContext) + (scope.advisory ? " Confirm who is assigned to complete the analysis before accepting responsibility for it." : "")),
-      citations: [{ n: 1, passageId: null, title: policy.title, parentTitle: null, slug: policy.slug, excerpt: policy.content, sourceUrl: policy.sourceUrl }],
+      text: applyCaseFacts(policy.content.split("\n\n").map(section => section + " [1]").join("\n\n") + "\n\n**Applying the policy**\n\n" + policyApplications(policyContext) + (scope.advisory ? " Confirm who is assigned to complete the analysis before accepting responsibility for it." : ""))+exampleText,
+      citations: [{ n: 1, passageId: null, title: policy.title, parentTitle: null, slug: policy.slug, excerpt: policy.content, sourceUrl: policy.sourceUrl }, ...(workedExample?[{n:2,passageId:workedExample.passageId,title:workedExample.title,parentTitle:null,slug:workedExample.slug,excerpt:workedExample.content.slice(0,240),sourceUrl:null}]:[])],
     };
   };
   if (!aiConfigured()) {

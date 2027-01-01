@@ -1,3 +1,4 @@
+import { interculturalMeanings } from "@/lib/learning/lesson-meanings";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResourceDownloads } from "@/components/resource-downloads";
@@ -29,7 +30,7 @@ export default async function InterculturalLessonPage({ params }: { params: Prom
   const path = `${BASE}/${lesson.id}`;
   return <div className="intercultural-study">
     <nav aria-label="Intercultural learning"><Link prefetch={false} href="/learn/intercultural">Intercultural learning</Link><a href={BASE}>Curriculum overview</a></nav>
-    <header><p className="intercultural-eyebrow">SELF-DIRECTED LEARNING</p><h1>{lesson.title}</h1><p>Bring curiosity, care and practical questions to the work in front of you.</p></header>
+    <header><p className="intercultural-eyebrow">SELF-DIRECTED LEARNING</p><h1>{lesson.title}</h1><p>{interculturalMeanings[lesson.id]}</p></header>
     <p>Part {index + 1} of {modules.length}</p>
     {media && <InterculturalLessonVideo id={lesson.id} title={lesson.title} media={media} transcript={transcriptFor(lesson.id)} />}
     <details><summary>Download or share this lesson</summary>

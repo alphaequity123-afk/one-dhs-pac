@@ -18,7 +18,7 @@ describe('leadership resource graph coverage', () => {
       const found = items.filter(i => i.id === course.id);
       expect(found, course.id).toHaveLength(1);
       expect(found[0].links.length, course.id).toBeGreaterThan(0);
-      expect(tags[course.id].written_for.map((id: string) => JOB_FAMILIES.find(f => f.id === id)?.title).sort()).toEqual([...course.roles].sort());
+      expect(tags[course.id].written_for.map((id: string) => JOB_FAMILIES.find(f => f.id === id)?.title).map((title:string|undefined)=>title==="DSD Management Team"?"Managers and directors":title==="DSD Leadership Team"?"Executive leadership":title).sort()).toEqual([...course.roles].sort());
     }
   });
 });

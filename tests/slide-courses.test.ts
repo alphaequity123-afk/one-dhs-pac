@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET as clas } from "@/app/learn/clas/course/route";
@@ -14,6 +15,7 @@ const COURSES = [
   { id: "cultural-humility", lessons: 6, get: humility, title: "Cultural Humility" },
   { id: "equity-analysis-toolkit", lessons: 14, get: toolkitCourse, title: "DHS Equity Analysis Toolkit" },
 ];
+const assetPath = (url: string) => "public" + url.split("?")[0];
 const source = (id: string) => readFileSync(`public/slide-courses/${id}/course.js`, "utf8");
 const strings = (value: unknown, key: string): string[] =>
   Array.isArray(value) ? value.flatMap(v => strings(v, key))
@@ -54,7 +56,7 @@ describe.each(COURSES)("the $title slides", ({ id, lessons, get, title }) => {
     expect(files.length).toBeGreaterThan(lessons);
     for (const file of files) {
       expect(file.startsWith(`/slide-courses/${id}/`), file).toBe(true);
-      expect(existsSync("public" + file), file).toBe(true);
+      expect(existsSync(assetPath(file)), file).toBe(true);
     }
   });
 
@@ -65,9 +67,17 @@ describe.each(COURSES)("the $title slides", ({ id, lessons, get, title }) => {
   it("has narration as long as its captions say, with the words beside it", () => {
     const walk = (v: any): any[] => Array.isArray(v) ? v.flatMap(walk) : v && typeof v === "object" ? (v.file && v.cues ? [v] : Object.values(v).flatMap(walk)) : [];
     const recordings = walk(course);
+    if (id === "equity-analysis-toolkit") {
+      // Retain the Rise narration for every introduction and the closing on a new slide import.
+      expect(recordings).toHaveLength(15);
+      for (const { file } of recordings) {
+        const revision = createHash("sha256").update(readFileSync(assetPath(file))).digest("hex").slice(0, 12);
+        expect(file.endsWith("?v=" + revision), file).toBe(true);
+      }
+    }
     expect(recordings.length).toBeGreaterThanOrEqual(lessons);
     for (const r of recordings) {
-      expect(Math.abs(mp3Seconds("public" + r.file) - r.dur), r.file).toBeLessThan(1);
+      expect(Math.abs(mp3Seconds(assetPath(r.file)) - r.dur), r.file).toBeLessThan(1);
       expect(r.cues.length, r.file).toBeGreaterThan(0);
       expect(r.cues.at(-1).e, r.file).toBeLessThanOrEqual(r.dur + 0.5);
     }
@@ -125,13 +135,13 @@ describe.each(["dsd", "dhs"])("the Toolkit on %s", unit => {
     expect(html).toContain('<a id="course-tab" href="/learn/equity-toolkit/course">Course</a>');
     expect(html).toContain('<a id="briefs-tab" href="#briefs">');
     expect(html).toContain('<a id="tool-tab" href="#analysis-1">');
-    const script = /<script>(\(\(\)=>\{"use strict";\nconst lesson=[\s\S]*?)<\/script>/.exec(html)![1];
+    const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(([, code]) => code.includes("const lesson="))![1];
     const opened = (hash: string) => {
       const replace = vi.fn();
       new Function("location", "document", "addEventListener", script)({ hash, replace }, { documentElement: {} }, () => {});
       return replace.mock.calls[0]?.[0];
     };
-    expect(opened("")).toBe("/learn/equity-toolkit/course");
+    expect(opened("")).toBe("/learn/equity-toolkit/resources");
     expect(opened("#overview")).toBe("/learn/equity-toolkit/course");
     expect(opened("#lesson-6")).toBe("/learn/equity-toolkit/course#lesson-6");
     for (const stays of ["#analysis-3", "#briefs", "#brief/hmong"]) expect(opened(stays), stays).toBeUndefined();

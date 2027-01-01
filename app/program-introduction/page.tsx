@@ -1,3 +1,4 @@
+import DsdOrientation from "./dsd";
 import Link from "next/link";
 import { ProgramIntroduction } from "@/components/program-introduction";
 import { currentUnit } from "@/lib/unit";
@@ -8,7 +9,7 @@ import { SixGoalsLine } from "@/components/six-goals-line";
 import "./program-introduction.css";
 
 export const metadata = {
-  title: "An introduction to the program",
+  title: currentUnit().id === "dhs" ? { absolute: "What Brings Us Here" } : "An introduction to the program",
   description: "What People, Access and Culture is, who it is for, and what it gives the people who use it — in eleven short segments.",
 };
 
@@ -19,21 +20,20 @@ export const metadata = {
  */
 export default function ProgramIntroductionPage() {
   const unit = currentUnit();
+  if (unit.id === "dsd") return <DsdOrientation />;
   return <div className="shell introduction-page">
     <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> › An introduction to the program</nav>
-    <header>
-      <h1>An introduction to the program</h1>
-      <p className="lead">What {unit.name} is, who it is for, and what it gives the people who use it.</p>
-      <p>Read it end to end for the whole picture, or take the one segment you came for.</p>
+    <header id="short-version">
+      <h1>What Brings Us Here</h1>
     </header>
     {/* The short version, about two minutes, read aloud (the reader is not named on the page): the landing page's "Start with the introduction"
         opens here (owner, 2026-12-21). */}
-    <section className="introduction-short" id="short-version" aria-labelledby="short-version-title">
-      <h2 id="short-version-title">The short version, about {Math.max(1, Math.round(short.seconds / 60))} minutes</h2>
-      <p>What this program is for, what you will find here, and where to start. Read aloud; the words are below.</p>
-      <MediaFailure message="This recording could not be loaded. Read the short version below, or try again."><audio controls preload="none" src={short.audio} aria-label="Listen: the short version of the introduction" /></MediaFailure>
+    <section className="introduction-short" aria-labelledby="short-version-title">
+      <h2 id="short-version-title">Listen to the welcome</h2>
+      <p>Hear how the program can help you bring an equity lens to everyday decisions.</p>
+      <MediaFailure message="This recording could not be loaded. Read the short version below, or try again."><audio controls preload="metadata" src={short.audio} aria-label="Listen to the welcome" /></MediaFailure>
       <details>
-        <summary>Read the short version</summary>
+        <summary>Read the welcome transcript</summary>
         {short.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
       </details>
       <p className="introduction-short-next">The full introduction follows, in eleven short parts.</p>
@@ -47,13 +47,6 @@ export default function ProgramIntroductionPage() {
     </details>
     {/* One plain line in view, outside the narrated segments and the closed note above (BLUEPRINT.md, move 3). */}
     <SixGoalsLine className="introduction-goals-line" />
-    {unit.id === "dsd" ? (
-      <section className="introduction-note" aria-labelledby="dsd-equity-practice">
-        <h2 id="dsd-equity-practice">Equity in practice</h2>
-        <p>A team reports that 90% finished online. Who is missing from that count? Examine the evidence and practice using the DHS Equity Analysis Toolkit.</p>
-        <p><a href="/dsd-equity-practice.html?v=20261220">Start the practice case</a> · About 20 minutes · Fictional data</p>
-      </section>
-    ) : null}
     <ProgramIntroduction />
   </div>;
 }

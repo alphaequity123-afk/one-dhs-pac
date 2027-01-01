@@ -1,0 +1,30 @@
+.page{max-width:65rem;padding-block:1.5rem 3rem;overflow-wrap:anywhere;color:#163854;font-size:1.065rem;line-height:1.62}
+.page :where(section,article,header){scroll-margin-top:7rem;margin:1.9rem 0}
+.page :where(h1,h2,h3){line-height:1.19;text-wrap:balance;letter-spacing:-.018em;margin:.6rem 0}
+.page h1{font-size:clamp(2rem,5vw,3.2rem)}
+.page h2{font-size:clamp(1.45rem,3vw,1.95rem)}
+.page :where(p,li,dd,dt){max-width:74ch}
+.page a{color:#075782;text-underline-offset:.2em;text-decoration:underline;text-decoration-thickness:1px}
+.page a:hover{text-decoration-thickness:2px}
+.page :focus-visible{outline:3px solid #935206;outline-offset:4px}
+.page :where(details){border-bottom:1px solid #c8d8df;padding:.18rem 0}
+.page summary{padding:.65rem .3rem;cursor:pointer;font-weight:650;line-height:1.45}
+.page summary:hover{background:#eff6f9}
+.intro,.detail{padding:clamp(1rem,3vw,2rem);border-radius:1.1rem;background:#edf6fa}
+.detail{background:#fff;border:1px solid #b9cfd8;box-shadow:0 5px 18px #1739550c}
+.page .kicker{margin:0;color:#146458;font-size:.96rem;font-weight:650;letter-spacing:.025em}
+.nav,.filters{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:end;margin:.85rem 0}
+.nav a{font-weight:600}
+.page dt{font-weight:700;margin-top:1rem}
+.page dd{margin:0}
+.page .take{background:#eff8f4;padding:1rem 1.25rem;border-left:4px solid #298371;border-radius:0 .65rem .65rem 0}
+.filters label{display:grid;gap:.3rem;font-weight:600;max-width:100%;min-width:0}
+.filters :is(select,input,button){font:inherit;border-radius:.5rem;padding:.48rem .8rem;min-width:0;max-width:100%;min-height:46px;border:1px solid #748e9e;background:white;color:inherit}
+.filters button{background:#125375;color:white;border-color:#125375;cursor:pointer;font-weight:600}
+.filters button:hover{background:#003451}
+.page .list{list-style:none;padding:0;margin:0 0 1rem}
+.list li{display:grid;gap:.2rem;margin:.65rem 0;padding:.35rem 1rem;border-left:3px solid #d1e4ec}
+.list span{font-size:.94rem;color:#425c6b}
+.text{line-height:1.7}
+.text p{margin:.7rem 0}
+@media print{.nav,.filters{display:none}.detail,.intro{border:0;padding:0;box-shadow:none} .page summary{break-after:avoid}}

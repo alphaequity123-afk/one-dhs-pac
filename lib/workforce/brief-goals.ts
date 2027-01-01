@@ -1,3 +1,4 @@
+import { unitId } from "../unit.ts";
 import type { AreaId } from "./areas.ts";
 import type { JobFamilyId } from "./matrix.ts";
 
@@ -36,8 +37,8 @@ export const lenses = {
   "commissioners-office": {"goals":["C1","C4"],"value":"Accountability","practice":"A service moves between agencies. Who owns the next call when a resident reaches the former office?","act":"Name a responsible lead, confirm the receiving partner and test continuity with a fictional referral before approving the change.","check":"Did the receiving team accept the handoff and close the loop?"},
 } satisfies Record<AreaId, {goals: (keyof typeof goals)[]; value: string; practice: string; act: string; check: string}>;
 export const rolePrompts = {
-  "executive": {"area":"commissioners-office","question":"What evidence of impact will you require before approving a change?"},
-  "managers": {"area":"agency-effectiveness","question":"Which team owns the change and what will you review together?"},
+  "executive": unitId() === "dsd" ? {area:"dsd", question:"How will people who use disability services shape the options before a division-wide change? What evidence would show whether access improved?"} : {"area":"commissioners-office","question":"What evidence of impact will you require before approving a change?"},
+  "managers": unitId() === "dsd" ? {area:"dsd", question:"When a support request stalls between units, who will follow up with the person and check whether the support arrived?"} : {"area":"agency-effectiveness","question":"Which team owns the change and what will you review together?"},
   "supervisors": {"area":"employee-culture","question":"Who has time and support to try the new practice?"},
   "policy-program": {"area":"equity-inclusion","question":"What proposal could community feedback still change?"},
   "licensing-integrity": {"area":"oig","question":"Would the same evidence support the same finding in a different format?"},

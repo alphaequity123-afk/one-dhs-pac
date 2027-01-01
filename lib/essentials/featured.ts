@@ -42,7 +42,7 @@ const course = (unit: Unit): Pick =>
         title: "Equity Analysis Toolkit: the e-learning course",
         short:
           "An e-learning course on using evidence and people’s experiences in decisions.",
-        href: "/courses/dhs-equity-analysis-toolkit",
+        href: "/learn/equity-toolkit/course",
       };
 
 export function sections(unit: Unit): Section[] {
@@ -90,7 +90,7 @@ export function sections(unit: Unit): Section[] {
             },
             {
               title: "Gatherings and mentoring",
-              short: "Join a gathering, or find a mentor and grow together.",
+              short: "Start a book club, host a conversation or learn with a colleague.",
               href: paths.amplify,
             },
           ],
@@ -134,7 +134,7 @@ export function sections(unit: Unit): Section[] {
         {
           title: "Equity Analysis Toolkit",
           short: "Check who a decision affects, and how, before you make it.",
-          href: "/learn/equity-toolkit",
+          href: "/learn/equity-toolkit/resources",
         },
         {
           title: "Write a notice people can use",

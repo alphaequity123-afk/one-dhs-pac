@@ -25,7 +25,7 @@ const team = "/one-dsd/team";
 const kits = "/learn/leadership/team-kits";
 const toolkit = "/learn/equity-toolkit";
 const stories = "/learn/community-stories";
-const nav = ["/", "/learn", "/one-dsd/workplace/practice", "/work", dsd ? "/across-dhs" : "/areas",
+const nav = ["/work/equity-data", "/", "/learn", "/one-dsd/workplace/practice", "/work", dsd ? "/across-dhs" : "/areas",
   "/learn/leadership", "/one-dsd/workplace", communities, "/topics"];
 const tasks = ["/minnesota-communities/prepare", "/practice/plain-language", "/learn/leadership", toolkit, "/work", "/ask"];
 const menu = ["/start", "/culture-navigator", "/audio-library", "/support"];
@@ -40,7 +40,7 @@ function check(ok, message) {
 // Redirects are checked before any request. A brief may lead to its hash-based player.
 async function read(path, asset = false) {
   let url = new URL(path, origin);
-  const signal = AbortSignal.timeout(15000);
+  const signal = AbortSignal.timeout(process.env.PAC_LOCAL_QA === "1" && url.hostname === "127.0.0.1" ? 90000 : 15000);
   for (let hop = 0; hop <= 4; hop++) {
     if (url.origin !== origin || url.username || url.password || url.search ||
         !(url.pathname === path || (!asset && path.startsWith("/minnesota-communities/") && url.pathname === stories))) {
@@ -81,7 +81,7 @@ function checkControls(path, html) {
   const mainNav = content(header, "nav");
   const program = content(html, "dialog", 'id="program-menu"');
   const search = content(html, "dialog", 'id="search"');
-  const primary = nav.map(link => link === communities ? communities + "#directory" : link);
+  const primary = nav.map(link => link === communities ? communities + (dsd ? "#directory" : "#welcome") : !dsd && link === "/learn/leadership" ? link + "?full=1#leadership-overview" : !dsd && link === "/one-dsd/workplace" ? "/learn/workplace-practice" : link);
   if (dsd) primary.push(inside);
   else check(!links(mainNav).includes(inside), path + " unexpected division-only navigation on DHS");
   requireLinks(path + " navigation", mainNav, primary);
@@ -113,15 +113,17 @@ async function verify(path) {
     } else {
       check(heading && html.includes('data-program="' + unit + '"'), path + " missing page heading or wrong unit");
     }
-    if (nav.includes(path) || [inside, amplify, "/library", "/start"].includes(path)) {
+    if (path === "/work/equity-data") {
+      check(main.includes('aria-label="Equity goal"') && main.includes("Search sources"), "Missing dashboard goal filter or source search");
+    } else if (nav.includes(path) || [inside, amplify, "/library", "/start"].includes(path)) {
       check(html.includes('data-path="' + path + '"'), path + " unexpected hub content");
     }
     if (path === "/" || path === inside) checkControls(path, html);
     if (path === "/") {
       const taskSection = content(main, "section", 'id="tasks"');
-      requireLinks("Home", main, ["#tasks", "/program-introduction"]);
-      requireLinks("Home tasks", taskSection.split("<details")[0], tasks);
-      check(taskSection && main.indexOf('id="tasks"') < main.indexOf('id="group"'), "Home tasks must precede weekly picks");
+      requireLinks("Home", main, ["#tasks", dsd ? "/program-introduction" : "/program-introduction#watch"]);
+      requireLinks("Home tasks", taskSection, tasks.map(t => !dsd && t === toolkit ? toolkit+"#analysis-1" : t));
+      check(taskSection && main.includes('id="group"') && (dsd ? main.indexOf('id="tasks"') < main.indexOf('id="group"') : main.indexOf('id="tasks"') > main.indexOf('id="group"')), "Unexpected home task order");
     }
     if (path === inside) {
       requireLinks("Inside DSD", main, ["#take-part"]);
@@ -145,11 +147,11 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: 3 }, worker));
 
-// Sample real links from the directory, not a hard-coded shortcut or a search suggestion.
-const directory = content(pages.get(communities)?.main ?? "", "ul", 'id="entries"');
-const briefs = [...new Set(links(directory).filter(link => /^\/minnesota-communities\/[a-z0-9-]+$/.test(link)))].slice(0, 2);
-check(briefs.length === 2, communities + " missing community brief links");
-await Promise.all(briefs.map(verify));
+// Check every brief link from the directory, not a hard-coded shortcut or a search suggestion.
+const directory = content(pages.get(communities)?.main ?? "", "section", 'id="directory"');
+const briefs = [...new Set(links(directory).filter(link => /^\/minnesota-communities\/[a-z0-9-]+$/.test(link)))].filter(path=>!["prepare","assumptions"].includes(path.split("/").pop()));
+check(briefs.length === 32, communities + " missing community brief links");
+queue.push(...briefs); await Promise.all(Array.from({ length: 2 }, worker));
 const playerLinks = briefs.filter(path => pages.get(path)?.url.pathname === stories);
 if (playerLinks.length) {
   try {
@@ -159,5 +161,5 @@ if (playerLinks.length) {
 }
 for (const error of errors) console.error("FAIL " + error);
 console.log(unit.toUpperCase() + " " + origin + " | " + pages.size + "/" + (routes.size + briefs.length) +
-  " pages loaded, " + briefs.length + " brief links sampled, " + errors.size + " failures");
+  " pages loaded, " + briefs.length + " brief links checked, " + errors.size + " failures");
 if (errors.size) process.exitCode = 1;
