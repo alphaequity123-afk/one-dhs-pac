@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { prepareSteps } from "../lib/deploy/prepare-steps";
+import { prepareSteps, verifyLimitedCoverage } from "../lib/deploy/prepare-steps";
 
 /**
  * `npm run deploy:prepare` loads the catalog for both applications. Making passage vectors is a paid call the owner
@@ -33,4 +33,16 @@ describe("deployment preparation steps", () => {
     expect(scripts["deploy:prepare"]).toBe("node --env-file-if-exists=.env.local scripts/deploy-prepare.ts");
     expect(scripts["kb:embed"]).toBe("node --env-file-if-exists=.env.local scripts/kb/embed-missing.ts");
   });
+});
+
+it("accepts only the approved keyword-only release with complete resource coverage and no paid step", () => {
+  const steps = prepareSteps(["--limited-156"]);
+  expect(steps.slice(0,-1)).toEqual(prepareSteps([]).slice(0,-1));
+  expect(steps.at(-1)).toEqual(["run","kb:embed","--","--check-only","--limited-156"]);
+  expect(() => prepareSteps(["--limited-156","--index"])).toThrow();
+  expect(() => verifyLimitedCoverage("1", 156, 0, 0)).not.toThrow();
+  expect(() => verifyLimitedCoverage(undefined, 156, 0, 0)).toThrow();
+  expect(() => verifyLimitedCoverage("1", 157, 0, 0)).toThrow();
+  expect(() => verifyLimitedCoverage("1", 156, 1, 0)).toThrow();
+  expect(() => verifyLimitedCoverage("1", 156, 0, 1)).toThrow();
 });

@@ -1,3 +1,4 @@
+import { compactSearchNotice } from "../search-notice.ts";
 import { hubConnections, seeCase } from "../olmstead/connections.ts";
 import collections from "../learning/learn-collections.json" with { type: "json" };
 import { briefGoals } from "./brief-goals.ts";
@@ -408,7 +409,7 @@ const icon = (name: Icon) =>
  <a class="mn-tool" data-open="search" href="${href(paths.library)}" aria-label="Search One DSD" aria-haspopup="dialog">Search</a>
  ${owner ? link("Manage", "/manage") : ""}<button type="button" class="mn-tool" data-open="program-menu" aria-haspopup="dialog" aria-controls="program-menu">Menu</button></div>
  <form class="mn-search" role="search" action="${href(paths.library)}"><input name="q" type="search" aria-label="Search the library" placeholder="Search"><button aria-label="Submit search">${icon("search")}</button></form></div>
-  <nav aria-label="Main navigation"><div class="mn-links">${navigation.map(([key, label]) => `${key === "work" ? `<a class="data-hub-link" href="${href("/work/equity-data")}">Data and dashboards</a>` : ""}<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>
+  <nav aria-label="Main navigation"><div class="mn-links">${navigation.map(([key, label]) => `${key === "work" ? `<a class="data-hub-link" href="${href("/work/equity-data")}">Data and dashboards</a>` : ""}<a href="${href(navPath(key))}"${key === view ? ' aria-current="page"' : inWorkplace && key === "workplace" ? ' aria-current="true"' : ""}>${label}</a>`).join("")}</div></nav></header>${compactSearchNotice()}
  ${options.pathways ? `<aside hidden class="wrap return" id="trail" aria-label="Return to learning pathway" data-paths="${esc(JSON.stringify(Object.fromEntries(options.pathways.map((p) => [p.id, p.title]))))}" data-families="${JOB_FAMILIES.map((j) => j.id).join(",")}"><a href="/learn">Return to learning pathway</a></aside>` : ""}
 <div class="mn-grid">
  <aside class="mn-side"><nav aria-label="Program resources">

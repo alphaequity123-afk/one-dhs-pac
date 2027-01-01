@@ -1,4 +1,5 @@
 /** Fill missing passage vectors in bounded batches; preserve existing vectors and concurrent edits. */
+import { verifyLimitedCoverage } from "../../lib/deploy/prepare-steps.ts";
 import postgres from "postgres";
 import { vertexConfigured, vertexEmbed, vertexSelected } from "../../lib/ask/vertex.ts";
 
@@ -54,6 +55,8 @@ async function vertexBatch(input: string[]): Promise<Batch> {
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set.");
 const checkOnly = process.argv.includes("--check-only");
+const limited = process.argv.includes("--limited-156");
+if (limited && !checkOnly) throw new Error("Limited releases must use check-only mode.");
 if (!checkOnly && (vertexSelected() ? !vertexConfigured() : !process.env.OPENAI_API_KEY)) throw new Error(`${vertexSelected() ? "VERTEX_PROJECT or GEMINI_API_KEY" : "OPENAI_API_KEY"} is required to prepare Ask's meaning index.`);
 const db = postgres(url, { max: 2, prepare: false, onnotice: () => {}, ssl: /localhost|127\.0\.0\.1|host=\/tmp|\.railway\.internal|sslmode=disable/.test(url) ? false : "require" });
 let embedded = 0;
@@ -63,7 +66,7 @@ try {
     (select count(*)::int from passages) as passages`;
   if (!counts.resources || !counts.passages) throw new Error("Knowledge base is empty; load the resources and passages first.");
   let cursor = 0;
-  for (;;) {
+  while (!limited) {
     const rows = await db<Array<{ id: number; heading: string; content: string; content_hash: string }>>`
       select id, heading, content, content_hash from passages where embedding is null and id > ${cursor} order by id limit 16`;
     if (!rows.length) break;
@@ -88,7 +91,13 @@ try {
     if (embedded % 512 === 0) console.log(`Indexed ${embedded} passages`);
   }
   const [remaining] = await db<Array<{ count: number }>>`select count(*)::int as count from passages where embedding is null`;
-  if (remaining.count) throw new Error(`${remaining.count} passages still need indexing; rerun after concurrent content changes finish.`);
+  if (limited) {
+    const [coverage] = await db<Array<{ unreachable: number; empty_keywords: number }>>`select
+      (select count(*)::int from resources r where r.status = 'published' and not exists
+        (select 1 from passages p where p.resource_id = r.id)) as unreachable,
+      (select count(*)::int from passages where embedding is null and (fts is null or length(fts) = 0)) as empty_keywords`;
+    verifyLimitedCoverage(process.env.PAC_LIMITED_SEARCH, remaining.count, coverage.unreachable, coverage.empty_keywords);
+  } else if (remaining.count) throw new Error(`${remaining.count} passages still need indexing; rerun after concurrent content changes finish.`);
   console.log(JSON.stringify({ publishedResources: counts.resources, passages: counts.passages, embedded, missing: remaining.count }));
 } finally {
   await db.end();

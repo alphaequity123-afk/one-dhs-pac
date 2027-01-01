@@ -62,7 +62,7 @@ export default function Results({rows:catalog,choices,source,program,query,view=
  {!!active&&<label className={h.mobile}><span className={h.sr}>Choose a source</span><select aria-label="Choose a source" value={active.id} onChange={e=>show(e.target.value)}>{filtered.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</select></label>}
 
  </section>
- {!active&&<div><h2>No sources match these filters</h2><p>Clear filters or try another section. Live dashboards cover fewer sources than All sources.</p><a href="/work/equity-data">Browse all sources</a></div>}
+ {!active&&<div><h2 data-ask-evidence="">No sources match these filters</h2><p>Clear filters or try another section. Live dashboards cover fewer sources than All sources.</p><a href="/work/equity-data">Browse all sources</a></div>}
  {active&&[active].map(r=>{
  const partner=catalog.find(x=>x.id===pairs[r.id]);
  const guide=extra[r.id]||practice[r.id],g=lensGoal,step=guide?.[1]||r.use,check=guide?.[2]||follow[g.number-1];
@@ -76,14 +76,14 @@ export default function Results({rows:catalog,choices,source,program,query,view=
  const request=["Proposed aggregate request · "+subject,"Suggested contact · "+owner,"Count · "+numerator,"Out of · "+denominator,review,"Period and geography","Allowed breakdowns and suppression rules","Reviewer and approval","No personal or case information."].join("\n\n");
  const note=[r.title,r.publisher,r.url,guide?.[0],"Program areas",focus?names.get(focus):r.programs.map(x=>names.get(x)).join(", "),g.title,g.focus,r.metric,r.limit,"Proposed action",step,"CLAS "+standard,"Follow-up",check,"Baseline and period","Owner and decision authority","People to consult","Review date and result",request].join("\n\n");
  return <article className={h.content} tabIndex={-1} id={"agency-metric-"+r.id} key={r.id}>
- <div className={h.sourceTitle}>{guide?r.title:r.publisher}</div>
- <h2 aria-live="polite">{guide?.[0]||r.title}</h2>
+ <div className={h.sourceTitle} data-ask-evidence={[names.get(focus), goal ? g.title : ""].filter(Boolean).join(" · ")}>{guide?r.title:r.publisher}</div>
+ <h2 aria-live="polite" data-ask-evidence="">{guide?.[0]||r.title}</h2>
  
  <Figure r={r} view={view}/>
 
- {!guide&&<p>{r.metric}</p>}<details><summary>Who’s included and what’s missing?</summary><p>{r.publisher} · {r.form}</p>{guide&&<p>{r.metric}</p>}<p className={h.caution}>{r.limit}</p></details>
+ {!guide&&<p data-ask-evidence="">{r.metric}</p>}<details><summary>Who’s included and what’s missing?</summary><p>{r.publisher} · {r.form}</p>{guide&&<p data-ask-evidence="">{r.metric}</p>}<p data-ask-evidence="" className={h.caution}>{r.limit}</p></details>
  <details><summary>What can we change?<span className={h.goalName}>{g.title}</span></summary><p>{g.focus}</p>
- <dl className={h.steps}><div><dt>Try this with your team</dt><dd>{step}</dd></div><div><dt>How will we know it helped?</dt><dd>{check}</dd></div></dl>
+ <dl data-ask-evidence={g.title} className={h.steps}><div><dt>Try this with your team</dt><dd>{step}</dd></div><div><dt>How will we know it helped?</dt><dd>{check}</dd></div></dl>
  <p><a href="/learn/clas">CLAS {standard.split(" · ")[0]}</a> · {standard.split(" · ")[1]}</p>
  <div className={h.actions}><a href="/learn/equity-toolkit/resources">Equity Analysis Toolkit</a><a href="/learn/equity-toolkit/goals#equity-work-plan">Six goals and work plan</a><a download={r.id+"-work-notes.txt"} href={"data:text/plain;charset=utf-8,"+encodeURIComponent(note)}>Save work notes</a></div>
  <p>{tags.length>1&&<>Also connects to {tags.filter(t=>t.id!==g.id).map(t=>t.title).join(", ")}</>}</p>

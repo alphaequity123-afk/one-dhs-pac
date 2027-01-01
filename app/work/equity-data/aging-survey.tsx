@@ -7,8 +7,8 @@ function Topic({item,selected}:{item:Finding;selected:boolean}){
  const {id,title,finding,limit,action,follow,start,end,programs}=item;
  return <details id={"cas-"+id} open={selected}>
   <summary>{title} <span>{start===end?"p. "+start:"pp. "+start+"–"+end}</span></summary>
-  <p>{finding}</p>
-  <p className={s.scope}>{limit}</p>
+  <p data-ask-evidence={title}>{finding}</p>
+  <p data-ask-evidence="" className={s.scope}>{limit}</p>
   <div className={s.work}><h3>In your work</h3>
     <p>{action}</p><p><strong>Follow up. </strong>{follow}</p>
     <div className={s.links}>{programs.map(key=><a key={key} href={"/dsd-operations?program="+key+"#program-work"}>{names.get(key)}</a>)}</div>
@@ -27,19 +27,19 @@ export default function AgingSurvey({source,topic,query}:{source:string;topic?:s
  return <div className={"shell "+s.page} id={"agency-metric-"+surveyId}>
   <p className="crumbs"><a href="/work">Your work</a> › <a href="/work/equity-data">Equity data and dashboards</a></p>
   <h1>Comprehensive Aging Survey</h1>
-  <p className={s.by}>Minnesota · September 30, 2026 · Vital Research</p>
-  <p>{overview}</p>
+  <p data-ask-evidence="Comprehensive Aging Survey" className={s.by}>Minnesota · September 30, 2026 · Vital Research</p>
+  <p data-ask-evidence="">{overview}</p>
   <nav aria-label="Survey resources" className={s.links}>
    <a href={reportFile}>Full report (PDF, {pageCount} pages)</a>
    <a href="#cas-other">Related evidence</a><a href={source}>DHS original ↗</a>
   </nav>
   <section className={s.story}>
    <h2>What can a service count miss?</h2>
-   <p>Of the 2,431 people answering whether services met their needs and goals, <strong>63% said all</strong>, <strong>30% some</strong> and <strong>7% none</strong>. Another question reached a wider group. Of 5,552 respondents, 40% were unsure where to call or didn’t know.</p>
+   <p data-ask-evidence="">Of the 2,431 people answering whether services met their needs and goals, <strong>63% said all</strong>, <strong>30% some</strong> and <strong>7% none</strong>. Another question reached a wider group. Of 5,552 respondents, 40% were unsure where to call or didn’t know.</p>
    <p>Before judging a referral process by the people it reached, look for those who never made it to a first visit. <a href={reportFile+"#page=45"}>See pages 45–51</a>.</p>
   </section>
   <details id="cas-method" open={topic==="method"}><summary>Who took part and how to read the results <span>pp. 7–18</span></summary>
-   <p>{method}</p>
+   <p data-ask-evidence="">{method}</p>
    <p>DHS Aging and Adult Services and the Minnesota Board on Aging commissioned the work to inform the State Plan on Aging, regional plans and Minnesota’s work on healthy aging. The linked report ends on page 71. The separate appendices it cites are outside this file.</p>
    <a href={reportFile+"#page=13"}>Read the survey methods</a>
   </details>
@@ -59,7 +59,7 @@ export default function AgingSurvey({source,topic,query}:{source:string;topic?:s
     <label htmlFor="cas-query">Search the text of all {pageCount} pages</label>
     <div><input id="cas-query" name="q" type="search" defaultValue={term} maxLength={120} placeholder="Try preferred language or dental care"/><button>Find pages</button></div>
    </form>
-   {term&&<><p role="status">{result.length?("Best matching pages for “"+term+"”"):"No matching text. Try a different word or open the PDF to inspect a chart."} <a href={surveyUrl+"#cas-pages"}>Clear search</a></p>
+   {term&&<><p role="status" data-private="">{result.length?("Best matching pages for “"+term+"”"):"No matching text. Try a different word or open the PDF to inspect a chart."} <a href={surveyUrl+"#cas-pages"}>Clear search</a></p>
     <ul className={s.results}>{result.map(({n})=>{
      const content=pageText(n);const word=term.split(/\s+/).sort((a,b)=>b.length-a.length).find(w=>content.toLowerCase().includes(w.toLowerCase()))||"";
      const from=Math.max(0,content.toLowerCase().indexOf(word.toLowerCase())-65);

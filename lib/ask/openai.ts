@@ -13,6 +13,8 @@ function key(): string {
 }
 
 export function aiConfigured(): boolean {
+  // Runtime switch for the temporary library-only release, even with provider credentials present.
+  if (process.env.PAC_LIMITED_SEARCH === "1") return false;
   return vertexSelected() ? vertexConfigured() : Boolean(process.env.OPENAI_API_KEY);
 }
 
