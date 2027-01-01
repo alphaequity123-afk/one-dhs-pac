@@ -1,7 +1,7 @@
 (() => {
   const main = document.querySelector('main');
   if (!main || window.top !== window || location.protocol === 'file:' ||
-      document.body.dataset.view === 'home' || location.pathname === '/' || document.querySelector('[data-pac-files]')) return;
+      document.querySelector('[data-pac-files]')) return;
 
   const formats = [['docx', 'Word'], ['xlsx', 'Excel'], ['pptx', 'PowerPoint'], ['pdf', 'PDF']];
   // A resource link can carry its published selection, never the visitor's search, answers or notes.
@@ -22,7 +22,7 @@
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = '/resource-action.css';
-  document.head.append(css);
+  if (!document.querySelector('link[href^="/resource-action.css"]')) document.head.append(css);
   let fileNumber = 0;
   function files(href, title) {
     const target = resourceURL(href);
@@ -42,10 +42,10 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'pac-file-trigger';
-    button.title = 'Download';
-    button.setAttribute('aria-label','Download ' + title);
+    button.title = 'Share';
+    button.setAttribute('aria-label','Share ' + title);
     button.setAttribute('popovertarget', menu.id);
-    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>';
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 9l-8-6v4C6 7 3 11 3 19c2.6-4.2 5.5-6 10-6v4z"/></svg>';
     box.append(button,menu);
     const place = () => {
       const r = button.getBoundingClientRect();
@@ -85,7 +85,7 @@
           catch { status.textContent = target.href; }
           place();
         };
-        menu.append(copy,status);
+        menu.prepend(copy);menu.append(status);
       }
       menu.querySelector('[role=status]').textContent = '';
       place();
@@ -96,10 +96,10 @@
   }
 
 
-  if (main.closest('.mn-grid')) {
+  if (document.body.hasAttribute('data-view') || main.closest('.mn-grid') || main.querySelector('.tiles .tile')) {
     // The sidebar and main are the only grid children. Each menu lives with its own item.
     for (const link of main.querySelectorAll('.tile-body > h3 > a[href], #entries li[data-key] > a[href], .rows li > a[href^="/r/"]')) {
-      const parent = link.closest('.tile-body, li');
+      const parent = link.closest('article.tile, li');
       if (!parent || parent.querySelector('[data-pac-files]')) continue;
       const box = files(link.href, (link.querySelector('strong') || link).textContent.trim());
       if (box) parent.append(box);
@@ -116,7 +116,7 @@
         const box = files(link.href,link.querySelector('h2').textContent);
         if (!box) continue;
         const item = document.createElement('div');
-        item.style.minWidth = '0';
+        item.className = 'pac-card-item';
         link.replaceWith(item);
         item.append(link, box);
       }
@@ -147,6 +147,7 @@
     return;
   }
 
+  if (!location.hash.startsWith('#brief/') && !new URLSearchParams(location.search).has('course') && !main.matches('[data-lesson]')) return;
   let current;
   function render() {
     current?.querySelector(':popover-open')?.hidePopover();
@@ -154,7 +155,7 @@
     if (location.hash === '#briefs') return;
     current = files(location.href, main.querySelector('h1')?.textContent || document.title);
     if (current) {
-      main.after(current);
+      main.prepend(current);
     }
   }
   render();

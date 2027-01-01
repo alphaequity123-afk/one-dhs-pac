@@ -400,7 +400,7 @@ const icon = (name: Icon) =>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
  <title>${view === "home" ? "" : esc(hub.title) + " · "}One DSD People, Access and Culture</title>
  <meta name="description" content="${esc(hub.lead)}"><link rel="canonical" href="${canonical}">
- <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/essentials/mmb.css?v=compact-studio-1"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script></head>
+ <link rel="stylesheet" href="/essentials/style.css"><link rel="stylesheet" href="/personal.css"><link rel="stylesheet" href="/essentials/mmb.css?v=compact-studio-1"><script src="/essentials/app.js" defer></script><link rel="stylesheet" href="/essentials/guides.css"><script defer src="/essentials/guides.js"></script><link rel="stylesheet" href="/resource-action.css?v=dsd-cards"></head>
  <body class="mmb"${portable ? " data-preview" : ""} data-program="dsd" data-view="${view}" data-path="${path}">
  <a class="skip" href="#main">Skip to main content</a>
  <header class="mn-header"><div class="mn-top"><a href="${href("/")}" class="mn-brand" aria-label="One DSD People, Access and Culture home">
@@ -447,7 +447,7 @@ const icon = (name: Icon) =>
  ${feedback ? '<button data-open="feedback-dialog">Page feedback</button>' : ""}
  <details><summary>All resources</summary><ul>${rows(reference)}</ul></details></div></div></footer>
  ${menu}${search}${media}${idea}${feedback}${saved}<div id="toast" class="toast" role="status"></div>
- <script defer src="/pac-files.js?v=resource-corner"></script></body></html>`;
+ <script defer src="/pac-files.js?v=dsd-cards"></script></body></html>`;
 }
 
 const guides: Partial<Record<View | "decision" | "assessment",string>> = {
