@@ -59,4 +59,5 @@ export const WITHOUT_ITS_DATE: [string, string][] = [
   ["DHS’s July 2026 update explains", "DHS’s update explains"],
   ["The July 2026 DHS update says", "The DHS update says"],
   ["Its 2026 survey summary raises", "Its survey summary raises"],
+  ["General information as of October 2026.", "General information."],
 ];

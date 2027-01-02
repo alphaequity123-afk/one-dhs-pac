@@ -1,5 +1,6 @@
 import 'server-only';
 import {sql} from '../db';
+import {undated} from '../source-dates';
 import {repairedSourceUrl} from '../kb/external-link-repairs';
 import {topicById} from './catalog';
 import cultural from '../../data/media/cultural-humility.json';
@@ -20,5 +21,5 @@ export async function topicResources(id:string,format:string,page:number){
  const pages=Math.max(1,Math.ceil(count.n/12)),current=Math.min(Math.max(1,page),pages);
  const resources=await db<TopicResource[]>`select r.slug,r.title,r.summary,r.kind,r.source_url,r.legacy_id,r.legacy_href from resources r where ${predicate}
  order by case when r.slug='workplace-water-reflection' then 0 when r.priority='starting_point' then 1 else 2 end,r.title,r.slug limit 12 offset ${(current-1)*12}`;
- return {resources:resources.map(r=>({...r,source_url:repairedSourceUrl(r.source_url),media_available:mediaCourses.includes(r.slug)||mediaCourses.some(course=>r.legacy_id?.startsWith(`training:${course}:`)),href:r.legacy_id?.startsWith("training:")&&r.legacy_href?.startsWith("/trainings/")?r.legacy_href:`/r/${r.slug}`})),total:count.n,page:current,pages};
+ return {resources:resources.map(r=>({...undated(r),source_url:repairedSourceUrl(r.source_url),media_available:mediaCourses.includes(r.slug)||mediaCourses.some(course=>r.legacy_id?.startsWith(`training:${course}:`)),href:r.legacy_id?.startsWith("training:")&&r.legacy_href?.startsWith("/trainings/")?r.legacy_href:`/r/${r.slug}`})),total:count.n,page:current,pages};
 }

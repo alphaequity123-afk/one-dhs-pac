@@ -42,8 +42,9 @@ Applications-wide, stated by the owner more than once and widened on January 1,
 
 Do not show the date of a source anywhere in either application. That covers
 when it was published, posted, updated, revised, reviewed, checked, verified or
-accessed, and the date or year after its name in a citation or source list. This
-applies to pages, generated documents, library records, search results, Ask's
+accessed. The owner clarified on the same day that this is about when something
+was checked, viewed or updated: the year of a publication, such as "Author
+(2021)", stays, and no more of them are to be removed. This applies to pages, generated documents, library records, search results, Ask's
 answers and anything a person can read or export.
 
 Dates that are the subject stay: events, laws, when a rule takes effect, and the

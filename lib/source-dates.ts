@@ -181,3 +181,10 @@ export function withoutSourceDatesInFile(file: string): string {
 export function carriesSourceDate(text: string): boolean {
   return withoutSourceDates(text) !== text;
 }
+
+/** A library record as a page, a list or an answer shows it: without when its source was updated or checked. */
+export function undated<T extends object>(row: T): T {
+  const shown = { ...row } as Record<string, unknown>;
+  for (const key of ["title", "summary", "content", "body", "heading"]) if (typeof shown[key] === "string") shown[key] = withoutSourceDates(shown[key] as string);
+  return shown as T;
+}

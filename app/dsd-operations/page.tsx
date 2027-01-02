@@ -66,6 +66,6 @@ export default async function Guide({searchParams}:{searchParams:Promise<{item?:
       <ul className={s.list}>{index.slice(from,from+12).map(r=><li key={r.id}><a href={toSource(r.id)}>{r.title}</a><span>{r.series} · {r.status}</span></li>)}</ul>
       <nav className={s.nav} aria-label="Results pages">{from>0 && <a href={more(Math.max(0,from-12))}>Previous entries</a>}{index.length>from+12 && <a href={more(from+12)}>Next entries</a>}</nav>
     </section>
-    <p>Public information through December 2026. Internal project assignments, go-live dates and current availability may change. Ask opens a draft you can review before sending. Leave out identifying details.</p>
+    <p>Based on public information. Internal project assignments, go-live dates and current availability may change. Ask opens a draft you can review before sending. Leave out identifying details.</p>
   </div>
 }
