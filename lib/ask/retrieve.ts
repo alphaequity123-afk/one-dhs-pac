@@ -1,3 +1,4 @@
+import { undated } from "@/lib/source-dates";
 import {localMatches} from "@/lib/search/local-matches";
 import {practiceMatches} from "./guidance";
 import {metricEvidence,evidence} from "@/lib/program/evidence";
@@ -184,7 +185,7 @@ export async function relatedFor(resourceIds: string[], family: string | null, e
       join resources r on r.id = g.resource_id
       where r.status = 'published' and r.parent_id is null and not (r.slug = any(${exclude}::text[]))
       order by r.slug, ord
-    ) x order by ord, title limit ${max}`;
+    ) x order by ord, title limit ${max}`.then(rows => rows.map(undated));
 }
 
 export type GraphNode = {
